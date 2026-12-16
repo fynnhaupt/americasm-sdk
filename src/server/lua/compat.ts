@@ -3,6 +3,25 @@
 
 // On the server a player's ped is the player id and every other entity is its network id.
 
+interface AmericasmCompat {
+  readonly Callback: AmericasmCompatCallback;
+  /** The ids of the connected players, in order. */
+  GetPlayers(this: void): number[];
+  GetPlayerIdentifier(this: void, playerId: number | string): string | undefined;
+  GetPlayerIdentifiers(this: void, playerId: number | string): string[];
+  IsAceAllowed: typeof IsAceAllowed;
+  TriggerLatentClientEvent: typeof TriggerLatentClientEvent;
+}
+
+interface AmericasmCompatCallback {
+  /** Registers a callback that clients can call. */
+  register(
+    this: void,
+    name: string,
+    handler: (this: void, playerId: number, ...args: any[]) => any
+  ): boolean;
+}
+
 /** Event arguments that were packed once, to send them to several players. */
 interface AmericasmPackedArguments {
   readonly args: Record<string, unknown>;
@@ -103,7 +122,7 @@ declare function IsAceAllowed(this: void, playerId: number | string, object: str
  * Runs a console command. Only `add_ace`, `remove_ace`, `add_principal`, `remove_principal`, `set`,
  * `setr` and `sets` work.
  */
-declare function ExecuteCommand(this: void, command: string): boolean | undefined;
+declare function ExecuteCommand(this: void, command: string): boolean;
 
 /**
  * The position of a player or vehicle. Other entities give the position where they were created,
@@ -201,16 +220,7 @@ declare function CreateObject(
 ): number;
 
 /** The same as `CreateObject`. */
-declare function CreateObjectNoOffset(
-  this: void,
-  model: number | string,
-  x: number,
-  y: number,
-  z: number,
-  isNetworked?: boolean,
-  isMissionEntity?: boolean,
-  isDoor?: boolean
-): number;
+declare const CreateObjectNoOffset: typeof CreateObject;
 
 /** Deletes an entity that this resource created. */
 declare function DeleteEntity(this: void, entity: number): boolean;
