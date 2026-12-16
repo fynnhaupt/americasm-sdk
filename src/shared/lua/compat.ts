@@ -1,8 +1,8 @@
 /// <reference path="../lua.ts" preserve="true" />
 
 /**
- * The compat namespace of `americasm-compat-fivem`. Only its best-known members are typed: extend
- * the interface to use more of it.
+ * The compat namespace of `americasm-compat-fivem`, with the members that its README documents.
+ * Extend the interface to use others.
  */
 interface AmericasmCompat {
   readonly version: string;
@@ -15,11 +15,31 @@ interface AmericasmCompat {
     readonly DeleteOnOwnerDisconnect: 1;
     readonly KeepEntity: 2;
   };
+  readonly GlobalState: AmericasmCompatStateBag;
   /**
    * Installs the compat globals that do not exist yet and returns their names. Call it once at
    * startup; converted resources do so by themselves.
    */
   InstallGlobals(this: void): string[];
+  RegisterCommand(
+    this: void,
+    name: string,
+    handler: (this: void, source: number, args: string[], rawCommand: string) => void,
+    isRestricted?: boolean
+  ): boolean;
+  CreateThread(this: void, handler: (this: void) => void): boolean;
+  Wait: typeof Wait;
+  SetTimeout(this: void, milliseconds: number, handler: (this: void) => void): boolean;
+  PlayerState: typeof Player;
+  EntityState: typeof Entity;
+  GetHashKey: typeof GetHashKey;
+  /** Calls an export of another resource. Gives false and the problem when that fails. */
+  SafeExport(
+    this: void,
+    resourceName: string,
+    exportName: string,
+    ...args: any[]
+  ): LuaMultiReturn<[isCalled: boolean, result: any]>;
 }
 
 declare const Compat: AmericasmCompat;
@@ -54,7 +74,7 @@ interface AmericasmCitizen {
   };
   /** Prints a message. */
   Trace: (this: void, message: string) => void;
-  /** The same as `CreateThread`. */
+  /** Starts a thread, as `CreateThread` does, and returns whether it could. */
   CreateThreadNow: (this: void, handler: (this: void) => void) => boolean;
 }
 
@@ -89,6 +109,9 @@ interface AmericasmVectorOperators<Vector> {
   /** A component by its position, from 1. */
   [position: number]: number;
 }
+
+// The type `vector3` is any table with `x`, `y` and `z`. The types below also have the operators,
+// which only the vectors of compat support.
 
 interface AmericasmVector2
   extends AmericasmVectorOperators<AmericasmVector2>, AmericasmSwizzles<'x' | 'y'> {
@@ -143,6 +166,7 @@ declare const vec4: typeof vector4;
 
 /** Creates the vector that matches the number of arguments. */
 declare function vec(this: void, x?: number, y?: number): AmericasmVector2;
+declare function vec(this: void, source: AmericasmVectorSource): AmericasmVector2;
 declare function vec(this: void, x: number, y: number, z: number): AmericasmVector3;
 declare function vec(this: void, x: number, y: number, z: number, w: number): AmericasmVector4;
 
@@ -157,7 +181,7 @@ interface AmericasmPromise<Value = any> {
   readonly state: 'pending' | 'fulfilled' | 'rejected';
   /** The value, or the reason of a rejection. Nil while pending. */
   readonly value: Value | undefined;
-  resolve(value: Value | AmericasmPromise<Value>): void;
+  resolve(value?: Value | AmericasmPromise<Value>): void;
   reject(reason?: any): void;
   /** Runs a callback once the promise settles and returns a promise for the callback's result. */
   next<Fulfilled = Value, Rejected = never>(
@@ -172,7 +196,7 @@ interface AmericasmPromiseLibrary {
     this: void,
     executor?: (
       this: void,
-      resolve: (this: void, value: Value | AmericasmPromise<Value>) => void,
+      resolve: (this: void, value?: Value | AmericasmPromise<Value>) => void,
       reject: (this: void, reason?: any) => void
     ) => void
   ) => AmericasmPromise<Value>;
@@ -181,6 +205,14 @@ interface AmericasmPromiseLibrary {
     this: void,
     list: readonly (Value | AmericasmPromise<Value>)[]
   ): AmericasmPromise<Value[]>;
+  all<Values extends readonly unknown[] | []>(
+    this: void,
+    list: Values
+  ): AmericasmPromise<{
+    -readonly [Index in keyof Values]: Values[Index] extends AmericasmPromise<infer Value>
+      ? Value
+      : Values[Index];
+  }>;
 }
 
 declare const promise: AmericasmPromiseLibrary;
@@ -192,9 +224,9 @@ declare function IsDuplicityVersion(this: void): boolean;
 declare function GetHashKey(this: void, name: string): number;
 
 /** The same as `GetHashKey`. */
-declare function joaat(this: void, name: string): number;
+declare const joaat: typeof GetHashKey;
 
-/** The same as `RegisterNetEvent`. */
+/** Registers a net event, as `RegisterNetEvent` does, and returns whether it could. */
 declare function RegisterServerEvent(
   this: void,
   eventName: string,

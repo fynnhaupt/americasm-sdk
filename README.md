@@ -99,6 +99,8 @@ const distance = GetEntityCoords(ped)
 // distance = #(GetEntityCoords(ped) - vector3(1, 2, 3))
 ```
 
+The vector always comes first. For `10 / position`, write `vector3(10).divide(position)`.
+
 #### Exports
 
 To type the exports of a resource, extend `AmericasmExports`. In a file with an `import` or `export`, put the interface inside `declare global`. Resources without types are `any`:

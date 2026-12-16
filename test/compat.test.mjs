@@ -60,7 +60,8 @@ print(
       const three: AmericasmVector3 = vec(1, 2, 3);
       const four: AmericasmVector4 = vec(1, 2, 3, 4);
       const copy: AmericasmVector3 = vector3({ x: 1, y: 2, z: 3 });
-      print(two, three, four, copy);
+      const pair: AmericasmVector2 = vec({ x: 1, y: 2 });
+      print(two, three, four, copy, pair);
       `
     );
 
@@ -98,6 +99,30 @@ print(
 
     expect(errors).toEqual([]);
     expect(lua).toContain('function(resolve, reject)\n    resolve("done")');
+  });
+
+  test('settles a promise without a value', () => {
+    const { errors } = compile(
+      'shared/lua/compat',
+      `const ready = promise.new((resolve) => resolve());
+      const other = promise.new();
+      other.resolve();
+      print(ready, other);`
+    );
+
+    expect(errors).toEqual([]);
+  });
+
+  test('keeps the type of each promise in a list', () => {
+    const { errors } = compile(
+      'shared/lua/compat',
+      `const all = promise.all([promise.new<number>(), promise.new<string>(), true]);
+      const [count, name, isReady] = Citizen.Await(all);
+      const texts: [number, string, boolean] = [count + 1, name.trim(), isReady];
+      print(texts);`
+    );
+
+    expect(errors).toEqual([]);
   });
 
   test('reads and writes state bags', () => {
@@ -138,6 +163,18 @@ print(
     expect(lua).toContain('Compat.InstallGlobals()');
   });
 
+  test('calls the documented members of Compat', () => {
+    const { errors, lua } = compile(
+      'shared/lua/compat',
+      `const [isCalled, result] = Compat.SafeExport('bank', 'balance', 1);
+      Compat.CreateThread(() => Compat.Wait(0));
+      print(isCalled, result, Compat.PlayerState(1).state.job, Compat.GlobalState.round);`
+    );
+
+    expect(errors).toEqual([]);
+    expect(lua).toContain('isCalled, result = Compat.SafeExport("bank", "balance", 1)');
+  });
+
   test('rejects the one-sided shims', () => {
     expect(compile('shared/lua/compat', 'print(GetAllVehicles());').errors).toHaveLength(1);
   });
@@ -169,6 +206,18 @@ describe('server/lua/compat', () => {
     expect(errors).toEqual([]);
     expect(lua).toContain('vehicle = CreateVehicle(');
     expect(lua).toContain('GetEntityCoords(vehicle) - vector3(x, 0, 0)');
+  });
+
+  test('registers callbacks through Compat', () => {
+    const { errors, lua } = compile(
+      'server/lua/compat',
+      `Compat.Callback.register('add', (player, value: number) => value + player);
+      const players: number[] = Compat.GetPlayers();
+      print(players);`
+    );
+
+    expect(errors).toEqual([]);
+    expect(lua).toContain('Compat.Callback.register(');
   });
 
   test('packs event arguments once for several players', () => {
