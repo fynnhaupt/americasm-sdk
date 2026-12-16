@@ -1,7 +1,7 @@
 {
   "name": "americasm-types",
   "description": "A npm package containing type definitions for americasm.",
-  "version": "0.0.0",
+  "version": "0.1.0",
   "license": "MIT",
   "author": {
     "name": "Fynn Haupt",
