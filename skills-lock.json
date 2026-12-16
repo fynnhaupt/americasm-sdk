@@ -1,0 +1,82 @@
+{
+  "skills": {
+    "cleanup": {
+      "commit": "bbdcf483315724e4e0e9b58cc9349fa3401442a6",
+      "computedHash": "240aaec72b5f5870ea22b7312127e96b71dd308ef7f796dbe3b0fd9104e9e69b",
+      "skillPath": "skills/cleanup/SKILL.md",
+      "source": "fynnhaupt/skills",
+      "sourceType": "github"
+    },
+    "documenting": {
+      "commit": "bbdcf483315724e4e0e9b58cc9349fa3401442a6",
+      "computedHash": "027f8b69277eb671746ecca77ee28f9b358d57b8a510f487e851b6b79118a022",
+      "skillPath": "skills/documenting/SKILL.md",
+      "source": "fynnhaupt/skills",
+      "sourceType": "github"
+    },
+    "grilling": {
+      "commit": "bbdcf483315724e4e0e9b58cc9349fa3401442a6",
+      "computedHash": "0f403812f5e41a76273dbbc094e6c325d881a5294721524b6abd5cb8a1622987",
+      "skillPath": "skills/grilling/SKILL.md",
+      "source": "fynnhaupt/skills",
+      "sourceType": "github"
+    },
+    "implementing": {
+      "commit": "bbdcf483315724e4e0e9b58cc9349fa3401442a6",
+      "computedHash": "5d2a33c64a48844eeff84268a0ebd1be5357d8efb7e42cfe07d9150a4ee0708d",
+      "skillPath": "skills/implementing/SKILL.md",
+      "source": "fynnhaupt/skills",
+      "sourceType": "github"
+    },
+    "reviewing": {
+      "commit": "bbdcf483315724e4e0e9b58cc9349fa3401442a6",
+      "computedHash": "2ff447556496485d81187838f5ceea5e13ddcc40ea99c4cd0486497e8f5ee746",
+      "skillPath": "skills/reviewing/SKILL.md",
+      "source": "fynnhaupt/skills",
+      "sourceType": "github"
+    },
+    "rework-pr": {
+      "commit": "bbdcf483315724e4e0e9b58cc9349fa3401442a6",
+      "computedHash": "881953f8e2dfdaf2641527f95a91027f1cd6a006790049276dace5f5a69e167b",
+      "skillPath": "skills/rework-pr/SKILL.md",
+      "source": "fynnhaupt/skills",
+      "sourceType": "github"
+    },
+    "scope": {
+      "commit": "bbdcf483315724e4e0e9b58cc9349fa3401442a6",
+      "computedHash": "a2b8f2bf1ba0ac0d52507043bf575a58b10d0347b1a262eaf1b51ca4a15f5be9",
+      "skillPath": "skills/scope/SKILL.md",
+      "source": "fynnhaupt/skills",
+      "sourceType": "github"
+    },
+    "testing": {
+      "commit": "bbdcf483315724e4e0e9b58cc9349fa3401442a6",
+      "computedHash": "185f1657d974dbde6abdeff8055fd50264e5aebb37371d2a89604e6c2ef18e00",
+      "skillPath": "skills/testing/SKILL.md",
+      "source": "fynnhaupt/skills",
+      "sourceType": "github"
+    },
+    "to-pr": {
+      "commit": "bbdcf483315724e4e0e9b58cc9349fa3401442a6",
+      "computedHash": "e2ea7a7ea48ebd56139e4b73cb519c66797beb25302be893adb94d5bc252ddba",
+      "skillPath": "skills/to-pr/SKILL.md",
+      "source": "fynnhaupt/skills",
+      "sourceType": "github"
+    },
+    "to-spec": {
+      "commit": "bbdcf483315724e4e0e9b58cc9349fa3401442a6",
+      "computedHash": "14fb5aeb8f3bfa80b8f9159252290626bf0d607cdda1d23d5238d48769a17170",
+      "skillPath": "skills/to-spec/SKILL.md",
+      "source": "fynnhaupt/skills",
+      "sourceType": "github"
+    },
+    "to-tasks": {
+      "commit": "bbdcf483315724e4e0e9b58cc9349fa3401442a6",
+      "computedHash": "338528e75ee1069d2c8c19c1aedeaaa13fc356e56932639e618e7fe8f97f8f04",
+      "skillPath": "skills/to-tasks/SKILL.md",
+      "source": "fynnhaupt/skills",
+      "sourceType": "github"
+    }
+  },
+  "version": 2
+}

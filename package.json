@@ -1,0 +1,96 @@
+{
+  "name": "americasm-types",
+  "description": "A npm package containing type definitions for americasm.",
+  "version": "0.0.0",
+  "license": "MIT",
+  "author": {
+    "name": "Fynn Haupt",
+    "email": "fynn.haupt2@gmail.com",
+    "url": "https://fynnhaupt.de"
+  },
+  "keywords": [
+    "typescript",
+    "types",
+    "americasm"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/fynnhaupt/americasm-types"
+  },
+  "exports": {
+    "./client": {
+      "types": "./dist/client/index.d.ts"
+    },
+    "./client/lua": {
+      "types": "./dist/client/lua.d.ts"
+    },
+    "./server": {
+      "types": "./dist/server/index.d.ts"
+    },
+    "./server/lua": {
+      "types": "./dist/server/lua.d.ts"
+    },
+    "./shared": {
+      "types": "./dist/shared/index.d.ts"
+    },
+    "./shared/lua": {
+      "types": "./dist/shared/lua.d.ts"
+    }
+  },
+  "typesVersions": {
+    "*": {
+      "client": [
+        "./dist/client/index.d.ts"
+      ],
+      "client/lua": [
+        "./dist/client/lua.d.ts"
+      ],
+      "server": [
+        "./dist/server/index.d.ts"
+      ],
+      "server/lua": [
+        "./dist/server/lua.d.ts"
+      ],
+      "shared": [
+        "./dist/shared/index.d.ts"
+      ],
+      "shared/lua": [
+        "./dist/shared/lua.d.ts"
+      ]
+    }
+  },
+  "files": [
+    "dist/**/*.d.ts"
+  ],
+  "scripts": {
+    "dev": "tsc -w",
+    "build": "tsc",
+    "lint": "eslint --cache --max-warnings 0 --no-warn-ignored .",
+    "lint:fix": "eslint --cache --max-warnings 0 --no-warn-ignored --fix .",
+    "format": "prettier --check --ignore-unknown .",
+    "format:fix": "prettier --write --ignore-unknown .",
+    "publish-package": "pnpm format && pnpm lint && pnpm build && changeset publish",
+    "prepare": "husky"
+  },
+  "dependencies": {},
+  "devDependencies": {
+    "@changesets/changelog-github": "^2.0.1",
+    "@changesets/cli": "^3.2.0",
+    "@eslint/js": "^10.0.1",
+    "eslint": "^10.17.0",
+    "globals": "^17.15.0",
+    "husky": "^9.1.7",
+    "lint-staged": "^17.7.0",
+    "prettier": "^3.10.3",
+    "typescript": "^6.0.3",
+    "typescript-eslint": "^8.76.0"
+  },
+  "lint-staged": {
+    "*.{html,css,json,md,yml,yaml}": "prettier --write --ignore-unknown",
+    "*.{ts,tsx,js,jsx}": [
+      "eslint --cache --max-warnings 0 --no-warn-ignored --fix",
+      "prettier --write --ignore-unknown"
+    ]
+  },
+  "packageManager": "pnpm@12.29.0"
+}
