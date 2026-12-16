@@ -60,11 +60,14 @@
     }
   },
   "files": [
-    "dist/**/*.d.ts"
+    "dist/**/*.d.ts",
+    "THIRD_PARTY_NOTICES.md"
   ],
   "scripts": {
     "dev": "tsc -w",
     "build": "tsc",
+    "test": "pnpm build && vitest run",
+    "generate": "node scripts/generate.mjs",
     "lint": "eslint --cache --max-warnings 0 --no-warn-ignored .",
     "lint:fix": "eslint --cache --max-warnings 0 --no-warn-ignored --fix .",
     "format": "prettier --check --ignore-unknown .",
@@ -73,17 +76,33 @@
     "prepare": "husky"
   },
   "dependencies": {},
+  "peerDependencies": {
+    "lua-types": "^2.15.0",
+    "typescript-to-lua": "^1.37.0"
+  },
+  "peerDependenciesMeta": {
+    "lua-types": {
+      "optional": true
+    },
+    "typescript-to-lua": {
+      "optional": true
+    }
+  },
   "devDependencies": {
     "@changesets/changelog-github": "^2.0.1",
     "@changesets/cli": "^3.2.0",
     "@eslint/js": "^10.0.1",
+    "@typescript-to-lua/language-extensions": "^1.19.0",
     "eslint": "^10.17.0",
     "globals": "^17.15.0",
     "husky": "^9.1.7",
     "lint-staged": "^17.7.0",
+    "lua-types": "^2.15.0",
     "prettier": "^3.10.3",
-    "typescript": "^6.0.3",
-    "typescript-eslint": "^8.76.0"
+    "typescript": "6.0.2",
+    "typescript-eslint": "^8.76.0",
+    "typescript-to-lua": "^1.37.5",
+    "vitest": "^5.1.2"
   },
   "lint-staged": {
     "*.{html,css,json,md,yml,yaml}": "prettier --write --ignore-unknown",
