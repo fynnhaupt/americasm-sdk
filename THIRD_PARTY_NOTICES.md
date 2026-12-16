@@ -27,3 +27,10 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ```
+
+## GTA VI NativeDB (ScriptHook VI)
+
+The names, hashes and parameter types of the named natives in `client/lua/compat` come from the AmericasM SDK. AmericasM names the GTA VI NativeDB from [ScriptHook VI](https://github.com/modpapi/scripthook-vi) (`nativedb/db/1794606036/natives.json`) as their source, licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+
+- Changed by AmericasM: names turned into PascalCase, types simplified, and natives without a name or with unsized pointer parameters left out.
+- Changed here: converted to TypeScriptToLua declarations, with extra signatures for vectors. Natives whose name AmericasM or compat already uses are left out.

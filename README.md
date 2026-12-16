@@ -85,6 +85,7 @@ Resources that import `americasm-compat-fivem` get FiveM-style globals such as `
 
 | Side   | Entry                               |
 | ------ | ----------------------------------- |
+| Client | `americasm-types/client/lua/compat` |
 | Server | `americasm-types/server/lua/compat` |
 | Shared | `americasm-types/shared/lua/compat` |
 
@@ -100,6 +101,12 @@ const distance = GetEntityCoords(ped)
 ```
 
 The vector always comes first. For `10 / position`, write `vector3(10).divide(position)`.
+
+The client entry also has the named game natives:
+
+- A position is three numbers or one vector.
+- Out parameters are not passed. They come back after the result.
+- Natives return and accept an `AmericasmEntity`. Shims such as `GetEntityCoords` only know the numbers from other shims such as `PlayerPedId`, so passing them a native's handle is a type error.
 
 #### Exports
 
@@ -139,10 +146,10 @@ pnpm dev
 | `pnpm format`     | Check formatting with Prettier |
 | `pnpm format:fix` | Fix formatting with Prettier   |
 
-The scripting functions come from a pinned AmericasM release. To move to a newer one, change `AMERICASM_TAG` in [scripts/americasm.mjs](scripts/americasm.mjs) and run `pnpm generate`.
+The scripting functions and named natives come from a pinned AmericasM release. To move to a newer one, change `AMERICASM_TAG` in [scripts/americasm.mjs](scripts/americasm.mjs) and run `pnpm generate`.
 
 Releases are managed with [Changesets](https://github.com/changesets/changesets): add one with `pnpm changeset` for every change that should land in a release.
 
 ## Credits
 
-Parts of the types come from the AmericasM SDK. See [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+Parts of the types come from the AmericasM SDK, which takes the named natives from the GTA VI NativeDB. See [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).

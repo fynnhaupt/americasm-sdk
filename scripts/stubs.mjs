@@ -39,7 +39,11 @@ function parseFunction(name, comments) {
         description: rest.slice(luaType.length).trim()
       };
     });
-  const returns = comments.find((comment) => comment.startsWith('@return '))?.slice(8);
+  // Several return values share one line or have a line each.
+  const returns = comments
+    .filter((comment) => comment.startsWith('@return '))
+    .map((comment) => comment.slice('@return '.length))
+    .join(', ');
 
   return { name, side, description, parameters, returns };
 }

@@ -24,6 +24,9 @@
     "./client/lua": {
       "types": "./dist/client/lua.d.ts"
     },
+    "./client/lua/compat": {
+      "types": "./dist/client/lua/compat.d.ts"
+    },
     "./server": {
       "types": "./dist/server/index.d.ts"
     },
@@ -50,6 +53,9 @@
       ],
       "client/lua": [
         "./dist/client/lua.d.ts"
+      ],
+      "client/lua/compat": [
+        "./dist/client/lua/compat.d.ts"
       ],
       "server": [
         "./dist/server/index.d.ts"

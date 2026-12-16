@@ -8,6 +8,9 @@ import { compile } from './compile.mjs';
 const root = path.resolve(import.meta.dirname, '..');
 const readSource = (filePath) => readFile(path.join(root, filePath), 'utf8');
 
+const readDeclaredNames = async (filePath) =>
+  (await readSource(filePath)).match(/(?<=^declare (?:function|const) )\w+/gm);
+
 const stubs = await readAmericasmFile('sdk/americasm_natives.lua');
 
 describe('the pinned AmericasM release', () => {
@@ -42,6 +45,7 @@ describe('the pinned AmericasM release', () => {
   });
 
   test.each([
+    ['client', 149],
     ['server', 61],
     ['shared', 36]
   ])('declares every global that compat installs on %s', async (side, count) => {
@@ -52,6 +56,32 @@ describe('the pinned AmericasM release', () => {
 
     const script = [...names].map((name) => `print(${name});`).join('\n');
     expect(compile(`${side}/lua/compat`, script).errors).toEqual([]);
+  });
+
+  test('declares every named native on client', async () => {
+    const natives = await readAmericasmFile('sdk/americasm_named_natives.lua');
+    const names = natives.match(/(?<=^function )\w+/gm);
+    expect(names).toHaveLength(2114);
+
+    const script = names.map((name) => `print(${name});`).join('\n');
+    expect(compile('client/lua/compat', script).errors).toEqual([]);
+  });
+
+  test.each([
+    ['client', ['functions', 'compat', 'natives']],
+    ['server', ['functions', 'compat']]
+  ])('declares no global of %s in two files', async (side, files) => {
+    const filePaths = [
+      'src/shared/lua/functions.ts',
+      'src/shared/lua/compat.ts',
+      ...files.map((file) => `src/${side}/lua/${file}.ts`)
+    ];
+    const names = await Promise.all(
+      filePaths.map(async (filePath) => [...new Set(await readDeclaredNames(filePath))])
+    );
+
+    const seen = new Set();
+    expect(names.flat().filter((name) => seen.size === seen.add(name).size)).toEqual([]);
   });
 
   test('is the one the README names', async () => {
