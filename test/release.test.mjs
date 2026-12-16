@@ -89,7 +89,8 @@ describe('the pinned AmericasM release', () => {
     expect(await readSource('README.md')).toContain(`AmericasM \`${AMERICASM_TAG}\``);
   });
 
-  test('matches the committed files', async () => {
+  // Formatting the natives takes longer than the default limit of 5 seconds in CI.
+  test('matches the committed files', { timeout: 60_000 }, async () => {
     for (const [filePath, content] of Object.entries(await generateFiles())) {
       expect((await readSource(filePath)).replaceAll('\r\n', '\n')).toBe(content);
     }
