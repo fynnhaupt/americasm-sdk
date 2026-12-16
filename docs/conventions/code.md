@@ -6,7 +6,7 @@
 - Names that describe AmericasM's API match the API exactly. The rules below apply only to names this package invents.
 - Start boolean names with `is` or `has` (e.g. `isPopular`, `isSamePathname`).
 - Spell names out and pair related ones (e.g. `newUrl` / `currentUrl`).
-- Run `pnpm build`, `pnpm lint` and `pnpm format` before calling a change done.
+- Run `pnpm test` (which builds first), `pnpm lint` and `pnpm format` before calling a change done.
 - Never edit generated types by hand: change the generator, its overrides, or the pinned tag, then run `pnpm generate` (see [0002](../decisions/0002-generate-types-from-a-pinned-americasm-release.md)).
 - Type every function and callback in a `/lua` entry with `this: void`, so TypeScriptToLua passes no extra argument.
 - Type tables with unknown fields as `Record<string, unknown>`; use `any` only for free-form values, such as custom event arguments.

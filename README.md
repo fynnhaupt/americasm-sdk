@@ -42,6 +42,57 @@ Each side also has a `/lua` entry with the types for [TypeScriptToLua](https://t
 | Server | `americasm-types/server` | `americasm-types/server/lua` |
 | Shared | `americasm-types/shared` | `americasm-types/shared/lua` |
 
+### TypeScriptToLua
+
+Install the compiler and the Lua types next to this package:
+
+```sh
+pnpm add -D americasm-types typescript-to-lua lua-types
+```
+
+Give each side its own `tsconfig.json` with one entry. The client and server entries include the shared one, and every entry brings the Lua 5.4 standard library:
+
+```json
+{
+  "$schema": "https://raw.githubusercontent.com/TypeScriptToLua/TypeScriptToLua/master/tsconfig-schema.json",
+  "compilerOptions": {
+    "target": "ESNext",
+    "lib": ["ESNext"],
+    "module": "ESNext",
+    "moduleResolution": "bundler",
+    "strict": true,
+    "types": ["americasm-types/client/lua"]
+  },
+  "include": ["client/**/*.ts"],
+  "tstl": {
+    "luaTarget": "5.4",
+    "luaLibImport": "require",
+    "luaBundle": "client.lua",
+    "luaBundleEntry": "client/main.ts"
+  }
+}
+```
+
+AmericasM runs scripts in a sandbox, so some of what TypeScript accepts is `nil` at runtime:
+
+- There is no `require`. Scripts that import other files need `luaBundle`, as above.
+- `io`, `package`, `debug`, `load`, `loadfile`, `dofile`, `collectgarbage` and `string.dump` are gone.
+- `os` only has `os.time`, `os.clock`, `os.date` and `os.difftime`.
+
+To type the exports of a resource, extend `AmericasmExports`. In a file with an `import` or `export`, put the interface inside `declare global`. Resources without types are `any`:
+
+```ts
+interface AmericasmExports {
+  bank: { balance(player: number): number };
+}
+
+const balance = exports.bank.balance(source);
+```
+
+The types describe AmericasM `v3.2.1-exp.24`.
+
+### Compatibility
+
 Requires TypeScript 5.0 or later. Works with both CommonJS and ES modules, and with every `moduleResolution` from `node10` to `bundler`.
 
 ## Development
@@ -57,9 +108,17 @@ pnpm dev
 | ----------------- | ------------------------------ |
 | `pnpm dev`        | Compile in watch mode          |
 | `pnpm build`      | Build to `dist/`               |
+| `pnpm generate`   | Generate types from AmericasM  |
+| `pnpm test`       | Build and run the tests        |
 | `pnpm lint`       | Lint with ESLint               |
 | `pnpm lint:fix`   | Lint and fix with ESLint       |
 | `pnpm format`     | Check formatting with Prettier |
 | `pnpm format:fix` | Fix formatting with Prettier   |
 
+The scripting functions come from a pinned AmericasM release. To move to a newer one, change `AMERICASM_TAG` in [scripts/americasm.mjs](scripts/americasm.mjs) and run `pnpm generate`.
+
 Releases are managed with [Changesets](https://github.com/changesets/changesets): add one with `pnpm changeset` for every change that should land in a release.
+
+## Credits
+
+Parts of the types come from the AmericasM SDK. See [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
