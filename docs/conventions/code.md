@@ -8,6 +8,6 @@
 - Spell names out and pair related ones (e.g. `newUrl` / `currentUrl`).
 - Run `pnpm test` (which builds first), `pnpm lint` and `pnpm format` before calling a change done.
 - Never edit generated types by hand: change the generator, its overrides, or the pinned tag, then run `pnpm generate` (see [0002](../decisions/0002-generate-types-from-a-pinned-americasm-release.md)).
-- Type every function and callback in a `/lua` entry with `this: void`, so TypeScriptToLua passes no extra argument.
+- Type every function and callback in a `/lua` entry with `this: void`, so TypeScriptToLua passes no extra argument. Leave it out only for methods that Lua calls with a colon, such as `state:set(...)`.
 - Type tables with unknown fields as `Record<string, unknown>`; use `any` only for free-form values, such as custom event arguments.
 - Keep files in `src/` free of top-level `import` and `export`, so their declarations stay global.

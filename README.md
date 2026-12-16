@@ -79,6 +79,30 @@ AmericasM runs scripts in a sandbox, so some of what TypeScript accepts is `nil`
 - `io`, `package`, `debug`, `load`, `loadfile`, `dofile`, `collectgarbage` and `string.dump` are gone.
 - `os` only has `os.time`, `os.clock`, `os.date` and `os.difftime`.
 
+#### Compat
+
+Resources that import `americasm-compat-fivem` get FiveM-style globals such as `json`, `vector3`, `promise` and `GetEntityCoords`. The `/lua/compat` entries type them. Use one **instead of** the `/lua` entry of that side, which it includes:
+
+| Side   | Entry                               |
+| ------ | ----------------------------------- |
+| Server | `americasm-types/server/lua/compat` |
+| Shared | `americasm-types/shared/lua/compat` |
+
+The globals only exist after `Compat.InstallGlobals()`. Resources converted from `fxmanifest.lua` call it by themselves.
+
+TypeScript has no operators for vectors, so they are methods that compile to the Lua operator:
+
+```ts
+const distance = GetEntityCoords(ped)
+  .subtract(vector3(1, 2, 3))
+  .length();
+// distance = #(GetEntityCoords(ped) - vector3(1, 2, 3))
+```
+
+The vector always comes first. For `10 / position`, write `vector3(10).divide(position)`.
+
+#### Exports
+
 To type the exports of a resource, extend `AmericasmExports`. In a file with an `import` or `export`, put the interface inside `declare global`. Resources without types are `any`:
 
 ```ts
