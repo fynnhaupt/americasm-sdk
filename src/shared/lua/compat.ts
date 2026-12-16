@@ -1,4 +1,4 @@
-/// <reference path="../lua.ts" preserve="true" />
+/// <reference path="./index.ts" preserve="true" />
 
 /**
  * The compat namespace of `americasm-compat-fivem`, with the members that its README documents.

@@ -1,4 +1,4 @@
-/// <reference path="../lua.ts" preserve="true" />
+/// <reference path="./index.ts" preserve="true" />
 /// <reference path="../../shared/lua/compat.ts" preserve="true" />
 
 // On the server a player's ped is the player id and every other entity is its network id.

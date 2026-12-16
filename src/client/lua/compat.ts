@@ -1,4 +1,4 @@
-/// <reference path="../lua.ts" preserve="true" />
+/// <reference path="./index.ts" preserve="true" />
 /// <reference path="../../shared/lua/compat.ts" preserve="true" />
 /// <reference path="./natives.ts" preserve="true" />
 
