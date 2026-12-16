@@ -1,4 +1,6 @@
 const PRIMITIVES = {
+  AmericasmEntity: 'AmericasmEntity',
+  AmericasmVector3: 'AmericasmVector3',
   any: 'any',
   boolean: 'boolean',
   integer: 'number',

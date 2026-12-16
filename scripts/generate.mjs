@@ -1,8 +1,9 @@
-import { writeFile } from 'node:fs/promises';
+import { readFile, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { format, resolveConfig } from 'prettier';
 import { AMERICASM_TAG, readAmericasmFile } from './americasm.mjs';
 import { toDeclaration } from './declarations.mjs';
+import { toVectorForms } from './natives.mjs';
 import { overrides } from './overrides.mjs';
 import { parseStubs } from './stubs.mjs';
 
@@ -25,7 +26,25 @@ export async function generateFiles() {
         .map((luaFunction) => toDeclaration(luaFunction, overrides[luaFunction.name]))
     );
   }
+  files['src/client/lua/natives.ts'] = await toSource(await generateNatives(functions));
   return files;
+}
+
+/** Generates the natives that compat installs: the ones whose name is still free on the client. */
+async function generateNatives(functions) {
+  const takenNames = new Set(
+    functions.filter(({ side }) => side !== 'server').map(({ name }) => name)
+  );
+  for (const side of ['client', 'shared']) {
+    const compat = await readFile(path.join(root, `src/${side}/lua/compat.ts`), 'utf8');
+    for (const [name] of compat.matchAll(/(?<=^declare (?:function|const) )\w+/gm)) {
+      takenNames.add(name);
+    }
+  }
+
+  return parseStubs(await readAmericasmFile('sdk/americasm_named_natives.lua'))
+    .filter((native) => !takenNames.has(native.name))
+    .flatMap((native) => toVectorForms(native).map((form) => toDeclaration(form)));
 }
 
 async function toSource(declarations) {

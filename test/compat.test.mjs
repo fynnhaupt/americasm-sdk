@@ -180,6 +180,93 @@ print(
   });
 });
 
+describe('client/lua/compat', () => {
+  test('includes client/lua and shared/lua/compat', () => {
+    const { errors } = compile('client/lua/compat', 'ShowNotification(json.encode({ a: 1 }));');
+
+    expect(errors).toEqual([]);
+  });
+
+  test('types the player and entity shims', () => {
+    const { errors, lua } = compile(
+      'client/lua/compat',
+      `
+      const ped = PlayerPedId();
+      const vehicle = GetVehiclePedIsIn(ped, false);
+      const [isFound, ground] = GetGroundZFor_3dCoord(1, 2, 3, false);
+      const distance = GetEntityCoords(ped).subtract(GetEntityCoords(vehicle)).length();
+      LocalPlayer.state.set('distance', distance, true);
+      print(isFound, ground, GetClosestVehicle(GetEntityCoords(ped), 5, 0, 0));
+      `
+    );
+
+    expect(errors).toEqual([]);
+    expect(lua).toContain('isFound, ground = GetGroundZFor_3dCoord(1, 2, 3, false)');
+    expect(lua).toContain('distance = #(GetEntityCoords(ped) - GetEntityCoords(vehicle))');
+    expect(lua).toContain('LocalPlayer.state:set("distance", distance, true)');
+  });
+
+  test('passes positions to natives as numbers or as a vector', () => {
+    const { errors, lua } = compile(
+      'client/lua/compat',
+      `
+      AddExplosion(1, 2, 3, 4, 5, true, false, 6);
+      AddExplosion(vector3(1, 2, 3), 4, 5, true, false, 6);
+      `
+    );
+
+    expect(errors).toEqual([]);
+    expect(lua).toContain('AddExplosion(\n    vector3(1, 2, 3),');
+    expect(compile('client/lua/compat', 'AddExplosion(1, 2);').errors).toHaveLength(1);
+  });
+
+  test('returns the out parameters of natives after their result', () => {
+    const { errors, lua } = compile(
+      'client/lua/compat',
+      `const [isFound, node, heading] = GetClosestVehicleNodeWithHeading(1, 2, 3, 0, 1, false);
+      print(isFound, node.add(1), heading + 1);`
+    );
+
+    expect(errors).toEqual([]);
+    expect(lua).toContain('isFound, node, heading = GetClosestVehicleNodeWithHeading(');
+  });
+
+  test('passes the handles of natives to natives, but not to shims', () => {
+    const script = (call) => `declare const handle: AmericasmEntity; ${call}`;
+
+    expect(
+      compile(
+        'client/lua/compat',
+        script(
+          `ActivatePhysics(handle);
+          ActivatePhysics(PlayerPedId());
+          InvokeNative('0x1', handle);`
+        )
+      ).errors
+    ).toEqual([]);
+    expect(
+      compile('client/lua/compat', script('print(GetEntityHeading(handle));')).errors
+    ).toHaveLength(1);
+  });
+
+  test('calls server callbacks through Compat', () => {
+    const { errors, lua } = compile(
+      'client/lua/compat',
+      `Compat.Callback.trigger('add', (isAnswered, sum) => print(isAnswered, sum), 1);
+      Compat.Callback.trigger('add', (isAnswered: boolean) => print(isAnswered), 1);
+      const [isAnswered, sum] = Compat.Callback.await('add', 5000, 1);
+      print(isAnswered, sum);`
+    );
+
+    expect(errors).toEqual([]);
+    expect(lua).toContain('isAnswered, sum = Compat.Callback.await("add", 5000, 1)');
+  });
+
+  test('rejects server functions', () => {
+    expect(compile('client/lua/compat', `DropPlayer(1, 'bye');`).errors).toHaveLength(1);
+  });
+});
+
 describe('server/lua/compat', () => {
   test('includes server/lua and shared/lua/compat', () => {
     const { errors } = compile(
@@ -235,9 +322,12 @@ describe('server/lua/compat', () => {
     );
   });
 
-  test.each(['server/lua', 'shared/lua'])('leaves compat globals out of %s', (entry) => {
-    expect(compile(entry, "joaat('a');").errors).toEqual(["Cannot find name 'joaat'."]);
-  });
+  test.each(['client/lua', 'server/lua', 'shared/lua'])(
+    'leaves compat globals out of %s',
+    (entry) => {
+      expect(compile(entry, "joaat('a');").errors).toEqual(["Cannot find name 'joaat'."]);
+    }
+  );
 
   test('rejects client functions', () => {
     expect(compile('server/lua/compat', `ShowNotification('hi');`).errors).toHaveLength(1);
