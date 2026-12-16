@@ -16,10 +16,9 @@ pnpm, Node 26.
 
 Source files hold global declarations: consumers' scripts use them, not this package.
 
-- `src/client/` — `/client` entry: types for client scripts
-- `src/server/` — `/server` entry: types for server scripts
-- `src/shared/` — `/shared` entry: types for shared scripts
-- `src/*/index.ts` — the side's default entry
+- `src/client/` — types for client scripts
+- `src/server/` — types for server scripts
+- `src/shared/` — types for shared scripts
 - `src/*/lua/index.ts` — the side's `/lua` entry, for TypeScriptToLua
 - `src/*/lua/` — the declarations behind the `/lua` entries; `functions.ts` and `natives.ts` are generated
 - `src/*/lua/compat.ts` — the side's `/lua/compat` entry, for the globals of `americasm-compat-fivem`

@@ -18,37 +18,21 @@ Released as a public npm package on [npm](https://www.npmjs.com/package/americas
 
 ## Installation
 
-```sh
-pnpm add -D americasm-types
-```
-
-Then add the types for the side you are scripting to your `tsconfig.json`:
-
-```json
-{
-  "compilerOptions": {
-    "types": ["americasm-types/client"]
-  }
-}
-```
-
-Use `americasm-types/server` for server scripts and `americasm-types/shared` for shared ones.
-
-Each side also has a `/lua` entry with the types for [TypeScriptToLua](https://typescripttolua.github.io):
-
-| Side   | Default                  | Lua                          |
-| ------ | ------------------------ | ---------------------------- |
-| Client | `americasm-types/client` | `americasm-types/client/lua` |
-| Server | `americasm-types/server` | `americasm-types/server/lua` |
-| Shared | `americasm-types/shared` | `americasm-types/shared/lua` |
-
-### TypeScriptToLua
-
-Install the compiler and the Lua types next to this package:
+The types are for scripts compiled with [TypeScriptToLua](https://typescripttolua.github.io). Install the compiler and the Lua types next to this package:
 
 ```sh
 pnpm add -D americasm-types typescript-to-lua lua-types
 ```
+
+Each side has its own entry:
+
+| Side   | Entry                        |
+| ------ | ---------------------------- |
+| Client | `americasm-types/client/lua` |
+| Server | `americasm-types/server/lua` |
+| Shared | `americasm-types/shared/lua` |
+
+### TypeScriptToLua
 
 Give each side its own `tsconfig.json` with one entry. The client and server entries include the shared one, and every entry brings the Lua 5.4 standard library:
 
