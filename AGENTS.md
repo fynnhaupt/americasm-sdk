@@ -22,6 +22,7 @@ Source files hold global declarations: consumers' scripts use them, not this pac
 - `src/*/index.ts` — the side's default entry
 - `src/*/lua.ts` — the side's `/lua` entry, for TypeScriptToLua
 - `src/*/lua/` — the declarations behind that entry; `functions.ts` is generated
+- `src/*/lua/compat.ts` — the side's `/lua/compat` entry, for the globals of `americasm-compat-fivem`
 - `scripts/` — the generator: reads a pinned AmericasM release, with more precise types in `overrides.mjs`
 - `test/` — compiles scripts against the built entries with TypeScriptToLua
 - `dist/` — compiled output (git-ignored); only its `.d.ts` files get published

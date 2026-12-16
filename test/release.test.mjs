@@ -41,6 +41,19 @@ describe('the pinned AmericasM release', () => {
     }
   });
 
+  test.each([
+    ['server', 61],
+    ['shared', 36]
+  ])('declares every global that compat installs on %s', async (side, count) => {
+    const compat = await readAmericasmFile(`resources/americasm-compat-fivem/${side}/compat.lua`);
+    const installed = [...compat.matchAll(/(?:^\s*\{ |installIfMissing\()"(\w+)",/gm)];
+    const names = new Set(installed.map(([, name]) => name));
+    expect(names.size).toBe(count);
+
+    const script = [...names].map((name) => `print(${name});`).join('\n');
+    expect(compile(`${side}/lua/compat`, script).errors).toEqual([]);
+  });
+
   test('is the one the README names', async () => {
     expect(await readSource('README.md')).toContain(`AmericasM \`${AMERICASM_TAG}\``);
   });

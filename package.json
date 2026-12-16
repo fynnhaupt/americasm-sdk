@@ -30,11 +30,17 @@
     "./server/lua": {
       "types": "./dist/server/lua.d.ts"
     },
+    "./server/lua/compat": {
+      "types": "./dist/server/lua/compat.d.ts"
+    },
     "./shared": {
       "types": "./dist/shared/index.d.ts"
     },
     "./shared/lua": {
       "types": "./dist/shared/lua.d.ts"
+    },
+    "./shared/lua/compat": {
+      "types": "./dist/shared/lua/compat.d.ts"
     }
   },
   "typesVersions": {
@@ -51,11 +57,17 @@
       "server/lua": [
         "./dist/server/lua.d.ts"
       ],
+      "server/lua/compat": [
+        "./dist/server/lua/compat.d.ts"
+      ],
       "shared": [
         "./dist/shared/index.d.ts"
       ],
       "shared/lua": [
         "./dist/shared/lua.d.ts"
+      ],
+      "shared/lua/compat": [
+        "./dist/shared/lua/compat.d.ts"
       ]
     }
   },

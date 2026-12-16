@@ -2,7 +2,7 @@
 
 ## AmericasM SDK
 
-The scripting functions, their descriptions and the built-in events come from the [AmericasM SDK](https://github.com/Vonsek/AmericasM/tree/main/sdk), converted to TypeScriptToLua declarations.
+The scripting functions, their descriptions and the built-in events come from the [AmericasM SDK](https://github.com/Vonsek/AmericasM/tree/main/sdk), converted to TypeScriptToLua declarations. The compat types describe the [`americasm-compat-fivem`](https://github.com/Vonsek/AmericasM/tree/main/resources/americasm-compat-fivem) resource of the same project.
 
 ```text
 MIT License
