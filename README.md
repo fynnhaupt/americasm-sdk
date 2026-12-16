@@ -34,7 +34,7 @@ Then add the types for the side you are scripting to your `tsconfig.json`:
 
 Use `americasm-types/server` for server scripts and `americasm-types/shared` for shared ones.
 
-Each side also has a `/lua` entry point with the types for [TypeScriptToLua](https://typescripttolua.github.io):
+Each side also has a `/lua` entry with the types for [TypeScriptToLua](https://typescripttolua.github.io):
 
 | Side   | Default                  | Lua                          |
 | ------ | ------------------------ | ---------------------------- |

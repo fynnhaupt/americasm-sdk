@@ -21,7 +21,7 @@ Source files hold global declarations: consumers' scripts use them, not this pac
 - `src/*/lua.ts` — the side's `/lua` entry, for TypeScriptToLua
 - `dist/` — compiled output (git-ignored); only its `.d.ts` files get published
 
-Every entry point is listed in both `exports` and `typesVersions` in `package.json`; keep the two in sync.
+Every entry is listed in both `exports` and `typesVersions` in `package.json`; keep the two in sync.
 
 ## Commands
 
