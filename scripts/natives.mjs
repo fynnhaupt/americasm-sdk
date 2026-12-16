@@ -19,6 +19,11 @@ function toParameterForms(parameters) {
   const suffix = first.name.match(/^x(\d*)$/)?.[1];
   if (suffix === undefined) return forms;
 
+  const names = parameters.slice(0, 3).map(({ name }) => name);
+  if (names.join() !== `x${suffix},y${suffix},z${suffix}`) {
+    throw new Error(`Not a vector: ${names.join(', ')}`);
+  }
+
   const position = { ...first, name: `position${suffix}`, luaType: 'vector3' };
   return [...forms, ...toParameterForms(parameters.slice(3)).map((form) => [position, ...form])];
 }

@@ -11,6 +11,8 @@ const readSource = (filePath) => readFile(path.join(root, filePath), 'utf8');
 const readDeclaredNames = async (filePath) =>
   (await readSource(filePath)).match(/(?<=^declare (?:function|const) )\w+/gm);
 
+const findDuplicates = (names) => names.filter((name, index) => names.indexOf(name) !== index);
+
 const stubs = await readAmericasmFile('sdk/americasm_natives.lua');
 
 describe('the pinned AmericasM release', () => {
@@ -80,8 +82,7 @@ describe('the pinned AmericasM release', () => {
       filePaths.map(async (filePath) => [...new Set(await readDeclaredNames(filePath))])
     );
 
-    const seen = new Set();
-    expect(names.flat().filter((name) => seen.size === seen.add(name).size)).toEqual([]);
+    expect(findDuplicates(names.flat())).toEqual([]);
   });
 
   test('is the one the README names', async () => {

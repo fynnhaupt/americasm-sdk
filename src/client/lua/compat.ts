@@ -5,12 +5,6 @@
 // The shims know peds and vehicles as numbers: a ped is the server id of its player, and a vehicle
 // is a number above every ped. They cannot use the handles that natives return.
 
-/** An entity that a native returned. Pass it to other natives only. */
-interface AmericasmEntityHandle {
-  readonly __americasm_native_handle: true;
-  readonly [position: number]: number;
-}
-
 /** An entity for natives: a handle, a ped or vehicle number of the shims, or 0 for none. */
 type AmericasmEntity = number | AmericasmEntityHandle;
 
@@ -24,23 +18,9 @@ interface AmericasmCompat {
 }
 
 interface AmericasmCompatCallback {
-  /** Calls a server callback and passes its result to `handler`. */
-  trigger(
-    this: void,
-    name: string,
-    handler: (this: void, ...results: any[]) => void,
-    ...args: any[]
-  ): number;
-  /**
-   * Calls a server callback and waits for its result. Call it inside a thread.
-   * @param milliseconds - How long to wait, 10000 by default.
-   */
-  await(
-    this: void,
-    name: string,
-    milliseconds?: number,
-    ...args: any[]
-  ): LuaMultiReturn<[isAnswered: boolean, result: any]>;
+  trigger: typeof TriggerServerCallback;
+  /** Call it inside a thread. */
+  await: typeof AwaitServerCallback;
 }
 
 /** The local player. */
@@ -190,7 +170,7 @@ declare function TaskPlayAnim(
 ): boolean;
 
 /** Stops the animation of the local player's ped. */
-declare function ClearPedTasks(this: void, ped: number): boolean;
+declare function ClearPedTasks(this: void, ped?: number): boolean;
 
 /** The same as `ClearPedTasks`. */
 declare const ClearPedTasksImmediately: typeof ClearPedTasks;
@@ -460,7 +440,7 @@ declare function IsScreenFadingOut(this: void): boolean;
 declare function IsScreenFadingIn(this: void): boolean;
 
 /**
- * Shows a marker while it is called every frame. The direction, the rotation and every argument
+ * Shows a marker while it is called every frame. The scale is 1 and the color 255 by default. The direction, the rotation and every argument
  * after `alpha` are ignored.
  */
 declare function DrawMarker(
@@ -475,13 +455,13 @@ declare function DrawMarker(
   rotationX: number,
   rotationY: number,
   rotationZ: number,
-  scaleX: number,
-  scaleY: number,
-  scaleZ: number,
-  red: number,
-  green: number,
-  blue: number,
-  alpha: number,
+  scaleX?: number,
+  scaleY?: number,
+  scaleZ?: number,
+  red?: number,
+  green?: number,
+  blue?: number,
+  alpha?: number,
   ...args: any[]
 ): void;
 

@@ -102,7 +102,7 @@ const distance = GetEntityCoords(ped)
 
 The vector always comes first. For `10 / position`, write `vector3(10).divide(position)`.
 
-The client entry also has the named game natives:
+The client entry also has the named natives:
 
 - A position is three numbers or one vector.
 - Out parameters are not passed. They come back after the result.

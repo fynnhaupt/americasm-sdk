@@ -81,8 +81,14 @@ interface AmericasmPointerValue {
   readonly __americasm_native_pointer: 'int' | 'float' | 'vector';
 }
 
+/** An entity that a native returned. Pass it to other natives only. */
+interface AmericasmEntityHandle {
+  readonly __americasm_native_handle: true;
+  readonly [position: number]: number;
+}
+
 type AmericasmNativeArgument =
-  number | string | boolean | vector3 | AmericasmPointerValue | undefined;
+  number | string | boolean | vector3 | AmericasmPointerValue | AmericasmEntityHandle | undefined;
 
 // The stubs only name these two in the description of `PointerValueInt`, so they are handwritten.
 

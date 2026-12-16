@@ -237,7 +237,11 @@ describe('client/lua/compat', () => {
     expect(
       compile(
         'client/lua/compat',
-        script('ActivatePhysics(handle); ActivatePhysics(PlayerPedId());')
+        script(
+          `ActivatePhysics(handle);
+          ActivatePhysics(PlayerPedId());
+          InvokeNative('0x1', handle);`
+        )
       ).errors
     ).toEqual([]);
     expect(
@@ -248,7 +252,8 @@ describe('client/lua/compat', () => {
   test('calls server callbacks through Compat', () => {
     const { errors, lua } = compile(
       'client/lua/compat',
-      `Compat.Callback.trigger('add', (sum) => print(sum), 1);
+      `Compat.Callback.trigger('add', (isAnswered, sum) => print(isAnswered, sum), 1);
+      Compat.Callback.trigger('add', (isAnswered: boolean) => print(isAnswered), 1);
       const [isAnswered, sum] = Compat.Callback.await('add', 5000, 1);
       print(isAnswered, sum);`
     );
