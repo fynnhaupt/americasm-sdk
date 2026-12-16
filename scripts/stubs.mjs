@@ -33,6 +33,7 @@ function parseFunction(name, comments) {
       const luaType = takeLuaType(rest);
       return {
         name: parameterName,
+        isRest: parameterName === '...',
         isOptional: optional === '?' || luaType.endsWith('?'),
         luaType: luaType.replace(/\?$/, ''),
         description: rest.slice(luaType.length).trim()

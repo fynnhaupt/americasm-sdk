@@ -328,13 +328,16 @@ declare function AwaitServerCallback(
  * Sends a bounded JSON message (table or JSON object string, <= 64 KiB) to this resource's mounted WebView2 NUI iframe (requires `capabilities.nui = true` for `api_version >= 2`).
  * @param message - Lua table serialized to JSON or pre-encoded JSON object/array string.
  */
-declare function SendNUIMessage(this: void, message: object | string): boolean;
+declare function SendNUIMessage(this: void, message: Record<string, unknown> | string): boolean;
 
 /**
  * Sends a JSON message (table or JSON object/array string, <= 64 KiB) to the server's loading screen page (a resource's `[nui].loadscreen`) while it is up. Any client resource may call it.
  * @param message - Lua table serialized to JSON or pre-encoded JSON object/array string.
  */
-declare function SendLoadingScreenMessage(this: void, message: object | string): boolean;
+declare function SendLoadingScreenMessage(
+  this: void,
+  message: Record<string, unknown> | string
+): boolean;
 
 /**
  * Lets a loading screen page with `loadscreen_manual_shutdown = true` close. It closes once the player is in the world; without this call it closes two minutes after that.
@@ -868,7 +871,17 @@ declare function World3dToScreen2d(
   x: number,
   y: number,
   z: number
-): LuaMultiReturn<[boolean, number, number]>;
+): LuaMultiReturn<[isVisible: boolean, x: number, y: number]>;
+/**
+ * Where a world point is on the screen with the live game camera (also `GetScreenCoordFromWorldCoord`): `onScreen, x, y` normalized. Behind the camera: `false, -1, -1`; in front but off screen: `false` with the coordinates. Text and boxes drawn at exactly the returned `x` (and `y`, or a little below it) follow the point smoothly between script ticks.
+ * @param x - World X (or a vector3).
+ * @param y - World Y.
+ * @param z - World Z.
+ */
+declare function World3dToScreen2d(
+  this: void,
+  position: vector3
+): LuaMultiReturn<[isVisible: boolean, x: number, y: number]>;
 
 /**
  * Makes this frame's later text and boxes offsets from a world point (drawn where the point is on screen, not drawn when it is behind the camera) until `ClearDrawOrigin()`.
@@ -877,6 +890,13 @@ declare function World3dToScreen2d(
  * @param z - World Z.
  */
 declare function SetDrawOrigin(this: void, x: number, y: number, z: number): void;
+/**
+ * Makes this frame's later text and boxes offsets from a world point (drawn where the point is on screen, not drawn when it is behind the camera) until `ClearDrawOrigin()`.
+ * @param x - World X (or a vector3).
+ * @param y - World Y.
+ * @param z - World Z.
+ */
+declare function SetDrawOrigin(this: void, position: vector3): void;
 
 /**
  * Ends `SetDrawOrigin`: later items use screen coordinates again.

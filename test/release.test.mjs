@@ -1,8 +1,9 @@
 import { readFile } from 'node:fs/promises';
 import path from 'node:path';
 import { describe, expect, test } from 'vitest';
-import { readAmericasmFile } from '../scripts/americasm.mjs';
+import { AMERICASM_TAG, readAmericasmFile } from '../scripts/americasm.mjs';
 import { generateFiles } from '../scripts/generate.mjs';
+import { compile } from './compile.mjs';
 
 const root = path.resolve(import.meta.dirname, '..');
 const readSource = (filePath) => readFile(path.join(root, filePath), 'utf8');
@@ -31,13 +32,17 @@ describe('the pinned AmericasM release', () => {
   test('types every built-in event on its side', async () => {
     const declarations = await readAmericasmFile('sdk/americasm.d.ts');
     const events = [...declarations.matchAll(/\/\*\* \[(\w+)\] .*\*\/\r?\n {2}"?([\w:]+)"?: \(/g)];
-
     expect(events).toHaveLength(26);
-    for (const [, side, name] of events) {
-      expect(await readSource(`src/${side}/lua/events.ts`)).toMatch(
-        new RegExp(`^  '?${name}'?: \\(`, 'm')
-      );
+
+    for (const entrySide of ['client', 'server', 'shared']) {
+      const names = events.filter(([, side]) => side === entrySide).map(([, , name]) => name);
+      const script = `const names: (keyof AmericasmBuiltinEvents)[] = ${JSON.stringify(names)};`;
+      expect(compile(`${entrySide}/lua`, script).errors).toEqual([]);
     }
+  });
+
+  test('is the one the README names', async () => {
+    expect(await readSource('README.md')).toContain(`AmericasM \`${AMERICASM_TAG}\``);
   });
 
   test('matches the committed files', async () => {

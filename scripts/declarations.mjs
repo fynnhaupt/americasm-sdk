@@ -10,20 +10,19 @@ export function toDeclaration(luaFunction, override = {}) {
 }
 
 function toSignature({ name, parameters, returns }, override) {
-  const unknown = Object.keys(override.parameters ?? {}).filter(
+  const unmatchedNames = Object.keys(override.parameters ?? {}).filter(
     (key) => !parameters.some((parameter) => parameter.name === key)
   );
-  if (unknown.length > 0) throw new Error(`${name} has no parameter ${unknown.join(', ')}`);
+  if (unmatchedNames.length > 0)
+    throw new Error(`${name} has no parameter ${unmatchedNames.join(', ')}`);
 
   const items = parameters.map((parameter, index) => {
     const type = override.parameters?.[parameter.name] ?? toTypeScript(parameter.luaType);
-    if (parameter.name === '...') return `...args: ${type}[]`;
+    if (parameter.isRest) return `...args: ${type}[]`;
 
     // TypeScript allows `?` only when every later parameter can be left out too.
-    const canBeLeftOut = parameters
-      .slice(index)
-      .every((later) => later.isOptional || later.name === '...');
-    if (canBeLeftOut) return `${parameter.name}?: ${type}`;
+    const isOmittable = parameters.slice(index).every((later) => later.isOptional || later.isRest);
+    if (isOmittable) return `${parameter.name}?: ${type}`;
     return `${parameter.name}: ${type}${parameter.isOptional ? ' | undefined' : ''}`;
   });
   const returnType = override.returns ?? (returns ? toReturnType(returns) : 'void');
@@ -38,7 +37,7 @@ function toDocumentation({ description, parameters }) {
       .filter((parameter) => parameter.description)
       .map(
         (parameter) =>
-          `@param ${parameter.name === '...' ? 'args' : parameter.name} - ${parameter.description}`
+          `@param ${parameter.isRest ? 'args' : parameter.name} - ${parameter.description}`
       )
   ];
   return ['/**', ...lines.map((line) => ` * ${line.replaceAll('*/', '*\\/')}`), ' */'].join('\n');

@@ -9,27 +9,11 @@ const PRIMITIVES = {
   vector3: 'vector3'
 };
 
-/** Splits at a separator that is not inside brackets. */
-export function splitTopLevel(text, separator) {
-  const parts = [''];
-  let depth = 0;
-  for (const character of text) {
-    if ('(<'.includes(character)) depth++;
-    if (')>'.includes(character)) depth--;
-    if (character === separator && depth === 0) parts.push('');
-    else parts[parts.length - 1] += character;
-  }
-  return parts.map((part) => part.trim());
-}
-
 /** Removes the type at the start of a text, e.g. `integer | nil Some words` -> `integer | nil`. */
 export function takeLuaType(text) {
-  let depth = 0;
+  const depths = toBracketDepths(text);
   for (let index = 0; index < text.length; index++) {
-    const character = text[index];
-    if ('(<'.includes(character)) depth++;
-    if (')>'.includes(character)) depth--;
-    if (character !== ' ' || depth > 0) continue;
+    if (text[index] !== ' ' || depths[index] > 0) continue;
 
     const isInsideType = /[|,:]$/.test(text.slice(0, index)) || /^ [|]/.test(text.slice(index));
     if (!isInsideType) return text.slice(0, index);
@@ -71,18 +55,35 @@ export function toReturnType(luaTypes) {
   return `LuaMultiReturn<[${items.join(', ')}]>`;
 }
 
-function splitCallback(luaType) {
-  let depth = 0;
-  for (let index = 3; index < luaType.length; index++) {
-    if (luaType[index] === '(') depth++;
-    if (luaType[index] === ')') depth--;
-    if (depth > 0) continue;
-    const parameters = luaType.slice(4, index);
-    return {
-      parameters: parameters ? splitTopLevel(parameters, ',') : [],
-      returns: luaType.slice(index + 1).replace(/^: /, '')
-    };
+/** Splits at a separator that is not inside brackets. */
+function splitTopLevel(text, separator) {
+  const depths = toBracketDepths(text);
+  const parts = [''];
+  for (let index = 0; index < text.length; index++) {
+    if (text[index] === separator && depths[index] === 0) parts.push('');
+    else parts[parts.length - 1] += text[index];
   }
+  return parts.map((part) => part.trim());
+}
+
+function splitCallback(luaType) {
+  const start = 'fun('.length;
+  const end = toBracketDepths(luaType).indexOf(0, start);
+  const parameters = luaType.slice(start, end);
+  return {
+    parameters: parameters ? splitTopLevel(parameters, ',') : [],
+    returns: luaType.slice(end + 1).replace(/^: /, '')
+  };
+}
+
+/** Counts the brackets that are open after each character. */
+function toBracketDepths(text) {
+  let depth = 0;
+  return text.split('').map((character) => {
+    if ('(<'.includes(character)) depth++;
+    if (')>'.includes(character)) depth--;
+    return depth;
+  });
 }
 
 function toCallbackParameter(parameter) {

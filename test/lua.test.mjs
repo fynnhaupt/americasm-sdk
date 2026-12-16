@@ -134,6 +134,33 @@ describe('client/lua', () => {
 print(isFound, height)`);
   });
 
+  test('takes a world point as a vector', () => {
+    const { errors } = compile(
+      'client/lua',
+      `const point = { x: 1, y: 2, z: 3 };
+      const [isVisible] = World3dToScreen2d(point);
+      SetDrawOrigin(point);
+      print(isVisible);`
+    );
+
+    expect(errors).toEqual([]);
+  });
+
+  test('types the handler of photo mode', () => {
+    const script = (type) =>
+      `AddEventHandler('americasm:photoMode', (isActive: ${type}) => print(isActive));`;
+
+    expect(compile('client/lua', script('boolean')).errors).toEqual([]);
+    expect(compile('client/lua', script('string')).errors).toHaveLength(1);
+  });
+
+  test('sends a table or a string to NUI, but no function', () => {
+    expect(
+      compile('client/lua', `SendNUIMessage({ action: 'open' }); SendNUIMessage('{}');`).errors
+    ).toEqual([]);
+    expect(compile('client/lua', 'SendNUIMessage(() => 1);').errors).toHaveLength(1);
+  });
+
   test('rejects server functions', () => {
     expect(compile('client/lua', `DropPlayer(1, 'bye');`).errors).toEqual([
       "Cannot find name 'DropPlayer'."

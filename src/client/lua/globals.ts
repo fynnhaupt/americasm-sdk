@@ -84,6 +84,8 @@ interface AmericasmPointerValue {
 type AmericasmNativeArgument =
   number | string | boolean | vector3 | AmericasmPointerValue | undefined;
 
+// The stubs only name these two in the description of `PointerValueInt`, so they are handwritten.
+
 /** An out-argument that returns a float. See `PointerValueInt`. */
 declare function PointerValueFloat(this: void): AmericasmPointerValue;
 

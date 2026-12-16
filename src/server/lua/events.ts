@@ -134,7 +134,11 @@ interface AmericasmBuiltinEvents {
   /** A player sent an event more often than `SetNetEventRateLimit` allows. */
   onNetEventRateLimited: (this: void, player: number, eventName: string) => void;
   /** A resource's settings were changed in the panel. */
-  onResourceConfigChanged: (this: void, resourceName: string, values: Record<string, any>) => void;
+  onResourceConfigChanged: (
+    this: void,
+    resourceName: string,
+    values: Record<string, unknown>
+  ) => void;
   /** A player hit a server ped of this resource (needs the `ped_damage` capability). */
   pedDamaged: (
     this: void,

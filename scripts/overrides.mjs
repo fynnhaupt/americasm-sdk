@@ -3,7 +3,8 @@
  * `parameters` and `returns` replace single types, `signatures` replaces the whole signature.
  * The interfaces are handwritten in `src/<side>/lua/`.
  */
-const http = 'this: void, url: string';
+const httpParameters = 'this: void, url: string';
+const screenPoint = 'LuaMultiReturn<[isVisible: boolean, x: number, y: number]>';
 
 export const overrides = {
   // Shared
@@ -40,10 +41,20 @@ export const overrides = {
     parameters: { handler: '(this: void, data: any, cb: (this: void, reply: any) => void) => void' }
   },
   RegisterWorldMarker: { parameters: { opts: 'AmericasmWorldMarkerOptions' } },
-  SendLoadingScreenMessage: { parameters: { message: 'object | string' } },
-  SendNUIMessage: { parameters: { message: 'object | string' } },
+  SetDrawOrigin: {
+    signatures: [
+      '(this: void, x: number, y: number, z: number): void',
+      '(this: void, position: vector3): void'
+    ]
+  },
   SubmitShopAppearance: {
     parameters: { kind: "'clothing' | 'barber' | 0 | 1", patchTable: 'AmericasmShopAppearance' }
+  },
+  World3dToScreen2d: {
+    signatures: [
+      `(this: void, x: number, y: number, z: number): ${screenPoint}`,
+      `(this: void, position: vector3): ${screenPoint}`
+    ]
   },
 
   // Server
@@ -58,8 +69,8 @@ export const overrides = {
   NotifyPlayer: { parameters: { notice: 'string | AmericasmNotice' } },
   PerformHttpRequest: {
     signatures: [
-      `(${http}, callback: AmericasmHttpCallback, method?: string, body?: string, headers?: Record<string, string>): LuaMultiReturn<[requestId: number, error: undefined] | [requestId: undefined, error: string]>`,
-      `(${http}, method?: string, body?: string, headers?: Record<string, string>): LuaMultiReturn<[isQueued: boolean, message: string]>`
+      `(${httpParameters}, callback: AmericasmHttpCallback, method?: string, body?: string, headers?: Record<string, string>): LuaMultiReturn<[requestId: number, error: undefined] | [requestId: undefined, error: string]>`,
+      `(${httpParameters}, method?: string, body?: string, headers?: Record<string, string>): LuaMultiReturn<[isQueued: boolean, message: string]>`
     ]
   },
   PlayPlayerSound: { parameters: { opts: 'AmericasmSoundOptions' } },
