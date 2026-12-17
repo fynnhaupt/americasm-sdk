@@ -1,6 +1,6 @@
 ## Package
 
-`@americasm-sdk/ts-types`: global type definitions for [AmericasM](https://github.com/Vonsek/AmericasM) server scripts in JavaScript or TypeScript that run on Node.js. Clients don't run JavaScript, so there are no client types. Types for TypeScriptToLua belong in [`../tstl-types`](../tstl-types).
+`@americasm-sdk/ts-types`: global type definitions for [AmericasM](https://github.com/Vonsek/AmericasM) scripts: client TypeScript, which AmericasM compiles to Lua itself, and server JavaScript or TypeScript that runs on Node.js. Types for TypeScriptToLua belong in [`../tstl-types`](../tstl-types).
 
 ## Stack
 
@@ -8,7 +8,9 @@
 
 ## Layout
 
-- `index.d.ts` — the package's only entry: the types, the built-in events, then the shared and server functions
+- `server/index.d.ts` — the entry `./server` for Node.js: the types, the built-in events, then the shared and server functions
+- `client/index.d.ts`, `client/natives.d.ts` — the entries `./client` and `./client/natives`; they only reference the same entries of `@americasm-sdk/tstl-types`
+- `client/tsconfig.json` — checks the client entries on their own, because the two sides declare the same names differently
 
 Every `.d.ts` file in the package gets published. There is no build step and no `dist/`.
 
@@ -26,5 +28,5 @@ Run from this directory:
 
 ## Rules
 
-- Don't reference Lua types or TypeScriptToLua extensions here.
-- Type values as AmericasM's Node.js bridge passes them: several results as a tuple, `nil` as `null`, no result as `void`. Leave out functions the bridge doesn't offer (`CreateThread`, `SetTimeout`); its `Wait` returns a promise.
+- Don't reference Lua types or TypeScriptToLua extensions in `server/`.
+- In `server/`, type values as AmericasM's Node.js bridge passes them: several results as a tuple, `nil` as `null`, no result as `void`. Leave out functions the bridge doesn't offer (`CreateThread`, `SetTimeout`); its `Wait` returns a promise.

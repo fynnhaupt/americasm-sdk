@@ -14,7 +14,7 @@ There are no tests and no build step.
 
 ## Layout
 
-- `packages/ts-types/` — `@americasm-sdk/ts-types`: types for JavaScript and TypeScript server scripts on Node.js
+- `packages/ts-types/` — `@americasm-sdk/ts-types`: types for client TypeScript, and for server TypeScript and JavaScript on Node.js
 - `packages/tstl-types/` — `@americasm-sdk/tstl-types`: types for TypeScript compiled to Lua with TypeScriptToLua
 - `docs/` — conventions and glossary
 - `.changeset/` — pending changesets and their config

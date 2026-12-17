@@ -205,6 +205,10 @@ importers:
         version: 2.11.16
 
   packages/ts-types:
+    dependencies:
+      '@americasm-sdk/tstl-types':
+        specifier: workspace:^
+        version: link:../tstl-types
     devDependencies:
       '@eslint/js':
         specifier: ^10.0.1

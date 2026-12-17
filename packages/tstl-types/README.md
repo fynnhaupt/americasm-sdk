@@ -4,7 +4,9 @@ Type definitions for [AmericasM](https://github.com/Vonsek/AmericasM) scripts wr
 
 The types are made from AmericasM 3.5.0, as described in its [sdk.json](https://americasm.tech/api/v1/sdk.json).
 
-Not compiling to Lua? Use [`@americasm-sdk/ts-types`](https://www.npmjs.com/package/@americasm-sdk/ts-types) instead.
+They also fit the `.ts` scripts that AmericasM compiles to Lua itself; for those you only need the types, not the compiler setup below.
+
+Server scripts on Node.js? Use [`@americasm-sdk/ts-types`](https://www.npmjs.com/package/@americasm-sdk/ts-types) instead.
 
 ## Installation
 

@@ -10,5 +10,5 @@
     "isolatedModules": true,
     "incremental": true
   },
-  "include": ["**/*.d.ts"]
+  "include": ["server/**/*.d.ts"]
 }

@@ -1,10 +1,10 @@
 # @americasm-sdk/ts-types
 
-Type definitions for [AmericasM](https://github.com/Vonsek/AmericasM) server scripts written in JavaScript or TypeScript that run on Node.js. Types only: the package contains no runtime code.
+Type definitions for [AmericasM](https://github.com/Vonsek/AmericasM) scripts: TypeScript on the client, and TypeScript or JavaScript on Node.js on the server. Types only: the package contains no runtime code.
 
 The types are made from AmericasM 3.5.0, as described in its [sdk.json](https://americasm.tech/api/v1/sdk.json).
 
-Writing client scripts, or compiling to Lua with [TypeScriptToLua](https://typescripttolua.github.io)? Clients don't run JavaScript: use [`@americasm-sdk/tstl-types`](https://www.npmjs.com/package/@americasm-sdk/tstl-types) instead.
+Writing server TypeScript that doesn't run on Node.js, or compiling with [TypeScriptToLua](https://typescripttolua.github.io) yourself? Use [`@americasm-sdk/tstl-types`](https://www.npmjs.com/package/@americasm-sdk/tstl-types) instead.
 
 ## Installation
 
@@ -14,7 +14,33 @@ pnpm add -D @americasm-sdk/ts-types @types/node typescript
 
 ## Usage
 
-Add the package to `types` in your `tsconfig.json`:
+The client and the server run scripts differently, so give each side its own `tsconfig.json`. The declarations are global, so your scripts use them without an import.
+
+### Client
+
+AmericasM compiles the `.ts` files that `resource.toml` lists as client scripts to Lua, without a build step:
+
+```json
+{
+  "compilerOptions": {
+    "target": "ESNext",
+    "lib": ["ESNext"],
+    "module": "ESNext",
+    "moduleResolution": "bundler",
+    "strict": true,
+    "noEmit": true,
+    "types": ["@americasm-sdk/ts-types/client"]
+  }
+}
+```
+
+- These are the types of [`@americasm-sdk/tstl-types`](https://www.npmjs.com/package/@americasm-sdk/tstl-types), because the scripts become Lua. Its README covers the sandbox and the types that are still loose.
+- Destructure a function with several results: `const [street, crossing] = GetStreetNameAtCoord(x, y, z)`.
+- For the named game natives, also add `@americasm-sdk/ts-types/client/natives`. They need the `americasm-compat-fivem` resource.
+- Clients don't run plain `.js` files.
+- AmericasM checks types with its own copy when the resource starts; this package is for your editor and for `tsc`. It doesn't overwrite a `tsconfig.json` you wrote yourself.
+
+### Server on Node.js
 
 ```json
 {
@@ -26,20 +52,18 @@ Add the package to `types` in your `tsconfig.json`:
     "strict": true,
     "noEmit": true,
     "erasableSyntaxOnly": true,
-    "types": ["@americasm-sdk/ts-types", "node"]
+    "types": ["@americasm-sdk/ts-types/server", "node"]
   }
 }
 ```
 
-The declarations are global, so your scripts use them without an import. For JavaScript files, add `"allowJs": true` and `"checkJs": true`.
+For JavaScript files, add `"allowJs": true` and `"checkJs": true`.
 
 AmericasM runs `.ts` files on Node.js without a build step and only removes their types. `erasableSyntaxOnly` reports syntax that this doesn't support, such as `enum`.
 
-### Node.js resources
+The server's owner has to list the resource in `allow_node_resources` in `server.toml`. Without it, TypeScript is compiled to Lua, so use `@americasm-sdk/tstl-types/server`, and JavaScript runs in AmericasM's built-in sandbox, which only has some of these functions.
 
-The server's owner has to list the resource in `allow_node_resources` in `server.toml`. Without it, JavaScript runs in AmericasM's built-in sandbox, which only has some of these functions.
-
-### Differences from Lua
+#### Differences from Lua
 
 - A function with several results returns an array: `const [id, error] = WebSocketConnect(url)`.
 - Lua's `nil` is `null`. `GetPlayerCoords` returns `undefined` when the position isn't known.
@@ -48,7 +72,7 @@ The server's owner has to list the resource in `allow_node_resources` in `server
 - An empty list and an empty table both arrive as `[]`.
 - Callbacks for AmericasM, such as the handler of `RegisterServerCallback`, can't return a result through a promise.
 
-### Event types
+#### Event types
 
 `AddEventHandler` knows the arguments of AmericasM's built-in events, such as `playerDropped`. Add your own events by extending `AmericasmBuiltinEvents` in a `.d.ts` file:
 
@@ -58,9 +82,9 @@ interface AmericasmBuiltinEvents {
 }
 ```
 
-### Not included
+#### Not included
 
-The package only declares what `sdk.json` lists. The globals that AmericasM adds for Node.js only, such as `source`, `exports`, `on`, `onNet`, `emit`, `emitNet` and `setTick`, are not in it.
+The entry only declares what `sdk.json` lists. The globals that AmericasM adds for Node.js only, such as `source`, `exports`, `on`, `onNet`, `emit`, `emitNet` and `setTick`, are not in it.
 
 ## License
 
