@@ -1,6 +1,6 @@
 # @americasm-sdk/ts-types
 
-Type definitions for [AmericasM](https://github.com/Vonsek/AmericasM) scripts: TypeScript on the client, and TypeScript or JavaScript on Node.js on the server. Types only: the package contains no runtime code.
+Type definitions for [AmericasM](https://github.com/Vonsek/AmericasM) scripts: TypeScript on the client and in shared scripts, and TypeScript or JavaScript on Node.js on the server. Types only: the package contains no runtime code.
 
 The types are made from AmericasM 3.5.0, as described in its [sdk.json](https://americasm.tech/api/v1/sdk.json).
 
@@ -14,11 +14,11 @@ pnpm add -D @americasm-sdk/ts-types @types/node typescript
 
 ## Usage
 
-The client and the server run scripts differently, so give each side its own `tsconfig.json`. The declarations are global, so your scripts use them without an import.
+The client and the server run scripts differently, so give each side its own `tsconfig.json`, and shared scripts one too. The declarations are global, so your scripts use them without an import.
 
-### Client
+### Client and shared
 
-AmericasM compiles the `.ts` files that `resource.toml` lists as client scripts to Lua, without a build step:
+AmericasM compiles the `.ts` files that `resource.toml` lists as client or shared scripts to Lua, without a build step. This example is for client scripts; for shared ones, use `@americasm-sdk/ts-types/shared` in `types`:
 
 ```json
 {
@@ -37,6 +37,7 @@ AmericasM compiles the `.ts` files that `resource.toml` lists as client scripts 
 - These are the types of [`@americasm-sdk/tstl-types`](https://www.npmjs.com/package/@americasm-sdk/tstl-types), because the scripts become Lua. Its README covers the sandbox and the types that are still loose.
 - Destructure a function with several results: `const [street, crossing] = GetStreetNameAtCoord(x, y, z)`.
 - For the named game natives, also add `@americasm-sdk/ts-types/client/natives`. They need the `americasm-compat-fivem` resource.
+- Shared `.ts` scripts are compiled to Lua even when the resource's server scripts run on Node.js.
 - Clients don't run plain `.js` files.
 - AmericasM checks types with its own copy when the resource starts; this package is for your editor and for `tsc`. It doesn't overwrite a `tsconfig.json` you wrote yourself.
 

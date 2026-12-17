@@ -19,7 +19,7 @@ The types are made from AmericasM 3.5.0, as described in its [sdk.json](https://
 
 | Package                                            | Use it for                                                                                                |
 | -------------------------------------------------- | --------------------------------------------------------------------------------------------------------- |
-| [`@americasm-sdk/ts-types`](packages/ts-types)     | Type definitions for client TypeScript, and for server TypeScript and JavaScript on Node.js               |
+| [`@americasm-sdk/ts-types`](packages/ts-types)     | Type definitions for client and shared TypeScript, and for server TypeScript and JavaScript on Node.js    |
 | [`@americasm-sdk/tstl-types`](packages/tstl-types) | Type definitions for TypeScript compiled to Lua with [TypeScriptToLua](https://typescripttolua.github.io) |
 
 Each package's README covers its installation and usage.

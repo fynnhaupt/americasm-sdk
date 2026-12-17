@@ -28,6 +28,9 @@
     },
     "./server": {
       "types": "./server/index.d.ts"
+    },
+    "./shared": {
+      "types": "./shared/index.d.ts"
     }
   },
   "files": [

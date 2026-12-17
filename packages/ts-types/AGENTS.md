@@ -1,6 +1,6 @@
 ## Package
 
-`@americasm-sdk/ts-types`: global type definitions for [AmericasM](https://github.com/Vonsek/AmericasM) scripts: client TypeScript, which AmericasM compiles to Lua itself, and server JavaScript or TypeScript that runs on Node.js. Types for TypeScriptToLua belong in [`../tstl-types`](../tstl-types).
+`@americasm-sdk/ts-types`: global type definitions for [AmericasM](https://github.com/Vonsek/AmericasM) scripts: client and shared TypeScript, which AmericasM compiles to Lua itself, and server JavaScript or TypeScript that runs on Node.js. Types for TypeScriptToLua belong in [`../tstl-types`](../tstl-types).
 
 ## Stack
 
@@ -9,8 +9,8 @@
 ## Layout
 
 - `server/index.d.ts` — the entry `./server` for Node.js: the types, the built-in events, then the shared and server functions
-- `client/index.d.ts`, `client/natives.d.ts` — the entries `./client` and `./client/natives`; they only reference the same entries of `@americasm-sdk/tstl-types`
-- `client/tsconfig.json` — checks the client entries on their own, because the two sides declare the same names differently
+- `client/index.d.ts`, `client/natives.d.ts`, `shared/index.d.ts` — the entries `./client`, `./client/natives` and `./shared`; they only reference the same entries of `@americasm-sdk/tstl-types`
+- `client/tsconfig.json` — checks the client and shared entries apart from `server/`, because Lua and Node.js declare the same names differently
 
 Every `.d.ts` file in the package gets published. There is no build step and no `dist/`.
 
