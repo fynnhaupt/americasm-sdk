@@ -900,18 +900,19 @@ declare function SetVehicleDirt(this: void, netId: number, level: number): boole
  * resource, 15 s timeout, no redirects.
  * @param url Target http:// or https:// URL (allowlisted host, or a listed private backend for the
  * callback form).
- * @param callback Selects the callback form.
+ * @param cb Selects the callback form.
  * @param method HTTP method, by default 'GET' in the callback form and 'POST' in the queued form.
- * @param body Request body (max 16 KiB; in the callback form, Content-Type defaults to
+ * @param data Request body of the callback form (max 16 KiB; Content-Type defaults to
  * application/json).
+ * @param body Request body of the queued form (max 16 KiB).
  * @param headers Flat header map sent with the request (e.g. Authorization).
  */
 declare function PerformHttpRequest(
   this: void,
   url: string,
-  callback: AmericasmHttpCallback,
+  cb: AmericasmHttpCallback,
   method?: string,
-  body?: string,
+  data?: string,
   headers?: Record<string, string>
 ): LuaMultiReturn<[requestId: number | undefined, error: string | undefined]>;
 declare function PerformHttpRequest(

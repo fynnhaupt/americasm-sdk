@@ -109,22 +109,48 @@ interface AmericasmShopAppearance {
   accessories_texture?: number;
 }
 
+/** A section of AddSettingsTab. */
 interface AmericasmSettingsSection {
+  /** Section title. */
   title: string;
+  /** The rows of the section. */
   rows: AmericasmSettingsRow[];
 }
 
+/** A row of a SettingsSection. Its `type` is the control type and decides the other fields. */
 type AmericasmSettingsRow = {
-  /** 1 to 32 of `A-Z a-z 0-9 _ -`. */
+  /** Row id, passed back on change: 1 to 32 of `A-Z a-z 0-9 _ -`. */
   id: string;
+  /** Row label. */
   label: string;
+  /** Help text. */
   description?: string;
 } & (
-  | { type: 'switch'; value?: boolean; off?: string; on?: string }
-  /** `value` is an option's number, from 1, or its text. */
-  | { type: 'list'; options: string[]; value?: number | string }
-  /** From `min` (0 by default) to `max` (1000 at most). */
-  | { type: 'slider'; min?: number; max: number; value?: number }
+  | {
+      type: 'switch';
+      /** Current value. */
+      value?: boolean;
+      /** Label of the off state. */
+      off?: string;
+      /** Label of the on state. */
+      on?: string;
+    }
+  | {
+      type: 'list';
+      /** Choices, 1 to 16. */
+      options: string[];
+      /** Current value: an option's number, from 1, or its text. */
+      value?: number | string;
+    }
+  | {
+      type: 'slider';
+      /** Lowest value, 0 by default. */
+      min?: number;
+      /** Highest value, 1000 at most. */
+      max: number;
+      /** Current value. */
+      value?: number;
+    }
   | { type: 'button' }
 );
 
@@ -1034,7 +1060,7 @@ declare function SendDuiMouseMove(this: void, dui: number | string, x: number, y
  */
 declare function SendDuiMouseDown(
   this: void,
-  dui: number | string,
+  dui: number,
   button?: 'left' | 'middle' | 'right'
 ): void;
 
@@ -1045,7 +1071,7 @@ declare function SendDuiMouseDown(
  */
 declare function SendDuiMouseUp(
   this: void,
-  dui: number | string,
+  dui: number,
   button?: 'left' | 'middle' | 'right'
 ): void;
 
@@ -1055,12 +1081,7 @@ declare function SendDuiMouseUp(
  * @param deltaY Vertical scroll in pixels (positive scrolls down).
  * @param deltaX Horizontal scroll in pixels.
  */
-declare function SendDuiMouseWheel(
-  this: void,
-  dui: number | string,
-  deltaY: number,
-  deltaX?: number
-): void;
+declare function SendDuiMouseWheel(this: void, dui: number, deltaY: number, deltaX?: number): void;
 
 /**
  * Draws one textured world triangle this tick. Only DUI textures for now: two triangles of the same
