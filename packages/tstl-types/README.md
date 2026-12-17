@@ -80,10 +80,10 @@ interface AmericasmBuiltinEvents {
 About 2,100 named game natives, such as `SetEntityVisible`, have their own entry. They only exist at runtime when your resource imports `americasm-compat-fivem`; without it they are `nil`. If your resource imports it, add the entry to the `types` of your client scripts:
 
 ```json
-"types": ["@americasm-sdk/tstl-types/client", "@americasm-sdk/tstl-types/client/natives"]
+"types": ["@americasm-sdk/tstl-types/client", "@americasm-sdk/tstl-types/client/compat"]
 ```
 
-There is a `server/natives` entry too, but it is empty for now: AmericasM only lists natives for the client.
+There is a `server/compat` entry too, but it is empty for now: AmericasM only lists natives for the client.
 
 - The doc comment holds the native's hash. Parameters whose purpose isn't known have names such as `p0`.
 - Parameters whose type isn't known are typed as `unknown`.
@@ -110,4 +110,4 @@ Tables whose fields AmericasM doesn't describe, such as the `data` of `explosion
 
 [MIT](LICENSE)
 
-The game natives in `client/natives.d.ts` are based on data from NativeDB, licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) and changed.
+The game natives in `client/compat.d.ts` are based on data from NativeDB, licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) and changed.
