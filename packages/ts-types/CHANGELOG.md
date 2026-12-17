@@ -1,5 +1,24 @@
 # @americasm-sdk/ts-types
 
+## 0.1.0-rc.1
+
+### Minor Changes
+
+- [#35](https://github.com/fynnhaupt/americasm-sdk/pull/35) [`8b5d1dd`](https://github.com/fynnhaupt/americasm-sdk/commit/8b5d1ddabec7b0bef4e6e0a1c1a2b2cbadcdc921) Thanks [@fynnhaupt](https://github.com/fynnhaupt)! - Match AmericasM 3.6.0.
+
+  - `server`: adds the event `onNetEventRateLimited`. More tables have typed fields, such as the `data` of `explosionEvent` and the result of a write in `MySqlExecute`, and `GetShopZones` also returns each zone's position and radius.
+  - `ui`: `AmericasmNuiCallback` has a `target`, to call a callback of another resource. `AmericasmNuiReply` covers refused calls, with `empty: true` and a `status` of 403, 404 or 503. DUI pages can send callbacks too, and a handler may call `cb` after it returns.
+
+  Breaking changes:
+
+  - Some types have new names: `AmericasmVehicleOptions` is `AmericasmServerVehicleOptions`, `AmericasmPropOptions` is `AmericasmWorldPropOptions`, `AmericasmPedOptions` is `AmericasmServerPedOptions`, `AmericasmSoundOptions` is `AmericasmPlayerSoundOptions`, `AmericasmAppearance` is `AmericasmAppearancePatch`, and `AmericasmShot` is `AmericasmShotFiredData`.
+  - The `data` of `explosionEvent`, `weaponDamageEvent` and the weapon drop events, and the result of `MySqlExecute`, only have the fields that AmericasM describes.
+  - The message that `PerformHttpRequest` returns without a callback can be `null`.
+
+- [#30](https://github.com/fynnhaupt/americasm-sdk/pull/30) [`d569613`](https://github.com/fynnhaupt/americasm-sdk/commit/d5696136f3fd2de9577d448f14f73035cd6bdab6) Thanks [@fynnhaupt](https://github.com/fynnhaupt)! - Rename the `web` and `web/compat` entries to `ui` and `ui/compat`, because they only cover NUI, DUI and loading screen pages, not websites in general.
+
+  Breaking change: replace `@americasm-sdk/ts-types/web` with `@americasm-sdk/ts-types/ui` in `types`, and `@americasm-sdk/ts-types/web/compat` with `@americasm-sdk/ts-types/ui/compat`. The declarations are unchanged.
+
 ## 0.1.0-rc.0
 
 ### Minor Changes
