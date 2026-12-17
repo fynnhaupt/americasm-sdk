@@ -83,7 +83,7 @@ About 2,100 named game natives, such as `SetEntityVisible`, have their own entry
 "types": ["@americasm-sdk/tstl-types/client", "@americasm-sdk/tstl-types/client/compat"]
 ```
 
-There is a `server/compat` entry too, but it is empty for now: AmericasM only lists natives for the client.
+There is no such entry for server scripts: AmericasM only lists natives for the client.
 
 - The doc comment holds the native's hash. Parameters whose purpose isn't known have names such as `p0`.
 - Parameters whose type isn't known are typed as `unknown`.
