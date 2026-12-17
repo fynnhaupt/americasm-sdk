@@ -1,7 +1,6 @@
 # AmericasM SDK
 
 <div>
-  <img src="https://img.shields.io/badge/Status-WIP-blue" alt="Status">
   <a href="https://github.com/fynnhaupt/americasm-sdk/actions/workflows/deploy.yaml">
     <img src="https://github.com/fynnhaupt/americasm-sdk/actions/workflows/deploy.yaml/badge.svg" alt="Deploy">
   </a>
