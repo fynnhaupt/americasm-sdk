@@ -9,6 +9,6 @@
 
 ## Consequences
 
-- The `server` entry repeats the shared functions of `tstl-types`, with other types: `nil` is `null`, and several results are an array.
+- The `server` entry repeats the server and shared functions of `tstl-types`, with other types: `nil` is `null`, and several results are an array.
 - `on`, `onNet`, `emit`, `emitNet`, `setTick`, `clearTick`, `Wait`, `Delay` and `source` are declared although `sdk.json` has no entry that describes them on Node. They follow AmericasM's [modding guide](https://github.com/Vonsek/AmericasM/blob/main/docs/MODDING_SDK.md), an exception to [0002](0002-use-sdk-json-as-the-source-of-truth.md).
 - `CreateThread` and `SetTimeout` have entries in `sdk.json` but are not declared, because AmericasM doesn't offer them on Node.

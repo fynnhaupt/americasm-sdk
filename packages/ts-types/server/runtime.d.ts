@@ -3,11 +3,12 @@
 
 /* eslint-disable @typescript-eslint/no-explicit-any -- event arguments are free-form */
 
-// The globals AmericasM adds for scripts on Node. They have no entry in sdk.json.
+// The globals AmericasM adds for scripts on Node. sdk.json has no entry that
+// describes them on Node.
 
 /**
  * The player who triggered the event or command whose handler is running, or 0 when it was not a
- * player. Only set while a handler runs, so read it before the first `await`.
+ * player. Read it before the first `await`: outside a handler it is `null` at runtime.
  */
 declare const source: number;
 

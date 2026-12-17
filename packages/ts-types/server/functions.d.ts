@@ -33,7 +33,10 @@ interface AmericasmVehicleState {
   z: number;
   heading: number;
   speed: number;
-  /** Seat to player id. */
+  /**
+   * Seat to player id. Seat 0 is the driver. When seat 0 is empty and the seats from 1 on are taken
+   * without a gap, this arrives as an array that starts with seat 1.
+   */
   occupants: Record<number, number>;
   /** 0 off or game-controlled, 1 low beam, 2 high beam. */
   lights?: 0 | 1 | 2;

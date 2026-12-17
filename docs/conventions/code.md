@@ -15,5 +15,5 @@
 - Start boolean names with `is` or `has` (e.g. `isPopular`, `isSamePathname`).
 - Spell names out and pair related ones (e.g. `newUrl` / `currentUrl`).
 - Type tables with unknown fields as `Record<string, unknown>`; use `any` only for free-form values, such as custom event arguments.
-- In `ts-types`, type Lua's `nil` as `null` and several results as a tuple, because that is how they reach Node.
+- In `ts-types`, type values as they reach Node: Lua's `nil` as `null`, a field missing from a table as optional, several results as a tuple, and no result at all as `undefined`. Where a function behaves differently on Node, add a sentence starting with "On Node" to its description.
 - In `tstl-types`, type every function and callback with `this: void`, so TypeScriptToLua passes no extra argument. Leave it out only for methods that Lua calls with a colon, such as `state:set(...)`.

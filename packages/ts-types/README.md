@@ -12,7 +12,7 @@ Server scripts run on Node only in resources that the server owner lists in `all
 pnpm add -D @americasm-sdk/ts-types @types/node typescript
 ```
 
-Pick the version of `@types/node` that matches the server's Node.js version, 22 or newer.
+Pick the version of `@types/node` that matches the server's Node.js version. `.ts` scripts need Node.js 22.13 or newer, and 22.18 or newer when they use `import` or `export`.
 
 ## Usage
 
@@ -54,8 +54,9 @@ onNet('shop:buy', (item: string) => {
 
 The descriptions of the functions come from AmericasM and are written for Lua. On Node:
 
-- `nil` is `null`.
-- A function with several results returns an array.
+- `nil` is `null`, but a table field that is `nil` is missing, so it reads as `undefined`. This includes `NULL` columns in database rows.
+- A function with several results returns an array. `GetPlayerCoords` returns `undefined` for an unknown player.
+- A `null` at the end of an array is dropped, so `[1, null]` passes only one SQL parameter.
 - `Wait` returns a promise, so use `await Wait(1000)`.
 - `CreateThread` and `SetTimeout` don't exist. Use `setTick` and Node's `setTimeout`.
 
