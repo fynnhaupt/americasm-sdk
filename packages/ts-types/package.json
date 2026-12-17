@@ -1,6 +1,6 @@
 {
   "name": "@americasm-sdk/ts-types",
-  "description": "A npm package containing type definitions for americasm with typescript.",
+  "description": "A npm package containing type definitions for americasm server scripts that run on node.",
   "version": "0.0.0",
   "license": "MIT",
   "author": {
@@ -10,12 +10,18 @@
   },
   "keywords": [
     "typescript",
+    "node",
     "types",
     "americasm"
   ],
   "repository": {
     "type": "git",
     "url": "https://github.com/fynnhaupt/americasm-sdk"
+  },
+  "exports": {
+    "./server": {
+      "types": "./server/index.d.ts"
+    }
   },
   "files": [
     "**/*.d.ts"
@@ -27,12 +33,12 @@
     "format": "prettier --check --ignore-unknown .",
     "format:fix": "prettier --write --ignore-unknown ."
   },
-  "dependencies": {},
   "peerDependencies": {
-    "typescript": "^6.0.2"
+    "@types/node": ">=22"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
+    "@types/node": "^22.20.8",
     "eslint": "^10.17.0",
     "globals": "^17.15.0",
     "lint-staged": "^17.7.0",
