@@ -5,8 +5,8 @@
 ## Stack
 
 - TypeScript 6, checked with `tsc --noEmit`
-- `typescript-to-lua` (peer dependency): needs the exact TypeScript version it asks for, so upgrade the two together
-- `lua-types` and `@typescript-to-lua/language-extensions`: regular dependencies, because the published types reference them
+- `typescript-to-lua` (dev dependency only, because the published types don't reference it): needs the exact TypeScript version it asks for, so upgrade the two together
+- `lua-types` and `@typescript-to-lua/language-extensions`: required peer dependencies, because the published types reference them; also dev dependencies, so `type-check` finds them
 
 ## Layout
 
