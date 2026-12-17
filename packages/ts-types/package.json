@@ -1,6 +1,6 @@
 {
   "name": "@americasm-sdk/ts-types",
-  "description": "A npm package containing type definitions for americasm with typescript.",
+  "description": "A npm package containing type definitions for americasm server scripts with javascript and typescript on node.js.",
   "version": "0.0.0",
   "license": "MIT",
   "author": {
@@ -10,6 +10,8 @@
   },
   "keywords": [
     "typescript",
+    "javascript",
+    "node",
     "types",
     "americasm"
   ],
