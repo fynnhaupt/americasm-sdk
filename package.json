@@ -17,48 +17,6 @@
     "type": "git",
     "url": "https://github.com/fynnhaupt/americasm-types"
   },
-  "exports": {
-    "./client/lua": {
-      "types": "./dist/client/lua/index.d.ts"
-    },
-    "./client/lua/compat": {
-      "types": "./dist/client/lua/compat.d.ts"
-    },
-    "./server/lua": {
-      "types": "./dist/server/lua/index.d.ts"
-    },
-    "./server/lua/compat": {
-      "types": "./dist/server/lua/compat.d.ts"
-    },
-    "./shared/lua": {
-      "types": "./dist/shared/lua/index.d.ts"
-    },
-    "./shared/lua/compat": {
-      "types": "./dist/shared/lua/compat.d.ts"
-    }
-  },
-  "typesVersions": {
-    "*": {
-      "client/lua": [
-        "./dist/client/lua/index.d.ts"
-      ],
-      "client/lua/compat": [
-        "./dist/client/lua/compat.d.ts"
-      ],
-      "server/lua": [
-        "./dist/server/lua/index.d.ts"
-      ],
-      "server/lua/compat": [
-        "./dist/server/lua/compat.d.ts"
-      ],
-      "shared/lua": [
-        "./dist/shared/lua/index.d.ts"
-      ],
-      "shared/lua/compat": [
-        "./dist/shared/lua/compat.d.ts"
-      ]
-    }
-  },
   "files": [
     "dist/**/*.d.ts",
     "THIRD_PARTY_NOTICES.md"
@@ -67,7 +25,6 @@
     "dev": "tsc -w",
     "build": "tsc",
     "test": "pnpm build && vitest run",
-    "generate": "node scripts/generate.mjs",
     "lint": "eslint --cache --max-warnings 0 --no-warn-ignored .",
     "lint:fix": "eslint --cache --max-warnings 0 --no-warn-ignored --fix .",
     "format": "prettier --check --ignore-unknown .",
