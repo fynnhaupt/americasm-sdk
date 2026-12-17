@@ -1,6 +1,6 @@
 ## Project
 
-AmericasM SDK: a monorepo of public npm packages for building on [AmericasM](https://github.com/Vonsek/AmericasM). Work in progress: the packages only hold placeholder types so far.
+AmericasM SDK: a monorepo of public npm packages for building on [AmericasM](https://github.com/Vonsek/AmericasM). Work in progress: `ts-types` only holds a placeholder type so far.
 
 ## Stack
 

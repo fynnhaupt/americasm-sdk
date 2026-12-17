@@ -2,6 +2,10 @@
 
 Type definitions for [AmericasM](https://github.com/Vonsek/AmericasM) scripts written in TypeScript and compiled to Lua with [TypeScriptToLua](https://typescripttolua.github.io). Types only: the package contains no runtime code.
 
+The types are made from AmericasM 3.5.0, as described in its [sdk.json](https://americasm.tech/api/v1/sdk.json).
+
+They also fit the `.ts` scripts that AmericasM compiles to Lua itself; for those you only need the types, not the compiler setup below.
+
 Not compiling to Lua? Use [`@americasm-sdk/ts-types`](https://www.npmjs.com/package/@americasm-sdk/ts-types) instead.
 
 ## Installation
@@ -45,13 +49,15 @@ Client and server scripts run separately: give each side its own `tsconfig.json`
 
 ### Sandbox
 
-AmericasM runs scripts in a sandbox without parts of the Lua 5.4 standard library. Every entry declares only what the sandbox keeps, so using a removed function is a compile error:
+AmericasM runs scripts in a sandbox without parts of the Lua 5.4 standard library. The entries include all of [lua-types](https://github.com/TypeScriptToLua/lua-types) for Lua 5.4, so TypeScript doesn't report the functions that are missing at runtime:
 
 - There is no `require`. Scripts that import other files need `luaBundle`, as above.
 - `io`, `package`, `debug`, `load`, `loadfile`, `dofile`, `collectgarbage` and `string.dump` are gone.
 - `os` only has `os.time`, `os.clock`, `os.date` and `os.difftime`.
 
-Don't add `lua-types` to `types` yourself: it declares the removed functions again.
+`utf8.offset` compiles to a wrong call, `utf8:offset(...)`, because of how `lua-types` declares it. Give it its `this` type first: `(utf8 as unknown as { offset(this: void, s: string, n: number, i?: number): number }).offset('abc', 2)`.
+
+The entries also include TypeScriptToLua's [language extensions](https://typescripttolua.github.io/docs/advanced/language-extensions), such as `LuaMultiReturn`. You don't need to add either to `types` yourself.
 
 ### Event types
 
@@ -73,9 +79,10 @@ About 2,100 named game natives, such as `SetEntityVisible`, have their own entry
 
 There is a `server/natives` entry too, but it is empty for now: AmericasM only lists natives for the client.
 
-- Names, parameters and purposes come from community research. The doc comment says when a name is unconfirmed.
+- The doc comment holds the native's hash. Parameters whose purpose isn't known have names such as `p0`.
 - Parameters whose type isn't known are typed as `unknown`.
-- Pass positions as one `vector3`, for example `{ x: 0, y: 0, z: 70 }`, not as three numbers.
+- Pass positions as three numbers, `x, y, z`, not as one `vector3`.
+- Values that a native returns through out-parameters come back after its own result.
 
 ### Loose types
 
@@ -85,15 +92,16 @@ Some declarations still use `any` and will get more precise types later:
 - State bag values in `GetStateBag`, `SetStateBag` and `AddStateBagChangeHandler`
 - Arguments and results of server callbacks in `RegisterServerCallback`, `TriggerServerCallback` and `AwaitServerCallback`
 - The reply in `RegisterNUICallback`
-- Out-values of the `InvokeNative` functions
+- Arguments and out-values of the `InvokeNative` functions
+- The first result of `PerformHttpRequest`: a request id with a callback, otherwise whether the webhook was queued
 - SQL parameters in `DbQuery`, `DbExecute`, `MySqlExecute` and `MySqlTransaction`
 
 Until then, TypeScript doesn't check these values, so annotate them yourself, for example `(playerId: number) => ...` in an event handler.
 
+Tables whose fields AmericasM doesn't describe, such as the `data` of `explosionEvent`, are `Record<string, unknown>`.
+
 ## License
 
 [MIT](LICENSE)
-
-Parts of `core/sandbox.d.ts` are copied from [lua-types](https://github.com/TypeScriptToLua/lua-types), MIT, Copyright (c) ark120202.
 
 The game natives in `client/natives.d.ts` are based on data from NativeDB, licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) and changed.

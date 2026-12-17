@@ -13,7 +13,7 @@
 
 A collection of npm packages for building on [AmericasM](https://github.com/Vonsek/AmericasM).
 
-The packages are a work in progress: they don't contain the AmericasM types yet.
+The packages are a work in progress: `tstl-types` contains the types of AmericasM 3.5.0, made from its [sdk.json](https://americasm.tech/api/v1/sdk.json); `ts-types` doesn't contain the AmericasM types yet.
 
 ## Packages
 

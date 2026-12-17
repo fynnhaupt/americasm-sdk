@@ -9,7 +9,8 @@
 
 - Write types by hand in `.d.ts` files, and add no runtime code to a package.
 - Keep `.d.ts` files free of top-level `import` and `export`, so their declarations stay global. Pull in other types with `/// <reference types="..." />`.
-- Take names, signatures and sides from [americasm.tech/api](https://americasm.tech/api), not from memory or another source (see [0001](../decisions/0001-use-the-api-reference-as-the-source-of-truth.md)).
+- Take names, signatures, sides and descriptions from [sdk.json](https://americasm.tech/api/v1/sdk.json), not from memory or another source, and declare no function, native or event without an entry there (see [0002](../decisions/0002-use-sdk-json-as-the-source-of-truth.md)).
+- When the types move to a new version of `sdk.json`, update the version in `README.md` and in the package's `README.md`.
 - Names that describe AmericasM's API match the API exactly. The naming rules below apply only to names a package invents.
 - Start boolean names with `is` or `has` (e.g. `isPopular`, `isSamePathname`).
 - Spell names out and pair related ones (e.g. `newUrl` / `currentUrl`).
