@@ -1,6 +1,6 @@
 ## Project
 
-AmericasM SDK: a monorepo of public npm packages for building on [AmericasM](https://github.com/Vonsek/AmericasM).
+AmericasM SDK: a monorepo of public npm packages for building on [AmericasM](https://github.com/Vonsek/AmericasM). Work in progress: `ts-types` only holds a placeholder type so far.
 
 ## Stack
 
@@ -14,7 +14,7 @@ There are no tests and no build step.
 
 ## Layout
 
-- `packages/ts-types/` — `@americasm-sdk/ts-types`: types for client and shared TypeScript, and for server TypeScript and JavaScript on Node.js
+- `packages/ts-types/` — `@americasm-sdk/ts-types`: types for TypeScript
 - `packages/tstl-types/` — `@americasm-sdk/tstl-types`: types for TypeScript compiled to Lua with TypeScriptToLua
 - `docs/` — conventions and glossary
 - `.changeset/` — pending changesets and their config

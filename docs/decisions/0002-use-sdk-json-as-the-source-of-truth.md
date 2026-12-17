@@ -7,4 +7,3 @@ The types in every package follow [sdk.json](https://americasm.tech/api/v1/sdk.j
 - Functions that only a description mentions, such as `PointerValueFloat` or the alias `SetBlipColor`, are not declared.
 - A table's fields are typed only where an entry names them; other tables are `Record<string, unknown>`.
 - Where a description or example contradicts its own signature, such as the missing arguments of `InvokeNativeFloat`, the types follow the description or example.
-- `sdk.json` describes Lua. How values reach JavaScript, and which functions do, comes from [AmericasM's Node.js bridge](https://github.com/Vonsek/AmericasM/tree/v3.5.0/crates/americasm-script-node) at the same version.

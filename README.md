@@ -13,13 +13,13 @@
 
 A collection of npm packages for building on [AmericasM](https://github.com/Vonsek/AmericasM).
 
-The types are made from AmericasM 3.5.0, as described in its [sdk.json](https://americasm.tech/api/v1/sdk.json).
+The packages are a work in progress: `tstl-types` contains the types of AmericasM 3.5.0, made from its [sdk.json](https://americasm.tech/api/v1/sdk.json); `ts-types` doesn't contain the AmericasM types yet.
 
 ## Packages
 
 | Package                                            | Use it for                                                                                                |
 | -------------------------------------------------- | --------------------------------------------------------------------------------------------------------- |
-| [`@americasm-sdk/ts-types`](packages/ts-types)     | Type definitions for client and shared TypeScript, and for server TypeScript and JavaScript on Node.js    |
+| [`@americasm-sdk/ts-types`](packages/ts-types)     | Type definitions for TypeScript                                                                           |
 | [`@americasm-sdk/tstl-types`](packages/tstl-types) | Type definitions for TypeScript compiled to Lua with [TypeScriptToLua](https://typescripttolua.github.io) |
 
 Each package's README covers its installation and usage.

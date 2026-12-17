@@ -6,7 +6,7 @@ The types are made from AmericasM 3.5.0, as described in its [sdk.json](https://
 
 They also fit the `.ts` scripts that AmericasM compiles to Lua itself; for those you only need the types, not the compiler setup below.
 
-Server scripts on Node.js? Use [`@americasm-sdk/ts-types`](https://www.npmjs.com/package/@americasm-sdk/ts-types) instead.
+Not compiling to Lua? Use [`@americasm-sdk/ts-types`](https://www.npmjs.com/package/@americasm-sdk/ts-types) instead.
 
 ## Installation
 
