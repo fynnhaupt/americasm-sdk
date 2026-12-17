@@ -6,11 +6,14 @@
 
 - TypeScript 6, checked with `tsc --noEmit`
 - `typescript-to-lua` (peer dependency): needs the exact TypeScript version it asks for, so upgrade the two together
-- `lua-types` and `@typescript-to-lua/language-extensions`: regular dependencies, because the published types reference them
+- `lua-types` and `@typescript-to-lua/language-extensions`: regular dependencies, because the published types reference them. `lua-types` is pinned to an exact version, because `core/sandbox.d.ts` references its internal files and copies from them
 
 ## Layout
 
-- `index.d.ts` — the package's only entry: references the Lua 5.4 and language extension types; its own declaration is currently a placeholder
+- `client/index.d.ts`, `server/index.d.ts`, `shared/index.d.ts` — the package's entries, one per side, listed in `exports` in `package.json`; each references the files next to it
+- `functions.d.ts` in each side's folder — the functions of that side, after the types they use and the built-in events; `client/` and `server/` don't repeat shared ones
+- `client/natives.d.ts` — the named game natives, as their own entry `./client/natives`, because they need the `americasm-compat-fivem` resource. `server/natives.d.ts` is the entry `./server/natives`, empty because natives are client-only. Never reference either from an `index.d.ts`
+- `core/sandbox.d.ts` — the Lua 5.4 standard library without what AmericasM's sandbox removes, plus the language extension types; not an entry
 
 Every `.d.ts` file in the package gets published. There is no build step and no `dist/`.
 
@@ -30,4 +33,5 @@ Run from this directory:
 
 ## Rules
 
-- AmericasM's sandbox removes parts of the Lua standard library that `lua-types` declares; see "Sandbox" in `README.md`.
+- Never reference `lua-types/5.4`: it declares functions that AmericasM's sandbox removes (see "Sandbox" in `README.md`). Reference `core/sandbox.d.ts` instead.
+- When upgrading `lua-types`, compare the copied declarations in `core/sandbox.d.ts` with the new version.

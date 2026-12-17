@@ -19,6 +19,23 @@
     "type": "git",
     "url": "https://github.com/fynnhaupt/americasm-sdk"
   },
+  "exports": {
+    "./client": {
+      "types": "./client/index.d.ts"
+    },
+    "./client/natives": {
+      "types": "./client/natives.d.ts"
+    },
+    "./server": {
+      "types": "./server/index.d.ts"
+    },
+    "./server/natives": {
+      "types": "./server/natives.d.ts"
+    },
+    "./shared": {
+      "types": "./shared/index.d.ts"
+    }
+  },
   "files": [
     "**/*.d.ts"
   ],
@@ -31,7 +48,7 @@
   },
   "dependencies": {
     "@typescript-to-lua/language-extensions": "^1.19.0",
-    "lua-types": "^2.15.0"
+    "lua-types": "2.15.0"
   },
   "peerDependencies": {
     "typescript-to-lua": "^1.37.5"
