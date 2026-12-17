@@ -12,8 +12,8 @@
 - `server/index.d.ts` — the entry for server scripts; references the files next to it
 - `server/functions.d.ts` — the server and shared functions from `sdk.json`, after the types they use and the built-in events
 - `server/runtime.d.ts` — the globals AmericasM adds on Node, such as `onNet` and `setTick`
-- `web/index.d.ts` — the entry for pages: the messages between a page and its resource
-- `web/compat.d.ts` — the entry for pages that load the script of the `americasm-compat-fivem` resource. Never reference it from `web/index.d.ts`
+- `ui/index.d.ts` — the entry for pages: the messages between a page and its resource
+- `ui/compat.d.ts` — the entry for pages that load the script of the `americasm-compat-fivem` resource. Never reference it from `ui/index.d.ts`
 
 The entries are listed in `exports` in `package.json`.
 
@@ -34,6 +34,6 @@ Run from this directory:
 ## Rules
 
 - Don't reference Lua types or TypeScriptToLua extensions here.
-- Don't reference `server/` or `@types/node` in `web/`: pages run in a browser.
+- Don't reference `server/` or `@types/node` in `ui/`: pages run in a browser.
 - Don't declare `CreateThread` or `SetTimeout`: AmericasM doesn't offer them on Node.
 - Don't declare `exports`: `@types/node` already does, as `any`.

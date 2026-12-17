@@ -82,7 +82,7 @@ Tables whose fields AmericasM doesn't describe, such as the `data` of `explosion
 
 ## Pages
 
-Add the `web` entry to `types` in the `tsconfig.json` of your page. It covers NUI, DUI and loading screen pages, and includes TypeScript's DOM types:
+Add the `ui` entry to `types` in the `tsconfig.json` of your page. It covers NUI, DUI and loading screen pages, and includes TypeScript's DOM types:
 
 ```json
 {
@@ -92,7 +92,7 @@ Add the `web` entry to `types` in the `tsconfig.json` of your page. It covers NU
     "module": "ESNext",
     "moduleResolution": "bundler",
     "strict": true,
-    "types": ["@americasm-sdk/ts-types/web"]
+    "types": ["@americasm-sdk/ts-types/ui"]
   }
 }
 ```
@@ -136,7 +136,7 @@ A loading screen gets the progress of the join as `AmericasmLoadingMessage`, and
 Pages that load `https://americasm-nui.local/americasm-compat-fivem/nui/fivem-nui.js` as their first script can use `GetParentResourceName` and call callbacks with `fetch`. The script takes every reply for itself, so use `fetch` there instead of the `message` listener above. Add the entry for it:
 
 ```json
-"types": ["@americasm-sdk/ts-types/web", "@americasm-sdk/ts-types/web/compat"]
+"types": ["@americasm-sdk/ts-types/ui", "@americasm-sdk/ts-types/ui/compat"]
 ```
 
 ## License
