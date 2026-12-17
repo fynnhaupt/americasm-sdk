@@ -33,7 +33,7 @@ Add the `server` entry to `types` in the `tsconfig.json` of your server scripts:
 }
 ```
 
-AmericasM runs your `.ts` files directly, so there is nothing to build. `erasableSyntaxOnly` reports syntax that Node can't run, such as `enum`.
+AmericasM runs your `.ts` files directly, so there is nothing to build. `erasableSyntaxOnly` reports syntax that Node can't run, such as `enum`; it needs TypeScript 5.8 or newer.
 
 The declarations are global, so your scripts use them without an import:
 

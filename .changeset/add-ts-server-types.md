@@ -2,7 +2,7 @@
 '@americasm-sdk/ts-types': minor
 ---
 
-Add the `@americasm-sdk/ts-types/server` entry: types for server scripts that run on Node.js, made from AmericasM 3.5.0's [sdk.json](https://americasm.tech/api/v1/sdk.json).
+Add the `@americasm-sdk/ts-types/server` entry: types for server scripts that run on Node.js, made from AmericasM 3.5.0's [sdk.json](https://americasm.tech/api/v1/sdk.json). `typescript` is no longer a peer dependency.
 
 Breaking changes:
 

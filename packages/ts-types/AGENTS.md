@@ -4,7 +4,7 @@
 
 ## Stack
 
-- TypeScript 6 (peer dependency), checked with `tsc --noEmit`
+- TypeScript 6, checked with `tsc --noEmit`
 - `@types/node` (peer dependency): the published types reference it; development uses the oldest major version that AmericasM supports
 
 ## Layout

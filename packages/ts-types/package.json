@@ -34,8 +34,7 @@
     "format:fix": "prettier --write --ignore-unknown ."
   },
   "peerDependencies": {
-    "@types/node": ">=22",
-    "typescript": "^6.0.2"
+    "@types/node": ">=22"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
