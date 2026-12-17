@@ -1,6 +1,3 @@
-/// <reference types="@typescript-to-lua/language-extensions" />
-/// <reference types="lua-types/5.4" />
-
 /* eslint-disable @typescript-eslint/no-explicit-any -- event arguments and state bag values are free-form */
 
 // Types
@@ -61,15 +58,15 @@ interface AmericasmVehicleState {
  */
 interface AmericasmBuiltinEvents {
   /** A resource started (this one included). */
-  onResourceStart: (this: void, resourceName: string) => void;
+  onResourceStart: (resourceName: string) => void;
   /** A resource is stopping. Clean up here. */
-  onResourceStop: (this: void, resourceName: string) => void;
+  onResourceStop: (resourceName: string) => void;
 }
 
 /** The handler of a built-in event, or any handler for another event name. */
 type AmericasmEventHandler<Name extends string> = Name extends keyof AmericasmBuiltinEvents
   ? AmericasmBuiltinEvents[Name]
-  : (this: void, ...args: any[]) => void;
+  : (...args: any[]) => void;
 
 // Commands
 
@@ -80,9 +77,8 @@ type AmericasmEventHandler<Name extends string> = Name extends keyof AmericasmBu
  * @param restricted If true, requires Ed25519 admin privileges.
  */
 declare function RegisterCommand(
-  this: void,
   commandName: string,
-  handler: (this: void, source: number, args: string[], raw: string) => void,
+  handler: (source: number, args: string[], raw: string) => void,
   restricted?: boolean
 ): void;
 
@@ -93,33 +89,29 @@ declare function RegisterCommand(
  * @param name ConVar key (1..=128 ASCII [A-Za-z0-9_.:-]).
  * @param defaultValue Fallback string returned when the ConVar is not set.
  */
-declare function GetConvar(this: void, name: string, defaultValue: string): string;
+declare function GetConvar(name: string, defaultValue: string): string;
 
 /**
- * Reads one of the server's [story] switches by name, or nil for an unknown name.
+ * Reads one of the server's [story] switches by name, or undefined for an unknown name.
  * @param name Switch name, for example 'disable_native_weapon_wheel'.
  */
-declare function GetStorySwitch(this: void, name: string): boolean | undefined;
+declare function GetStorySwitch(name: string): boolean | undefined;
 
 /**
  * Reads an integer ConVar value by name, returning defaultValue if unset or non-numeric.
  * @param name ConVar key (1..=128 ASCII [A-Za-z0-9_.:-]).
  * @param defaultValue Fallback integer returned when the ConVar is unset or unparseable.
  */
-declare function GetConvarInt(this: void, name: string, defaultValue: number): number;
+declare function GetConvarInt(name: string, defaultValue: number): number;
 
 // Events
 
 /**
  * Marks an event name as network-callable and optionally attaches a handler function.
  * @param eventName Name of the network event.
- * @param handler Optional Lua callback invoked when the event fires.
+ * @param handler Optional callback invoked when the event fires.
  */
-declare function RegisterNetEvent(
-  this: void,
-  eventName: string,
-  handler?: (this: void, ...args: any[]) => void
-): void;
+declare function RegisterNetEvent(eventName: string, handler?: (...args: any[]) => void): void;
 
 /**
  * Registers a handler function for a local, engine-originated, or registered network event.
@@ -132,7 +124,6 @@ declare function RegisterNetEvent(
  * @param handler Callback receiving event arguments.
  */
 declare function AddEventHandler<Name extends keyof AmericasmBuiltinEvents | (string & {})>(
-  this: void,
   eventName: Name,
   handler: AmericasmEventHandler<Name>
 ): void;
@@ -142,37 +133,37 @@ declare function AddEventHandler<Name extends keyof AmericasmBuiltinEvents | (st
  * @param eventName Event identifier.
  * @param args Bounded serializable arguments (<= 64 KiB).
  */
-declare function TriggerEvent(this: void, eventName: string, ...args: any[]): void;
+declare function TriggerEvent(eventName: string, ...args: any[]): void;
 
 /**
  * Cancels the currently dispatching cancellable hook (such as OnEntityCreating, OnWeaponDamage,
  * OnWeaponDrop, or OnWeaponPickup).
  */
-declare function CancelEvent(this: void): void;
+declare function CancelEvent(): void;
 
 /** Returns true if CancelEvent() was invoked during the current event dispatch. */
-declare function WasEventCanceled(this: void): boolean;
+declare function WasEventCanceled(): boolean;
 
 // KVP
 
 /**
- * Reads a persistent string KVP value owned strictly by the calling resource, or nil if unset.
+ * Reads a persistent string KVP value owned strictly by the calling resource, or undefined if unset.
  * @param key KVP key (1..=128 bytes, no NUL).
  */
-declare function GetResourceKvpString(this: void, key: string): string | undefined;
+declare function GetResourceKvpString(key: string): string | undefined;
 
 /**
  * Reads a persistent integer KVP value owned strictly by the calling resource (returns 0 if unset).
  * @param key KVP key (1..=128 bytes, no NUL).
  */
-declare function GetResourceKvpInt(this: void, key: string): number;
+declare function GetResourceKvpInt(key: string): number;
 
 /**
  * Reads a persistent floating-point KVP value owned strictly by the calling resource (returns 0.0
  * if unset).
  * @param key KVP key (1..=128 bytes, no NUL).
  */
-declare function GetResourceKvpFloat(this: void, key: string): number;
+declare function GetResourceKvpFloat(key: string): number;
 
 /**
  * Stores a persistent string KVP entry strictly namespaced to the calling resource (max 128 B key,
@@ -180,57 +171,56 @@ declare function GetResourceKvpFloat(this: void, key: string): number;
  * @param key KVP key (1..=128 bytes, no NUL).
  * @param value String value (<= 64 KiB, no NUL).
  */
-declare function SetResourceKvp(this: void, key: string, value: string): void;
+declare function SetResourceKvp(key: string, value: string): void;
 
 /**
  * Stores a persistent 64-bit integer KVP entry strictly namespaced to the calling resource.
  * @param key KVP key (1..=128 bytes, no NUL).
  * @param value Signed 64-bit integer value.
  */
-declare function SetResourceKvpInt(this: void, key: string, value: number): void;
+declare function SetResourceKvpInt(key: string, value: number): void;
 
 /**
  * Stores a persistent finite floating-point KVP entry strictly namespaced to the calling resource.
  * @param key KVP key (1..=128 bytes, no NUL).
  * @param value Finite floating-point number.
  */
-declare function SetResourceKvpFloat(this: void, key: string, value: number): void;
+declare function SetResourceKvpFloat(key: string, value: number): void;
 
 /**
  * Deletes a persistent KVP entry owned by the calling resource. Returns true if the key existed.
  * @param key KVP key (1..=128 bytes, no NUL).
  */
-declare function DeleteResourceKvp(this: void, key: string): boolean;
+declare function DeleteResourceKvp(key: string): boolean;
 
 /**
  * Starts a per-resource KVP prefix scan and returns a handle (>= 1). Capped at 32 active handles
  * per resource.
  * @param prefix Key prefix filter (empty string matches all keys in the calling resource).
  */
-declare function StartFindKvp(this: void, prefix: string): number;
+declare function StartFindKvp(prefix: string): number;
 
 /**
- * Advances a per-resource KVP find handle and returns the next matching key, or nil when exhausted.
+ * Advances a per-resource KVP find handle and returns the next matching key, or undefined when exhausted.
  * @param handle Iterator handle returned by StartFindKvp.
  */
-declare function FindKvp(this: void, handle: number): string | undefined;
+declare function FindKvp(handle: number): string | undefined;
 
 /**
  * Closes a per-resource KVP find handle and releases its slot.
  * @param handle Iterator handle returned by StartFindKvp.
  */
-declare function EndFindKvp(this: void, handle: number): boolean;
+declare function EndFindKvp(handle: number): boolean;
 
 // Math
 
 /**
- * Distance between two points; with `useZ == false` (or nil) height is ignored.
+ * Distance between two points; with `useZ == false` (or undefined) height is ignored.
  * @param x1 First point (x1, y1, z1).
  * @param x2 Second point (x2, y2, z2).
  * @param useZ Count height.
  */
 declare function GetDistanceBetweenCoords(
-  this: void,
   x1: number,
   y1: number,
   z1: number,
@@ -246,7 +236,6 @@ declare function GetDistanceBetweenCoords(
  * @param x2 Second point (x2, y2, z2).
  */
 declare function Vdist(
-  this: void,
   x1: number,
   y1: number,
   z1: number,
@@ -261,7 +250,6 @@ declare function Vdist(
  * @param x2 Second point (x2, y2, z2).
  */
 declare function Vdist2(
-  this: void,
   x1: number,
   y1: number,
   z1: number,
@@ -276,26 +264,26 @@ declare function Vdist2(
  * @param dx X delta.
  * @param dy Y delta.
  */
-declare function GetHeadingFromVector_2d(this: void, dx: number, dy: number): number;
+declare function GetHeadingFromVector_2d(dx: number, dy: number): number;
 
 /**
  * Monotonic milliseconds (integer) since the scripting layer started; use differences for timeouts.
  */
-declare function GetGameTimer(this: void): number;
+declare function GetGameTimer(): number;
 
 // Players
 
 /** Returns the number of currently connected players in the session. */
-declare function GetPlayersCount(this: void): number;
+declare function GetPlayersCount(): number;
 
 /** Returns the connected player IDs as an ascending array of strings (use tonumber on each). */
-declare function GetPlayers(this: void): string[];
+declare function GetPlayers(): string[];
 
 /**
- * Returns a character's display name, or nil until the appearance is available.
+ * Returns a character's display name, or undefined until the appearance is available.
  * @param playerId Connected player ID (`1..=65535`).
  */
-declare function GetPlayerCharacterName(this: void, playerId: number): string | undefined;
+declare function GetPlayerCharacterName(playerId: number): string | undefined;
 
 /**
  * Returns a player's latest world position as (x, y, z), or the local player's coords when playerId
@@ -303,34 +291,33 @@ declare function GetPlayerCharacterName(this: void, playerId: number): string | 
  * @param playerId Optional PlayerId (defaults to the local player on client).
  */
 declare function GetPlayerCoords(
-  this: void,
   playerId?: number
-): LuaMultiReturn<[x: number | undefined, y: number | undefined, z: number | undefined]>;
+): [x: number | undefined, y: number | undefined, z: number | undefined];
 
 /**
  * Returns a player's heading in radians (or local player heading when omitted on client).
  * @param playerId Optional PlayerId (defaults to the local player on client).
  */
-declare function GetPlayerHeading(this: void, playerId?: number): number | undefined;
+declare function GetPlayerHeading(playerId?: number): number | undefined;
 
 /**
  * Returns a player's current health value (or local player health when omitted on client).
  * @param playerId Optional PlayerId (defaults to the local player on client).
  */
-declare function GetPlayerHealth(this: void, playerId?: number): number | undefined;
+declare function GetPlayerHealth(playerId?: number): number | undefined;
 
 /**
  * Returns true if the specified player (or local player when omitted on client) is seated in a
  * vehicle.
  * @param playerId Optional PlayerId (defaults to the local player on client).
  */
-declare function IsPlayerInVehicle(this: void, playerId?: number): boolean;
+declare function IsPlayerInVehicle(playerId?: number): boolean;
 
 /**
  * The seatbelt flag set with SetPlayerSeatbelt; false when never set.
  * @param playerId The player; the local player when left out.
  */
-declare function GetPlayerSeatbelt(this: void, playerId?: number): boolean;
+declare function GetPlayerSeatbelt(playerId?: number): boolean;
 
 // Resources
 
@@ -338,16 +325,16 @@ declare function GetPlayerSeatbelt(this: void, playerId?: number): boolean;
  * Returns "started" when the named resource is loaded on this side, otherwise "missing".
  * @param resourceName Resource folder name.
  */
-declare function GetResourceState(this: void, resourceName: string): string;
+declare function GetResourceState(resourceName: string): string;
 
 /** Returns the canonical name of the currently executing resource VM. */
-declare function GetCurrentResourceName(this: void): string;
+declare function GetCurrentResourceName(): string;
 
 /**
- * Returns the name of the resource that called the currently running export, or nil when no other
+ * Returns the name of the resource that called the currently running export, or undefined when no other
  * resource invoked it (engine/host calls, events, ticks).
  */
-declare function GetInvokingResource(this: void): string | undefined;
+declare function GetInvokingResource(): string | undefined;
 
 // Scheduling
 
@@ -355,21 +342,21 @@ declare function GetInvokingResource(this: void): string | undefined;
  * Registers a per-tick callback guarded by the Lua 5.4 CPU watchdog (0.5 ms warn / 2 ms abort).
  * @param handler Tick callback receiving elapsed milliseconds.
  */
-declare function OnTick(this: void, handler: (this: void, dtMs: number) => void): void;
+declare function OnTick(handler: (dtMs: number) => void): void;
 
 /**
  * Spawns a cooperative Lua 5.4 coroutine thread (also aliased as Citizen.CreateThread) guarded by
  * the CPU watchdog and per-VM active thread cap (64).
  * @param fn Coroutine body function executed cooperatively across server/client ticks.
  */
-declare function CreateThread(this: void, fn: (this: void) => void): void;
+declare function CreateThread(fn: () => void): void;
 
 /**
  * Yields the active CreateThread/SetTimeout coroutine for at least ms milliseconds (also aliased as
  * Citizen.Wait; Wait(0) yields until the next tick).
  * @param ms Minimum delay in milliseconds (0 yields to the next tick).
  */
-declare function Wait(this: void, ms: number): void;
+declare function Wait(ms: number): void;
 
 /**
  * Schedules a one-shot callback to run after delayMs milliseconds inside a watchdog-guarded
@@ -377,7 +364,7 @@ declare function Wait(this: void, ms: number): void;
  * @param delayMs Delay in milliseconds before invoking fn.
  * @param fn Callback function invoked once the timer elapses.
  */
-declare function SetTimeout(this: void, delayMs: number, fn: (this: void) => void): void;
+declare function SetTimeout(delayMs: number, fn: () => void): void;
 
 // StateBags
 
@@ -386,50 +373,36 @@ declare function SetTimeout(this: void, delayMs: number, fn: (this: void) => voi
  * @param bagName Target bag ('global', 'player:1', or 'entity:42').
  * @param key State Bag key name.
  */
-declare function GetStateBag(this: void, bagName: string, key: string): any;
+declare function GetStateBag(bagName: string, key: string): any;
 
 /**
  * Sets a State Bag key (coalesced 1x/tick with equality deduplication).
  * @param bagName Target bag ('global', 'player:1', or 'entity:42').
  * @param key State Bag key name.
- * @param value Primitive value (nil, boolean, integer, number, string).
+ * @param value Primitive value (undefined, boolean, integer, number, string).
  * @param replicated Defaults to true; replicate to interested peers.
  */
-declare function SetStateBag(
-  this: void,
-  bagName: string,
-  key: string,
-  value: any,
-  replicated?: boolean
-): void;
+declare function SetStateBag(bagName: string, key: string, value: any, replicated?: boolean): void;
 
 /**
  * Registers a reactive listener fired whenever matching State Bag keys change (auto-disposed on
  * resource stop/restart).
- * @param keyFilter Exact key name to watch, or nil to watch all keys.
- * @param bagFilter Target bag filter (`'global'`, `'player:1'`, `'player:'`, `'entity:'`), or nil
+ * @param keyFilter Exact key name to watch, or undefined to watch all keys.
+ * @param bagFilter Target bag filter (`'global'`, `'player:1'`, `'player:'`, `'entity:'`), or undefined
  * for all bags.
  * @param handler Callback invoked when a matching State Bag entry changes.
  */
 declare function AddStateBagChangeHandler(
-  this: void,
   keyFilter: string | undefined,
   bagFilter: string | undefined,
-  handler: (
-    this: void,
-    bagName: string,
-    key: string,
-    value: any,
-    reserved: number,
-    replicated: boolean
-  ) => void
+  handler: (bagName: string, key: string, value: any, reserved: number, replicated: boolean) => void
 ): number;
 
 /**
  * Unregisters a State Bag change handler previously returned by AddStateBagChangeHandler.
  * @param cookie Numeric watcher cookie returned by AddStateBagChangeHandler.
  */
-declare function RemoveStateBagChangeHandler(this: void, cookie: number): boolean;
+declare function RemoveStateBagChangeHandler(cookie: number): boolean;
 
 // Vehicles
 
@@ -438,53 +411,46 @@ declare function RemoveStateBagChangeHandler(this: void, cookie: number): boolea
  * 0 is the driver.
  * @param playerId The player; the local player when left out.
  */
-declare function GetPlayerVehicle(
-  this: void,
-  playerId?: number
-): LuaMultiReturn<[netId: number, seat: number]>;
+declare function GetPlayerVehicle(playerId?: number): [netId: number, seat: number];
 
 /**
  * The network ids of every car the script side knows about: on a client the cars in its snapshot,
  * on the server every world car.
  */
-declare function GetKnownVehicles(this: void): number[];
+declare function GetKnownVehicles(): number[];
 
 /**
- * A car's tracked state by network id, or nil for an unknown car. Fields: model, x, y, z, heading,
+ * A car's tracked state by network id, or undefined for an unknown car. Fields: model, x, y, z, heading,
  * speed, occupants (seat to player id). From the flags the driver's client sends: lights (0 off or
  * game-controlled normal, 1 low beam, 2 high beam: the game's real light state cannot be read, so
  * the H key and script light calls are what is tracked), indicators ({left, right}, set by script
  * calls and the three indicator keys) and engine_on (true unless a script called
  * SetVehicleEngineOn(false)). A car known only from a player's report has no lights, indicators or
- * engine_on (nil). gear (0 is reverse, 1 first, same as GetVehicleGear) is set on a client only,
+ * engine_on (undefined). gear (0 is reverse, 1 first, same as GetVehicleGear) is set on a client only,
  * and only while the game has the car's gearbox awake. No rpm, no exact light state and no true
  * neutral yet.
  * @param netId The car's network id.
  */
-declare function GetVehicleState(this: void, netId: number): AmericasmVehicleState | undefined;
+declare function GetVehicleState(netId: number): AmericasmVehicleState | undefined;
 
 // World
 
 /** Returns all server-registered RP Clothing and Barber shop zones. */
-declare function GetShopZones(this: void): AmericasmShopZone[];
+declare function GetShopZones(): AmericasmShopZone[];
 
 /**
  * The server's world clock: hour, minute, second, and whether it is frozen. On a client, nothing
  * while the server does not control the clock.
  */
-declare function GetWorldTime(
-  this: void
-): LuaMultiReturn<
-  [
-    hour: number | undefined,
-    minute: number | undefined,
-    second: number | undefined,
-    frozen: boolean | undefined
-  ]
->;
+declare function GetWorldTime(): [
+  hour: number | undefined,
+  minute: number | undefined,
+  second: number | undefined,
+  frozen: boolean | undefined
+];
 
 /**
- * The server's weather preset name (on a client, nil while the server does not control the
+ * The server's weather preset name (on a client, undefined while the server does not control the
  * weather).
  */
-declare function GetWorldWeather(this: void): string | undefined;
+declare function GetWorldWeather(): string | undefined;

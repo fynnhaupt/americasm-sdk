@@ -32,5 +32,4 @@ Run from this directory:
 
 ## Rules
 
-- `../ts-types` holds copies of `client/` and `shared/`. When a file there changes, make the same change in both packages.
 - Reference `lua-types/5.4` and `@typescript-to-lua/language-extensions` in each side's `functions.d.ts`.

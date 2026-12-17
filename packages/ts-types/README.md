@@ -34,8 +34,9 @@ AmericasM compiles the `.ts` files that `resource.toml` lists as client or share
 }
 ```
 
-- The scripts become Lua, so these entries include the Lua 5.4 standard library from [lua-types](https://github.com/TypeScriptToLua/lua-types) and TypeScriptToLua's [language extensions](https://typescripttolua.github.io/docs/advanced/language-extensions).
-- AmericasM's sandbox removes parts of that library, such as `io`, `debug`, `load` and most of `os`. TypeScript doesn't report them.
+- The entries are plain TypeScript: a function with several results returns a tuple, and Lua's `nil` is `undefined`. AmericasM compiles with its own types, which turn this into the right Lua.
+- They only declare what `sdk.json` lists, so there is no `print` and nothing else from Lua.
+- If you compile with TypeScriptToLua yourself, use `@americasm-sdk/tstl-types`: with the types here, functions with several results would compile to wrong Lua.
 - Destructure a function with several results: `const [street, crossing] = GetStreetNameAtCoord(x, y, z)`.
 - For the named game natives, also add `@americasm-sdk/ts-types/client/natives`. They need the `americasm-compat-fivem` resource.
 - Shared `.ts` scripts are compiled to Lua even when the resource's server scripts run on Node.js.

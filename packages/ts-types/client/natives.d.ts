@@ -4,38 +4,26 @@
  * Named game natives of AmericasM 3.5.0, from https://americasm.tech/api/v1/sdk.json.
  * Data: NativeDB, CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), changed.
  *
- * The americasm-compat-fivem resource installs these globals; without it they are nil at runtime.
+ * The americasm-compat-fivem resource installs these globals; without it they are undefined at runtime.
  */
 
 /** Native `0x18C604751D80CE34`. */
-declare function AbsolvePedFromWitnesses(
-  this: void,
-  entity: AmericasmEntity,
-  p1: number,
-  p2: boolean
-): void;
+declare function AbsolvePedFromWitnesses(entity: AmericasmEntity, p1: number, p2: boolean): void;
 
 /** Native `0xA2BD4F18E965537B`. */
-declare function AcquireScopedResourceKey(this: void, p0: number): number;
+declare function AcquireScopedResourceKey(p0: number): number;
 
 /** Native `0x45D148872FEFFA2D`. */
-declare function ActivateAudioSlowmoMode(this: void, p0: number): void;
+declare function ActivateAudioSlowmoMode(p0: number): void;
 
 /** Native `0xEE3128C6E8B2F554`. */
-declare function ActivateInteriorEntitySet(
-  this: void,
-  p0: number,
-  p1: number,
-  p2: number,
-  p3: boolean
-): void;
+declare function ActivateInteriorEntitySet(p0: number, p1: number, p2: number, p3: boolean): void;
 
 /** Native `0x0F1DF8CF8EFCEE52`. */
-declare function ActivatePhysics(this: void, entity: AmericasmEntity): void;
+declare function ActivatePhysics(entity: AmericasmEntity): void;
 
 /** Native `0x6B1BD1794A92BE59`. */
 declare function AddAmbientAvoidanceRestriction(
-  this: void,
   p0: number,
   hash: number | string,
   p2: number,
@@ -47,11 +35,10 @@ declare function AddAmbientAvoidanceRestriction(
 ): void;
 
 /** Native `0x59FEB2B005D13387`. */
-declare function AddBloodPool(this: void, x: number, y: number, z: number, p1: boolean): void;
+declare function AddBloodPool(x: number, y: number, z: number, p1: boolean): void;
 
 /** Native `0x8A54239508F7D679`. */
 declare function AddBloodPool_2(
-  this: void,
   x: number,
   y: number,
   z: number,
@@ -64,11 +51,10 @@ declare function AddBloodPool_2(
 ): void;
 
 /** Native `0x0C1416C020317316`. */
-declare function AddBloodPoolsForPed(this: void, entity: AmericasmEntity): void;
+declare function AddBloodPoolsForPed(entity: AmericasmEntity): void;
 
 /** Native `0x9105B6B43CB611E1`. */
 declare function AddBloodPoolsForPedWithParams(
-  this: void,
   entity: AmericasmEntity,
   p1: number,
   p2: number,
@@ -77,36 +63,29 @@ declare function AddBloodPoolsForPedWithParams(
 ): void;
 
 /** Native `0x7D72588C91F2C3C0`. */
-declare function AddBoundsToAggregateVolume(this: void, p0: number, p1: number): void;
+declare function AddBoundsToAggregateVolume(p0: number, p1: number): void;
 
 /** Native `0xF7BDEBD95D2A5D9D`. */
-declare function AddDispatchSpawnBlockingArea(this: void, p0: number): number;
+declare function AddDispatchSpawnBlockingArea(p0: number): number;
 
 /** Native `0x6601767FEAC68C54`. */
-declare function AddEntityToAudioMixGroup(
-  this: void,
-  entity: AmericasmEntity,
-  p1: number,
-  p2: number
-): void;
+declare function AddEntityToAudioMixGroup(entity: AmericasmEntity, p1: number, p2: number): void;
 
 /** Native `0xEACAFCDC3907E032`. */
-declare function AddEntityToEntityMask(this: void, entity: AmericasmEntity, p1: number): void;
+declare function AddEntityToEntityMask(entity: AmericasmEntity, p1: number): void;
 
 /** Native `0xCAC3F6CA6A721426`. */
 declare function AddEntityToEntityMaskWithIntensity(
-  this: void,
   entity: AmericasmEntity,
   p1: number,
   p2: number
 ): void;
 
 /** Native `0xAFC7210CE526DD54`. */
-declare function AddEntityTrackingTrails(this: void, entity: AmericasmEntity): void;
+declare function AddEntityTrackingTrails(entity: AmericasmEntity): void;
 
 /** Native `0x6256DACF8290A709`. */
 declare function AddExplosion(
-  this: void,
   x: number,
   y: number,
   z: number,
@@ -119,7 +98,6 @@ declare function AddExplosion(
 
 /** Native `0xC5985661AC45DA60`. */
 declare function AddExplosionWithUserVfx(
-  this: void,
   x: number,
   y: number,
   z: number,
@@ -133,7 +111,6 @@ declare function AddExplosionWithUserVfx(
 
 /** Native `0x312C8DA5170E5A4B`. */
 declare function AddFleeTargetCoords(
-  this: void,
   entity: AmericasmEntity,
   x: number,
   y: number,
@@ -142,14 +119,13 @@ declare function AddFleeTargetCoords(
 ): void;
 
 /** Native `0x48226A6B6C29437C`. */
-declare function AddInteractionActionFlag(this: void, p0: number, hash: number | string): void;
+declare function AddInteractionActionFlag(p0: number, hash: number | string): void;
 
 /** Native `0xCD4EDA6803090AFB`. */
-declare function AddInteractionPromptFlag(this: void, p0: number, hash: number | string): void;
+declare function AddInteractionPromptFlag(p0: number, hash: number | string): void;
 
 /** Native `0xCB938A84ADA7AA53`. */
 declare function AddInventoryItemToPed(
-  this: void,
   entity: AmericasmEntity,
   p1: number,
   p2: unknown,
@@ -158,7 +134,6 @@ declare function AddInventoryItemToPed(
 
 /** Native `0xEB259A73699446F5`. */
 declare function AddMapStateRequest(
-  this: void,
   p0: number,
   p1: number,
   p2: number,
@@ -170,16 +145,10 @@ declare function AddMapStateRequest(
 ): void;
 
 /** Native `0x9BB568019F752C95`. */
-declare function AddModelToEventMonitor(
-  this: void,
-  hash: number | string,
-  p1: boolean,
-  p2: boolean
-): void;
+declare function AddModelToEventMonitor(hash: number | string, p1: boolean, p2: boolean): void;
 
 /** Native `0x91AFD0A5032A371F`. */
 declare function AddNavmeshBlockingObject(
-  this: void,
   x: number,
   y: number,
   z: number,
@@ -192,55 +161,31 @@ declare function AddNavmeshBlockingObject(
 ): number;
 
 /** Native `0xD0DD7829E638A982`. */
-declare function AddNavmeshBlockingVolume(this: void, p0: number, p1: number): boolean;
+declare function AddNavmeshBlockingVolume(p0: number, p1: number): boolean;
 
 /** Native `0x3C5403F730DEC5A0`. */
-declare function AddNavmeshRequiredRegion(this: void, p0: number, p1: number, p2: number): void;
+declare function AddNavmeshRequiredRegion(p0: number, p1: number, p2: number): void;
 
 /** Native `0x5002B783FE5F3AED`. */
-declare function AddPedBehaviorTag(
-  this: void,
-  entity: AmericasmEntity,
-  hash: number | string
-): void;
+declare function AddPedBehaviorTag(entity: AmericasmEntity, hash: number | string): void;
 
 /** Native `0x84CC840F164E97AD`. */
-declare function AddPedStayOutVolume(this: void, entity: AmericasmEntity, p1: number): number;
+declare function AddPedStayOutVolume(entity: AmericasmEntity, p1: number): number;
 
 /** Native `0x5EBF4ADCC6B66A5A`. */
-declare function AddPedTargetReference(
-  this: void,
-  entity: AmericasmEntity,
-  entity2: AmericasmEntity
-): void;
+declare function AddPedTargetReference(entity: AmericasmEntity, entity2: AmericasmEntity): void;
 
 /** Native `0xBBC6A9186A260B43`. */
-declare function AddPedToConversation(
-  this: void,
-  p0: number,
-  entity: AmericasmEntity,
-  p2: number
-): void;
+declare function AddPedToConversation(p0: number, entity: AmericasmEntity, p2: number): void;
 
 /** Native `0x2FC2D1758CCAB049`. */
-declare function AddPetrolTrailDecalInfo(
-  this: void,
-  x: number,
-  y: number,
-  z: number,
-  p1: number
-): void;
+declare function AddPetrolTrailDecalInfo(x: number, y: number, z: number, p1: number): void;
 
 /** Native `0x65D1A91527F0506E`. */
-declare function AddPropSetForVehicle(
-  this: void,
-  entity: AmericasmEntity,
-  hash: number | string
-): void;
+declare function AddPropSetForVehicle(entity: AmericasmEntity, hash: number | string): void;
 
 /** Native `0x57744004EC6DEFA2`. */
 declare function AddPropToMinimap(
-  this: void,
   hash: number | string,
   p1: number,
   p2: number,
@@ -249,17 +194,16 @@ declare function AddPropToMinimap(
 ): void;
 
 /** Native `0xD6A6DBC9C781CF9A`. */
-declare function AddRelationshipGroup(this: void, p0: number): LuaMultiReturn<[boolean, number]>;
+declare function AddRelationshipGroup(p0: number): [boolean, number];
 
 /** Native `0x1A24ECD6B3C636A5`. */
-declare function AddScenarioBlockingVolume(this: void, p0: number, p1: boolean, p2: number): number;
+declare function AddScenarioBlockingVolume(p0: number, p1: boolean, p2: number): number;
 
 /** Native `0x88FE2CC95483DAE3`. */
-declare function AddToClockTime(this: void, p0: number, p1: number, p2: number): void;
+declare function AddToClockTime(p0: number, p1: number, p2: number): void;
 
 /** Native `0xA88BA18B05AF086D`. */
 declare function AddVegModifierSphere(
-  this: void,
   x: number,
   y: number,
   z: number,
@@ -271,7 +215,6 @@ declare function AddVegModifierSphere(
 
 /** Native `0xE17466CC42CCDBD7`. */
 declare function AddVegModifierZone(
-  this: void,
   p0: number,
   p1: number,
   p2: number,
@@ -279,47 +222,46 @@ declare function AddVegModifierZone(
 ): number;
 
 /** Native `0xF8D9720AB9633C40`. */
-declare function AddVehicleCustomItem(this: void, entity: AmericasmEntity, p1: number): void;
+declare function AddVehicleCustomItem(entity: AmericasmEntity, p1: number): void;
 
 /** Native `0x8077C1877E7F2923`. */
-declare function AddVolumeKey(this: void, p0: number, p1: number): void;
+declare function AddVolumeKey(p0: number, p1: number): void;
 
 /** Native `0x1772F4E2FE7B8AF5`. */
-declare function AdvanceClockTimeTo(this: void, p0: number, p1: number, p2: number): void;
+declare function AdvanceClockTimeTo(p0: number, p1: number, p2: number): void;
 
 /** Native `0xD1FA2EF6BD12A94F`. */
-declare function AllowMotionBlurDecay(this: void, p0: number, p1: boolean): void;
+declare function AllowMotionBlurDecay(p0: number, p1: boolean): void;
 
 /** Native `0x6E0032647BD3336B`. */
-declare function AnimpostfxGetStackhash(this: void, p0: number): number;
+declare function AnimpostfxGetStackhash(p0: number): number;
 
 /** Native `0x651F95D81107C58A`. */
-declare function AnimpostfxIsStackhashPlaying(this: void, hash: number | string): boolean;
+declare function AnimpostfxIsStackhashPlaying(hash: number | string): boolean;
 
 /** Native `0x4750A74C6472A2B3`. */
-declare function AnimpostfxPlayTag(this: void, hash: number | string): void;
+declare function AnimpostfxPlayTag(hash: number | string): void;
 
 /** Native `0xD4042B270C1FC6CD`. */
-declare function AnimpostfxPreloadPostfxByStackhash(this: void, hash: number | string): void;
+declare function AnimpostfxPreloadPostfxByStackhash(hash: number | string): void;
 
 /** Native `0xE923AD9F068D0F54`. */
-declare function AnimpostfxSetPotency(this: void, p0: number, p1: number, p2: number): void;
+declare function AnimpostfxSetPotency(p0: number, p1: number, p2: number): void;
 
 /** Native `0xA4D48DB9354B22D2`. */
-declare function AnimpostfxSetStrength(this: void, p0: number, p1: number): void;
+declare function AnimpostfxSetStrength(p0: number, p1: number): void;
 
 /** Native `0xB39B02DE99A9F5F2`. */
-declare function AnimpostfxStopAll(this: void): void;
+declare function AnimpostfxStopAll(): void;
 
 /** Native `0x0A91EC79125A3413`. */
-declare function AnimpostfxStopStackhashPostfx(this: void, hash: number | string): void;
+declare function AnimpostfxStopStackhashPostfx(hash: number | string): void;
 
 /** Native `0xABE54678528B3DD5`. */
-declare function AnimpostfxStopTag(this: void, p0: number): void;
+declare function AnimpostfxStopTag(p0: number): void;
 
 /** Native `0x395269F19E3F424E`. */
 declare function ApplyControlFlagUpdate(
-  this: void,
   p0: unknown,
   p1: boolean,
   p2: number,
@@ -329,7 +271,6 @@ declare function ApplyControlFlagUpdate(
 
 /** Native `0x29C0E72B968EA831`. */
 declare function ApplyDamageToPed(
-  this: void,
   entity: AmericasmEntity,
   p1: number,
   p2: number,
@@ -340,7 +281,6 @@ declare function ApplyDamageToPed(
 
 /** Native `0xCCC0F63B0EA170A2`. */
 declare function ApplyForceToEntity(
-  this: void,
   entity: AmericasmEntity,
   p1: number,
   x: number,
@@ -359,7 +299,6 @@ declare function ApplyForceToEntity(
 
 /** Native `0xACCB24C8CE258313`. */
 declare function ApplyForceToEntityCenterOfMass(
-  this: void,
   entity: AmericasmEntity,
   p1: number,
   x: number,
@@ -373,7 +312,6 @@ declare function ApplyForceToEntityCenterOfMass(
 
 /** Native `0x4D5D9DF525455468`. */
 declare function ApplyPedBloodDamageByZone(
-  this: void,
   entity: AmericasmEntity,
   p1: number,
   p2: number,
@@ -383,7 +321,6 @@ declare function ApplyPedBloodDamageByZone(
 
 /** Native `0x7734F6C0B9206E78`. */
 declare function ApplyPedDamagePack(
-  this: void,
   entity: AmericasmEntity,
   hash: number | string,
   p2: number,
@@ -391,64 +328,53 @@ declare function ApplyPedDamagePack(
 ): void;
 
 /** Native `0xD061D7EC020433E7`. */
-declare function ApplyPendingStageRequests(this: void, p0: boolean): void;
+declare function ApplyPendingStageRequests(p0: boolean): void;
 
 /** Native `0xD83ECC83805F6A82`. */
-declare function ApplyPresetToScriptArea(this: void, p0: number, hash: number | string): boolean;
+declare function ApplyPresetToScriptArea(p0: number, hash: number | string): boolean;
 
 /** Native `0x6641A3E95C5A9BCF`. */
-declare function ApplyVehiclePresetByHash(this: void, entity: AmericasmEntity, p1: number): void;
+declare function ApplyVehiclePresetByHash(entity: AmericasmEntity, p1: number): void;
 
 /** Native `0x6C11AB8DA1BDF00D`. */
-declare function AreAllAmbientPedReservationsReady(this: void): boolean;
+declare function AreAllAmbientPedReservationsReady(): boolean;
 
 /** Native `0xE6B5C5157BEA26A4`. */
-declare function AreAllNavmeshRegionsLoaded(this: void): boolean;
+declare function AreAllNavmeshRegionsLoaded(): boolean;
 
 /** Native `0xD8FBD72A131C3CB4`. */
-declare function AreAnyLawPedsInvestigating(this: void, entity: AmericasmEntity, p1: boolean): void;
+declare function AreAnyLawPedsInvestigating(entity: AmericasmEntity, p1: boolean): void;
 
 /** Native `0xA5E49BD65F5BDBAF`. */
-declare function AreAnyVehicleSeatsFree(this: void, entity: AmericasmEntity, p1: boolean): boolean;
+declare function AreAnyVehicleSeatsFree(entity: AmericasmEntity, p1: boolean): boolean;
 
 /** Native `0x9CA6B8E35DD3B90E`. */
-declare function AreLawPedsEnabledForTrain(this: void, entity: AmericasmEntity): boolean;
+declare function AreLawPedsEnabledForTrain(entity: AmericasmEntity): boolean;
 
 /** Native `0x5D6E3ED8190FB1A0`. */
-declare function ArePlaneControlPanelsIntact(
-  this: void,
-  entity: AmericasmEntity,
-  p1: boolean
-): boolean;
+declare function ArePlaneControlPanelsIntact(entity: AmericasmEntity, p1: boolean): boolean;
 
 /** Native `0x4563A26F481C4259`. */
-declare function AreWingsOfPlaneIntact(this: void, entity: AmericasmEntity): boolean;
+declare function AreWingsOfPlaneIntact(entity: AmericasmEntity): boolean;
 
 /** Native `0xD7790B74961E7E88`. */
-declare function AreWitnessesActive(this: void, entity: AmericasmEntity): boolean;
+declare function AreWitnessesActive(entity: AmericasmEntity): boolean;
 
 /** Native `0x48E9D1E42AFFD287`. */
-declare function AssistedMovementSetRouteProperties(this: void, p0: number, p1: number): void;
+declare function AssistedMovementSetRouteProperties(p0: number, p1: number): void;
 
 /** Native `0xB3B3ABAD40F11A62`. */
 declare function AssociateScriptContextKeys(
-  this: void,
   hash: number | string,
   hash2: number | string,
   p2: number
 ): void;
 
 /** Native `0x48A2E72C85A0662A`. */
-declare function AttachBinkAudioToEntity(
-  this: void,
-  p0: number,
-  entity: AmericasmEntity,
-  p2: number
-): void;
+declare function AttachBinkAudioToEntity(p0: number, entity: AmericasmEntity, p2: number): void;
 
 /** Native `0x904F5A6D023F2080`. */
 declare function AttachCamToEntity(
-  this: void,
   p0: number,
   entity: AmericasmEntity,
   x: number,
@@ -459,7 +385,6 @@ declare function AttachCamToEntity(
 
 /** Native `0xB3FCDB35203E1B5B`. */
 declare function AttachCamToPedBone(
-  this: void,
   p0: number,
   entity: AmericasmEntity,
   p2: number,
@@ -471,14 +396,12 @@ declare function AttachCamToPedBone(
 
 /** Native `0x3834F382E4AF4596`. */
 declare function AttachContainerToHandlerFrameWhenLinedUp(
-  this: void,
   entity: AmericasmEntity,
   entity2: AmericasmEntity
 ): void;
 
 /** Native `0x54F86920946442C7`. */
 declare function AttachEntityToEntity(
-  this: void,
   entity: AmericasmEntity,
   entity2: AmericasmEntity,
   p2: number,
@@ -496,15 +419,10 @@ declare function AttachEntityToEntity(
 ): void;
 
 /** Native `0x5E9BCB7E49D65BC3`. */
-declare function AttachEntityToEntityPhysically(
-  this: void,
-  entity: AmericasmEntity,
-  p1: number
-): void;
+declare function AttachEntityToEntityPhysically(entity: AmericasmEntity, p1: number): void;
 
 /** Native `0x7423906E9A963923`. */
 declare function AttachVehicleToTrailer(
-  this: void,
   entity: AmericasmEntity,
   entity2: AmericasmEntity,
   p2: number
@@ -512,7 +430,6 @@ declare function AttachVehicleToTrailer(
 
 /** Native `0x7587D23F83FF303B`. */
 declare function AttachVolumeToEntity(
-  this: void,
   p0: number,
   entity: AmericasmEntity,
   x: number,
@@ -526,29 +443,22 @@ declare function AttachVolumeToEntity(
 ): void;
 
 /** Native `0xB01105C17BA003C5`. */
-declare function AudioIsMusicPlaying(this: void): boolean;
+declare function AudioIsMusicPlaying(): boolean;
 
 /** Native `0x07F708582FFBA237`. */
-declare function BakeVehicleSetupFromData(this: void, p0: number, p1: number, p2: unknown): number;
+declare function BakeVehicleSetupFromData(p0: number, p1: number, p2: unknown): number;
 
 /** Native `0x9A94E2D4E005DF1F`. */
-declare function BeginCreateMissionCreatorPhotoPreview(this: void): boolean;
+declare function BeginCreateMissionCreatorPhotoPreview(): boolean;
 
 /** Native `0x5FE4CB1E5EA4003F`. */
-declare function BeginTakeHighQualityPhoto(this: void): boolean;
+declare function BeginTakeHighQualityPhoto(): boolean;
 
 /** Native `0x09692FFDAAB262AC`. */
-declare function BlipAddForCoords(
-  this: void,
-  hash: number | string,
-  x: number,
-  y: number,
-  z: number
-): number;
+declare function BlipAddForCoords(hash: number | string, x: number, y: number, z: number): number;
 
 /** Native `0x2591839EDC08B3D0`. */
 declare function BlipAddForEntity(
-  this: void,
   hash: number | string,
   entity: AmericasmEntity,
   hash2: number | string,
@@ -561,7 +471,6 @@ declare function BlipAddForEntity(
 
 /** Native `0x15C345EFBC2ED6F4`. */
 declare function BlipAddForRadius(
-  this: void,
   hash: number | string,
   x: number,
   y: number,
@@ -571,34 +480,28 @@ declare function BlipAddForRadius(
 ): number;
 
 /** Native `0x3D69D139C1A6C206`. */
-declare function BlipAddForStyle(this: void, hash: number | string): number;
+declare function BlipAddForStyle(hash: number | string): number;
 
 /** Native `0x5CBBC18F5910F3AB`. */
-declare function BlipAddForVolume(
-  this: void,
-  hash: number | string,
-  p1: number,
-  p2: boolean
-): number;
+declare function BlipAddForVolume(hash: number | string, p1: number, p2: boolean): number;
 
 /** Native `0x40E921D099D2C9B5`. */
-declare function BlipAddModifier(this: void, p0: number, hash: number | string): boolean;
+declare function BlipAddModifier(p0: number, hash: number | string): boolean;
 
 /** Native `0x665C250F429D2678`. */
-declare function BlipAddStyle(this: void, p0: number, hash: number | string): boolean;
+declare function BlipAddStyle(p0: number, hash: number | string): boolean;
 
 /** Native `0xC2873E904FA62842`. */
-declare function BlipRemoveModifier(this: void, p0: number, hash: number | string): boolean;
+declare function BlipRemoveModifier(p0: number, hash: number | string): boolean;
 
 /** Native `0x67B53D6E12269B48`. */
-declare function BlipSetStyle(this: void, p0: number, hash: number | string): boolean;
+declare function BlipSetStyle(p0: number, hash: number | string): boolean;
 
 /** Native `0xEE61E22EAF3EBCD7`. */
-declare function BlockPickupObjectLight(this: void, entity: AmericasmEntity, p1: boolean): void;
+declare function BlockPickupObjectLight(entity: AmericasmEntity, p1: boolean): void;
 
 /** Native `0x091CF70CD19B72E9`. */
 declare function BreakEntityGlass(
-  this: void,
   entity: AmericasmEntity,
   x: number,
   y: number,
@@ -614,7 +517,6 @@ declare function BreakEntityGlass(
 
 /** Native `0x61CD95DFD9F4170F`. */
 declare function BringVehicleToHalt(
-  this: void,
   entity: AmericasmEntity,
   p1: number,
   p2: number,
@@ -623,64 +525,46 @@ declare function BringVehicleToHalt(
 ): void;
 
 /** Native `0x209EC5DE7DC4084E`. */
-declare function BusyspinnerIsOn(this: void): boolean;
+declare function BusyspinnerIsOn(): boolean;
 
 /** Native `0xF157B2F9A70BBE46`. */
-declare function BusyspinnerOff(this: void): void;
+declare function BusyspinnerOff(): void;
 
 /** Native `0x33BAC61B8087328A`. */
-declare function BusyspinnerSetText(this: void, text: string): void;
+declare function BusyspinnerSetText(text: string): void;
 
 /** Native `0x5C4FE9FEF1561534`. */
-declare function CanPedHearTargetPed(
-  this: void,
-  entity: AmericasmEntity,
-  entity2: AmericasmEntity
-): boolean;
+declare function CanPedHearTargetPed(entity: AmericasmEntity, entity2: AmericasmEntity): boolean;
 
 /** Native `0x9EF2F8DE152BD21C`. */
 declare function CanPedInCombatSeeTarget(
-  this: void,
   entity: AmericasmEntity,
   entity2: AmericasmEntity
 ): boolean;
 
 /** Native `0x7D27C5CF626B8C34`. */
-declare function CanPedSeePedCached(
-  this: void,
-  entity: AmericasmEntity,
-  entity2: AmericasmEntity
-): number;
+declare function CanPedSeePedCached(entity: AmericasmEntity, entity2: AmericasmEntity): number;
 
 /** Native `0x898F4E904B06F050`. */
-declare function CancelAllPoliceReports(this: void): void;
+declare function CancelAllPoliceReports(): void;
 
 /** Native `0x6E17E8E6D54EB2D2`. */
-declare function CancelScriptCallback(this: void, p0: unknown): void;
+declare function CancelScriptCallback(p0: unknown): void;
 
 /** Native `0x30A139CBBDC97C89`. */
-declare function CancelStageRequest(this: void, p0: number, p1: boolean, p2: boolean): void;
+declare function CancelStageRequest(p0: number, p1: boolean, p2: boolean): void;
 
 /** Native `0x68691478FB253C6D`. */
-declare function ChalIsGoalActive(
-  this: void,
-  hash: number | string,
-  hash2: number | string
-): boolean;
+declare function ChalIsGoalActive(hash: number | string, hash2: number | string): boolean;
 
 /** Native `0x964F8E147088502A`. */
-declare function ChalMissionIsGoalComplete(
-  this: void,
-  hash: number | string,
-  hash2: number | string
-): boolean;
+declare function ChalMissionIsGoalComplete(hash: number | string, hash2: number | string): boolean;
 
 /** Native `0x3F1794613C2B48AB`. */
-declare function ChangePedStamina(this: void, entity: AmericasmEntity, p1: number): boolean;
+declare function ChangePedStamina(entity: AmericasmEntity, p1: number): boolean;
 
 /** Native `0x0AB768C90340657C`. */
 declare function ChangePlayerToPed(
-  this: void,
   p0: number,
   entity: AmericasmEntity,
   p2: boolean,
@@ -689,115 +573,94 @@ declare function ChangePlayerToPed(
 ): boolean;
 
 /** Native `0xCB47A028930DA6E8`. */
-declare function CleanupBakedVehicleSetup(this: void, p0: number): void;
+declare function CleanupBakedVehicleSetup(p0: number): void;
 
 /** Native `0x6DD87725A9C60415`. */
-declare function ClearAllSeatPreferenceSlots(this: void, entity: AmericasmEntity): void;
+declare function ClearAllSeatPreferenceSlots(entity: AmericasmEntity): void;
 
 /** Native `0x15882A4EC477D569`. */
-declare function ClearArea(
-  this: void,
-  x: number,
-  y: number,
-  z: number,
-  p1: number,
-  p2: number
-): void;
+declare function ClearArea(x: number, y: number, z: number, p1: number, p2: number): void;
 
 /** Native `0xD1E674FEFE46D735`. */
-declare function ClearBlip(this: void, p0: number): boolean;
+declare function ClearBlip(p0: number): boolean;
 
 /** Native `0x22C463A247D0F0B6`. */
-declare function ClearCharacterStateFlag_1a0ByName(this: void, hash: number | string): void;
+declare function ClearCharacterStateFlag_1a0ByName(hash: number | string): void;
 
 /** Native `0xADC134C21B0AB75D`. */
-declare function ClearControlOverride(this: void, p0: unknown, p1: boolean): void;
+declare function ClearControlOverride(p0: unknown, p1: boolean): void;
 
 /** Native `0xE34E91B0CC2AE07F`. */
-declare function ClearConversationHistory(this: void): void;
+declare function ClearConversationHistory(): void;
 
 /** Native `0xCADBD4B810AEDBD1`. */
-declare function ClearConversationHistoryForScriptedConversation(this: void, p0: number): void;
+declare function ClearConversationHistoryForScriptedConversation(p0: number): void;
 
 /** Native `0xB23102F044E65382`. */
-declare function ClearEntityLastDamageEntity(this: void, entity: AmericasmEntity): void;
+declare function ClearEntityLastDamageEntity(entity: AmericasmEntity): void;
 
 /** Native `0xE114E7D08D9DA933`. */
-declare function ClearFacialIdleAnimOverride(this: void, entity: AmericasmEntity): void;
+declare function ClearFacialIdleAnimOverride(entity: AmericasmEntity): void;
 
 /** Native `0x1B6C104179335083`. */
-declare function ClearFocus(this: void): void;
+declare function ClearFocus(): void;
 
 /** Native `0xB1AD8D7227C4DDBC`. */
-declare function ClearHdArea(this: void): void;
+declare function ClearHdArea(): void;
 
 /** Native `0x1E2183CFA8476A5B`. */
-declare function ClearInteractionActionFlagBit_1(this: void, p0: number): void;
+declare function ClearInteractionActionFlagBit_1(p0: number): void;
 
 /** Native `0x9D6986B2C94D16FD`. */
-declare function ClearInteractionActionFlagBit_5(this: void, p0: number): void;
+declare function ClearInteractionActionFlagBit_5(p0: number): void;
 
 /** Native `0x2BE0C75F0255927C`. */
-declare function ClearInteractionPromptFlagBit_1(this: void, p0: number): void;
+declare function ClearInteractionPromptFlagBit_1(p0: number): void;
 
 /** Native `0xF6411EB9DF5B40F1`. */
-declare function ClearItemset(this: void, p0: number): void;
+declare function ClearItemset(p0: number): void;
 
 /** Native `0x9001C33C7F5C670E`. */
-declare function ClearOverrideWeather(this: void): void;
+declare function ClearOverrideWeather(): void;
 
 /** Native `0xBFD357D58360B320`. */
-declare function ClearPausemapCoords(this: void): void;
+declare function ClearPausemapCoords(): void;
 
 /** Native `0x5A5BA7E8701DD98A`. */
-declare function ClearPedBloodDamage(this: void, entity: AmericasmEntity): void;
+declare function ClearPedBloodDamage(entity: AmericasmEntity): void;
 
 /** Native `0xABF7260BA91C4873`. */
-declare function ClearPedBloodDamageByZone(this: void, entity: AmericasmEntity, p1: number): void;
+declare function ClearPedBloodDamageByZone(entity: AmericasmEntity, p1: number): void;
 
 /** Native `0xD7CD496F877EA03A`. */
-declare function ClearPedCombatStyle(this: void, entity: AmericasmEntity, p1: number): void;
+declare function ClearPedCombatStyle(entity: AmericasmEntity, p1: number): void;
 
 /** Native `0x32834DC6E05ECD34`. */
-declare function ClearPedCombatStyleMod(
-  this: void,
-  entity: AmericasmEntity,
-  hash: number | string
-): void;
+declare function ClearPedCombatStyleMod(entity: AmericasmEntity, hash: number | string): void;
 
 /** Native `0x07956039D15A7F34`. */
-declare function ClearPedCombatTargets(this: void, entity: AmericasmEntity): void;
+declare function ClearPedCombatTargets(entity: AmericasmEntity): void;
 
 /** Native `0xE938BD84E5FBA373`. */
-declare function ClearPedComponent_2aFlag_620ByIndex(
-  this: void,
-  entity: AmericasmEntity,
-  p1: number
-): void;
+declare function ClearPedComponent_2aFlag_620ByIndex(entity: AmericasmEntity, p1: number): void;
 
 /** Native `0x14D76F7A8AFEFF04`. */
-declare function ClearPedControllerFlag(this: void, entity: AmericasmEntity, p1: number): void;
+declare function ClearPedControllerFlag(entity: AmericasmEntity, p1: number): void;
 
 /** Native `0x1033B5D5ADC38651`. */
-declare function ClearPedDamageDecalByZone(
-  this: void,
-  entity: AmericasmEntity,
-  p1: number,
-  p2: number
-): void;
+declare function ClearPedDamageDecalByZone(entity: AmericasmEntity, p1: number, p2: number): void;
 
 /** Native `0x2705DD77A70824A4`. */
-declare function ClearPedDesiredLocoMotionType(this: void, entity: AmericasmEntity): void;
+declare function ClearPedDesiredLocoMotionType(entity: AmericasmEntity): void;
 
 /** Native `0x597BAD5A9A7A26AA`. */
-declare function ClearPedEnvDirt(this: void, entity: AmericasmEntity): void;
+declare function ClearPedEnvDirt(entity: AmericasmEntity): void;
 
 /** Native `0x39A0971BF78270B4`. */
-declare function ClearPedLastWeaponDamage(this: void, entity: AmericasmEntity): void;
+declare function ClearPedLastWeaponDamage(entity: AmericasmEntity): void;
 
 /** Native `0xA69A47FF7FACE4E7`. */
 declare function ClearPedLawRecordsForFaction(
-  this: void,
   entity: AmericasmEntity,
   p1: number,
   p2: boolean,
@@ -805,125 +668,103 @@ declare function ClearPedLawRecordsForFaction(
 ): void;
 
 /** Native `0x06DF28F8E8931309`. */
-declare function ClearPedSecondaryTask(this: void, entity: AmericasmEntity): void;
+declare function ClearPedSecondaryTask(entity: AmericasmEntity): void;
 
 /** Native `0xE9500D321E10C3ED`. */
-declare function ClearPedTasks(this: void, entity: AmericasmEntity, p1: boolean, p2: boolean): void;
+declare function ClearPedTasks(entity: AmericasmEntity, p1: boolean, p2: boolean): void;
 
 /** Native `0x834CDF67555CB075`. */
-declare function ClearPedTasksImmediately(
-  this: void,
-  entity: AmericasmEntity,
-  p1: boolean,
-  p2: boolean
-): void;
+declare function ClearPedTasksImmediately(entity: AmericasmEntity, p1: boolean, p2: boolean): void;
 
 /** Native `0x255BC181638DF889`. */
-declare function ClearPedWetness(this: void, entity: AmericasmEntity): void;
+declare function ClearPedWetness(entity: AmericasmEntity): void;
 
 /** Native `0x6D738559B1B46693`. */
-declare function ClearPlayerWantedLevel(this: void, entity: AmericasmEntity): void;
+declare function ClearPlayerWantedLevel(entity: AmericasmEntity): void;
 
 /** Native `0x302FF5B42792EFE0`. */
-declare function ClearRagdollBlockingFlags(
-  this: void,
-  entity: AmericasmEntity,
-  hash: number | string
-): void;
+declare function ClearRagdollBlockingFlags(entity: AmericasmEntity, hash: number | string): void;
 
 /** Native `0x4035EC575E89D2A4`. */
-declare function ClearRoomForEntity(this: void, entity: AmericasmEntity): void;
+declare function ClearRoomForEntity(entity: AmericasmEntity): void;
 
 /** Native `0x06F0F25CE8AA699A`. */
-declare function ClearScenarioSpawnHistory(this: void): void;
+declare function ClearScenarioSpawnHistory(): void;
 
 /** Native `0x920E2B0799F57078`. */
-declare function ClearScriptSpeechOption(this: void, p0: number): void;
+declare function ClearScriptSpeechOption(p0: number): void;
 
 /** Native `0x63B77273C7BEBDD1`. */
-declare function ClearSequenceTask(this: void): number;
+declare function ClearSequenceTask(): number;
 
 /** Native `0x29CB6E04F1C0B50D`. */
-declare function ClearTimecycleModifier(this: void): void;
+declare function ClearTimecycleModifier(): void;
 
 /** Native `0x7283AAD6EBE439B3`. */
-declare function ClearVehicleTasks(this: void, entity: AmericasmEntity): void;
+declare function ClearVehicleTasks(entity: AmericasmEntity): void;
 
 /** Native `0xF5A0B2E8145DF7E1`. */
-declare function ClearVehicleTasksSecondary(this: void, entity: AmericasmEntity): void;
+declare function ClearVehicleTasksSecondary(entity: AmericasmEntity): void;
 
 /** Native `0xC681A377D032AD75`. */
-declare function ClearVolumeArea(this: void, p0: number, p1: number): void;
+declare function ClearVolumeArea(p0: number, p1: number): void;
 
 /** Native `0xECE1B51627A201A3`. */
-declare function ClearWeatherTypePersist(this: void): void;
+declare function ClearWeatherTypePersist(): void;
 
 /** Native `0xDCF3A5ED52848F08`. */
-declare function CloseAllUiapps(this: void): boolean;
+declare function CloseAllUiapps(): boolean;
 
 /** Native `0x619C9F34C618D436`. */
-declare function CloseSequenceTask(this: void, p0: number): void;
+declare function CloseSequenceTask(p0: number): void;
 
 /** Native `0x9D152BCB9D354824`. */
 declare function CollectableCategoryGetNumCollectables(
-  this: void,
   hash: number | string,
   hash2: number | string
 ): number;
 
 /** Native `0x2FF01EA5AB9E37DE`. */
 declare function CollectableCategoryGetNumFound(
-  this: void,
   hash: number | string,
   hash2: number | string
 ): number;
 
 /** Native `0xB6EC5FB8C59A0B7B`. */
 declare function CollectableCategoryGetNumTurnedIn(
-  this: void,
   hash: number | string,
   hash2: number | string
 ): number;
 
 /** Native `0xE5A161098DA2AD0D`. */
-declare function CollectableGetCategory(this: void, hash: number | string): number;
+declare function CollectableGetCategory(hash: number | string): number;
 
 /** Native `0xB2C37E9607C2C225`. */
-declare function CollectableGetNumFound(this: void, hash: number | string): number;
+declare function CollectableGetNumFound(hash: number | string): number;
 
 /** Native `0x2BB9115365FC0DD5`. */
-declare function CollectableGetNumTurnedIn(this: void, hash: number | string): number;
+declare function CollectableGetNumTurnedIn(hash: number | string): number;
 
 /** Native `0x99A897B09FAD4B21`. */
-declare function CollectableGetSubcategory(this: void, hash: number | string): number;
+declare function CollectableGetSubcategory(hash: number | string): number;
 
 /** Native `0x0C793668C159D1A9`. */
-declare function CollectableIncrementNumFound(this: void, hash: number | string, p1: number): void;
+declare function CollectableIncrementNumFound(hash: number | string, p1: number): void;
 
 /** Native `0xF9862919B940D57E`. */
-declare function ComputePedMoveBlendRatioForMaxSpeed(
-  this: void,
-  entity: AmericasmEntity,
-  p1: number
-): number;
+declare function ComputePedMoveBlendRatioForMaxSpeed(entity: AmericasmEntity, p1: number): number;
 
 /** Native `0xB50C7619AE6B8700`. */
-declare function CopyPedOutfitToCollection(
-  this: void,
-  entity: AmericasmEntity,
-  p1: number
-): boolean;
+declare function CopyPedOutfitToCollection(entity: AmericasmEntity, p1: number): boolean;
 
 /** Native `0x72FB8748ABF848D7`. */
 declare function CountPedsInCombatWithTarget(
-  this: void,
   entity: AmericasmEntity,
   hash: number | string
 ): number;
 
 /** Native `0xF54FF834CC94C2DF`. */
 declare function CountPedsInCombatWithTargetWithinRadius(
-  this: void,
   entity: AmericasmEntity,
   x: number,
   y: number,
@@ -934,7 +775,6 @@ declare function CountPedsInCombatWithTargetWithinRadius(
 
 /** Native `0xEA99CA4EF14873D4`. */
 declare function CreateAntiGriefVolume(
-  this: void,
   hash: number | string,
   x: number,
   y: number,
@@ -949,11 +789,10 @@ declare function CreateAntiGriefVolume(
 ): number;
 
 /** Native `0x15B993B9A8320786`. */
-declare function CreateCamera(this: void, hash: number | string, p1: boolean): number;
+declare function CreateCamera(hash: number | string, p1: boolean): number;
 
 /** Native `0xD81D29F467466460`. */
 declare function CreateCameraWithParams(
-  this: void,
   hash: number | string,
   x: number,
   y: number,
@@ -968,7 +807,6 @@ declare function CreateCameraWithParams(
 
 /** Native `0xCDE1A593D6456087`. */
 declare function CreateFootpathTrail(
-  this: void,
   entity: AmericasmEntity,
   p1: number,
   p2: boolean,
@@ -984,20 +822,13 @@ declare function CreateFootpathTrail(
 ): boolean;
 
 /** Native `0xF011E5C26FC8F141`. */
-declare function CreateGroup(this: void, p0: number): AmericasmEntity;
+declare function CreateGroup(p0: number): AmericasmEntity;
 
 /** Native `0x9DB8A12CF2B48817`. */
-declare function CreateGuardZoneForEntity(
-  this: void,
-  p0: number,
-  x: number,
-  y: number,
-  z: number
-): boolean;
+declare function CreateGuardZoneForEntity(p0: number, x: number, y: number, z: number): boolean;
 
 /** Native `0xD3CF049D2B06083D`. */
 declare function CreateInteractionPromptWithParams(
-  this: void,
   p0: unknown,
   p1: unknown,
   p2: unknown,
@@ -1019,11 +850,10 @@ declare function CreateInteractionPromptWithParams(
 ): number;
 
 /** Native `0xCCDFF9A55E50E9F7`. */
-declare function CreateItemset(this: void, p0: boolean): number;
+declare function CreateItemset(p0: boolean): number;
 
 /** Native `0x5B81B0768A340DF4`. */
 declare function CreateLawDispatchResponseForCoords(
-  this: void,
   entity: AmericasmEntity,
   x: number,
   y: number,
@@ -1037,7 +867,6 @@ declare function CreateLawDispatchResponseForCoords(
 
 /** Native `0x04C3BBD9F967B74C`. */
 declare function CreateModelHide(
-  this: void,
   x: number,
   y: number,
   z: number,
@@ -1049,7 +878,6 @@ declare function CreateModelHide(
 
 /** Native `0x65554E822EC9F6F5`. */
 declare function CreateModelHideExcludingScriptObjects(
-  this: void,
   x: number,
   y: number,
   z: number,
@@ -1060,7 +888,6 @@ declare function CreateModelHideExcludingScriptObjects(
 
 /** Native `0xDF490A53EF4DDE7C`. */
 declare function CreateModelSwap(
-  this: void,
   x: number,
   y: number,
   z: number,
@@ -1071,11 +898,10 @@ declare function CreateModelSwap(
 ): void;
 
 /** Native `0x9A7C26AEB0891C98`. */
-declare function CreatePersistentCharacter(this: void, hash: number | string): AmericasmEntity;
+declare function CreatePersistentCharacter(hash: number | string): AmericasmEntity;
 
 /** Native `0xC22A05A7045F73AF`. */
 declare function CreatePickup(
-  this: void,
   hash: number | string,
   x: number,
   y: number,
@@ -1092,7 +918,6 @@ declare function CreatePickup(
 
 /** Native `0xBE24A75E6B48BA31`. */
 declare function CreateScenarioPointHash(
-  this: void,
   entity: AmericasmEntity,
   hash: number | string,
   x: number,
@@ -1106,7 +931,6 @@ declare function CreateScenarioPointHash(
 
 /** Native `0x658BF9B286B54EC8`. */
 declare function CreateScenarioPointHashAttachedToEntity(
-  this: void,
   entity: AmericasmEntity,
   entity2: AmericasmEntity,
   hash: number | string,
@@ -1121,7 +945,6 @@ declare function CreateScenarioPointHashAttachedToEntity(
 
 /** Native `0x51891F834418971C`. */
 declare function CreateSpeedVolume(
-  this: void,
   p0: unknown,
   x: number,
   y: number,
@@ -1140,14 +963,13 @@ declare function CreateSpeedVolume(
 ): number;
 
 /** Native `0xA839634604BFA34C`. */
-declare function CreateTrackedPoint(this: void): number;
+declare function CreateTrackedPoint(): number;
 
 /** Native `0x2ED60EF9A6090A3E`. */
-declare function CreateVolumeAggregate(this: void): number;
+declare function CreateVolumeAggregate(): number;
 
 /** Native `0xE5062379AFDFDD05`. */
 declare function CreateVolumeByHash(
-  this: void,
   hash: number | string,
   x: number,
   y: number,
@@ -1161,183 +983,161 @@ declare function CreateVolumeByHash(
 ): number;
 
 /** Native `0x69182E8B867EFC85`. */
-declare function CuffPed(this: void, entity: AmericasmEntity): void;
+declare function CuffPed(entity: AmericasmEntity): void;
 
 /** Native `0x19A22EB794602C16`. */
-declare function CutGameplayCamToRelativeHeadingAndPitch(this: void, p0: number, p1: number): void;
+declare function CutGameplayCamToRelativeHeadingAndPitch(p0: number, p1: number): void;
 
 /** Native `0x406466F555530CC3`. */
-declare function DamageObjectFragmentByIndex(this: void, entity: AmericasmEntity, p1: number): void;
+declare function DamageObjectFragmentByIndex(entity: AmericasmEntity, p1: number): void;
 
 /** Native `0xD1358F29436A2C51`. */
 declare function DatabindingAddDataBoolByHash(
-  this: void,
   p0: number,
   hash: number | string,
   p2: boolean
 ): number;
 
 /** Native `0xA4497DA86744EBCB`. */
-declare function DatabindingAddDataContainerByHash(
-  this: void,
-  p0: number,
-  hash: number | string
-): number;
+declare function DatabindingAddDataContainerByHash(p0: number, hash: number | string): number;
 
 /** Native `0x8717141B28246B54`. */
 declare function DatabindingAddDataContainerFromPathByHash(
-  this: void,
   text: string,
   hash: number | string
 ): number;
 
 /** Native `0x0BCAF521D9806AD8`. */
-declare function DatabindingAddDataIntByHash(
-  this: void,
-  p0: number,
-  hash: number | string,
-  p2: number
-): number;
+declare function DatabindingAddDataIntByHash(p0: number, hash: number | string, p2: number): number;
 
 /** Native `0x92832914A11042B4`. */
-declare function DatabindingReadDataBool(this: void, p0: number): boolean;
+declare function DatabindingReadDataBool(p0: number): boolean;
 
 /** Native `0xFABE0D25F5166C72`. */
-declare function DatabindingRemoveDataEntry(this: void, hash: number | string): void;
+declare function DatabindingRemoveDataEntry(hash: number | string): void;
 
 /** Native `0x6EFB988F547774B4`. */
-declare function DatabindingWriteDataBool(this: void, p0: number, p1: boolean): void;
+declare function DatabindingWriteDataBool(p0: number, p1: boolean): void;
 
 /** Native `0x14EA256C20AFB413`. */
-declare function DatabindingWriteDataFloat(this: void, p0: number, p1: number): void;
+declare function DatabindingWriteDataFloat(p0: number, p1: number): void;
 
 /** Native `0xC8994726CCA3C094`. */
-declare function DatabindingWriteDataInt(this: void, p0: number, p1: number): void;
+declare function DatabindingWriteDataInt(p0: number, p1: number): void;
 
 /** Native `0x4CD9D3A92239CA2A`. */
-declare function DeactivateAudioSlowmoMode(this: void, p0: number): void;
+declare function DeactivateAudioSlowmoMode(p0: number): void;
 
 /** Native `0xF85AE000CC47E5D3`. */
-declare function DeactivateInteriorEntitySet(this: void, p0: number, p1: number, p2: boolean): void;
+declare function DeactivateInteriorEntitySet(p0: number, p1: number, p2: boolean): void;
 
 /** Native `0xCB9B2320262E3240`. */
-declare function DecorExistOn(this: void, entity: AmericasmEntity, p1: number): boolean;
+declare function DecorExistOn(entity: AmericasmEntity, p1: number): boolean;
 
 /** Native `0x8E544E68210C0E4F`. */
-declare function DecorGetBool(this: void, entity: AmericasmEntity, p1: number): boolean;
+declare function DecorGetBool(entity: AmericasmEntity, p1: number): boolean;
 
 /** Native `0x889D0264BB249D8D`. */
-declare function DecorGetInt(this: void, entity: AmericasmEntity, p1: number): number;
+declare function DecorGetInt(entity: AmericasmEntity, p1: number): number;
 
 /** Native `0x3F960D8D8DCAAD87`. */
-declare function DecorIsRegisteredAsType(this: void, p0: number, p1: number): boolean;
+declare function DecorIsRegisteredAsType(p0: number, p1: number): boolean;
 
 /** Native `0xB1C3C94CF4DAC29B`. */
-declare function DecorRegister(this: void, p0: number, p1: number): void;
+declare function DecorRegister(p0: number, p1: number): void;
 
 /** Native `0x973E4D2E393FF19E`. */
-declare function DecorRegisterLock(this: void): void;
+declare function DecorRegisterLock(): void;
 
 /** Native `0x7748093DBA78C8B0`. */
-declare function DecorRegisterNetworked(this: void, p0: number, p1: number, p2: boolean): void;
+declare function DecorRegisterNetworked(p0: number, p1: number, p2: boolean): void;
 
 /** Native `0x85F775E2D4580A78`. */
-declare function DecorRemove(this: void, entity: AmericasmEntity, p1: number): boolean;
+declare function DecorRemove(entity: AmericasmEntity, p1: number): boolean;
 
 /** Native `0xD7B73299BFA908E6`. */
-declare function DecorSetTime(this: void, entity: AmericasmEntity, p1: number, p2: number): boolean;
+declare function DecorSetTime(entity: AmericasmEntity, p1: number, p2: number): boolean;
 
 /** Native `0x1F0EAFD4F24BE2A6`. */
-declare function DecrementEntityCounter(this: void, entity: AmericasmEntity): void;
+declare function DecrementEntityCounter(entity: AmericasmEntity): void;
 
 /** Native `0x7A0E80085CEDF5EC`. */
-declare function DeleteAllTrains(this: void): void;
+declare function DeleteAllTrains(): void;
 
 /** Native `0x9551F511A302F0F2`. */
-declare function DeleteIncident(this: void, p0: number): void;
+declare function DeleteIncident(p0: number): void;
 
 /** Native `0xB2A0083F03883A4B`. */
-declare function DeletePerschar(this: void, entity: AmericasmEntity): void;
+declare function DeletePerschar(entity: AmericasmEntity): void;
 
 /** Native `0xAA26284BA753E8C5`. */
-declare function DeletePropSet(this: void, entity: AmericasmEntity, p1: boolean, p2: boolean): void;
+declare function DeletePropSet(entity: AmericasmEntity, p1: boolean, p2: boolean): void;
 
 /** Native `0xA3B9C5ACBC079810`. */
-declare function DeleteVolume(this: void, p0: number): void;
+declare function DeleteVolume(p0: number): void;
 
 /** Native `0x2802AEBAB1981F49`. */
-declare function DestroyCam(this: void, p0: number, p1: boolean): void;
+declare function DestroyCam(p0: number, p1: boolean): void;
 
 /** Native `0xEFAB646D8ED43960`. */
-declare function DestroyItemset(this: void, p0: number): void;
+declare function DestroyItemset(p0: number): void;
 
 /** Native `0xEF6070E3C85A66DD`. */
-declare function DestroyTrackedPoint(this: void, p0: number): void;
+declare function DestroyTrackedPoint(p0: number): void;
 
 /** Native `0x14AA6AA9FA4BE224`. */
-declare function DetachCam(this: void, p0: number): void;
+declare function DetachCam(p0: number): void;
 
 /** Native `0x7E308D8712FF28D0`. */
-declare function DetachCarriableEntity(
-  this: void,
-  entity: AmericasmEntity,
-  p1: boolean,
-  p2: boolean
-): void;
+declare function DetachCarriableEntity(entity: AmericasmEntity, p1: boolean, p2: boolean): void;
 
 /** Native `0x4071352C9B321629`. */
-declare function DetachEntity(this: void, entity: AmericasmEntity, p1: boolean, p2: boolean): void;
+declare function DetachEntity(entity: AmericasmEntity, p1: boolean, p2: boolean): void;
 
 /** Native `0xE41AC3D7E6368A47`. */
-declare function DetachVolumeFromEntity(this: void, p0: number, entity: AmericasmEntity): void;
+declare function DetachVolumeFromEntity(p0: number, entity: AmericasmEntity): void;
 
 /** Native `0x577DA37A39233D5C`. */
-declare function DisableAmbientRoadPopulation(this: void, p0: boolean, p1: boolean): void;
+declare function DisableAmbientRoadPopulation(p0: boolean, p1: boolean): void;
 
 /** Native `0xDF8B1477D845EC92`. */
-declare function DisableCinematicSlowMoThisUpdate(this: void, entity: AmericasmEntity): boolean;
+declare function DisableCinematicSlowMoThisUpdate(entity: AmericasmEntity): boolean;
 
 /** Native `0xF863094301664992`. */
-declare function DisableControlAction(
-  this: void,
-  p0: number,
-  hash: number | string,
-  p2: boolean
-): void;
+declare function DisableControlAction(p0: number, hash: number | string, p2: boolean): void;
 
 /** Native `0x5C23C2F2A366875D`. */
-declare function DisableEntitymask(this: void): void;
+declare function DisableEntitymask(): void;
 
 /** Native `0x953D811632D7B1D0`. */
-declare function DisableFarArtificialLights(this: void, p0: boolean): void;
+declare function DisableFarArtificialLights(p0: boolean): void;
 
 /** Native `0xD23837F020F51507`. */
-declare function DisablePedHeatscaleOverride(this: void, entity: AmericasmEntity): void;
+declare function DisablePedHeatscaleOverride(entity: AmericasmEntity): void;
 
 /** Native `0x31DD415D8CC3782B`. */
-declare function DisablePedInjuredOnGroundBehaviour(this: void, entity: AmericasmEntity): void;
+declare function DisablePedInjuredOnGroundBehaviour(entity: AmericasmEntity): void;
 
 /** Native `0x2A060376D68F6D60`. */
-declare function DisablePlayerFiring(this: void, p0: unknown, p1: boolean): void;
+declare function DisablePlayerFiring(p0: unknown, p1: boolean): void;
 
 /** Native `0xBDA0EE0E3985B6EF`. */
-declare function DisablePlayerInteractiveFocusPreset(this: void, p0: number, p1: number): void;
+declare function DisablePlayerInteractiveFocusPreset(p0: number, p1: number): void;
 
 /** Native `0xB0584804833510A0`. */
-declare function DisableWorldLayer(this: void, p0: number, p1: number, p2: number): boolean;
+declare function DisableWorldLayer(p0: number, p1: number, p2: number): boolean;
 
 /** Native `0xF280EAF2AC80BB34`. */
-declare function DoesAnimDictExist(this: void, p0: number): boolean;
+declare function DoesAnimDictExist(p0: number): boolean;
 
 /** Native `0xBF7F4C4E327D05E8`. */
-declare function DoesBlipExist(this: void, p0: number): boolean;
+declare function DoesBlipExist(p0: number): boolean;
 
 /** Native `0x89B028FBEAC52BA8`. */
-declare function DoesCamExist(this: void, p0: number): boolean;
+declare function DoesCamExist(p0: number): boolean;
 
 /** Native `0x9AD9ECF1F2C77EED`. */
 declare function DoesCharacterScriptBindingMatch(
-  this: void,
   entity: AmericasmEntity,
   p1: number,
   p2: number
@@ -1345,27 +1145,25 @@ declare function DoesCharacterScriptBindingMatch(
 
 /** Native `0x686575CC36EAAA0C`. */
 declare function DoesContextExistForThisPed(
-  this: void,
   entity: AmericasmEntity,
   hash: number | string,
   p2: boolean
 ): boolean;
 
 /** Native `0x341ECCCD9DD4E67F`. */
-declare function DoesEntityBelongToThisScript(this: void, entity: AmericasmEntity): boolean;
+declare function DoesEntityBelongToThisScript(entity: AmericasmEntity): boolean;
 
 /** Native `0xD1F0E9882BD42914`. */
-declare function DoesEntityExist(this: void, entity: AmericasmEntity): boolean;
+declare function DoesEntityExist(entity: AmericasmEntity): boolean;
 
 /** Native `0x5650E9B5DFB780F2`. */
-declare function DoesEntityHaveDrawable(this: void, entity: AmericasmEntity): boolean;
+declare function DoesEntityHaveDrawable(entity: AmericasmEntity): boolean;
 
 /** Native `0x4D5F4AE35AED4C0E`. */
-declare function DoesEntityHavePhysics(this: void, entity: AmericasmEntity): boolean;
+declare function DoesEntityHavePhysics(entity: AmericasmEntity): boolean;
 
 /** Native `0x935E617EC43B0E02`. */
 declare function DoesEntityOverlapVolumeBounds(
-  this: void,
   entity: AmericasmEntity,
   p1: number,
   p2: number
@@ -1373,30 +1171,28 @@ declare function DoesEntityOverlapVolumeBounds(
 
 /** Native `0xAEB48D53CC973E22`. */
 declare function DoesEntityOverlapVolumeById(
-  this: void,
   entity: AmericasmEntity,
   p1: number,
   p2: number
 ): boolean;
 
 /** Native `0xC1E644041A135A95`. */
-declare function DoesEntityReferenceExist(this: void, p0: number): boolean;
+declare function DoesEntityReferenceExist(p0: number): boolean;
 
 /** Native `0x060BF4418394F3DD`. */
-declare function DoesGroupExist(this: void, entity: AmericasmEntity): boolean;
+declare function DoesGroupExist(entity: AmericasmEntity): boolean;
 
 /** Native `0x36387E8742391C9B`. */
-declare function DoesItemHaveValidBase(this: void, p0: number): boolean;
+declare function DoesItemHaveValidBase(p0: number): boolean;
 
 /** Native `0x9A14672A29C1B934`. */
-declare function DoesLatestBriefStringExist(this: void, p0: number): boolean;
+declare function DoesLatestBriefStringExist(p0: number): boolean;
 
 /** Native `0xB4ECDC66F1514F24`. */
-declare function DoesNavmeshBlockingObjectExist(this: void, p0: number): boolean;
+declare function DoesNavmeshBlockingObjectExist(p0: number): boolean;
 
 /** Native `0x0BE8DEC0405B71D0`. */
 declare function DoesObjectOfTypeExistAtCoords(
-  this: void,
   x: number,
   y: number,
   z: number,
@@ -1406,29 +1202,28 @@ declare function DoesObjectOfTypeExistAtCoords(
 ): boolean;
 
 /** Native `0x9E1770D5622A500A`. */
-declare function DoesParticleFxLoopedExist(this: void, p0: number): boolean;
+declare function DoesParticleFxLoopedExist(p0: number): boolean;
 
 /** Native `0x52BF8B2E503E358A`. */
-declare function DoesPickupExist(this: void, entity: AmericasmEntity): boolean;
+declare function DoesPickupExist(entity: AmericasmEntity): boolean;
 
 /** Native `0x0825515C26104924`. */
-declare function DoesPickupObjectExist(this: void, entity: AmericasmEntity): boolean;
+declare function DoesPickupObjectExist(entity: AmericasmEntity): boolean;
 
 /** Native `0x0045375EEF69681D`. */
-declare function DoesPlayerVehHaveRadio(this: void): boolean;
+declare function DoesPlayerVehHaveRadio(): boolean;
 
 /** Native `0xC965D763891674AD`. */
-declare function DoesScenarioGroupExistHash(this: void, hash: number | string): boolean;
+declare function DoesScenarioGroupExistHash(hash: number | string): boolean;
 
 /** Native `0xA30F4C78C1697E9D`. */
-declare function DoesScriptExist(this: void, p0: number): boolean;
+declare function DoesScriptExist(p0: number): boolean;
 
 /** Native `0x609D7D7B5CB1768B`. */
-declare function DoesScriptWithNameHashExist(this: void, hash: number | string): boolean;
+declare function DoesScriptWithNameHashExist(hash: number | string): boolean;
 
 /** Native `0xAAE34B2F8AF34C8E`. */
 declare function DoesScriptedCoverPointExistAtCoords(
-  this: void,
   entity: AmericasmEntity,
   entity2: AmericasmEntity,
   p2: boolean,
@@ -1436,23 +1231,22 @@ declare function DoesScriptedCoverPointExistAtCoords(
 ): boolean;
 
 /** Native `0x883D2D2F45FE9C4D`. */
-declare function DoesStreamedTxdExist(this: void, hash: number | string): boolean;
+declare function DoesStreamedTxdExist(hash: number | string): boolean;
 
 /** Native `0xF272CA4D7752933E`. */
-declare function DoesThreadOwnThisEntity(this: void, entity: AmericasmEntity): boolean;
+declare function DoesThreadOwnThisEntity(entity: AmericasmEntity): boolean;
 
 /** Native `0x124CCD5C6D5872F4`. */
-declare function DoesVolumeExist(this: void, p0: number): boolean;
+declare function DoesVolumeExist(p0: number): boolean;
 
 /** Native `0x4F3FC8D791D557F4`. */
-declare function DoorSystemCheckActionFlag(this: void, hash: number | string, p1: number): boolean;
+declare function DoorSystemCheckActionFlag(hash: number | string, p1: number): boolean;
 
 /** Native `0x03F702CB2068322B`. */
-declare function DoorSystemGetIsPhysicsLoaded(this: void, p0: unknown): boolean;
+declare function DoorSystemGetIsPhysicsLoaded(p0: unknown): boolean;
 
 /** Native `0xC55C0C33D58CEC75`. */
 declare function DrawBinkMovie(
-  this: void,
   p0: number,
   p1: number,
   p2: number,
@@ -1467,7 +1261,6 @@ declare function DrawBinkMovie(
 
 /** Native `0xF206D80B2D261FB3`. */
 declare function DrawLightWithRange(
-  this: void,
   x: number,
   y: number,
   z: number,
@@ -1479,49 +1272,43 @@ declare function DrawLightWithRange(
 ): void;
 
 /** Native `0x16949799D9A3FD3A`. */
-declare function DropAmbientProp(this: void, entity: AmericasmEntity): void;
+declare function DropAmbientProp(entity: AmericasmEntity): void;
 
 /** Native `0x1ADD715E436F420B`. */
-declare function EnableAmbientRoadPopulation(this: void): void;
+declare function EnableAmbientRoadPopulation(): void;
 
 /** Native `0x06270AD55E098FD2`. */
-declare function EnableCharacterByName(this: void, hash: number | string): void;
+declare function EnableCharacterByName(hash: number | string): void;
 
 /** Native `0xA29B3EAACAEDDFDA`. */
-declare function EnableControlAction(
-  this: void,
-  p0: number,
-  hash: number | string,
-  p2: boolean
-): void;
+declare function EnableControlAction(p0: number, hash: number | string, p2: boolean): void;
 
 /** Native `0xB59B3DEC8EFBB72B`. */
-declare function EnableDispatchLaw_2(this: void, entity: AmericasmEntity, p1: boolean): void;
+declare function EnableDispatchLaw_2(entity: AmericasmEntity, p1: boolean): void;
 
 /** Native `0x85AB03EB0552DC21`. */
-declare function EnableEntitymask(this: void): void;
+declare function EnableEntitymask(): void;
 
 /** Native `0xCBF612621AD6D7E4`. */
-declare function EnableMovieSubtitles(this: void, p0: boolean): void;
+declare function EnableMovieSubtitles(p0: boolean): void;
 
 /** Native `0xE7A3904D7ED3EA9C`. */
-declare function EnableProcobjCreation(this: void): void;
+declare function EnableProcobjCreation(): void;
 
 /** Native `0x9808304D3EA6F829`. */
-declare function EnableStallWarningSounds(this: void, entity: AmericasmEntity, p1: boolean): void;
+declare function EnableStallWarningSounds(entity: AmericasmEntity, p1: boolean): void;
 
 /** Native `0x7191C011FD1040FD`. */
-declare function EnableWorldLayer(this: void, p0: number, p1: number, p2: number): boolean;
+declare function EnableWorldLayer(p0: number, p1: number, p2: number): boolean;
 
 /** Native `0x6CC0C4A9F1ED9551`. */
-declare function EndPetrolTrailDecals(this: void): void;
+declare function EndPetrolTrailDecals(): void;
 
 /** Native `0x391E1C575270DBDB`. */
-declare function EventFlushAllEventTrackers(this: void, entity: AmericasmEntity): void;
+declare function EventFlushAllEventTrackers(entity: AmericasmEntity): void;
 
 /** Native `0x315A427E7DD5FFE4`. */
 declare function EventGetSourceEntityFromEvent(
-  this: void,
   entity: AmericasmEntity,
   hash: number | string,
   p2: number,
@@ -1530,7 +1317,6 @@ declare function EventGetSourceEntityFromEvent(
 
 /** Native `0x916B012A395823AB`. */
 declare function EventGetTimeSinceEvent(
-  this: void,
   entity: AmericasmEntity,
   hash: number | string,
   p2: number,
@@ -1539,7 +1325,6 @@ declare function EventGetTimeSinceEvent(
 
 /** Native `0x13A896288A231261`. */
 declare function ExplodeVehicle(
-  this: void,
   entity: AmericasmEntity,
   p1: boolean,
   p2: boolean,
@@ -1547,36 +1332,22 @@ declare function ExplodeVehicle(
 ): void;
 
 /** Native `0xA7167B7E74C34F7E`. */
-declare function FakeSetPedLocoInjured(
-  this: void,
-  entity: AmericasmEntity,
-  p1: boolean,
-  p2: number
-): void;
+declare function FakeSetPedLocoInjured(entity: AmericasmEntity, p1: boolean, p2: number): void;
 
 /** Native `0xC5BC713F4A53174D`. */
-declare function FindAllAttachedCarriableEntities(
-  this: void,
-  entity: AmericasmEntity,
-  p1: number
-): void;
+declare function FindAllAttachedCarriableEntities(entity: AmericasmEntity, p1: number): void;
 
 /** Native `0x3197B0F710D26128`. */
-declare function FindEntityLootingPed(this: void, entity: AmericasmEntity): AmericasmEntity;
+declare function FindEntityLootingPed(entity: AmericasmEntity): AmericasmEntity;
 
 /** Native `0xE6BEECFBD2FD1986`. */
-declare function FindInteractionActionByInput(
-  this: void,
-  p0: number,
-  hash: number | string
-): number;
+declare function FindInteractionActionByInput(p0: number, hash: number | string): number;
 
 /** Native `0xBBCCC7479BF59946`. */
-declare function FindInteractionActionByName(this: void, p0: number, hash: number | string): number;
+declare function FindInteractionActionByName(p0: number, hash: number | string): number;
 
 /** Native `0x068F2E6F0ACC2970`. */
 declare function FindScenarioOfTypeHash(
-  this: void,
   x: number,
   y: number,
   z: number,
@@ -1587,47 +1358,41 @@ declare function FindScenarioOfTypeHash(
 ): AmericasmEntity;
 
 /** Native `0xD502D51366AA74F3`. */
-declare function FindScriptAreaAtCoords(this: void, x: number, y: number, z: number): number;
+declare function FindScriptAreaAtCoords(x: number, y: number, z: number): number;
 
 /** Native `0xF6C8012824E056C7`. */
-declare function FindScriptEntityRecordId(this: void, entity: AmericasmEntity): number;
+declare function FindScriptEntityRecordId(entity: AmericasmEntity): number;
 
 /** Native `0xB83742EA063E97EC`. */
-declare function FixObjectFragment(this: void, entity: AmericasmEntity): void;
+declare function FixObjectFragment(entity: AmericasmEntity): void;
 
 /** Native `0x093C2D7884DFB077`. */
-declare function ForceDespawnPerschar(this: void, entity: AmericasmEntity): void;
+declare function ForceDespawnPerschar(entity: AmericasmEntity): void;
 
 /** Native `0xC2B0E577B36169B8`. */
-declare function ForceEntityAiAndAnimationUpdate(
-  this: void,
-  entity: AmericasmEntity,
-  p1: boolean
-): void;
+declare function ForceEntityAiAndAnimationUpdate(entity: AmericasmEntity, p1: boolean): void;
 
 /** Native `0x03A0BBFA38903B3D`. */
-declare function ForceExposureReadback(this: void, p0: number): void;
+declare function ForceExposureReadback(p0: number): void;
 
 /** Native `0x0592F83B12C38952`. */
-declare function ForceInstantLegIkSetup(this: void, entity: AmericasmEntity): void;
+declare function ForceInstantLegIkSetup(entity: AmericasmEntity): void;
 
 /** Native `0x3C94A39B6A9AEF07`. */
 declare function ForceLawOnLocalPlayerImmediately(
-  this: void,
   entity: AmericasmEntity,
   p1: number,
   hash: number | string
 ): number;
 
 /** Native `0xAEF05F7FC9624A4D`. */
-declare function ForceLightningFlash(this: void): void;
+declare function ForceLightningFlash(): void;
 
 /** Native `0x2E86A683986BCAC8`. */
-declare function ForceLightningFlashAtCoords(this: void, x: number, y: number, z: number): void;
+declare function ForceLightningFlashAtCoords(x: number, y: number, z: number): void;
 
 /** Native `0xEDB7D5E5DDF7BC7F`. */
 declare function ForcePedAiAndAnimationUpdate(
-  this: void,
   entity: AmericasmEntity,
   p1: boolean,
   p2: boolean
@@ -1635,7 +1400,6 @@ declare function ForcePedAiAndAnimationUpdate(
 
 /** Native `0xA2BACC75E3178AAF`. */
 declare function ForcePedDeath(
-  this: void,
   entity: AmericasmEntity,
   entity2: AmericasmEntity,
   hash: number | string
@@ -1643,7 +1407,6 @@ declare function ForcePedDeath(
 
 /** Native `0xB0A8F2350D769A2F`. */
 declare function ForcePedMotionState(
-  this: void,
   entity: AmericasmEntity,
   hash: number | string,
   p2: boolean,
@@ -1652,87 +1415,74 @@ declare function ForcePedMotionState(
 ): boolean;
 
 /** Native `0xF4B8DDDEE91BD17F`. */
-declare function ForcePedToOpenParachute(this: void, entity: AmericasmEntity): void;
+declare function ForcePedToOpenParachute(entity: AmericasmEntity): void;
 
 /** Native `0xB36896BA43D65676`. */
 declare function ForceRoomForEntity(
-  this: void,
   entity: AmericasmEntity,
   p1: number,
   hash: number | string
 ): void;
 
 /** Native `0x88668B8DF3523C56`. */
-declare function ForceSpawnPerschar(this: void, entity: AmericasmEntity): AmericasmEntity;
+declare function ForceSpawnPerschar(entity: AmericasmEntity): AmericasmEntity;
 
 /** Native `0xC690FFD52BAAB827`. */
-declare function FreeMemoryForHighQualityPhoto(this: void): void;
+declare function FreeMemoryForHighQualityPhoto(): void;
 
 /** Native `0x294E68AB82610485`. */
-declare function FreezeEntityPosition(this: void, entity: AmericasmEntity, p1: boolean): void;
+declare function FreezeEntityPosition(entity: AmericasmEntity, p1: boolean): void;
 
 /** Native `0xA68945DD236D8C26`. */
-declare function GetAccuracyAgainstLocalPlayerModifier(this: void, entity: AmericasmEntity): number;
+declare function GetAccuracyAgainstLocalPlayerModifier(entity: AmericasmEntity): number;
 
 /** Native `0xD27A19DCD53DA5DB`. */
-declare function GetActiveMapState(this: void, p0: number): number;
+declare function GetActiveMapState(p0: number): number;
 
 /** Native `0x1A12B354ACB51459`. */
-declare function GetActiveVehicleMissionType(this: void, entity: AmericasmEntity): number;
+declare function GetActiveVehicleMissionType(entity: AmericasmEntity): number;
 
 /** Native `0xB7AE79EB148BBA50`. */
-declare function GetActualScreenResolution(this: void): LuaMultiReturn<[number, number]>;
+declare function GetActualScreenResolution(): [number, number];
 
 /** Native `0xAB0564C417F0A05F`. */
-declare function GetAmbientVoiceNameHash(this: void, entity: AmericasmEntity): number;
+declare function GetAmbientVoiceNameHash(entity: AmericasmEntity): number;
 
 /** Native `0x70CEED7D1368EFE5`. */
-declare function GetAmmoRecommendedTypeForWeapon(this: void, hash: number | string): number;
+declare function GetAmmoRecommendedTypeForWeapon(hash: number | string): number;
 
 /** Native `0x79F684442F201E3B`. */
-declare function GetAngleBetween_2dVectors(
-  this: void,
-  p0: number,
-  p1: number,
-  p2: number,
-  p3: number
-): number;
+declare function GetAngleBetween_2dVectors(p0: number, p1: number, p2: number, p3: number): number;
 
 /** Native `0x2CD66CE71C0564AB`. */
-declare function GetAnimSceneAuxiliaryState(this: void, p0: number): number;
+declare function GetAnimSceneAuxiliaryState(p0: number): number;
 
 /** Native `0x169B4BAFDAB4FDBE`. */
-declare function GetAnimSceneEntityByIndex(this: void, p0: number, p1: number): AmericasmEntity;
+declare function GetAnimSceneEntityByIndex(p0: number, p1: number): AmericasmEntity;
 
 /** Native `0x8B8397A4EF56FD70`. */
-declare function GetAnimScenePlaybackState(this: void, p0: number): number;
+declare function GetAnimScenePlaybackState(p0: number): number;
 
 /** Native `0x61728345F34C2E6E`. */
-declare function GetAnimSceneState(this: void, p0: number): number;
+declare function GetAnimSceneState(p0: number): number;
 
 /** Native `0xB0D1AE7ACC9AEE5C`. */
-declare function GetApproxFloorForPoint(this: void, p0: number, p1: number): number;
+declare function GetApproxFloorForPoint(p0: number, p1: number): number;
 
 /** Native `0x12754704D63DB404`. */
-declare function GetApproxHeightForPoint(this: void, p0: number, p1: number): number;
+declare function GetApproxHeightForPoint(p0: number, p1: number): number;
 
 /** Native `0xF9F0FE6C20641BA6`. */
-declare function GetAspectRatio(this: void): number;
+declare function GetAspectRatio(): number;
 
 /** Native `0xD6FBF21F5B371DC1`. */
-declare function GetAttributeRank(this: void, entity: AmericasmEntity, p1: number): number;
+declare function GetAttributeRank(entity: AmericasmEntity, p1: number): number;
 
 /** Native `0x7477751D7B7C1671`. */
-declare function GetBestPedWeapon(
-  this: void,
-  entity: AmericasmEntity,
-  p1: boolean,
-  p2: boolean
-): number;
+declare function GetBestPedWeapon(entity: AmericasmEntity, p1: boolean, p2: boolean): number;
 
 /** Native `0x6718391760986D62`. */
 declare function GetBestPedWeaponInGroup(
-  this: void,
   entity: AmericasmEntity,
   hash: number | string,
   p2: boolean,
@@ -1740,80 +1490,70 @@ declare function GetBestPedWeaponInGroup(
 ): number;
 
 /** Native `0xCACA84DF879BF2D4`. */
-declare function GetBinkMovieTime(this: void, p0: number): number;
+declare function GetBinkMovieTime(p0: number): number;
 
 /** Native `0x684259FCDFE3CE68`. */
-declare function GetBlipCoords(this: void, p0: number): vector3;
+declare function GetBlipCoords(p0: number): vector3;
 
 /** Native `0x4292902F92D3BE57`. */
-declare function GetBlipFromEntity(
-  this: void,
-  entity: AmericasmEntity,
-  hash: number | string
-): number;
+declare function GetBlipFromEntity(entity: AmericasmEntity, hash: number | string): number;
 
 /** Native `0x0FCD5772D974C514`. */
-declare function GetBlockingOfNonTemporaryEvents(this: void, entity: AmericasmEntity): boolean;
+declare function GetBlockingOfNonTemporaryEvents(entity: AmericasmEntity): boolean;
 
 /** Native `0x8F093A0F13461EC2`. */
-declare function GetBoundingRadiusOfScriptArea(this: void, p0: number): number;
+declare function GetBoundingRadiusOfScriptArea(p0: number): number;
 
 /** Native `0xD560FCBB94ED0EE3`. */
-declare function GetCamCoord(this: void, p0: number): vector3;
+declare function GetCamCoord(p0: number): vector3;
 
 /** Native `0xF594F09F7EFE2CD5`. */
-declare function GetCamFov(this: void, p0: number): number;
+declare function GetCamFov(p0: number): number;
 
 /** Native `0xDAB18776640694A8`. */
-declare function GetCamRot(this: void, p0: number, p1: number): vector3;
+declare function GetCamRot(p0: number, p1: number): vector3;
 
 /** Native `0x3C9102249E6EBDF6`. */
-declare function GetCarriableEntityState(this: void, entity: AmericasmEntity): number;
+declare function GetCarriableEntityState(entity: AmericasmEntity): number;
 
 /** Native `0x3720BA1186BBC2A9`. */
-declare function GetCarrierAsHuman(this: void, entity: AmericasmEntity): AmericasmEntity;
+declare function GetCarrierAsHuman(entity: AmericasmEntity): AmericasmEntity;
 
 /** Native `0x21FFB32BF647C197`. */
-declare function GetCarrierAsPed(this: void, entity: AmericasmEntity): AmericasmEntity;
+declare function GetCarrierAsPed(entity: AmericasmEntity): AmericasmEntity;
 
 /** Native `0x585CC9ED7DEB5B4A`. */
-declare function GetCgoffset(this: void, entity: AmericasmEntity): vector3;
+declare function GetCgoffset(entity: AmericasmEntity): vector3;
 
 /** Native `0x026AE368712401DA`. */
-declare function GetCityDensity(this: void): number;
+declare function GetCityDensity(): number;
 
 /** Native `0x3ABB7F5A20D02869`. */
-declare function GetClockDayOfMonth(this: void): number;
+declare function GetClockDayOfMonth(): number;
 
 /** Native `0x804CFF89B22FD2B3`. */
-declare function GetClockDayOfWeek(this: void): number;
+declare function GetClockDayOfWeek(): number;
 
 /** Native `0x3D4E6E6637D30DF7`. */
-declare function GetClockHours(this: void): number;
+declare function GetClockHours(): number;
 
 /** Native `0x47DC2440B1E9DDCE`. */
-declare function GetClockMinutes(this: void): number;
+declare function GetClockMinutes(): number;
 
 /** Native `0x86154E53D2BB1703`. */
-declare function GetClockMonth(this: void): number;
+declare function GetClockMonth(): number;
 
 /** Native `0x9D4A0F7F49EFE541`. */
-declare function GetClockSeconds(this: void): number;
+declare function GetClockSeconds(): number;
 
 /** Native `0x73B5B7451EC9235D`. */
-declare function GetClockYear(this: void): number;
+declare function GetClockYear(): number;
 
 /** Native `0x80BB7D9E49B9049A`. */
-declare function GetClosestFirePos(
-  this: void,
-  x: number,
-  y: number,
-  z: number
-): LuaMultiReturn<[boolean, vector3]>;
+declare function GetClosestFirePos(x: number, y: number, z: number): [boolean, vector3];
 
 /** Native `0xB6C9BC961EBC05DD`. */
 declare function GetClosestObjectOfType(
-  this: void,
   entity: AmericasmEntity,
   p1: number,
   hash: number | string,
@@ -1824,7 +1564,6 @@ declare function GetClosestObjectOfType(
 
 /** Native `0x65313A107C5339A2`. */
 declare function GetClosestPointOnLine(
-  this: void,
   x: number,
   y: number,
   z: number,
@@ -1839,7 +1578,6 @@ declare function GetClosestPointOnLine(
 
 /** Native `0xC9BAE7E4AD0BA2FC`. */
 declare function GetClosestVehicle(
-  this: void,
   x: number,
   y: number,
   z: number,
@@ -1850,134 +1588,116 @@ declare function GetClosestVehicle(
 
 /** Native `0x34DBCCABDC3002B3`. */
 declare function GetClosestVehicleNodeWithHeading(
-  this: void,
   x: number,
   y: number,
   z: number,
   p3: number,
   p4: number,
   p5: boolean
-): LuaMultiReturn<[boolean, vector3, number]>;
+): [boolean, vector3, number];
 
 /** Native `0x9DDC7D7B92A7E980`. */
-declare function GetCollisionIntensity(this: void, entity: AmericasmEntity): number;
+declare function GetCollisionIntensity(entity: AmericasmEntity): number;
 
 /** Native `0x05064E36467E22D2`. */
-declare function GetColorFromName(
-  this: void,
-  hash: number | string
-): LuaMultiReturn<[number, number, number, number]>;
+declare function GetColorFromName(hash: number | string): [number, number, number, number];
 
 /** Native `0xFAF7F6F5AD20075E`. */
-declare function GetCombatFloat(this: void, entity: AmericasmEntity, p1: number): number;
+declare function GetCombatFloat(entity: AmericasmEntity, p1: number): number;
 
 /** Native `0xDC3E99DC717BEE65`. */
 declare function GetConstructedDiscoveredCharacterName(
-  this: void,
   hash: number | string,
   p1: number,
   hash2: number | string
 ): number;
 
 /** Native `0x6D512745282DD0AA`. */
-declare function GetControlHowLongAgo(this: void, p0: number): number;
+declare function GetControlHowLongAgo(p0: number): number;
 
 /** Native `0xACD84A9C13C36472`. */
-declare function GetControlNormal(this: void, p0: number, hash: number | string): number;
+declare function GetControlNormal(p0: number, hash: number | string): number;
 
 /** Native `0xB8F41C8FCC445A9F`. */
-declare function GetControlTargetIdByKey(this: void, p0: number): number;
+declare function GetControlTargetIdByKey(p0: number): number;
 
 /** Native `0x568293CB26F4DBBC`. */
-declare function GetControlTargetRatioE4(this: void, p0: unknown): number;
+declare function GetControlTargetRatioE4(p0: unknown): number;
 
 /** Native `0x13ADF63AA47B2F63`. */
-declare function GetControlUnboundNormal(this: void, p0: number, hash: number | string): number;
+declare function GetControlUnboundNormal(p0: number, hash: number | string): number;
 
 /** Native `0x9792D3D826A18617`. */
-declare function GetControlValue(this: void, p0: number, hash: number | string): number;
+declare function GetControlValue(p0: number, hash: number | string): number;
 
 /** Native `0x97EFAD2028C369F5`. */
 declare function GetCoordsOfProjectileTypeWithinDistance(
-  this: void,
   entity: AmericasmEntity,
   hash: number | string,
   p2: number,
   p4: boolean,
   p5: boolean
-): LuaMultiReturn<[boolean, vector3]>;
+): [boolean, vector3];
 
 /** Native `0xEBE3619BEB718537`. */
 declare function GetCrimeDispatchTypeForPlayer(
-  this: void,
   entity: AmericasmEntity,
   p1: number,
   p2: boolean
 ): number;
 
 /** Native `0xCBD0EB0DF539864D`. */
-declare function GetCurrWeatherState(this: void): LuaMultiReturn<[number, number, vector3]>;
+declare function GetCurrWeatherState(): [number, number, vector3];
 
 /** Native `0x397CA033246E825A`. */
-declare function GetCurrentLanguage(this: void): number;
+declare function GetCurrentLanguage(): number;
 
 /** Native `0x84E2FFF3873A9475`. */
-declare function GetCurrentNumberOfLocalPhotos(this: void): number;
+declare function GetCurrentNumberOfLocalPhotos(): number;
 
 /** Native `0x32C7CD23EFE8A7D4`. */
-declare function GetCurrentPedVehicleWeapon(
-  this: void,
-  entity: AmericasmEntity
-): LuaMultiReturn<[boolean, number]>;
+declare function GetCurrentPedVehicleWeapon(entity: AmericasmEntity): [boolean, number];
 
 /** Native `0x465FE2ABC5781BB4`. */
 declare function GetCurrentPedWeapon(
-  this: void,
   entity: AmericasmEntity,
   p2: number,
   p3: boolean
-): LuaMultiReturn<[boolean, number]>;
+): [boolean, number];
 
 /** Native `0xCAA011EC8184E65B`. */
 declare function GetCurrentPedWeaponAmmoType(
-  this: void,
   entity: AmericasmEntity,
   entity2: AmericasmEntity
 ): number;
 
 /** Native `0x650F4A03C4C6F56C`. */
 declare function GetCurrentPedWeaponEntityIndex(
-  this: void,
   entity: AmericasmEntity,
   p1: number
 ): AmericasmEntity;
 
 /** Native `0x6BFF5F4A3299015D`. */
-declare function GetCurrentTargetForPed(this: void, entity: AmericasmEntity): AmericasmEntity;
+declare function GetCurrentTargetForPed(entity: AmericasmEntity): AmericasmEntity;
 
 /** Native `0xA827E8BD9BAD4E2C`. */
 declare function GetDefaultItemSlotInfo(
-  this: void,
   p0: number,
   hash: number | string,
   hash2: number | string
 ): number;
 
 /** Native `0x12D191DEF700EF66`. */
-declare function GetDefaultUnarmedWeaponHash(this: void, entity: AmericasmEntity): number;
+declare function GetDefaultUnarmedWeaponHash(entity: AmericasmEntity): number;
 
 /** Native `0xC4007492FEC69C85`. */
-declare function GetDiscoverableNameHashAndTypeForEntity(
-  this: void,
-  entity: AmericasmEntity
-): LuaMultiReturn<[number, number]>;
+declare function GetDiscoverableNameHashAndTypeForEntity(entity: AmericasmEntity): [number, number];
 
 /** Native `0x9C8175D8D69C4A3E`. */
-declare function GetDriverOfVehicle(this: void, entity: AmericasmEntity): AmericasmEntity;
+declare function GetDriverOfVehicle(entity: AmericasmEntity): AmericasmEntity;
 
 /** Native `0x9F01F96A8C7D8E49`. */
 declare function GetEntitiesFromPropSet(
-  this: void,
   entity: AmericasmEntity,
   p1: number,
   hash: number | string,
@@ -1986,11 +1706,10 @@ declare function GetEntitiesFromPropSet(
 ): number;
 
 /** Native `0xD0BFF476779E8E5E`. */
-declare function GetEntitiesInVolume(this: void, p0: number, p1: number, p2: number): number;
+declare function GetEntitiesInVolume(p0: number, p1: number, p2: number): number;
 
 /** Native `0xF9ACE1E1A64A83B4`. */
 declare function GetEntitiesNearPoint(
-  this: void,
   x: number,
   y: number,
   z: number,
@@ -2000,61 +1719,55 @@ declare function GetEntitiesNearPoint(
 ): number;
 
 /** Native `0xB050D415E44AFE9D`. */
-declare function GetEntityAlpha(this: void, entity: AmericasmEntity): number;
+declare function GetEntityAlpha(entity: AmericasmEntity): number;
 
 /** Native `0x61D7758C9D8ADFC7`. */
-declare function GetEntityAnimCurrentTime(
-  this: void,
-  entity: AmericasmEntity,
-  p1: number,
-  p2: number
-): number;
+declare function GetEntityAnimCurrentTime(entity: AmericasmEntity, p1: number, p2: number): number;
 
 /** Native `0x75A99B7EA928EC77`. */
-declare function GetEntityAttachedTo(this: void, entity: AmericasmEntity): AmericasmEntity;
+declare function GetEntityAttachedTo(entity: AmericasmEntity): AmericasmEntity;
 
 /** Native `0x6F01E9E1DD20E629`. */
-declare function GetEntityAttachedToCargobob(this: void, entity: AmericasmEntity): AmericasmEntity;
+declare function GetEntityAttachedToCargobob(entity: AmericasmEntity): AmericasmEntity;
 
 /** Native `0xC0A55E5736330E13`. */
-declare function GetEntityAttachedToTowTruck(this: void, entity: AmericasmEntity): AmericasmEntity;
+declare function GetEntityAttachedToTowTruck(entity: AmericasmEntity): AmericasmEntity;
 
 /** Native `0x3893EDB145357016`. */
-declare function GetEntityBoneIndexByName(this: void, entity: AmericasmEntity, p1: number): number;
+declare function GetEntityBoneIndexByName(entity: AmericasmEntity, p1: number): number;
 
 /** Native `0x0D0FFA028A20618C`. */
-declare function GetEntityCanBeDamaged(this: void, entity: AmericasmEntity): boolean;
+declare function GetEntityCanBeDamaged(entity: AmericasmEntity): boolean;
 
 /** Native `0x87A9219D7F7F889B`. */
-declare function GetEntityCarryingFlag(this: void, entity: AmericasmEntity, p1: number): boolean;
+declare function GetEntityCarryingFlag(entity: AmericasmEntity, p1: number): boolean;
 
 /** Native `0xF0BA562555D0522C`. */
-declare function GetEntityCollisionDisabled(this: void, entity: AmericasmEntity): boolean;
+declare function GetEntityCollisionDisabled(entity: AmericasmEntity): boolean;
 
 /** Native `0xDBA0C219686F9FE8`. */
-declare function GetEntityComponent_46Byte_134(this: void, entity: AmericasmEntity): boolean;
+declare function GetEntityComponent_46Byte_134(entity: AmericasmEntity): boolean;
 
 /** Native `0x6C660BB25792A0F9`. */
-declare function GetEntityCoords(this: void, entity: AmericasmEntity, p1: boolean): vector3;
+declare function GetEntityCoords(entity: AmericasmEntity, p1: boolean): vector3;
 
 /** Native `0xA44F6468DBED263F`. */
-declare function GetEntityForwardVector(this: void, entity: AmericasmEntity): vector3;
+declare function GetEntityForwardVector(entity: AmericasmEntity): vector3;
 
 /** Native `0x7704EFEB6CA5CF55`. */
-declare function GetEntityForwardVectorYx(this: void, x: number, y: number, z: number): vector3;
+declare function GetEntityForwardVectorYx(x: number, y: number, z: number): vector3;
 
 /** Native `0x2B1050F111FB3F50`. */
-declare function GetEntityFromItem(this: void, p0: number): AmericasmEntity;
+declare function GetEntityFromItem(p0: number): AmericasmEntity;
 
 /** Native `0x91D0AAF83DCF226A`. */
-declare function GetEntityHeading(this: void, entity: AmericasmEntity): number;
+declare function GetEntityHeading(entity: AmericasmEntity): number;
 
 /** Native `0x158C3F087DC97878`. */
-declare function GetEntityHealth(this: void, entity: AmericasmEntity): number;
+declare function GetEntityHealth(entity: AmericasmEntity): number;
 
 /** Native `0xBB8B4C8AD6921437`. */
 declare function GetEntityHeight(
-  this: void,
   entity: AmericasmEntity,
   x: number,
   y: number,
@@ -2064,169 +1777,153 @@ declare function GetEntityHeight(
 ): number;
 
 /** Native `0x5F709C16F2C4A451`. */
-declare function GetEntityHeightAboveGround(
-  this: void,
-  entity: AmericasmEntity,
-  p1: boolean
-): number;
+declare function GetEntityHeightAboveGround(entity: AmericasmEntity, p1: boolean): number;
 
 /** Native `0xD56B797C20DBF2F3`. */
-declare function GetEntityLodDist(this: void, entity: AmericasmEntity): number;
+declare function GetEntityLodDist(entity: AmericasmEntity): number;
 
 /** Native `0x92E8F3C3EA28A89F`. */
-declare function GetEntityMaxHealth(this: void, entity: AmericasmEntity, p1: boolean): number;
+declare function GetEntityMaxHealth(entity: AmericasmEntity, p1: boolean): number;
 
 /** Native `0x6DEF2C9A2589560C`. */
-declare function GetEntityModel(this: void, entity: AmericasmEntity): number;
+declare function GetEntityModel(entity: AmericasmEntity): number;
 
 /** Native `0x492847A4521D779D`. */
-declare function GetEntityPopulationType(this: void, entity: AmericasmEntity): number;
+declare function GetEntityPopulationType(entity: AmericasmEntity): number;
 
 /** Native `0x05EF7715930F2528`. */
-declare function GetEntityProofs(this: void, entity: AmericasmEntity): number;
+declare function GetEntityProofs(entity: AmericasmEntity): number;
 
 /** Native `0x2EDAE1E0ED4ED0A7`. */
 declare function GetEntityQuaternion(
-  this: void,
   x: number,
   y: number,
   z: number
-): LuaMultiReturn<[vector3, number, number, number]>;
+): [vector3, number, number, number];
 
 /** Native `0x3CD34B701F635079`. */
-declare function GetEntityRotation(this: void, entity: AmericasmEntity, p1: number): vector3;
+declare function GetEntityRotation(entity: AmericasmEntity, p1: number): vector3;
 
 /** Native `0x9749C5EA51F1FB46`. */
-declare function GetEntityRotationVelocity(this: void, x: number, y: number, z: number): vector3;
+declare function GetEntityRotationVelocity(x: number, y: number, z: number): vector3;
 
 /** Native `0x5B4D4934A2E49B9E`. */
-declare function GetEntityScript(this: void, entity: AmericasmEntity): number;
+declare function GetEntityScript(entity: AmericasmEntity): number;
 
 /** Native `0x5ACC207E04945AEF`. */
-declare function GetEntitySpeed(this: void, entity: AmericasmEntity): number;
+declare function GetEntitySpeed(entity: AmericasmEntity): number;
 
 /** Native `0x95BE623A0D24F67E`. */
-declare function GetEntitySpeedVector(
-  this: void,
-  x: number,
-  y: number,
-  z: number,
-  p1: boolean
-): vector3;
+declare function GetEntitySpeedVector(x: number, y: number, z: number, p1: boolean): vector3;
 
 /** Native `0xC02617CEB5883C08`. */
-declare function GetEntitySubmergedLevel(this: void, entity: AmericasmEntity): number;
+declare function GetEntitySubmergedLevel(entity: AmericasmEntity): number;
 
 /** Native `0x5B994B1F68096953`. */
-declare function GetEntityType(this: void, entity: AmericasmEntity): number;
+declare function GetEntityType(entity: AmericasmEntity): number;
 
 /** Native `0xAE9F3C41A9C67419`. */
-declare function GetEntityUprightValue(this: void, entity: AmericasmEntity): number;
+declare function GetEntityUprightValue(entity: AmericasmEntity): number;
 
 /** Native `0xE85EAEBA0C025659`. */
 declare function GetEntityWorldPositionOfDimensions(
-  this: void,
   x: number,
   y: number,
   z: number
-): LuaMultiReturn<[vector3, vector3]>;
+): [vector3, vector3];
 
 /** Native `0x21657BA953693A3B`. */
-declare function GetEquippedItemKitDataForPed(this: void, entity: AmericasmEntity): number;
+declare function GetEquippedItemKitDataForPed(entity: AmericasmEntity): number;
 
 /** Native `0x13D4BE90ACAD1FDA`. */
-declare function GetFinalRenderedCamCoord(this: void): vector3;
+declare function GetFinalRenderedCamCoord(): vector3;
 
 /** Native `0xE1AF7095FB508868`. */
-declare function GetFinalRenderedCamFov(this: void): number;
+declare function GetFinalRenderedCamFov(): number;
 
 /** Native `0x7A22D9359FD97A42`. */
-declare function GetFinalRenderedCamRot(this: void, p0: number): vector3;
+declare function GetFinalRenderedCamRot(p0: number): vector3;
 
 /** Native `0xB0D3D66927F932D5`. */
-declare function GetFirstEntityPedIsCarrying(this: void, entity: AmericasmEntity): AmericasmEntity;
+declare function GetFirstEntityPedIsCarrying(entity: AmericasmEntity): AmericasmEntity;
 
 /** Native `0x0A2C87B322A9F541`. */
-declare function GetForcedWeather(this: void): LuaMultiReturn<[number, number]>;
+declare function GetForcedWeather(): [number, number];
 
 /** Native `0x030EFF3E882056A7`. */
-declare function GetFrameCount(this: void): number;
+declare function GetFrameCount(): number;
 
 /** Native `0xEB31C3C7A18DFDD6`. */
-declare function GetFrameTime(this: void): number;
+declare function GetFrameTime(): number;
 
 /** Native `0x582C0998B0981713`. */
-declare function GetGameTimer(this: void): number;
+declare function GetGameTimer(): number;
 
 /** Native `0xDEFC528DB7C473AB`. */
-declare function GetGameTimerNonScaledClipped(this: void): number;
+declare function GetGameTimerNonScaledClipped(): number;
 
 /** Native `0xF467A691A6ACDFDF`. */
-declare function GetGameplayCamCoord(this: void): vector3;
+declare function GetGameplayCamCoord(): vector3;
 
 /** Native `0x311391AF095691A5`. */
-declare function GetGameplayCamFov(this: void): number;
+declare function GetGameplayCamFov(): number;
 
 /** Native `0xFB7667553B540AC9`. */
-declare function GetGameplayCamRelativeHeading(this: void): number;
+declare function GetGameplayCamRelativeHeading(): number;
 
 /** Native `0x57FC07D866552144`. */
-declare function GetGameplayCamRelativePitch(this: void): number;
+declare function GetGameplayCamRelativePitch(): number;
 
 /** Native `0xA7D6A859FDAD2D4A`. */
-declare function GetGameplayCamRot(this: void, p0: number): vector3;
+declare function GetGameplayCamRot(p0: number): vector3;
 
 /** Native `0x41605FF979625534`. */
-declare function GetGpsBlipRouteFound(this: void): boolean;
+declare function GetGpsBlipRouteFound(): boolean;
 
 /** Native `0x0A37557A444BA3C3`. */
-declare function GetGpsBlipRouteLength(this: void): number;
+declare function GetGpsBlipRouteLength(): number;
 
 /** Native `0x004F7197441A49C1`. */
 declare function GetGroundZAndMaterialFor_3dCoord(
-  this: void,
   x: number,
   y: number,
   z: number,
   p1: number,
   p2: number,
   entity: AmericasmEntity
-): LuaMultiReturn<[boolean, vector3]>;
+): [boolean, vector3];
 
 /** Native `0x9CE61954D5D63565`. */
 declare function GetGroundZAndNormalFor_3dCoord(
-  this: void,
   x: number,
   y: number,
   z: number
-): LuaMultiReturn<[boolean, vector3, vector3]>;
+): [boolean, vector3, vector3];
 
 /** Native `0xFF836F94EC5E4F9E`. */
-declare function GetGroupFormation(this: void, entity: AmericasmEntity): number;
+declare function GetGroupFormation(entity: AmericasmEntity): number;
 
 /** Native `0x84F88E65F88D0782`. */
 declare function GetHasPlayerDiscoveredCharacterNameSp(
-  this: void,
   p0: number,
   p1: number,
   hash: number | string
 ): boolean;
 
 /** Native `0x36D40BF6D8EA1B16`. */
-declare function GetHashKey(this: void, text: string): number;
+declare function GetHashKey(text: string): number;
 
 /** Native `0xA3D9B69F43D36D80`. */
-declare function GetHashOfThisScriptName(this: void): number;
+declare function GetHashOfThisScriptName(): number;
 
 /** Native `0xCA4D7C2F8DB34762`. */
-declare function GetHashOfThread(this: void, p0: number): number;
+declare function GetHashOfThread(p0: number): number;
 
 /** Native `0x06D8E39DC72ADFD0`. */
-declare function GetHeadingFromVector_2d(this: void, p0: number, p1: number): number;
+declare function GetHeadingFromVector_2d(p0: number, p1: number): number;
 
 /** Native `0x8D09B8C0C54C5889`. */
 declare function GetHeadingOfEntityBone(
-  this: void,
   entity: AmericasmEntity,
   p1: number,
   p2: boolean,
@@ -2234,157 +1931,132 @@ declare function GetHeadingOfEntityBone(
 ): vector3;
 
 /** Native `0x705AD601A6AD205C`. */
-declare function GetHoldToReelSettingEnabled(this: void): number;
+declare function GetHoldToReelSettingEnabled(): number;
 
 /** Native `0xBF3452B158BC08F6`. */
-declare function GetHourFromEpochSeconds(this: void, p0: number): number;
+declare function GetHourFromEpochSeconds(p0: number): number;
 
 /** Native `0x710EF4BD4C637E9D`. */
 declare function GetHudScreenPositionFromWorldPosition(
-  this: void,
   x: number,
   y: number,
   z: number
-): LuaMultiReturn<[number, vector3, vector3]>;
+): [number, vector3, vector3];
 
 /** Native `0x9410969FAAADA3CB`. */
-declare function GetIdOfThisThread(this: void): number;
+declare function GetIdOfThisThread(): number;
 
 /** Native `0xF05489EDD8A5D1D3`. */
-declare function GetIndexedItemInItemset(this: void, p0: number, p1: number): number;
+declare function GetIndexedItemInItemset(p0: number, p1: number): number;
 
 /** Native `0xCA41C9B9C49CCCF3`. */
-declare function GetInteractionActionByIndex(this: void, p0: number, p1: number): number;
+declare function GetInteractionActionByIndex(p0: number, p1: number): number;
 
 /** Native `0xA484B343073ABC02`. */
-declare function GetInteractionActionId(this: void, p0: number, hash: number | string): number;
+declare function GetInteractionActionId(p0: number, hash: number | string): number;
 
 /** Native `0x78981250A8645F75`. */
-declare function GetInteractionActionType_3Value(this: void, p0: number): number;
+declare function GetInteractionActionType_3Value(p0: number): number;
 
 /** Native `0xA3B96F8F322C9361`. */
-declare function GetInteriorAtCoords(this: void, x: number, y: number, z: number): number;
+declare function GetInteriorAtCoords(x: number, y: number, z: number): number;
 
 /** Native `0x5CC4EC3F5529E8F5`. */
-declare function GetInteriorAtCoordsWithType(
-  this: void,
-  x: number,
-  y: number,
-  z: number,
-  text: string
-): number;
+declare function GetInteriorAtCoordsWithType(x: number, y: number, z: number, text: string): number;
 
 /** Native `0xDE705969AFAB2E5A`. */
-declare function GetInteriorFromCollision(this: void, x: number, y: number, z: number): number;
+declare function GetInteriorFromCollision(x: number, y: number, z: number): number;
 
 /** Native `0xA89B909E4BE89767`. */
-declare function GetInteriorFromEntity(this: void, entity: AmericasmEntity): number;
+declare function GetInteriorFromEntity(entity: AmericasmEntity): number;
 
 /** Native `0x0EDA39AA4375D7E0`. */
-declare function GetInteriorFromPrimaryView(this: void): number;
+declare function GetInteriorFromPrimaryView(): number;
 
 /** Native `0xC3D4FD797BAE1782`. */
-declare function GetInteriorLocationAndNamehash(
-  this: void,
-  p0: number
-): LuaMultiReturn<[vector3, number]>;
+declare function GetInteriorLocationAndNamehash(p0: number): [vector3, number];
 
 /** Native `0x0BAB99D665EFF0E3`. */
-declare function GetIsAnimal(this: void, entity: AmericasmEntity): boolean;
+declare function GetIsAnimal(entity: AmericasmEntity): boolean;
 
 /** Native `0x9ED3B6563CB95AB9`. */
-declare function GetIsBird(this: void, entity: AmericasmEntity): boolean;
+declare function GetIsBird(entity: AmericasmEntity): boolean;
 
 /** Native `0xBC363069F33018D4`. */
-declare function GetIsCarriableEntity(this: void, entity: AmericasmEntity): boolean;
+declare function GetIsCarriableEntity(entity: AmericasmEntity): boolean;
 
 /** Native `0x6F9A64F38E2B40A7`. */
-declare function GetIsLoadingScreenActive(this: void): boolean;
+declare function GetIsLoadingScreenActive(): boolean;
 
 /** Native `0xEDFEB46DCCEAAF4D`. */
 declare function GetIsPedInDisputeWithPed(
-  this: void,
   entity: AmericasmEntity,
   entity2: AmericasmEntity
 ): boolean;
 
 /** Native `0x1991F7DB3CDE4539`. */
 declare function GetIsPedRespondingToNegativeInteraction(
-  this: void,
   entity: AmericasmEntity,
   entity2: AmericasmEntity
 ): boolean;
 
 /** Native `0x14C1554868ED714E`. */
 declare function GetIsPedRespondingToPositiveInteraction(
-  this: void,
   entity: AmericasmEntity,
   entity2: AmericasmEntity
 ): boolean;
 
 /** Native `0x3855BEAA4F89FCCE`. */
-declare function GetIsTaskActive(this: void, entity: AmericasmEntity, p1: number): boolean;
+declare function GetIsTaskActive(entity: AmericasmEntity, p1: number): boolean;
 
 /** Native `0x5FF9C3A234B17417`. */
-declare function GetIsWaypointRecordingLoaded(this: void, p0: number): boolean;
+declare function GetIsWaypointRecordingLoaded(p0: number): boolean;
 
 /** Native `0x58EB2497FA5FEFF1`. */
 declare function GetItemInteractionEntityFromPed(
-  this: void,
   entity: AmericasmEntity,
   hash: number | string
 ): AmericasmEntity;
 
 /** Native `0x442FF77C7FBBDA3B`. */
-declare function GetItemInteractionItemId(this: void, entity: AmericasmEntity, p1: boolean): number;
+declare function GetItemInteractionItemId(entity: AmericasmEntity, p1: boolean): number;
 
 /** Native `0x390A1492955C235D`. */
-declare function GetItemInteractionState(this: void, entity: AmericasmEntity): number;
+declare function GetItemInteractionState(entity: AmericasmEntity): number;
 
 /** Native `0xF130826A5222E183`. */
-declare function GetItemRoleMaxLevelCount(
-  this: void,
-  p0: number,
-  p1: number,
-  hash: number | string
-): number;
+declare function GetItemRoleMaxLevelCount(p0: number, p1: number, hash: number | string): number;
 
 /** Native `0x1D895AB517F1AF41`. */
 declare function GetItemSlotMaxCount(
-  this: void,
   p0: number,
   hash: number | string,
   hash2: number | string
 ): number;
 
 /** Native `0x87206AAC2372D00B`. */
-declare function GetItemType(this: void, p0: number): number;
+declare function GetItemType(p0: number): number;
 
 /** Native `0x539FE756AA0D1C8A`. */
-declare function GetItemsetSize(this: void, p0: number): number;
+declare function GetItemsetSize(p0: number): number;
 
 /** Native `0x6042CBD2AB795862`. */
-declare function GetJackTarget(this: void, entity: AmericasmEntity): AmericasmEntity;
+declare function GetJackTarget(entity: AmericasmEntity): AmericasmEntity;
 
 /** Native `0x61E0B9FCD8284908`. */
-declare function GetKeyForEntityInRoom(this: void, entity: AmericasmEntity): number;
+declare function GetKeyForEntityInRoom(entity: AmericasmEntity): number;
 
 /** Native `0xE0A329F24C24000F`. */
-declare function GetLandingGearState(this: void, entity: AmericasmEntity): number;
+declare function GetLandingGearState(entity: AmericasmEntity): number;
 
 /** Native `0x011502588BA7C4E6`. */
-declare function GetLastPedInVehicleSeat(
-  this: void,
-  entity: AmericasmEntity,
-  p1: number
-): AmericasmEntity;
+declare function GetLastPedInVehicleSeat(entity: AmericasmEntity, p1: number): AmericasmEntity;
 
 /** Native `0x897996699400483D`. */
-declare function GetLastPlayedSpeechForPed(this: void, entity: AmericasmEntity): number;
+declare function GetLastPlayedSpeechForPed(entity: AmericasmEntity): number;
 
 /** Native `0x3BD7DA745495FB31`. */
 declare function GetLinePlaneIntersection(
-  this: void,
   x: number,
   y: number,
   z: number,
@@ -2397,17 +2069,16 @@ declare function GetLinePlaneIntersection(
   x4: number,
   y4: number,
   z4: number
-): LuaMultiReturn<[boolean, number]>;
+): [boolean, number];
 
 /** Native `0x726FFB7950D1EB82`. */
-declare function GetLocalPlayerRecordId(this: void): number;
+declare function GetLocalPlayerRecordId(): number;
 
 /** Native `0x1BAF6545A8D34CFD`. */
-declare function GetLootingPickupTargetEntity(this: void, entity: AmericasmEntity): AmericasmEntity;
+declare function GetLootingPickupTargetEntity(entity: AmericasmEntity): AmericasmEntity;
 
 /** Native `0xD6BD37C27B33065E`. */
 declare function GetMatchingEntities(
-  this: void,
   p0: number,
   p1: number,
   p2: number,
@@ -2417,65 +2088,48 @@ declare function GetMatchingEntities(
 ): number;
 
 /** Native `0x85DF36CC23E9EDD3`. */
-declare function GetMaxAmmo(
-  this: void,
-  entity: AmericasmEntity,
-  hash: number | string
-): LuaMultiReturn<[boolean, number]>;
+declare function GetMaxAmmo(entity: AmericasmEntity, hash: number | string): [boolean, number];
 
 /** Native `0x15769D055C723003`. */
-declare function GetMaxAmmoInClip(
-  this: void,
-  entity: AmericasmEntity,
-  hash: number | string
-): number;
+declare function GetMaxAmmoInClip(entity: AmericasmEntity, hash: number | string): number;
 
 /** Native `0x1D4867B52FB3052E`. */
-declare function GetMaxWantedLevel(this: void): number;
+declare function GetMaxWantedLevel(): number;
 
 /** Native `0xED6802C6E75C1611`. */
-declare function GetMeleeTargetForPed(this: void, entity: AmericasmEntity): AmericasmEntity;
+declare function GetMeleeTargetForPed(entity: AmericasmEntity): AmericasmEntity;
 
 /** Native `0x9AFE13AD1B3472ED`. */
-declare function GetMillisecondsPerGameMinute(this: void): number;
+declare function GetMillisecondsPerGameMinute(): number;
 
 /** Native `0x2FAB58182347222A`. */
-declare function GetModelDimensions(
-  this: void,
-  hash: number | string
-): LuaMultiReturn<[vector3, vector3]>;
+declare function GetModelDimensions(hash: number | string): [vector3, vector3];
 
 /** Native `0x3BEBAF84185F2DC2`. */
-declare function GetMusicPlaytime(this: void): number;
+declare function GetMusicPlaytime(): number;
 
 /** Native `0x191BF9A5317725A0`. */
-declare function GetNamedCharacterIndexedValue(
-  this: void,
-  hash: number | string,
-  p1: boolean
-): number;
+declare function GetNamedCharacterIndexedValue(hash: number | string, p1: boolean): number;
 
 /** Native `0x238B29D2390A3F43`. */
 declare function GetNavmeshRouteDistanceRemaining(
-  this: void,
   entity: AmericasmEntity
-): LuaMultiReturn<[number, vector3, boolean]>;
+): [number, vector3, boolean];
 
 /** Native `0xC7D5F0579CD17CE0`. */
-declare function GetNavmeshRouteResult(this: void, entity: AmericasmEntity): number;
+declare function GetNavmeshRouteResult(entity: AmericasmEntity): number;
 
 /** Native `0x605594B785AB7801`. */
-declare function GetNetworkTime(this: void): number;
+declare function GetNetworkTime(): number;
 
 /** Native `0x06DFF16076FDC044`. */
-declare function GetNetworkTimeAccurate(this: void): number;
+declare function GetNetworkTimeAccurate(): number;
 
 /** Native `0x09D5557CAEFDE2C9`. */
-declare function GetNextWeatherTypeHashName(this: void): number;
+declare function GetNextWeatherTypeHashName(): number;
 
 /** Native `0x9F9D0EB5D053DCA5`. */
 declare function GetNthClosestVehicleNodeFavourDirection(
-  this: void,
   x: number,
   y: number,
   z: number,
@@ -2490,7 +2144,6 @@ declare function GetNthClosestVehicleNodeFavourDirection(
 
 /** Native `0x58088992BEEB1557`. */
 declare function GetNthClosestVehicleNodeIdWithHeading(
-  this: void,
   x: number,
   y: number,
   z: number,
@@ -2498,69 +2151,60 @@ declare function GetNthClosestVehicleNodeIdWithHeading(
   p4: number,
   p5: number,
   p6: boolean
-): LuaMultiReturn<[number, number, number]>;
+): [number, number, number];
 
 /** Native `0xA357B0379CABDC2A`. */
-declare function GetNumCarsFromTrainConfig(this: void, hash: number | string): number;
+declare function GetNumCarsFromTrainConfig(hash: number | string): number;
 
 /** Native `0x356EA71DCEC88712`. */
-declare function GetNumFreeSlotsInPedPool(this: void): number;
+declare function GetNumFreeSlotsInPedPool(): number;
 
 /** Native `0x2F1B8A9B5E1CE8E1`. */
-declare function GetNumModelsInPopulationSet(this: void, hash: number | string): number;
+declare function GetNumModelsInPopulationSet(hash: number | string): number;
 
 /** Native `0x9E355B979D21B90F`. */
-declare function GetNumReservedAmbientPedsDesired(this: void): number;
+declare function GetNumReservedAmbientPedsDesired(): number;
 
 /** Native `0x887E6440A3E97AAD`. */
-declare function GetNumReservedAmbientPedsReady(this: void): number;
+declare function GetNumReservedAmbientPedsReady(): number;
 
 /** Native `0xAF1FE2180E9DF134`. */
-declare function GetNumUnlockedRadioStations(this: void): number;
+declare function GetNumUnlockedRadioStations(): number;
 
 /** Native `0x5B021AE768FCC610`. */
 declare function GetNumberOfBulletsImpactedEntity(
-  this: void,
   entity: AmericasmEntity,
   p1: boolean,
   p2: boolean
 ): number;
 
 /** Native `0x0519E1F7069E8439`. */
-declare function GetNumberOfFiresInRange(
-  this: void,
-  x: number,
-  y: number,
-  z: number,
-  p1: number
-): number;
+declare function GetNumberOfFiresInRange(x: number, y: number, z: number, p1: number): number;
 
 /** Native `0x5E5F5D677AF55278`. */
-declare function GetNumberOfStreamingRequests(this: void): number;
+declare function GetNumberOfStreamingRequests(): number;
 
 /** Native `0xED2A9000E44053EB`. */
-declare function GetNumberOfVehicleColours(this: void, entity: AmericasmEntity): number;
+declare function GetNumberOfVehicleColours(entity: AmericasmEntity): number;
 
 /** Native `0x187C68171888220C`. */
-declare function GetNumberOfVehicleDoors(this: void, entity: AmericasmEntity): number;
+declare function GetNumberOfVehicleDoors(entity: AmericasmEntity): number;
 
 /** Native `0x6472FA69490402F8`. */
 declare function GetObjectFragmentDamageHealth(
-  this: void,
   entity: AmericasmEntity,
   p1: boolean,
   p2: boolean
 ): number;
 
 /** Native `0xAFE31A23E7FECC6D`. */
-declare function GetObjectFromIndexedItem(this: void, p0: number): AmericasmEntity;
+declare function GetObjectFromIndexedItem(p0: number): AmericasmEntity;
 
 /** Native `0x04745BDC452B1AF1`. */
-declare function GetObjectTintIndex(this: void, entity: AmericasmEntity): number;
+declare function GetObjectTintIndex(entity: AmericasmEntity): number;
 
 /** Native `0x1FCA5ECCE9C1DAD2`. */
 declare function GetOffsetFromCoordAndHeadingInWorldCoords(
-  this: void,
   x: number,
   y: number,
   z: number,
@@ -2572,7 +2216,6 @@ declare function GetOffsetFromCoordAndHeadingInWorldCoords(
 
 /** Native `0xD3651963B68394E5`. */
 declare function GetOffsetFromEntityGivenWorldCoords(
-  this: void,
   entity: AmericasmEntity,
   x: number,
   y: number,
@@ -2581,7 +2224,6 @@ declare function GetOffsetFromEntityGivenWorldCoords(
 
 /** Native `0x4F1ED7B7E7660CD7`. */
 declare function GetOffsetFromEntityInWorldCoords(
-  this: void,
   entity: AmericasmEntity,
   x: number,
   y: number,
@@ -2589,64 +2231,43 @@ declare function GetOffsetFromEntityInWorldCoords(
 ): vector3;
 
 /** Native `0x1B73B694CB0FF758`. */
-declare function GetOptimalCarryConfig(this: void, entity: AmericasmEntity, p1: number): number;
+declare function GetOptimalCarryConfig(entity: AmericasmEntity, p1: number): number;
 
 /** Native `0x1343F329C80B52A9`. */
-declare function GetPedAccuracy(this: void, entity: AmericasmEntity): number;
+declare function GetPedAccuracy(entity: AmericasmEntity): number;
 
 /** Native `0xAA86B93EC62DDFCE`. */
-declare function GetPedAmmoByType(
-  this: void,
-  entity: AmericasmEntity,
-  hash: number | string
-): number;
+declare function GetPedAmmoByType(entity: AmericasmEntity, hash: number | string): number;
 
 /** Native `0xCD94608B80152C74`. */
-declare function GetPedAmmoTypeFromWeapon(
-  this: void,
-  entity: AmericasmEntity,
-  hash: number | string
-): number;
+declare function GetPedAmmoTypeFromWeapon(entity: AmericasmEntity, hash: number | string): number;
 
 /** Native `0x2A016C13A3319724`. */
-declare function GetPedAsGroupLeader(this: void, entity: AmericasmEntity): AmericasmEntity;
+declare function GetPedAsGroupLeader(entity: AmericasmEntity): AmericasmEntity;
 
 /** Native `0x30DC1268AEBAAB7C`. */
-declare function GetPedAsGroupMember(
-  this: void,
-  entity: AmericasmEntity,
-  p1: number
-): AmericasmEntity;
+declare function GetPedAsGroupMember(entity: AmericasmEntity, p1: number): AmericasmEntity;
 
 /** Native `0x67D296BAB670D188`. */
-declare function GetPedBlackboardBool(this: void, entity: AmericasmEntity, p1: number): boolean;
+declare function GetPedBlackboardBool(entity: AmericasmEntity, p1: number): boolean;
 
 /** Native `0xEE704BA1A91A72B2`. */
-declare function GetPedBlackboardFloat(this: void, entity: AmericasmEntity, p1: number): number;
+declare function GetPedBlackboardFloat(entity: AmericasmEntity, p1: number): number;
 
 /** Native `0x4406F5C340A186E4`. */
-declare function GetPedBlackboardHash(this: void, entity: AmericasmEntity, p1: number): number;
+declare function GetPedBlackboardHash(entity: AmericasmEntity, p1: number): number;
 
 /** Native `0x6D246732B6ED201B`. */
-declare function GetPedBlackboardScriptBool(
-  this: void,
-  entity: AmericasmEntity,
-  p1: number
-): boolean;
+declare function GetPedBlackboardScriptBool(entity: AmericasmEntity, p1: number): boolean;
 
 /** Native `0xBACEE1485D602FF2`. */
-declare function GetPedBlackboardScriptFloat(
-  this: void,
-  entity: AmericasmEntity,
-  p1: number
-): number;
+declare function GetPedBlackboardScriptFloat(entity: AmericasmEntity, p1: number): number;
 
 /** Native `0x67070F9848E46E4C`. */
-declare function GetPedBlackboardScriptInt(this: void, entity: AmericasmEntity, p1: number): number;
+declare function GetPedBlackboardScriptInt(entity: AmericasmEntity, p1: number): number;
 
 /** Native `0xBF1794B1E83F8039`. */
 declare function GetPedBoneCoords(
-  this: void,
   entity: AmericasmEntity,
   p1: number,
   x: number,
@@ -2655,82 +2276,70 @@ declare function GetPedBoneCoords(
 ): vector3;
 
 /** Native `0x41A551CEC0BD72F7`. */
-declare function GetPedBoneIndex(this: void, entity: AmericasmEntity, p1: number): number;
+declare function GetPedBoneIndex(entity: AmericasmEntity, p1: number): number;
 
 /** Native `0xBBA013AE1394A641`. */
-declare function GetPedBrawlingStyle(this: void, entity: AmericasmEntity): number;
+declare function GetPedBrawlingStyle(entity: AmericasmEntity): number;
 
 /** Native `0x4D2D23A6E9001BD5`. */
-declare function GetPedCauseOfDeath(this: void, entity: AmericasmEntity): number;
+declare function GetPedCauseOfDeath(entity: AmericasmEntity): number;
 
 /** Native `0x91D61B1C33D4DFA6`. */
-declare function GetPedCombatAttribute(this: void, entity: AmericasmEntity, p1: number): boolean;
+declare function GetPedCombatAttribute(entity: AmericasmEntity, p1: number): boolean;
 
 /** Native `0x03514C0A2156DBED`. */
-declare function GetPedCombatMovement(this: void, entity: AmericasmEntity): number;
+declare function GetPedCombatMovement(entity: AmericasmEntity): number;
 
 /** Native `0x2471D05F0626080D`. */
-declare function GetPedCombatRange(this: void, entity: AmericasmEntity): number;
+declare function GetPedCombatRange(entity: AmericasmEntity): number;
 
 /** Native `0xC70D608404473FE8`. */
-declare function GetPedComponent_2cValue_14(this: void, entity: AmericasmEntity): number;
+declare function GetPedComponent_2cValue_14(entity: AmericasmEntity): number;
 
 /** Native `0x376D4AEC811ACEE7`. */
-declare function GetPedConfigFlag(this: void, entity: AmericasmEntity, p1: number): boolean;
+declare function GetPedConfigFlag(entity: AmericasmEntity, p1: number): boolean;
 
 /** Native `0x294D59B6750719B8`. */
-declare function GetPedCrouchMovement(
-  this: void,
-  entity: AmericasmEntity,
-  entity2: AmericasmEntity
-): number;
+declare function GetPedCrouchMovement(entity: AmericasmEntity, entity2: AmericasmEntity): number;
 
 /** Native `0xA8FED2547BDA3A0F`. */
-declare function GetPedCurrentHeldWeapon(this: void, entity: AmericasmEntity): number;
+declare function GetPedCurrentHeldWeapon(entity: AmericasmEntity): number;
 
 /** Native `0x2D3AC8F409FE9A1E`. */
-declare function GetPedCurrentMoveBlendRatio(
-  this: void,
-  entity: AmericasmEntity
-): LuaMultiReturn<[boolean, vector3, vector3]>;
+declare function GetPedCurrentMoveBlendRatio(entity: AmericasmEntity): [boolean, vector3, vector3];
 
 /** Native `0x0174F4B57710012A`. */
-declare function GetPedDamageCleanliness(this: void, entity: AmericasmEntity): number;
+declare function GetPedDamageCleanliness(entity: AmericasmEntity): number;
 
 /** Native `0x9226B32EC3F94787`. */
-declare function GetPedDefensiveAreaPosition(
-  this: void,
-  entity: AmericasmEntity,
-  p1: boolean
-): vector3;
+declare function GetPedDefensiveAreaPosition(entity: AmericasmEntity, p1: boolean): vector3;
 
 /** Native `0xF87CC96410D19078`. */
-declare function GetPedDefensiveVolume(this: void, entity: AmericasmEntity, p1: boolean): number;
+declare function GetPedDefensiveVolume(entity: AmericasmEntity, p1: boolean): number;
 
 /** Native `0x357AEC127AE82B59`. */
-declare function GetPedDesiredMoveBlendRatio(this: void, entity: AmericasmEntity): number;
+declare function GetPedDesiredMoveBlendRatio(entity: AmericasmEntity): number;
 
 /** Native `0xB965429790489BBD`. */
-declare function GetPedDrunkness(this: void, entity: AmericasmEntity): number;
+declare function GetPedDrunkness(entity: AmericasmEntity): number;
 
 /** Native `0xBF98232BC004EAAC`. */
-declare function GetPedFromIndexedItem(this: void, p0: number): AmericasmEntity;
+declare function GetPedFromIndexedItem(p0: number): AmericasmEntity;
 
 /** Native `0x68E5597FDCEE0EA2`. */
-declare function GetPedGrappleState(this: void, entity: AmericasmEntity): number;
+declare function GetPedGrappleState(entity: AmericasmEntity): number;
 
 /** Native `0xF0290C1C8AC4EA52`. */
-declare function GetPedGrappleStyle(this: void, entity: AmericasmEntity): number;
+declare function GetPedGrappleStyle(entity: AmericasmEntity): number;
 
 /** Native `0x9DD62CE82F48514A`. */
-declare function GetPedGrappler(this: void, entity: AmericasmEntity): AmericasmEntity;
+declare function GetPedGrappler(entity: AmericasmEntity): AmericasmEntity;
 
 /** Native `0x4B18598A0E9D1ECC`. */
-declare function GetPedGroupIndex(this: void, entity: AmericasmEntity): AmericasmEntity;
+declare function GetPedGroupIndex(entity: AmericasmEntity): AmericasmEntity;
 
 /** Native `0xBB4954CB6B81BC0A`. */
 declare function GetPedHasInteractedWithPlayer(
-  this: void,
   entity: AmericasmEntity,
   p1: number,
   p2: number,
@@ -2739,116 +2348,98 @@ declare function GetPedHasInteractedWithPlayer(
 
 /** Native `0x90E268493C66A2C6`. */
 declare function GetPedHasSimplePlayerMemoryChanged(
-  this: void,
   entity: AmericasmEntity,
   p1: number,
   p2: number
 ): boolean;
 
 /** Native `0x8DEE048BE2B6E330`. */
-declare function GetPedHeight(this: void, entity: AmericasmEntity): number;
+declare function GetPedHeight(entity: AmericasmEntity): number;
 
 /** Native `0xE5C12AEA0013B4F5`. */
-declare function GetPedInTransportSeat(
-  this: void,
-  entity: AmericasmEntity,
-  p1: number
-): AmericasmEntity;
+declare function GetPedInTransportSeat(entity: AmericasmEntity, p1: number): AmericasmEntity;
 
 /** Native `0x8F49AC9944BF22DD`. */
-declare function GetPedInVehicleSeat(
-  this: void,
-  entity: AmericasmEntity,
-  p1: number
-): AmericasmEntity;
+declare function GetPedInVehicleSeat(entity: AmericasmEntity, p1: number): AmericasmEntity;
 
 /** Native `0x7B4746AD264EF619`. */
-declare function GetPedIndexedStateByte(this: void, entity: AmericasmEntity): number;
+declare function GetPedIndexedStateByte(entity: AmericasmEntity): number;
 
 /** Native `0x4507736D2852C381`. */
-declare function GetPedInteractionPersonality(this: void, entity: AmericasmEntity): number;
+declare function GetPedInteractionPersonality(entity: AmericasmEntity): number;
 
 /** Native `0x4A74FBEAC42030DA`. */
-declare function GetPedIsBeingGrappled(this: void, entity: AmericasmEntity): boolean;
+declare function GetPedIsBeingGrappled(entity: AmericasmEntity): boolean;
 
 /** Native `0x1106790C0F3A8B35`. */
-declare function GetPedIsDoingCombatRoll(this: void, entity: AmericasmEntity): boolean;
+declare function GetPedIsDoingCombatRoll(entity: AmericasmEntity): boolean;
 
 /** Native `0xEE449C98F1661C40`. */
-declare function GetPedIsGrappling(this: void, entity: AmericasmEntity): boolean;
+declare function GetPedIsGrappling(entity: AmericasmEntity): boolean;
 
 /** Native `0x42615B6328A69F09`. */
-declare function GetPedLastDamageBone(
-  this: void,
-  entity: AmericasmEntity
-): LuaMultiReturn<[boolean, number]>;
+declare function GetPedLastDamageBone(entity: AmericasmEntity): [boolean, number];
 
 /** Native `0x625203BDE08EB185`. */
-declare function GetPedLastDroppedHat(this: void, entity: AmericasmEntity): AmericasmEntity;
+declare function GetPedLastDroppedHat(entity: AmericasmEntity): AmericasmEntity;
 
 /** Native `0xECDA45FE2912BC38`. */
-declare function GetPedLeftHandEntity(this: void, entity: AmericasmEntity): AmericasmEntity;
+declare function GetPedLeftHandEntity(entity: AmericasmEntity): AmericasmEntity;
 
 /** Native `0x17CDB10CB8FF5BE9`. */
-declare function GetPedMaxHealth(this: void, entity: AmericasmEntity): number;
+declare function GetPedMaxHealth(entity: AmericasmEntity): number;
 
 /** Native `0x49EC11AA34BD501D`. */
-declare function GetPedMaxStamina(this: void, entity: AmericasmEntity): number;
+declare function GetPedMaxStamina(entity: AmericasmEntity): number;
 
 /** Native `0xCC48EC61C1505E3A`. */
-declare function GetPedModelNameInPopulationSet(
-  this: void,
-  hash: number | string,
-  p1: number
-): number;
+declare function GetPedModelNameInPopulationSet(hash: number | string, p1: number): number;
 
 /** Native `0x45784518C096EBA4`. */
-declare function GetPedMoney(this: void, entity: AmericasmEntity): number;
+declare function GetPedMoney(entity: AmericasmEntity): number;
 
 /** Native `0x833686498630267D`. */
-declare function GetPedParachuteState(this: void, entity: AmericasmEntity): number;
+declare function GetPedParachuteState(entity: AmericasmEntity): number;
 
 /** Native `0x743FFF14B2F2D1C2`. */
 declare function GetPedRegisterProp(
-  this: void,
   entity: AmericasmEntity,
   p1: number,
   p2: boolean
 ): AmericasmEntity;
 
 /** Native `0xE84E1C71BD022F0F`. */
-declare function GetPedRelationshipGroupDefaultHash(this: void, entity: AmericasmEntity): number;
+declare function GetPedRelationshipGroupDefaultHash(entity: AmericasmEntity): number;
 
 /** Native `0x9D26A0FB82422FB7`. */
-declare function GetPedRelationshipGroupHash(this: void, entity: AmericasmEntity): number;
+declare function GetPedRelationshipGroupHash(entity: AmericasmEntity): number;
 
 /** Native `0x562E4C2A72A20A2F`. */
-declare function GetPedRightHandEntity(this: void, entity: AmericasmEntity): AmericasmEntity;
+declare function GetPedRightHandEntity(entity: AmericasmEntity): AmericasmEntity;
 
 /** Native `0x9D606DF3D4562840`. */
-declare function GetPedSeeingRange(this: void, entity: AmericasmEntity): number;
+declare function GetPedSeeingRange(entity: AmericasmEntity): number;
 
 /** Native `0x147B8D736C3749B2`. */
-declare function GetPedSourceOfDeath(this: void, entity: AmericasmEntity): AmericasmEntity;
+declare function GetPedSourceOfDeath(entity: AmericasmEntity): AmericasmEntity;
 
 /** Native `0x76C5574A88A5E358`. */
-declare function GetPedStamina(this: void, entity: AmericasmEntity): number;
+declare function GetPedStamina(entity: AmericasmEntity): number;
 
 /** Native `0xCEE51675E1677E84`. */
-declare function GetPedTimeOfDeath(this: void, entity: AmericasmEntity): number;
+declare function GetPedTimeOfDeath(entity: AmericasmEntity): number;
 
 /** Native `0x6FC6758E4241EB7C`. */
-declare function GetPedToPlayerWeaponDamageModifier(this: void, entity: AmericasmEntity): number;
+declare function GetPedToPlayerWeaponDamageModifier(entity: AmericasmEntity): number;
 
 /** Native `0xAC964F1DA459A66A`. */
-declare function GetPedUsingScenarioPoint(this: void, p0: unknown, p1: number): AmericasmEntity;
+declare function GetPedUsingScenarioPoint(p0: unknown, p1: number): AmericasmEntity;
 
 /** Native `0xAFFE1F6BD8DF5558`. */
-declare function GetPedWaypointProgress(this: void, entity: AmericasmEntity): number;
+declare function GetPedWaypointProgress(entity: AmericasmEntity): number;
 
 /** Native `0xA71ADD9A96D61DDE`. */
 declare function GetPedWeaponGuidAtAttachPoint(
-  this: void,
   entity: AmericasmEntity,
   p1: number,
   p2: number,
@@ -2856,71 +2447,66 @@ declare function GetPedWeaponGuidAtAttachPoint(
 ): boolean;
 
 /** Native `0x93E1FB3064ED723C`. */
-declare function GetPedsJacker(this: void, entity: AmericasmEntity): AmericasmEntity;
+declare function GetPedsJacker(entity: AmericasmEntity): AmericasmEntity;
 
 /** Native `0xC2AFEF69CD5E1C47`. */
-declare function GetPerscharIndexFromPedIndex(this: void, entity: AmericasmEntity): AmericasmEntity;
+declare function GetPerscharIndexFromPedIndex(entity: AmericasmEntity): AmericasmEntity;
 
 /** Native `0x39FE8C2E5FF208F9`. */
-declare function GetPerscharModelName(this: void, hash: number | string): number;
+declare function GetPerscharModelName(hash: number | string): number;
 
 /** Native `0x8213FCAC2369AA2B`. */
-declare function GetPerscharOutfit(this: void, hash: number | string): number;
+declare function GetPerscharOutfit(hash: number | string): number;
 
 /** Native `0x9351E011CE38F58E`. */
-declare function GetPerscharPedIndex(this: void, entity: AmericasmEntity): AmericasmEntity;
+declare function GetPerscharPedIndex(entity: AmericasmEntity): AmericasmEntity;
 
 /** Native `0x9CF4DA51AF6643AA`. */
-declare function GetPickupObject(this: void, entity: AmericasmEntity): AmericasmEntity;
+declare function GetPickupObject(entity: AmericasmEntity): AmericasmEntity;
 
 /** Native `0x447C2625B8CA1D5B`. */
-declare function GetPinnedMapEntity(this: void, p0: number): AmericasmEntity;
+declare function GetPinnedMapEntity(p0: number): AmericasmEntity;
 
 /** Native `0x26A8372BB81C7A4F`. */
-declare function GetPlayerIndex(this: void): number;
+declare function GetPlayerIndex(): number;
 
 /** Native `0x2DFE46C8D8A0DAA1`. */
-declare function GetPlayerPed(this: void, p0: number): AmericasmEntity;
+declare function GetPlayerPed(p0: number): AmericasmEntity;
 
 /** Native `0x0329D4DB2FC4C2D5`. */
-declare function GetPlayerRadioStationGenre(this: void): number;
+declare function GetPlayerRadioStationGenre(): number;
 
 /** Native `0x3F95236C1750883B`. */
-declare function GetPlayerRadioStationIndex(this: void): number;
+declare function GetPlayerRadioStationIndex(): number;
 
 /** Native `0xF6740262543ACD06`. */
-declare function GetPlayerWantedLevel(this: void, entity: AmericasmEntity): number;
+declare function GetPlayerWantedLevel(entity: AmericasmEntity): number;
 
 /** Native `0xF4F4E615D069188D`. */
-declare function GetPlayersLastVehicle(this: void): AmericasmEntity;
+declare function GetPlayersLastVehicle(): AmericasmEntity;
 
 /** Native `0x737FF61BE90B904E`. */
 declare function GetPositionBySideOfRoad(
-  this: void,
   x: number,
   y: number,
   z: number,
   p1: number
-): LuaMultiReturn<[boolean, vector3]>;
+): [boolean, vector3];
 
 /** Native `0x587B1BAA6FCC752B`. */
-declare function GetPosixTime(
-  this: void,
-  entity: AmericasmEntity
-): LuaMultiReturn<[number, number, number, number]>;
+declare function GetPosixTime(entity: AmericasmEntity): [number, number, number, number];
 
 /** Native `0x4358CD16B414BD51`. */
-declare function GetPrevWeatherTypeHashName(this: void): number;
+declare function GetPrevWeatherTypeHashName(): number;
 
 /** Native `0xFB9357464D7135EA`. */
-declare function GetRadioStationName(this: void, p0: number): number;
+declare function GetRadioStationName(p0: number): number;
 
 /** Native `0x3ECFDDB46CE4A0B3`. */
-declare function GetRainLevel(this: void): number;
+declare function GetRainLevel(): number;
 
 /** Native `0xBF48C5826C1F247B`. */
 declare function GetRandomVehicleNode(
-  this: void,
   x: number,
   y: number,
   z: number,
@@ -2928,430 +2514,356 @@ declare function GetRandomVehicleNode(
   p2: boolean,
   p3: boolean,
   p4: boolean
-): LuaMultiReturn<[boolean, vector3, number]>;
+): [boolean, vector3, number];
 
 /** Native `0x7F4740FDD1FC90FB`. */
-declare function GetRealWorldTime(this: void): number;
+declare function GetRealWorldTime(): number;
 
 /** Native `0xF1508EDE145A52C5`. */
 declare function GetRelationshipBetweenPeds(
-  this: void,
   entity: AmericasmEntity,
   entity2: AmericasmEntity
 ): number;
 
 /** Native `0x14AD5039F891B91F`. */
-declare function GetRoomKeyFromEntity(this: void, entity: AmericasmEntity): number;
+declare function GetRoomKeyFromEntity(entity: AmericasmEntity): number;
 
 /** Native `0x75BE663549E37178`. */
 declare function GetSafeCoordForPed(
-  this: void,
   x: number,
   y: number,
   z: number,
   p1: boolean,
   p3: number
-): LuaMultiReturn<[boolean, vector3]>;
+): [boolean, vector3];
 
 /** Native `0xDE9F8FD657BAD22C`. */
-declare function GetScenarioPointCoords(this: void, entity: AmericasmEntity, p1: boolean): vector3;
+declare function GetScenarioPointCoords(entity: AmericasmEntity, p1: boolean): vector3;
 
 /** Native `0x1682C3978B98E9A1`. */
-declare function GetScenarioPointEntity(this: void, entity: AmericasmEntity): AmericasmEntity;
+declare function GetScenarioPointEntity(entity: AmericasmEntity): AmericasmEntity;
 
 /** Native `0xB4557A3C46C158E7`. */
-declare function GetScenarioPointHeading(this: void, entity: AmericasmEntity, p1: boolean): number;
+declare function GetScenarioPointHeading(entity: AmericasmEntity, p1: boolean): number;
 
 /** Native `0x90ADCA6520866CCA`. */
-declare function GetScenarioPointPedIsUsing(
-  this: void,
-  entity: AmericasmEntity,
-  p1: boolean
-): AmericasmEntity;
+declare function GetScenarioPointPedIsUsing(entity: AmericasmEntity, p1: boolean): AmericasmEntity;
 
 /** Native `0x5197855056DBAF4A`. */
-declare function GetScenarioPointType(this: void, p0: unknown, p1: number): number;
+declare function GetScenarioPointType(p0: unknown, p1: number): number;
 
 /** Native `0xAA78625DD2FA8E44`. */
-declare function GetScenarioPointTypePedIsUsing(this: void, entity: AmericasmEntity): number;
+declare function GetScenarioPointTypePedIsUsing(entity: AmericasmEntity): number;
 
 /** Native `0x455AEFACDC8EA909`. */
-declare function GetScopedByteSetting(this: void, p0: number, p1: boolean): boolean;
+declare function GetScopedByteSetting(p0: number, p1: boolean): boolean;
 
 /** Native `0x3374F13934AF2850`. */
 declare function GetScreenCoordFromWorldCoord(
-  this: void,
   x: number,
   y: number,
   z: number
-): LuaMultiReturn<[boolean, number, number]>;
+): [boolean, number, number];
 
 /** Native `0x17FA81CF6B917402`. */
-declare function GetScriptAreaNameHash(this: void, p0: number): number;
+declare function GetScriptAreaNameHash(p0: number): number;
 
 /** Native `0x6FBAC3921B05138F`. */
-declare function GetScriptInstanceGuid(this: void, p0: number): AmericasmEntity;
+declare function GetScriptInstanceGuid(p0: number): AmericasmEntity;
 
 /** Native `0x3E87DBFD88373C07`. */
-declare function GetScriptNamedEntity(this: void, hash: number | string): AmericasmEntity;
+declare function GetScriptNamedEntity(hash: number | string): AmericasmEntity;
 
 /** Native `0x0C201D841C5F1050`. */
-declare function GetScriptNamedScenarioPoint(this: void, hash: number | string): AmericasmEntity;
+declare function GetScriptNamedScenarioPoint(hash: number | string): AmericasmEntity;
 
 /** Native `0x6B56EBD5447CE98C`. */
-declare function GetScriptPlacementKey(this: void, p0: number): number;
+declare function GetScriptPlacementKey(p0: number): number;
 
 /** Native `0xDA0746BD58EF23A2`. */
-declare function GetScriptTaskActionTime(
-  this: void,
-  entity: AmericasmEntity,
-  hash: number | string
-): number;
+declare function GetScriptTaskActionTime(entity: AmericasmEntity, hash: number | string): number;
 
 /** Native `0x79CD772A880E4147`. */
 declare function GetScriptTaskStatus(
-  this: void,
   entity: AmericasmEntity,
   hash: number | string,
   p2: boolean
 ): number;
 
 /** Native `0x3A7999839CDE6897`. */
-declare function GetScriptTimeWithinFrameInMicroseconds(this: void): number;
+declare function GetScriptTimeWithinFrameInMicroseconds(): number;
 
 /** Native `0x03D5C17AA6B5EFD7`. */
-declare function GetScriptedCoverPointCoords(this: void, p0: number): vector3;
+declare function GetScriptedCoverPointCoords(p0: number): vector3;
 
 /** Native `0x29BE432D90B37A53`. */
-declare function GetSeatPedIsTryingToEnter(this: void, entity: AmericasmEntity): number;
+declare function GetSeatPedIsTryingToEnter(entity: AmericasmEntity): number;
 
 /** Native `0xDDD5FF1AB18934A8`. */
-declare function GetSeatPedIsUsing(this: void, entity: AmericasmEntity): number;
+declare function GetSeatPedIsUsing(entity: AmericasmEntity): number;
 
 /** Native `0x01E1CACCFF56FEF3`. */
-declare function GetSequenceProgress(this: void, entity: AmericasmEntity): number;
+declare function GetSequenceProgress(entity: AmericasmEntity): number;
 
 /** Native `0xBE41E8F6E1A28D8F`. */
-declare function GetSnowLevel(this: void): number;
+declare function GetSnowLevel(): number;
 
 /** Native `0xA4747B395C86E46E`. */
 declare function GetSpawnDataForRoadNode(
-  this: void,
   p0: number,
   x: number,
   y: number,
   z: number
-): LuaMultiReturn<[vector3, number]>;
+): [vector3, number];
 
 /** Native `0xA65F76A47DA0922A`. */
-declare function GetStaminaDepletionMultiplier(this: void, entity: AmericasmEntity): number;
+declare function GetStaminaDepletionMultiplier(entity: AmericasmEntity): number;
 
 /** Native `0x09CB540F1897814D`. */
-declare function GetStaminaRechargeMultiplier(this: void, entity: AmericasmEntity): number;
+declare function GetStaminaRechargeMultiplier(entity: AmericasmEntity): number;
 
 /** Native `0x8BF6DC7C2999C13C`. */
-declare function GetStatusOfSaveHighQualityPhoto(this: void): number;
+declare function GetStatusOfSaveHighQualityPhoto(): number;
 
 /** Native `0x086AC7EAE4F9A5D4`. */
-declare function GetStatusOfSavegameOperation(this: void, p0: number): number;
+declare function GetStatusOfSavegameOperation(p0: number): number;
 
 /** Native `0x8BF742F34D776B32`. */
-declare function GetStatusOfSortedListOperation(this: void): number;
+declare function GetStatusOfSortedListOperation(): number;
 
 /** Native `0xC334E8DAB5C258B3`. */
-declare function GetStatusOfTakeHighQualityPhoto(this: void): number;
+declare function GetStatusOfTakeHighQualityPhoto(): number;
 
 /** Native `0x4B3E1B3FD14BEF8D`. */
-declare function GetStreetNameAtCoord(
-  this: void,
-  x: number,
-  y: number,
-  z: number
-): LuaMultiReturn<[number, number]>;
+declare function GetStreetNameAtCoord(x: number, y: number, z: number): [number, number];
 
 /** Native `0xE81CA5834180DDAB`. */
-declare function GetSystemTime(this: void): number;
+declare function GetSystemTime(): number;
 
 /** Native `0x51C501E3C0CE8D01`. */
-declare function GetSystemTimeStep(this: void): number;
+declare function GetSystemTimeStep(): number;
 
 /** Native `0xE26C9985A159AA0F`. */
-declare function GetTaskCombatReadyToShoot(this: void, entity: AmericasmEntity): boolean;
+declare function GetTaskCombatReadyToShoot(entity: AmericasmEntity): boolean;
 
 /** Native `0xE2B9000F5D3903FC`. */
-declare function GetTimeDifference(this: void, p0: number, p1: number): number;
+declare function GetTimeDifference(p0: number, p1: number): number;
 
 /** Native `0xE206F7AA8E825DD7`. */
 declare function GetTimeSinceLastSeenByLaw(
-  this: void,
   entity: AmericasmEntity,
   p1: number,
   p2: boolean
 ): number;
 
 /** Native `0x6C1D4C2C58FAC6BD`. */
-declare function GetTimecycleModifierIndex(this: void): number;
+declare function GetTimecycleModifierIndex(): number;
 
 /** Native `0xD60941296D371535`. */
-declare function GetTotalPedDamageFromAi(this: void, entity: AmericasmEntity): number;
+declare function GetTotalPedDamageFromAi(entity: AmericasmEntity): number;
 
 /** Native `0x5E32AF5A98E5F836`. */
-declare function GetTrainCar(this: void, entity: AmericasmEntity): AmericasmEntity;
+declare function GetTrainCar(entity: AmericasmEntity): AmericasmEntity;
 
 /** Native `0xB3246CD32F04F6C5`. */
-declare function GetTrainCarriage(this: void, entity: AmericasmEntity, p1: number): AmericasmEntity;
+declare function GetTrainCarriage(entity: AmericasmEntity, p1: number): AmericasmEntity;
 
 /** Native `0x3CED96829F482E23`. */
-declare function GetTrainCarriageTrailerNumber(this: void, entity: AmericasmEntity): number;
+declare function GetTrainCarriageTrailerNumber(entity: AmericasmEntity): number;
 
 /** Native `0x60660F2A720A095E`. */
-declare function GetTrainModelFromTrainConfigByCarIndex(
-  this: void,
-  hash: number | string,
-  p1: number
-): number;
+declare function GetTrainModelFromTrainConfigByCarIndex(hash: number | string, p1: number): number;
 
 /** Native `0x33E332430C7D36D3`. */
-declare function GetTransportConfigFlag(this: void, entity: AmericasmEntity, p1: number): boolean;
+declare function GetTransportConfigFlag(entity: AmericasmEntity, p1: number): boolean;
 
 /** Native `0xCEA3CA9CBC0E6009`. */
-declare function GetTvVolume(this: void): number;
+declare function GetTvVolume(): number;
 
 /** Native `0x52ABE06D336CE110`. */
-declare function GetUsingnightvision(this: void): boolean;
+declare function GetUsingnightvision(): boolean;
 
 /** Native `0x0B15CA92A2856813`. */
-declare function GetUsingseethrough(this: void): boolean;
+declare function GetUsingseethrough(): boolean;
 
 /** Native `0xD4D958DC886674C1`. */
-declare function GetVehicleAcceleration(this: void, entity: AmericasmEntity, p1: number): number;
+declare function GetVehicleAcceleration(entity: AmericasmEntity, p1: number): number;
 
 /** Native `0xA6C187F86AE53D5F`. */
-declare function GetVehicleAttachedToCargobob(this: void, entity: AmericasmEntity): AmericasmEntity;
+declare function GetVehicleAttachedToCargobob(entity: AmericasmEntity): AmericasmEntity;
 
 /** Native `0x81CC3E91BDEEC47A`. */
-declare function GetVehicleBodyHealth(this: void, entity: AmericasmEntity): number;
+declare function GetVehicleBodyHealth(entity: AmericasmEntity): number;
 
 /** Native `0x9CD285459F2C40F9`. */
-declare function GetVehicleColours(
-  this: void,
-  entity: AmericasmEntity
-): LuaMultiReturn<[number, number]>;
+declare function GetVehicleColours(entity: AmericasmEntity): [number, number];
 
 /** Native `0x5F92584040AFFA8B`. */
-declare function GetVehicleCustomizationValueByKey(
-  this: void,
-  entity: AmericasmEntity,
-  p1: number
-): number;
+declare function GetVehicleCustomizationValueByKey(entity: AmericasmEntity, p1: number): number;
 
 /** Native `0xB0DB962C379802EB`. */
-declare function GetVehicleDoorLockStatus(this: void, entity: AmericasmEntity): number;
+declare function GetVehicleDoorLockStatus(entity: AmericasmEntity): number;
 
 /** Native `0xBE533EC3A71E2B6E`. */
 declare function GetVehicleDoorsLockedForPlayer(
-  this: void,
   entity: AmericasmEntity,
   entity2: AmericasmEntity
 ): boolean;
 
 /** Native `0xBC4DDF7E6F240053`. */
-declare function GetVehicleEngineHealth(this: void, entity: AmericasmEntity): number;
+declare function GetVehicleEngineHealth(entity: AmericasmEntity): number;
 
 /** Native `0xC69FD0AC27EBDCDC`. */
-declare function GetVehicleEnveffScale(this: void, entity: AmericasmEntity): number;
+declare function GetVehicleEnveffScale(entity: AmericasmEntity): number;
 
 /** Native `0x6EAD60F401AD0CBB`. */
-declare function GetVehicleEstimatedMaxSpeed(this: void, entity: AmericasmEntity): number;
+declare function GetVehicleEstimatedMaxSpeed(entity: AmericasmEntity): number;
 
 /** Native `0xE8C8E64C1A873751`. */
-declare function GetVehicleFromIndexedItem(this: void, p0: number): AmericasmEntity;
+declare function GetVehicleFromIndexedItem(p0: number): AmericasmEntity;
 
 /** Native `0xE972168150B97EF6`. */
-declare function GetVehicleIndividualDoorLockStatus(
-  this: void,
-  entity: AmericasmEntity,
-  p1: number
-): number;
+declare function GetVehicleIndividualDoorLockStatus(entity: AmericasmEntity, p1: number): number;
 
 /** Native `0x34EC359184E16AE4`. */
-declare function GetVehicleIsDummy(this: void, p0: unknown): boolean;
+declare function GetVehicleIsDummy(p0: unknown): boolean;
 
 /** Native `0xB9DE77E58B70307F`. */
-declare function GetVehicleLayoutHash(this: void, entity: AmericasmEntity): number;
+declare function GetVehicleLayoutHash(entity: AmericasmEntity): number;
 
 /** Native `0xEA19D1F9563AA0E3`. */
-declare function GetVehicleMaxNumberOfPassengers(this: void, entity: AmericasmEntity): number;
+declare function GetVehicleMaxNumberOfPassengers(entity: AmericasmEntity): number;
 
 /** Native `0x00C5E83C65A878C9`. */
-declare function GetVehicleModelNumberOfSeats(this: void, hash: number | string): number;
+declare function GetVehicleModelNumberOfSeats(hash: number | string): number;
 
 /** Native `0xB3A68B1C60FDF6F6`. */
-declare function GetVehicleNodeIsGpsAllowed(this: void, p0: number): boolean;
+declare function GetVehicleNodeIsGpsAllowed(p0: number): boolean;
 
 /** Native `0x2083D368D7ACC242`. */
-declare function GetVehicleNodeIsSwitchedOff(this: void, p0: number): number;
+declare function GetVehicleNodeIsSwitchedOff(p0: number): number;
 
 /** Native `0xDB211E0471728D00`. */
-declare function GetVehicleNodePosition(this: void, p0: number): vector3;
+declare function GetVehicleNodePosition(p0: number): vector3;
 
 /** Native `0x578EFCBCA05A775E`. */
 declare function GetVehicleNodeProperties(
-  this: void,
   x: number,
   y: number,
   z: number
-): LuaMultiReturn<[boolean, number, number]>;
+): [boolean, number, number];
 
 /** Native `0x44D7211106D733B8`. */
-declare function GetVehicleNumOfBrokenLoosenParts(this: void, entity: AmericasmEntity): number;
+declare function GetVehicleNumOfBrokenLoosenParts(entity: AmericasmEntity): number;
 
 /** Native `0x0C94A506AA60A6C2`. */
-declare function GetVehicleNumOfBrokenOffParts(this: void, entity: AmericasmEntity): number;
+declare function GetVehicleNumOfBrokenOffParts(entity: AmericasmEntity): number;
 
 /** Native `0x8832864DA60C0E9A`. */
-declare function GetVehicleNumberOfPassengers(this: void, entity: AmericasmEntity): number;
+declare function GetVehicleNumberOfPassengers(entity: AmericasmEntity): number;
 
 /** Native `0x27C85A0306D96E51`. */
-declare function GetVehiclePedIsEntering(
-  this: void,
-  entity: AmericasmEntity,
-  p1: boolean
-): AmericasmEntity;
+declare function GetVehiclePedIsEntering(entity: AmericasmEntity, p1: boolean): AmericasmEntity;
 
 /** Native `0xE5D157829F6B52FE`. */
-declare function GetVehiclePedIsUsing(
-  this: void,
-  entity: AmericasmEntity,
-  p1: boolean
-): AmericasmEntity;
+declare function GetVehiclePedIsUsing(entity: AmericasmEntity, p1: boolean): AmericasmEntity;
 
 /** Native `0x9D3825FF88C2ACF0`. */
-declare function GetVehiclePetrolCapacityAndLevel(
-  this: void,
-  entity: AmericasmEntity
-): LuaMultiReturn<[number, number]>;
+declare function GetVehiclePetrolCapacityAndLevel(entity: AmericasmEntity): [number, number];
 
 /** Native `0x92AF6741E1A564CA`. */
-declare function GetVehiclePetrolTankHealth(this: void, entity: AmericasmEntity): number;
+declare function GetVehiclePetrolTankHealth(entity: AmericasmEntity): number;
 
 /** Native `0x326D86CE4371B078`. */
-declare function GetVehiclePlateType(this: void, entity: AmericasmEntity): number;
+declare function GetVehiclePlateType(entity: AmericasmEntity): number;
 
 /** Native `0x9FD7FC1A31D53290`. */
-declare function GetVehiclePropSet(
-  this: void,
-  entity: AmericasmEntity,
-  p1: number
-): AmericasmEntity;
+declare function GetVehiclePropSet(entity: AmericasmEntity, p1: number): AmericasmEntity;
 
 /** Native `0x04A118052839F2CC`. */
-declare function GetVehicleTyresCanBurst(this: void, entity: AmericasmEntity): boolean;
+declare function GetVehicleTyresCanBurst(entity: AmericasmEntity): boolean;
 
 /** Native `0x03991EA667DB3007`. */
-declare function GetVehicleWaypointProgress(this: void, entity: AmericasmEntity): number;
+declare function GetVehicleWaypointProgress(entity: AmericasmEntity): number;
 
 /** Native `0x7461A442BE949D53`. */
-declare function GetVehicleWaypointTargetPoint(this: void, entity: AmericasmEntity): number;
+declare function GetVehicleWaypointTargetPoint(entity: AmericasmEntity): number;
 
 /** Native `0x0D239F60A8C8E665`. */
-declare function GetVolumeBounds(this: void, p0: number): LuaMultiReturn<[vector3, vector3]>;
+declare function GetVolumeBounds(p0: number): [vector3, vector3];
 
 /** Native `0xC59D079908F0FFFE`. */
-declare function GetVolumeCoords(this: void, p0: number): vector3;
+declare function GetVolumeCoords(p0: number): vector3;
 
 /** Native `0x07DF407B3A0722FF`. */
-declare function GetVolumeIdByKey(this: void, p0: number): number;
+declare function GetVolumeIdByKey(p0: number): number;
 
 /** Native `0xBA0A7DFD4CC59FBC`. */
-declare function GetVolumeLockRequestStatus(this: void, p0: number): number;
+declare function GetVolumeLockRequestStatus(p0: number): number;
 
 /** Native `0xEB76EEDDE798A436`. */
-declare function GetVolumeRotation(this: void, p0: number): vector3;
+declare function GetVolumeRotation(p0: number): vector3;
 
 /** Native `0xBE922981C1D5DA4D`. */
-declare function GetVolumeScale(this: void, p0: number): vector3;
+declare function GetVolumeScale(p0: number): vector3;
 
 /** Native `0x708270F8E4E5C4CA`. */
-declare function GetWantedLevelThreshold(this: void, p0: number): number;
+declare function GetWantedLevelThreshold(p0: number): number;
 
 /** Native `0xB7E09B7422A029FE`. */
-declare function GetWantedScore(this: void, entity: AmericasmEntity): number;
+declare function GetWantedScore(entity: AmericasmEntity): number;
 
 /** Native `0xD77EC09603574DC0`. */
-declare function GetWaterHeight(
-  this: void,
-  x: number,
-  y: number,
-  z: number
-): LuaMultiReturn<[boolean, vector3]>;
+declare function GetWaterHeight(x: number, y: number, z: number): [boolean, vector3];
 
 /** Native `0x5D9D3FC0230C96F5`. */
-declare function GetWaterHeightNoWaves(
-  this: void,
-  x: number,
-  y: number,
-  z: number
-): LuaMultiReturn<[boolean, vector3]>;
+declare function GetWaterHeightNoWaves(x: number, y: number, z: number): [boolean, vector3];
 
 /** Native `0x3C0878C4D64CF2F8`. */
-declare function GetWaypointCoords(this: void): vector3;
+declare function GetWaypointCoords(): vector3;
 
 /** Native `0x789C1B685A4896FA`. */
-declare function GetWaypointDistanceAlongRoute(this: void, p0: number, p1: number): number;
+declare function GetWaypointDistanceAlongRoute(p0: number, p1: number): number;
 
 /** Native `0x4BFA2EE339598764`. */
-declare function GetWeaponObjectFromPed(this: void, entity: AmericasmEntity): AmericasmEntity;
+declare function GetWeaponObjectFromPed(entity: AmericasmEntity): AmericasmEntity;
 
 /** Native `0xCBF8B37FBB89EB79`. */
-declare function GetWeaponObjectTintIndex(this: void, entity: AmericasmEntity): number;
+declare function GetWeaponObjectTintIndex(entity: AmericasmEntity): number;
 
 /** Native `0xAE6600DA1235EB35`. */
-declare function GetWeapontypeGroup(this: void, hash: number | string): number;
+declare function GetWeapontypeGroup(hash: number | string): number;
 
 /** Native `0xFBEEAF5B004818B1`. */
-declare function GetWindSpeed(this: void): number;
+declare function GetWindSpeed(): number;
 
 /** Native `0xCB97E35A7D305AF1`. */
-declare function GetWorldPositionOfEntityBone(
-  this: void,
-  entity: AmericasmEntity,
-  p1: number
-): vector3;
+declare function GetWorldPositionOfEntityBone(entity: AmericasmEntity, p1: number): vector3;
 
 /** Native `0xC10B2518DEDEC47C`. */
-declare function GivePlayerRagdollControl(this: void, entity: AmericasmEntity, p1: boolean): void;
+declare function GivePlayerRagdollControl(entity: AmericasmEntity, p1: boolean): void;
 
 /** Native `0x338DA2FB7665FB50`. */
 declare function GiveWeaponCollectionToPed(
-  this: void,
   entity: AmericasmEntity,
   hash: number | string,
   hash2: number | string
 ): void;
 
 /** Native `0xFF64BF35D8009017`. */
-declare function HasAnimDictLoaded(this: void, p0: number): boolean;
+declare function HasAnimDictLoaded(p0: number): boolean;
 
 /** Native `0xBFA0B5F8A7AE33B7`. */
-declare function HasAnimEventFired(
-  this: void,
-  entity: AmericasmEntity,
-  hash: number | string
-): boolean;
+declare function HasAnimEventFired(entity: AmericasmEntity, hash: number | string): boolean;
 
 /** Native `0xAA54B6477A470FBA`. */
-declare function HasAnimSetLoaded(this: void, p0: number): boolean;
+declare function HasAnimSetLoaded(p0: number): boolean;
 
 /** Native `0xC422CF44DBFC497F`. */
-declare function HasAnyEntityComponent_46FlagInMask_0a(
-  this: void,
-  entity: AmericasmEntity
-): boolean;
+declare function HasAnyEntityComponent_46FlagInMask_0a(entity: AmericasmEntity): boolean;
 
 /** Native `0x30BEE7EB3EAC1A43`. */
 declare function HasBulletImpactedInArea(
-  this: void,
   x: number,
   y: number,
   z: number,
@@ -3361,38 +2873,31 @@ declare function HasBulletImpactedInArea(
 ): boolean;
 
 /** Native `0x25E33C4DE0DC2949`. */
-declare function HasClipSetLoaded(this: void, p0: number): boolean;
+declare function HasClipSetLoaded(p0: number): boolean;
 
 /** Native `0xAF22F749C8DEC91C`. */
 declare function HasCollisionForModelLoaded(
-  this: void,
   hash: number | string,
   entity: AmericasmEntity
 ): boolean;
 
 /** Native `0xAD4630A3414E9FF6`. */
-declare function HasCollisionLoadedAroundEntity(this: void, entity: AmericasmEntity): boolean;
+declare function HasCollisionLoadedAroundEntity(entity: AmericasmEntity): boolean;
 
 /** Native `0xEC63BA54940423B9`. */
-declare function HasCollisionLoadedAroundPosition(
-  this: void,
-  x: number,
-  y: number,
-  z: number
-): boolean;
+declare function HasCollisionLoadedAroundPosition(x: number, y: number, z: number): boolean;
 
 /** Native `0x7F32DC598C4489C7`. */
-declare function HasEntityBeenDamagedByAnyObject(this: void, entity: AmericasmEntity): boolean;
+declare function HasEntityBeenDamagedByAnyObject(entity: AmericasmEntity): boolean;
 
 /** Native `0xD2AD278166CB163B`. */
-declare function HasEntityBeenDamagedByAnyPed(this: void, entity: AmericasmEntity): boolean;
+declare function HasEntityBeenDamagedByAnyPed(entity: AmericasmEntity): boolean;
 
 /** Native `0x219A3BDC96A283D9`. */
-declare function HasEntityBeenDamagedByAnyVehicle(this: void, entity: AmericasmEntity): boolean;
+declare function HasEntityBeenDamagedByAnyVehicle(entity: AmericasmEntity): boolean;
 
 /** Native `0xEEBC537984918413`. */
 declare function HasEntityBeenDamagedByEntity(
-  this: void,
   entity: AmericasmEntity,
   entity2: AmericasmEntity,
   p2: boolean,
@@ -3401,7 +2906,6 @@ declare function HasEntityBeenDamagedByEntity(
 
 /** Native `0x394591B3F36240B7`. */
 declare function HasEntityClearLosToCoord(
-  this: void,
   entity: AmericasmEntity,
   x: number,
   y: number,
@@ -3412,7 +2916,6 @@ declare function HasEntityClearLosToCoord(
 
 /** Native `0xD2DC5E5303200848`. */
 declare function HasEntityClearLosToEntity(
-  this: void,
   entity: AmericasmEntity,
   entity2: AmericasmEntity,
   p2: boolean,
@@ -3420,43 +2923,34 @@ declare function HasEntityClearLosToEntity(
 ): boolean;
 
 /** Native `0x38B06F0020E78AE1`. */
-declare function HasEntityCollidedWithAnything(this: void, entity: AmericasmEntity): boolean;
+declare function HasEntityCollidedWithAnything(entity: AmericasmEntity): boolean;
 
 /** Native `0xD0D3FDB70A5FEE95`. */
-declare function HasFlowFlag(this: void, hash: number | string): boolean;
+declare function HasFlowFlag(hash: number | string): boolean;
 
 /** Native `0xA1E703CED8FE2FE2`. */
-declare function HasInstantFillVehiclePopulationFinished(this: void): boolean;
+declare function HasInstantFillVehiclePopulationFinished(): boolean;
 
 /** Native `0x622A2E49ED7C4747`. */
-declare function HasModelLoaded(this: void, hash: number | string): boolean;
+declare function HasModelLoaded(hash: number | string): boolean;
 
 /** Native `0x5E332FCB7AB4364E`. */
-declare function HasMotionTypeAssetLoaded(
-  this: void,
-  hash: number | string,
-  entity: AmericasmEntity
-): boolean;
+declare function HasMotionTypeAssetLoaded(hash: number | string, entity: AmericasmEntity): boolean;
 
 /** Native `0x6EC70A299A448D0D`. */
-declare function HasNamedPtfxAssetLoaded(this: void, hash: number | string): boolean;
+declare function HasNamedPtfxAssetLoaded(hash: number | string): boolean;
 
 /** Native `0xB633BC1D754048F3`. */
-declare function HasObjectBeenBroken(this: void, entity: AmericasmEntity, p1: boolean): boolean;
+declare function HasObjectBeenBroken(entity: AmericasmEntity, p1: boolean): boolean;
 
 /** Native `0x9EC01035D60317DA`. */
-declare function HasPedBeenShovedRecently(this: void, entity: AmericasmEntity, p1: number): boolean;
+declare function HasPedBeenShovedRecently(entity: AmericasmEntity, p1: number): boolean;
 
 /** Native `0xD96A260621C6FB4D`. */
-declare function HasPedEmotionalPresetLoaded(
-  this: void,
-  entity: AmericasmEntity,
-  p1: number
-): boolean;
+declare function HasPedEmotionalPresetLoaded(entity: AmericasmEntity, p1: number): boolean;
 
 /** Native `0x770BD74372134FD0`. */
 declare function HasPedGotWeapon(
-  this: void,
   entity: AmericasmEntity,
   hash: number | string,
   p2: number,
@@ -3464,44 +2958,41 @@ declare function HasPedGotWeapon(
 ): boolean;
 
 /** Native `0x94781DCF48244D67`. */
-declare function HasPedShotRecently(this: void, entity: AmericasmEntity, p1: number): boolean;
+declare function HasPedShotRecently(entity: AmericasmEntity, p1: number): boolean;
 
 /** Native `0xAD75FD1766BA5C1D`. */
 declare function HasPlayerBeenFoundByLawActiveSearch(
-  this: void,
   entity: AmericasmEntity,
   p1: number,
   p2: boolean
 ): boolean;
 
 /** Native `0xFDF92E7C584EED5A`. */
-declare function HasPlayerGotMissionInventory(this: void): boolean;
+declare function HasPlayerGotMissionInventory(): boolean;
 
 /** Native `0xB29582692F6F5410`. */
-declare function HasPropSetLoaded_2(this: void, hash: number | string): boolean;
+declare function HasPropSetLoaded_2(hash: number | string): boolean;
 
 /** Native `0x7B5833A6470AD5C0`. */
 declare function HasRequestedCarriableConfigLoaded(
-  this: void,
   hash: number | string,
   entity: AmericasmEntity
 ): boolean;
 
 /** Native `0xD1BF6B5B6BD836B2`. */
-declare function HasScenarioTypeLoaded(this: void, hash: number | string, p1: boolean): boolean;
+declare function HasScenarioTypeLoaded(hash: number | string, p1: boolean): boolean;
 
 /** Native `0xEAF6001B418DA6E2`. */
-declare function HasStreamedTxdLoaded(this: void, hash: number | string): boolean;
+declare function HasStreamedTxdLoaded(hash: number | string): boolean;
 
 /** Native `0x2AF6DFA142C3B5D1`. */
-declare function HasTrainLoaded(this: void, entity: AmericasmEntity): boolean;
+declare function HasTrainLoaded(entity: AmericasmEntity): boolean;
 
 /** Native `0xB436EC3746CA0CEA`. */
-declare function HasVehicleAssetLoaded(this: void, p0: number): boolean;
+declare function HasVehicleAssetLoaded(p0: number): boolean;
 
 /** Native `0xB82FF7B0B35A7223`. */
 declare function HasVehicleGotProjectileAttached(
-  this: void,
   entity: AmericasmEntity,
   entity2: AmericasmEntity,
   hash: number | string,
@@ -3509,25 +3000,16 @@ declare function HasVehicleGotProjectileAttached(
 ): boolean;
 
 /** Native `0x68F53F867A8BBED0`. */
-declare function HidePedWeaponForScriptedCutscene(
-  this: void,
-  entity: AmericasmEntity,
-  p1: number
-): void;
+declare function HidePedWeaponForScriptedCutscene(entity: AmericasmEntity, p1: number): void;
 
 /** Native `0x21C39C1303337791`. */
-declare function HidePedWeapons(this: void, entity: AmericasmEntity, p1: number, p2: boolean): void;
+declare function HidePedWeapons(entity: AmericasmEntity, p1: number, p2: boolean): void;
 
 /** Native `0x832176EF02C98921`. */
-declare function HidePortablePickupWhenDetached(
-  this: void,
-  entity: AmericasmEntity,
-  p1: boolean
-): void;
+declare function HidePortablePickupWhenDetached(entity: AmericasmEntity, p1: boolean): void;
 
 /** Native `0xF9D89F596FC8A650`. */
 declare function InitiateScreenFadeOut(
-  this: void,
   p0: number,
   p1: number,
   p2: number,
@@ -3539,83 +3021,75 @@ declare function InitiateScreenFadeOut(
 ): void;
 
 /** Native `0xF06B837EB8A6338C`. */
-declare function InstantlyFillPedPopulation(this: void): void;
+declare function InstantlyFillPedPopulation(): void;
 
 /** Native `0xCFD94ED0E00FF24B`. */
-declare function InstantlyFillVehiclePopulation(this: void): void;
+declare function InstantlyFillVehiclePopulation(): void;
 
 /** Native `0x1D700EA3D8997483`. */
-declare function InventoryGetCharacterInventoryId(this: void, p0: number): number;
+declare function InventoryGetCharacterInventoryId(p0: number): number;
 
 /** Native `0x4FC0409EFDA5E4E0`. */
-declare function InventoryGetFullInventoryItemData(this: void, p0: number, p1: number): number;
+declare function InventoryGetFullInventoryItemData(p0: number, p1: number): number;
 
 /** Native `0x5C09919CEC2DCB5D`. */
-declare function InventoryGetInventoryIdFromPed(this: void, entity: AmericasmEntity): number;
+declare function InventoryGetInventoryIdFromPed(entity: AmericasmEntity): number;
 
 /** Native `0x966C9177B27F5C85`. */
-declare function InventoryGetInventoryIsValid(this: void, p0: number): boolean;
+declare function InventoryGetInventoryIsValid(p0: number): boolean;
 
 /** Native `0x6F84BBD7653AC349`. */
 declare function InventoryGetInventoryItemCompatibleSlots(
-  this: void,
   hash: number | string,
   p2: number
-): LuaMultiReturn<[boolean, number]>;
+): [boolean, number];
 
 /** Native `0x0368842118780FA2`. */
 declare function InventoryGetInventoryItemCountWithItemid(
-  this: void,
   p0: number,
   hash: number | string,
   p2: boolean
 ): number;
 
 /** Native `0xCB42F8FF25FC62F2`. */
-declare function InventoryGetMissionInventoryId(this: void, p0: number): number;
+declare function InventoryGetMissionInventoryId(p0: number): number;
 
 /** Native `0x5D62B2105F6B4819`. */
-declare function InventoryIsPlayerInventoryMirroringTransactions(this: void): boolean;
+declare function InventoryIsPlayerInventoryMirroringTransactions(): boolean;
 
 /** Native `0x4C1CEDAD1A068D83`. */
-declare function InventoryIsReservedInventoryId(this: void, p0: number): boolean;
+declare function InventoryIsReservedInventoryId(p0: number): boolean;
 
 /** Native `0xE6BD179ABD5D0CC5`. */
-declare function InventoryReleaseItemCollection(this: void, p0: number): boolean;
+declare function InventoryReleaseItemCollection(p0: number): boolean;
 
 /** Native `0xAF2338BA9F67EC6E`. */
-declare function InverseKinematicsIsActive(
-  this: void,
-  entity: AmericasmEntity,
-  p1: number
-): boolean;
+declare function InverseKinematicsIsActive(entity: AmericasmEntity, p1: number): boolean;
 
 /** Native `0x0449C28DF1540E7D`. */
 declare function InverseKinematicsSetDisabledForPed(
-  this: void,
   entity: AmericasmEntity,
   p1: number,
   p2: boolean
 ): void;
 
 /** Native `0x0F62045B14D3B3B1`. */
-declare function IplGroupSwapIsActive(this: void): boolean;
+declare function IplGroupSwapIsActive(): boolean;
 
 /** Native `0x46F61F889670BA90`. */
-declare function IsAimCamActive(this: void): boolean;
+declare function IsAimCamActive(): boolean;
 
 /** Native `0x66F840526F8D374B`. */
-declare function IsAmbientSpeechPlaying(this: void, entity: AmericasmEntity): boolean;
+declare function IsAmbientSpeechPlaying(entity: AmericasmEntity): boolean;
 
 /** Native `0xE63EAC6E775AA9B4`. */
-declare function IsAnimalSkinned(this: void, entity: AmericasmEntity): boolean;
+declare function IsAnimalSkinned(entity: AmericasmEntity): boolean;
 
 /** Native `0x0FE6A1905D353621`. */
-declare function IsAnyConversationPlaying(this: void, p0: boolean): boolean;
+declare function IsAnyConversationPlaying(p0: boolean): boolean;
 
 /** Native `0x4DAD90609788D24D`. */
 declare function IsAnyHostilePedNearPoint(
-  this: void,
   entity: AmericasmEntity,
   x: number,
   y: number,
@@ -3624,101 +3098,88 @@ declare function IsAnyHostilePedNearPoint(
 ): boolean;
 
 /** Native `0xA05C61368D6F8DCA`. */
-declare function IsAnySpeechPlaying(this: void, entity: AmericasmEntity): boolean;
+declare function IsAnySpeechPlaying(entity: AmericasmEntity): boolean;
 
 /** Native `0x5BFCB7262F8CF3E0`. */
-declare function IsAudioSceneActive(this: void, p0: number): boolean;
+declare function IsAudioSceneActive(p0: number): boolean;
 
 /** Native `0x7072A1E116098987`. */
-declare function IsBlipAttachedToAnyEntity(this: void, p0: number): boolean;
+declare function IsBlipAttachedToAnyEntity(p0: number): boolean;
 
 /** Native `0x89DD2F14CF2794D4`. */
-declare function IsBoatGrounded(
-  this: void,
-  entity: AmericasmEntity,
-  p1: number,
-  p2: number
-): boolean;
+declare function IsBoatGrounded(entity: AmericasmEntity, p1: number, p2: number): boolean;
 
 /** Native `0x788D286139AD02CF`. */
-declare function IsBulletInArea(
-  this: void,
-  x: number,
-  y: number,
-  z: number,
-  p1: number,
-  p2: boolean
-): boolean;
+declare function IsBulletInArea(x: number, y: number, z: number, p1: number, p2: boolean): boolean;
 
 /** Native `0xE7EF47199C103381`. */
-declare function IsCamActive(this: void, p0: number): boolean;
+declare function IsCamActive(p0: number): boolean;
 
 /** Native `0x1A708DE222F483A5`. */
-declare function IsCamDataDictLoaded(this: void, p0: number): boolean;
+declare function IsCamDataDictLoaded(p0: number): boolean;
 
 /** Native `0x55E842D4A87070E3`. */
-declare function IsCamInterpolating(this: void, p0: number): boolean;
+declare function IsCamInterpolating(p0: number): boolean;
 
 /** Native `0x3AC92C60BBEA0759`. */
-declare function IsCamRendering(this: void, p0: number): boolean;
+declare function IsCamRendering(p0: number): boolean;
 
 /** Native `0x28CDFEA6D114BFD4`. */
-declare function IsCamShaking(this: void, p0: number): boolean;
+declare function IsCamShaking(p0: number): boolean;
 
 /** Native `0xCE552407408387F8`. */
-declare function IsCinematicCamRendering(this: void): boolean;
+declare function IsCinematicCamRendering(): boolean;
 
 /** Native `0xD2E611B48C32DFC7`. */
-declare function IsCinematicCamShaking(this: void): boolean;
+declare function IsCinematicCamShaking(): boolean;
 
 /** Native `0x7A1B32DF74B52D9A`. */
-declare function IsCinematicFirstPersonVehicleInteriorCamRendering(this: void): boolean;
+declare function IsCinematicFirstPersonVehicleInteriorCamRendering(): boolean;
 
 /** Native `0xE140157F368C1995`. */
-declare function IsCinematicIdleCamRendering(this: void): boolean;
+declare function IsCinematicIdleCamRendering(): boolean;
 
 /** Native `0xAE81DA4D0D6EC694`. */
-declare function IsCollisionMarkedOutside(this: void, x: number, y: number, z: number): boolean;
+declare function IsCollisionMarkedOutside(x: number, y: number, z: number): boolean;
 
 /** Native `0xCF5DB566FA7A2231`. */
-declare function IsCompoundFlagByIndexSet(this: void, p0: number, p1: number): boolean;
+declare function IsCompoundFlagByIndexSet(p0: number, p1: number): boolean;
 
 /** Native `0xE224B6D0A7FBE8EF`. */
-declare function IsControlJustPressed(this: void, p0: number, hash: number | string): boolean;
+declare function IsControlJustPressed(p0: number, hash: number | string): boolean;
 
 /** Native `0x62C7BE19AF06BFDA`. */
-declare function IsControlJustReleased(this: void, p0: number, hash: number | string): boolean;
+declare function IsControlJustReleased(p0: number, hash: number | string): boolean;
 
 /** Native `0x6A8DA5B50C5DE432`. */
-declare function IsControlPressed(this: void, p0: number, hash: number | string): boolean;
+declare function IsControlPressed(p0: number, hash: number | string): boolean;
 
 /** Native `0x0C7788229B711C18`. */
-declare function IsControlReleased(this: void, p0: number, hash: number | string): boolean;
+declare function IsControlReleased(p0: number, hash: number | string): boolean;
 
 /** Native `0x3ADEA79DDF95AD81`. */
-declare function IsControlTargetFlag_34Bit_0SetWithFilter(this: void, p0: unknown): boolean;
+declare function IsControlTargetFlag_34Bit_0SetWithFilter(p0: unknown): boolean;
 
 /** Native `0x97604F3347D5F23A`. */
-declare function IsConversationPedDead(this: void, entity: AmericasmEntity): boolean;
+declare function IsConversationPedDead(entity: AmericasmEntity): boolean;
 
 /** Native `0xEEBA5EB63ACE1175`. */
-declare function IsDoorClosed(this: void, hash: number | string): boolean;
+declare function IsDoorClosed(hash: number | string): boolean;
 
 /** Native `0xB24B442EEC7E6F09`. */
-declare function IsEntityAMissionEntity(this: void, entity: AmericasmEntity): boolean;
+declare function IsEntityAMissionEntity(entity: AmericasmEntity): boolean;
 
 /** Native `0xD225B15A307E896E`. */
-declare function IsEntityAPed(this: void, entity: AmericasmEntity): boolean;
+declare function IsEntityAPed(entity: AmericasmEntity): boolean;
 
 /** Native `0xA03313B33C26950B`. */
-declare function IsEntityAVehicle(this: void, entity: AmericasmEntity): boolean;
+declare function IsEntityAVehicle(entity: AmericasmEntity): boolean;
 
 /** Native `0x5C8A0210F5D85AB9`. */
-declare function IsEntityAnObject(this: void, entity: AmericasmEntity): boolean;
+declare function IsEntityAnObject(entity: AmericasmEntity): boolean;
 
 /** Native `0xFD16B8E7A1A7CBD9`. */
 declare function IsEntityAtCoord(
-  this: void,
   entity: AmericasmEntity,
   x: number,
   y: number,
@@ -3733,7 +3194,6 @@ declare function IsEntityAtCoord(
 
 /** Native `0x7C85D8093FA80FD4`. */
 declare function IsEntityAtEntity(
-  this: void,
   entity: AmericasmEntity,
   entity2: AmericasmEntity,
   x: number,
@@ -3745,52 +3205,49 @@ declare function IsEntityAtEntity(
 ): boolean;
 
 /** Native `0x40A63F48119529C5`. */
-declare function IsEntityAttached(this: void, entity: AmericasmEntity): boolean;
+declare function IsEntityAttached(entity: AmericasmEntity): boolean;
 
 /** Native `0x870FE54CCF93E09E`. */
-declare function IsEntityAttachedToAnyObject(this: void, entity: AmericasmEntity): boolean;
+declare function IsEntityAttachedToAnyObject(entity: AmericasmEntity): boolean;
 
 /** Native `0x12D3576537BEEAC2`. */
-declare function IsEntityAttachedToAnyPed(this: void, entity: AmericasmEntity): boolean;
+declare function IsEntityAttachedToAnyPed(entity: AmericasmEntity): boolean;
 
 /** Native `0xD18C98B6ED2091F2`. */
-declare function IsEntityAttachedToAnyVehicle(this: void, entity: AmericasmEntity): boolean;
+declare function IsEntityAttachedToAnyVehicle(entity: AmericasmEntity): boolean;
 
 /** Native `0x6B68FAC1EAB5C3AD`. */
 declare function IsEntityAttachedToEntity(
-  this: void,
   entity: AmericasmEntity,
   entity2: AmericasmEntity
 ): boolean;
 
 /** Native `0x1248DF544D54C642`. */
 declare function IsEntityAttachedToHandlerFrame(
-  this: void,
   entity: AmericasmEntity,
   entity2: AmericasmEntity
 ): boolean;
 
 /** Native `0x2308366D5BBABA6D`. */
-declare function IsEntityBeingDamagedByFire(this: void, entity: AmericasmEntity): boolean;
+declare function IsEntityBeingDamagedByFire(entity: AmericasmEntity): boolean;
 
 /** Native `0x3F29A69C323DACAA`. */
-declare function IsEntityConsumedByFire(this: void, entity: AmericasmEntity): boolean;
+declare function IsEntityConsumedByFire(entity: AmericasmEntity): boolean;
 
 /** Native `0x18AFB44582A4E077`. */
-declare function IsEntityDead(this: void, entity: AmericasmEntity): boolean;
+declare function IsEntityDead(entity: AmericasmEntity): boolean;
 
 /** Native `0xA848BFF0F7C2B682`. */
-declare function IsEntityFrozen(this: void, entity: AmericasmEntity): boolean;
+declare function IsEntityFrozen(entity: AmericasmEntity): boolean;
 
 /** Native `0xFD17A8A9721BE166`. */
-declare function IsEntityFullyLooted(this: void, entity: AmericasmEntity): boolean;
+declare function IsEntityFullyLooted(entity: AmericasmEntity): boolean;
 
 /** Native `0xB68DFF497791C813`. */
-declare function IsEntityInAir(this: void, entity: AmericasmEntity): boolean;
+declare function IsEntityInAir(entity: AmericasmEntity): boolean;
 
 /** Native `0xF5E9E6C1F3D9CB3B`. */
 declare function IsEntityInArea(
-  this: void,
   entity: AmericasmEntity,
   x: number,
   y: number,
@@ -3804,23 +3261,22 @@ declare function IsEntityInArea(
 ): boolean;
 
 /** Native `0x53BB98DC221A3EDA`. */
-declare function IsEntityInWater(this: void, entity: AmericasmEntity): boolean;
+declare function IsEntityInWater(entity: AmericasmEntity): boolean;
 
 /** Native `0x7B9BA9DBEBFE7717`. */
-declare function IsEntityOccluded(this: void, entity: AmericasmEntity): boolean;
+declare function IsEntityOccluded(entity: AmericasmEntity): boolean;
 
 /** Native `0x31DA83C1E4283C8E`. */
-declare function IsEntityOnFire(this: void, entity: AmericasmEntity): boolean;
+declare function IsEntityOnFire(entity: AmericasmEntity): boolean;
 
 /** Native `0x272487E09EC3EA2A`. */
-declare function IsEntityOnScreen(this: void, entity: AmericasmEntity): boolean;
+declare function IsEntityOnScreen(entity: AmericasmEntity): boolean;
 
 /** Native `0x4B42F2AA7A8534F5`. */
-declare function IsEntityOnTrainTrack(this: void, entity: AmericasmEntity): boolean;
+declare function IsEntityOnTrainTrack(entity: AmericasmEntity): boolean;
 
 /** Native `0x593B6EB7211B62A3`. */
 declare function IsEntityPlayingAnim(
-  this: void,
   entity: AmericasmEntity,
   p1: number,
   p2: number,
@@ -3828,40 +3284,31 @@ declare function IsEntityPlayingAnim(
 ): boolean;
 
 /** Native `0x5F09479E79B97520`. */
-declare function IsEntityStatic(this: void, entity: AmericasmEntity): boolean;
+declare function IsEntityStatic(entity: AmericasmEntity): boolean;
 
 /** Native `0xB3C37BDC65DCFB59`. */
-declare function IsEntityTouchingEntity(
-  this: void,
-  entity: AmericasmEntity,
-  entity2: AmericasmEntity
-): boolean;
+declare function IsEntityTouchingEntity(entity: AmericasmEntity, entity2: AmericasmEntity): boolean;
 
 /** Native `0x21468974D51C1437`. */
-declare function IsEntityTouchingModel(
-  this: void,
-  entity: AmericasmEntity,
-  hash: number | string
-): boolean;
+declare function IsEntityTouchingModel(entity: AmericasmEntity, hash: number | string): boolean;
 
 /** Native `0x2B04D9A709095027`. */
-declare function IsEntityUpright(this: void, entity: AmericasmEntity, p1: number): boolean;
+declare function IsEntityUpright(entity: AmericasmEntity, p1: number): boolean;
 
 /** Native `0xBE5526B5EF621C25`. */
-declare function IsEntityUpsidedown(this: void, entity: AmericasmEntity): boolean;
+declare function IsEntityUpsidedown(entity: AmericasmEntity): boolean;
 
 /** Native `0x805BFB3500369134`. */
-declare function IsEntityVisible(this: void, entity: AmericasmEntity): boolean;
+declare function IsEntityVisible(entity: AmericasmEntity): boolean;
 
 /** Native `0x1880CDE50DEC38DB`. */
-declare function IsEntityVisibleToScript(this: void, entity: AmericasmEntity): boolean;
+declare function IsEntityVisibleToScript(entity: AmericasmEntity): boolean;
 
 /** Native `0x23CEEE22A1E33D17`. */
-declare function IsEntityWaitingForWorldCollision(this: void, entity: AmericasmEntity): boolean;
+declare function IsEntityWaitingForWorldCollision(entity: AmericasmEntity): boolean;
 
 /** Native `0x0B5C14A87F22334D`. */
 declare function IsEntryPointForSeatClear(
-  this: void,
   entity: AmericasmEntity,
   entity2: AmericasmEntity,
   p2: number,
@@ -3871,7 +3318,6 @@ declare function IsEntryPointForSeatClear(
 
 /** Native `0x4005500F26917D51`. */
 declare function IsExplosionActiveInArea(
-  this: void,
   p0: number,
   x: number,
   y: number,
@@ -3883,7 +3329,6 @@ declare function IsExplosionActiveInArea(
 
 /** Native `0xEC5DA52C7C6E45BC`. */
 declare function IsExplosionInArea(
-  this: void,
   p0: number,
   x: number,
   y: number,
@@ -3895,7 +3340,6 @@ declare function IsExplosionInArea(
 
 /** Native `0x27D3446F29D227B9`. */
 declare function IsExplosionInSphere(
-  this: void,
   p0: number,
   x: number,
   y: number,
@@ -3904,29 +3348,28 @@ declare function IsExplosionInSphere(
 ): boolean;
 
 /** Native `0x3036EF851DB7DD5B`. */
-declare function IsExplosionInVolume(this: void, p0: number, p1: number): boolean;
+declare function IsExplosionInVolume(p0: number, p1: number): boolean;
 
 /** Native `0xB4913DED09CECB3A`. */
-declare function IsFirstPersonAimCamActive(this: void): boolean;
+declare function IsFirstPersonAimCamActive(): boolean;
 
 /** Native `0x02FB2A5D701F2DB0`. */
-declare function IsGameplayCamLookingBehind(this: void): boolean;
+declare function IsGameplayCamLookingBehind(): boolean;
 
 /** Native `0xB7CB1BED799F158E`. */
-declare function IsGameplayCamRendering(this: void): boolean;
+declare function IsGameplayCamRendering(): boolean;
 
 /** Native `0x5F5B241015B3A0B5`. */
-declare function IsGameplayCamShaking(this: void): boolean;
+declare function IsGameplayCamShaking(): boolean;
 
 /** Native `0xFDDC69CD2E8ECC64`. */
-declare function IsGameplayHintActive(this: void): boolean;
+declare function IsGameplayHintActive(): boolean;
 
 /** Native `0xC0B8505228BC3BD6`. */
-declare function IsGuardPedInvestigating(this: void, entity: AmericasmEntity, p1: boolean): boolean;
+declare function IsGuardPedInvestigating(entity: AmericasmEntity, p1: boolean): boolean;
 
 /** Native `0x573F05454566636A`. */
 declare function IsHeliPartBroken(
-  this: void,
   entity: AmericasmEntity,
   p1: boolean,
   p2: boolean,
@@ -3934,68 +3377,67 @@ declare function IsHeliPartBroken(
 ): boolean;
 
 /** Native `0x2BEDDB95C60D4E45`. */
-declare function IsIncidentValid(this: void, p0: number, p1: boolean): boolean;
+declare function IsIncidentValid(p0: number, p1: boolean): boolean;
 
 /** Native `0x01333AB0F11C0F28`. */
-declare function IsInstantlyFillPedPopulationFinished(this: void): boolean;
+declare function IsInstantlyFillPedPopulationFinished(): boolean;
 
 /** Native `0xBBCAC00C33D6CC3C`. */
-declare function IsInteractionActionFlagBit_20Set(this: void, p0: number): boolean;
+declare function IsInteractionActionFlagBit_20Set(p0: number): boolean;
 
 /** Native `0x8BA5CC8DCA89ED52`. */
-declare function IsInteractionActionInState_1(this: void, p0: number): boolean;
+declare function IsInteractionActionInState_1(p0: number): boolean;
 
 /** Native `0xEDA0A7BDCD7EF35D`. */
-declare function IsInteriorEntitySetActive(this: void, p0: number, p1: number): boolean;
+declare function IsInteriorEntitySetActive(p0: number, p1: number): boolean;
 
 /** Native `0x8EF037D92A900E8F`. */
-declare function IsInteriorEntitySetValid(this: void, p0: number, p1: number): boolean;
+declare function IsInteriorEntitySetValid(p0: number, p1: number): boolean;
 
 /** Native `0x2BA240376BEA9F2D`. */
-declare function IsInteriorReady(this: void, p0: number): boolean;
+declare function IsInteriorReady(p0: number): boolean;
 
 /** Native `0xAF04EFE13F20E9E6`. */
-declare function IsInteriorScene(this: void, entity: AmericasmEntity): boolean;
+declare function IsInteriorScene(entity: AmericasmEntity): boolean;
 
 /** Native `0x138F8EF9DAEDBE35`. */
-declare function IsInterpolatingFromScriptCams(this: void): boolean;
+declare function IsInterpolatingFromScriptCams(): boolean;
 
 /** Native `0x82BEAB87BC5462A5`. */
-declare function IsInterpolatingToScriptCams(this: void): boolean;
+declare function IsInterpolatingToScriptCams(): boolean;
 
 /** Native `0xAC10A3892CF89A2E`. */
-declare function IsItemsetValid(this: void, p0: number): boolean;
+declare function IsItemsetValid(p0: number): boolean;
 
 /** Native `0xED7FFEF28849EDAC`. */
-declare function IsLookInverted(this: void): boolean;
+declare function IsLookInverted(): boolean;
 
 /** Native `0x6AB078F6E00BBE28`. */
-declare function IsMapEntityPinned(this: void, p0: number): boolean;
+declare function IsMapEntityPinned(p0: number): boolean;
 
 /** Native `0x292E82253C0F6216`. */
-declare function IsModelAPed(this: void, hash: number | string): boolean;
+declare function IsModelAPed(hash: number | string): boolean;
 
 /** Native `0xD21824F5CAB09D98`. */
-declare function IsModelAVehicle(this: void, hash: number | string): boolean;
+declare function IsModelAVehicle(hash: number | string): boolean;
 
 /** Native `0xF3059961D8B11E46`. */
-declare function IsModelAnObject(this: void, hash: number | string): boolean;
+declare function IsModelAnObject(hash: number | string): boolean;
 
 /** Native `0x8E930071290C4928`. */
-declare function IsModelInCdimage(this: void, hash: number | string): boolean;
+declare function IsModelInCdimage(hash: number | string): boolean;
 
 /** Native `0xF848F103C6D37271`. */
-declare function IsModelValid(this: void, hash: number | string): boolean;
+declare function IsModelValid(hash: number | string): boolean;
 
 /** Native `0xFE6656C62B279C93`. */
-declare function IsMoveBlendRatioRunning(this: void, p0: number): boolean;
+declare function IsMoveBlendRatioRunning(p0: number): boolean;
 
 /** Native `0x0567EB1DDB5D528B`. */
-declare function IsMoveBlendRatioSprinting(this: void, p0: number): boolean;
+declare function IsMoveBlendRatioSprinting(p0: number): boolean;
 
 /** Native `0xC06F9D5A07EC3819`. */
 declare function IsNavmeshLoadedInArea(
-  this: void,
   x: number,
   y: number,
   z: number,
@@ -4003,146 +3445,123 @@ declare function IsNavmeshLoadedInArea(
 ): boolean;
 
 /** Native `0x11826210DD9800F0`. */
-declare function IsOtherProtagonistAvailable(this: void): boolean;
+declare function IsOtherProtagonistAvailable(): boolean;
 
 /** Native `0x73934974EDACB3CB`. */
-declare function IsPedAPlayer(this: void, entity: AmericasmEntity): boolean;
+declare function IsPedAPlayer(entity: AmericasmEntity): boolean;
 
 /** Native `0x7D37D33C55ECA06B`. */
-declare function IsPedActiveInScenario(this: void, entity: AmericasmEntity, p1: boolean): boolean;
+declare function IsPedActiveInScenario(entity: AmericasmEntity, p1: boolean): boolean;
 
 /** Native `0x95CCFF1AC6674ED8`. */
-declare function IsPedAimingFromCover(this: void, entity: AmericasmEntity): number;
+declare function IsPedAimingFromCover(entity: AmericasmEntity): number;
 
 /** Native `0xF5C1568E3496F097`. */
-declare function IsPedArmed(this: void, entity: AmericasmEntity, p1: number): boolean;
+declare function IsPedArmed(entity: AmericasmEntity, p1: number): boolean;
 
 /** Native `0x2AD242DA563387A9`. */
-declare function IsPedArrestingAnyPed(this: void, entity: AmericasmEntity): boolean;
+declare function IsPedArrestingAnyPed(entity: AmericasmEntity): boolean;
 
 /** Native `0xBA0129776F5F60C5`. */
-declare function IsPedBeingArrested(this: void, entity: AmericasmEntity): number;
+declare function IsPedBeingArrested(entity: AmericasmEntity): number;
 
 /** Native `0x20E676EC65B6801D`. */
-declare function IsPedBeingJacked(this: void, entity: AmericasmEntity): boolean;
+declare function IsPedBeingJacked(entity: AmericasmEntity): boolean;
 
 /** Native `0x2163A20D79C4DC10`. */
-declare function IsPedBeingStealthKilled(this: void, entity: AmericasmEntity): boolean;
+declare function IsPedBeingStealthKilled(entity: AmericasmEntity): boolean;
 
 /** Native `0x4BEC7117B045331C`. */
-declare function IsPedBeingStunned(this: void, entity: AmericasmEntity, p1: number): boolean;
+declare function IsPedBeingStunned(entity: AmericasmEntity, p1: number): boolean;
 
 /** Native `0x77EB5C9408E69D2F`. */
-declare function IsPedCarryingSomething(
-  this: void,
-  entity: AmericasmEntity,
-  hash: number | string
-): boolean;
+declare function IsPedCarryingSomething(entity: AmericasmEntity, hash: number | string): boolean;
 
 /** Native `0x2BD74AAD0D65E791`. */
-declare function IsPedCarryingWeapon(
-  this: void,
-  entity: AmericasmEntity,
-  hash: number | string
-): boolean;
+declare function IsPedCarryingWeapon(entity: AmericasmEntity, hash: number | string): boolean;
 
 /** Native `0xB74019DCAC1734B0`. */
-declare function IsPedClimbing(this: void, entity: AmericasmEntity): boolean;
+declare function IsPedClimbing(entity: AmericasmEntity): boolean;
 
 /** Native `0x4972AD4AA69BCBDB`. */
-declare function IsPedClimbingLadder(this: void, entity: AmericasmEntity): boolean;
+declare function IsPedClimbingLadder(entity: AmericasmEntity): boolean;
 
 /** Native `0x0A8FE2EB4F79373F`. */
-declare function IsPedCowering(this: void, entity: AmericasmEntity): number;
+declare function IsPedCowering(entity: AmericasmEntity): number;
 
 /** Native `0x436EF97A8B1AA64C`. */
-declare function IsPedCuffed(this: void, entity: AmericasmEntity): boolean;
+declare function IsPedCuffed(entity: AmericasmEntity): boolean;
 
 /** Native `0x272EFAD142263DCA`. */
-declare function IsPedCurrentWeaponHolstered(this: void, entity: AmericasmEntity): boolean;
+declare function IsPedCurrentWeaponHolstered(entity: AmericasmEntity): boolean;
 
 /** Native `0x7736AFC7CCE82124`. */
-declare function IsPedDeadOrDying(this: void, entity: AmericasmEntity, p1: boolean): boolean;
+declare function IsPedDeadOrDying(entity: AmericasmEntity, p1: boolean): boolean;
 
 /** Native `0xBABEDDB8459C2601`. */
-declare function IsPedDefensiveAreaActive(
-  this: void,
-  entity: AmericasmEntity,
-  p1: boolean
-): boolean;
+declare function IsPedDefensiveAreaActive(entity: AmericasmEntity, p1: boolean): boolean;
 
 /** Native `0x901064EEAAD847DB`. */
-declare function IsPedDiving(this: void, entity: AmericasmEntity): boolean;
+declare function IsPedDiving(entity: AmericasmEntity): boolean;
 
 /** Native `0xE4070D404D3F7933`. */
-declare function IsPedDoingDriveby(this: void, entity: AmericasmEntity): boolean;
+declare function IsPedDoingDriveby(entity: AmericasmEntity): boolean;
 
 /** Native `0x10E774DDAF0EDB19`. */
-declare function IsPedDrunk(this: void, entity: AmericasmEntity): boolean;
+declare function IsPedDrunk(entity: AmericasmEntity): boolean;
 
 /** Native `0x4A3A181499F79EF6`. */
-declare function IsPedDucking(this: void, entity: AmericasmEntity): boolean;
+declare function IsPedDucking(entity: AmericasmEntity): boolean;
 
 /** Native `0x06D92CB2E2B94BE8`. */
-declare function IsPedEnteringAnyTransport(this: void, entity: AmericasmEntity): boolean;
+declare function IsPedEnteringAnyTransport(entity: AmericasmEntity): boolean;
 
 /** Native `0xF403FF699E619C67`. */
 declare function IsPedEnteringTransport(
-  this: void,
   entity: AmericasmEntity,
   entity2: AmericasmEntity,
   p2: boolean
 ): boolean;
 
 /** Native `0xFF376882F3C34D19`. */
-declare function IsPedExitingScenario(this: void, entity: AmericasmEntity, p1: boolean): boolean;
+declare function IsPedExitingScenario(entity: AmericasmEntity, p1: boolean): boolean;
 
 /** Native `0x9FEA8FB799F9C643`. */
-declare function IsPedExitingTransport(
-  this: void,
-  entity: AmericasmEntity,
-  entity2: AmericasmEntity
-): boolean;
+declare function IsPedExitingTransport(entity: AmericasmEntity, entity2: AmericasmEntity): boolean;
 
 /** Native `0xF5ABA55C28E9B624`. */
 declare function IsPedFacingPed(
-  this: void,
   entity: AmericasmEntity,
   entity2: AmericasmEntity,
   p2: number
 ): boolean;
 
 /** Native `0x0E3B205C046D5EFD`. */
-declare function IsPedFalling(this: void, entity: AmericasmEntity): boolean;
+declare function IsPedFalling(entity: AmericasmEntity): boolean;
 
 /** Native `0x79213F09C1A6D2FB`. */
-declare function IsPedFallingOver(this: void, entity: AmericasmEntity): boolean;
+declare function IsPedFallingOver(entity: AmericasmEntity): boolean;
 
 /** Native `0xA912A57F27C6BAF8`. */
-declare function IsPedFatallyInjured(this: void, entity: AmericasmEntity): boolean;
+declare function IsPedFatallyInjured(entity: AmericasmEntity): boolean;
 
 /** Native `0xC7E07B7D44331FF4`. */
-declare function IsPedFleeing(this: void, entity: AmericasmEntity): boolean;
+declare function IsPedFleeing(entity: AmericasmEntity): boolean;
 
 /** Native `0xA8DDB87144F9D4D4`. */
-declare function IsPedGettingIntoAVehicle(this: void, entity: AmericasmEntity): boolean;
+declare function IsPedGettingIntoAVehicle(entity: AmericasmEntity): boolean;
 
 /** Native `0x0D0FF113D58B1E2A`. */
-declare function IsPedGettingUp(this: void, entity: AmericasmEntity): boolean;
+declare function IsPedGettingUp(entity: AmericasmEntity): boolean;
 
 /** Native `0xC81A652A609A243A`. */
-declare function IsPedGoingIntoCover(this: void, entity: AmericasmEntity): number;
+declare function IsPedGoingIntoCover(entity: AmericasmEntity): number;
 
 /** Native `0xF3E3D5CA78749769`. */
-declare function IsPedGroupLeader(
-  this: void,
-  entity: AmericasmEntity,
-  entity2: AmericasmEntity
-): boolean;
+declare function IsPedGroupLeader(entity: AmericasmEntity, entity2: AmericasmEntity): boolean;
 
 /** Native `0xCB98EE6E644FE1C7`. */
 declare function IsPedGroupMember(
-  this: void,
   entity: AmericasmEntity,
   entity2: AmericasmEntity,
   p2: boolean
@@ -4150,7 +3569,6 @@ declare function IsPedGroupMember(
 
 /** Native `0x8346923F030C85BA`. */
 declare function IsPedHeadingTowardsPosition(
-  this: void,
   entity: AmericasmEntity,
   x: number,
   y: number,
@@ -4159,17 +3577,16 @@ declare function IsPedHeadingTowardsPosition(
 ): boolean;
 
 /** Native `0x9E8C9020C250ADBF`. */
-declare function IsPedHelmetVisorUp(this: void, entity: AmericasmEntity): boolean;
+declare function IsPedHelmetVisorUp(entity: AmericasmEntity): boolean;
 
 /** Native `0x566D8862467FF9E2`. */
-declare function IsPedHuman(this: void, entity: AmericasmEntity): boolean;
+declare function IsPedHuman(entity: AmericasmEntity): boolean;
 
 /** Native `0xEE263907AB4E780E`. */
-declare function IsPedInAnyConversation(this: void, entity: AmericasmEntity, p1: boolean): boolean;
+declare function IsPedInAnyConversation(entity: AmericasmEntity, p1: boolean): boolean;
 
 /** Native `0xE2DA35F466854298`. */
 declare function IsPedInAnyVehicle(
-  this: void,
   entity: AmericasmEntity,
   p1: boolean,
   p2: boolean,
@@ -4177,35 +3594,29 @@ declare function IsPedInAnyVehicle(
 ): boolean;
 
 /** Native `0x9959D871B7A60E03`. */
-declare function IsPedInCombat(
-  this: void,
-  entity: AmericasmEntity,
-  entity2: AmericasmEntity
-): boolean;
+declare function IsPedInCombat(entity: AmericasmEntity, entity2: AmericasmEntity): boolean;
 
 /** Native `0xE70BFDF3FB616C80`. */
 declare function IsPedInCurrentConversation(
-  this: void,
   p0: number,
   entity: AmericasmEntity,
   p2: boolean
 ): boolean;
 
 /** Native `0x2B53008BA76E353A`. */
-declare function IsPedInGroup(this: void, entity: AmericasmEntity, p1: boolean): boolean;
+declare function IsPedInGroup(entity: AmericasmEntity, p1: boolean): boolean;
 
 /** Native `0xE152AEA6B1DF64D3`. */
-declare function IsPedInMeleeCombat(this: void, entity: AmericasmEntity): boolean;
+declare function IsPedInMeleeCombat(entity: AmericasmEntity): boolean;
 
 /** Native `0xE6F8F3C623772F98`. */
-declare function IsPedInNavigableWater(this: void, entity: AmericasmEntity): boolean;
+declare function IsPedInNavigableWater(entity: AmericasmEntity): boolean;
 
 /** Native `0xF0E3EDFF82317425`. */
-declare function IsPedInParachuteFreeFall(this: void, entity: AmericasmEntity): boolean;
+declare function IsPedInParachuteFreeFall(entity: AmericasmEntity): boolean;
 
 /** Native `0xAF04EE80F87F8954`. */
 declare function IsPedInPoint(
-  this: void,
   entity: AmericasmEntity,
   x: number,
   y: number,
@@ -4215,11 +3626,10 @@ declare function IsPedInPoint(
 ): boolean;
 
 /** Native `0x8056C6514B649B62`. */
-declare function IsPedInState_3(this: void, entity: AmericasmEntity): boolean;
+declare function IsPedInState_3(entity: AmericasmEntity): boolean;
 
 /** Native `0xD86446245C11B5F8`. */
 declare function IsPedInVehicle(
-  this: void,
   entity: AmericasmEntity,
   entity2: AmericasmEntity,
   p2: boolean,
@@ -4228,29 +3638,28 @@ declare function IsPedInVehicle(
 ): boolean;
 
 /** Native `0xD91829BF21492ADE`. */
-declare function IsPedInWrithe(this: void, entity: AmericasmEntity): boolean;
+declare function IsPedInWrithe(entity: AmericasmEntity): boolean;
 
 /** Native `0x47C1D415A88864AA`. */
-declare function IsPedIntimidated(this: void, entity: AmericasmEntity): boolean;
+declare function IsPedIntimidated(entity: AmericasmEntity): boolean;
 
 /** Native `0xADB747C08A7C562C`. */
-declare function IsPedInvestigating(this: void, entity: AmericasmEntity): boolean;
+declare function IsPedInvestigating(entity: AmericasmEntity): boolean;
 
 /** Native `0xE2049E25B51B006E`. */
-declare function IsPedJacking(this: void, entity: AmericasmEntity): boolean;
+declare function IsPedJacking(entity: AmericasmEntity): boolean;
 
 /** Native `0xFF5F4068312543A6`. */
-declare function IsPedJumping(this: void, entity: AmericasmEntity): boolean;
+declare function IsPedJumping(entity: AmericasmEntity): boolean;
 
 /** Native `0xDFBB49C9BCC22001`. */
-declare function IsPedJumpingOutOfVehicle(this: void, entity: AmericasmEntity): boolean;
+declare function IsPedJumpingOutOfVehicle(entity: AmericasmEntity): boolean;
 
 /** Native `0x185F1F0E6E889F30`. */
-declare function IsPedLeadingAnyGroup(this: void, entity: AmericasmEntity, p1: boolean): boolean;
+declare function IsPedLeadingAnyGroup(entity: AmericasmEntity, p1: boolean): boolean;
 
 /** Native `0x1C090F3BAF70AFAC`. */
 declare function IsPedLookingAtCoord(
-  this: void,
   entity: AmericasmEntity,
   x: number,
   y: number,
@@ -4259,205 +3668,162 @@ declare function IsPedLookingAtCoord(
 ): boolean;
 
 /** Native `0x8B7745B99260A055`. */
-declare function IsPedMale(this: void, entity: AmericasmEntity): boolean;
+declare function IsPedMale(entity: AmericasmEntity): boolean;
 
 /** Native `0xCA75A408362AA4E5`. */
-declare function IsPedModel(this: void, entity: AmericasmEntity, hash: number | string): boolean;
+declare function IsPedModel(entity: AmericasmEntity, hash: number | string): boolean;
 
 /** Native `0x94C74948338D2A83`. */
-declare function IsPedOnAnyBike(this: void, entity: AmericasmEntity): boolean;
+declare function IsPedOnAnyBike(entity: AmericasmEntity): boolean;
 
 /** Native `0x4C80A64DFE011982`. */
-declare function IsPedOnFoot(this: void, entity: AmericasmEntity): boolean;
+declare function IsPedOnFoot(entity: AmericasmEntity): boolean;
 
 /** Native `0x1231FF17EA610A49`. */
-declare function IsPedOnTransportEntity(
-  this: void,
-  entity: AmericasmEntity,
-  entity2: AmericasmEntity
-): boolean;
+declare function IsPedOnTransportEntity(entity: AmericasmEntity, entity2: AmericasmEntity): boolean;
 
 /** Native `0x0667F0282335E6E2`. */
 declare function IsPedPerformingMeleeAction(
-  this: void,
   entity: AmericasmEntity,
   p1: number,
   hash: number | string
 ): boolean;
 
 /** Native `0xA7E3A4AAB81B1688`. */
-declare function IsPedRagdoll(this: void, entity: AmericasmEntity): boolean;
+declare function IsPedRagdoll(entity: AmericasmEntity): boolean;
 
 /** Native `0x273014C35F437051`. */
-declare function IsPedReadyToRender(this: void, entity: AmericasmEntity): boolean;
+declare function IsPedReadyToRender(entity: AmericasmEntity): boolean;
 
 /** Native `0x739BA6AEDB4EFF39`. */
-declare function IsPedReloading(this: void, entity: AmericasmEntity): boolean;
+declare function IsPedReloading(entity: AmericasmEntity): boolean;
 
 /** Native `0x8A378F979DA488B2`. */
-declare function IsPedRespondingToEvent(
-  this: void,
-  entity: AmericasmEntity,
-  hash: number | string
-): boolean;
+declare function IsPedRespondingToEvent(entity: AmericasmEntity, hash: number | string): boolean;
 
 /** Native `0xBCC0D32988ADA440`. */
-declare function IsPedRespondingToThreat(this: void, entity: AmericasmEntity): boolean;
+declare function IsPedRespondingToThreat(entity: AmericasmEntity): boolean;
 
 /** Native `0xE890D75D3AD79003`. */
-declare function IsPedRunning(this: void, entity: AmericasmEntity): boolean;
+declare function IsPedRunning(entity: AmericasmEntity): boolean;
 
 /** Native `0x72CA8A3B6BECD283`. */
-declare function IsPedRunningMeleeTask(this: void, entity: AmericasmEntity): boolean;
+declare function IsPedRunningMeleeTask(entity: AmericasmEntity): boolean;
 
 /** Native `0x7D0DA88AD501AD08`. */
-declare function IsPedRunningMobilePhoneTask(
-  this: void,
-  entity: AmericasmEntity,
-  p1: boolean
-): boolean;
+declare function IsPedRunningMobilePhoneTask(entity: AmericasmEntity, p1: boolean): boolean;
 
 /** Native `0x0742F4121381B7F0`. */
-declare function IsPedRunningTaskItemInteraction(
-  this: void,
-  entity: AmericasmEntity,
-  p1: boolean
-): boolean;
+declare function IsPedRunningTaskItemInteraction(entity: AmericasmEntity, p1: boolean): boolean;
 
 /** Native `0x32F80E5ECB9E97D7`. */
-declare function IsPedShooting(this: void, entity: AmericasmEntity): boolean;
+declare function IsPedShooting(entity: AmericasmEntity): boolean;
 
 /** Native `0x124601077D955A79`. */
-declare function IsPedSittingInAnyVehicle(this: void, entity: AmericasmEntity): boolean;
+declare function IsPedSittingInAnyVehicle(entity: AmericasmEntity): boolean;
 
 /** Native `0x86DCF03D57F755E2`. */
-declare function IsPedSittingInVehicle(
-  this: void,
-  entity: AmericasmEntity,
-  entity2: AmericasmEntity
-): boolean;
+declare function IsPedSittingInVehicle(entity: AmericasmEntity, entity2: AmericasmEntity): boolean;
 
 /** Native `0xD3F03E97A81BA832`. */
-declare function IsPedSprinting(this: void, entity: AmericasmEntity): boolean;
+declare function IsPedSprinting(entity: AmericasmEntity): boolean;
 
 /** Native `0x1070FE7F53D6DAC1`. */
-declare function IsPedStill(this: void, entity: AmericasmEntity): boolean;
+declare function IsPedStill(entity: AmericasmEntity): boolean;
 
 /** Native `0x0B475DEBACF6BB09`. */
-declare function IsPedStopped(this: void, entity: AmericasmEntity): boolean;
+declare function IsPedStopped(entity: AmericasmEntity): boolean;
 
 /** Native `0xD21B81F61BA480DD`. */
-declare function IsPedStrafing(this: void, entity: AmericasmEntity): boolean;
+declare function IsPedStrafing(entity: AmericasmEntity): boolean;
 
 /** Native `0xED6A4B3D621CD89C`. */
-declare function IsPedSwimming(this: void, entity: AmericasmEntity): boolean;
+declare function IsPedSwimming(entity: AmericasmEntity): boolean;
 
 /** Native `0xAC66D0CB3FDB7965`. */
-declare function IsPedSwimmingUnderWater(this: void, entity: AmericasmEntity): boolean;
+declare function IsPedSwimmingUnderWater(entity: AmericasmEntity): boolean;
 
 /** Native `0x201A0973BB2D72A2`. */
-declare function IsPedTryingToEnterALockedVehicle(this: void, entity: AmericasmEntity): boolean;
+declare function IsPedTryingToEnterALockedVehicle(entity: AmericasmEntity): boolean;
 
 /** Native `0x2F7A08BAFF18CB97`. */
-declare function IsPedUsingActionMode(this: void, entity: AmericasmEntity): boolean;
+declare function IsPedUsingActionMode(entity: AmericasmEntity): boolean;
 
 /** Native `0x518ED3FC144DF729`. */
-declare function IsPedUsingActionMode_2(this: void, entity: AmericasmEntity): boolean;
+declare function IsPedUsingActionMode_2(entity: AmericasmEntity): boolean;
 
 /** Native `0x7F07AEBCA854B5CF`. */
-declare function IsPedUsingAnyScenario(this: void, entity: AmericasmEntity, p1: boolean): boolean;
+declare function IsPedUsingAnyScenario(entity: AmericasmEntity, p1: boolean): boolean;
 
 /** Native `0x5342057DE5A227FD`. */
-declare function IsPedUsingResponse(
-  this: void,
-  entity: AmericasmEntity,
-  hash: number | string
-): boolean;
+declare function IsPedUsingResponse(entity: AmericasmEntity, hash: number | string): boolean;
 
 /** Native `0xA837DD93CB2953EE`. */
-declare function IsPedUsingScenarioHash(
-  this: void,
-  entity: AmericasmEntity,
-  hash: number | string
-): boolean;
+declare function IsPedUsingScenarioHash(entity: AmericasmEntity, hash: number | string): boolean;
 
 /** Native `0x4994306163ABFBE4`. */
-declare function IsPedUsingThisScenario(
-  this: void,
-  entity: AmericasmEntity,
-  entity2: AmericasmEntity
-): boolean;
+declare function IsPedUsingThisScenario(entity: AmericasmEntity, entity2: AmericasmEntity): boolean;
 
 /** Native `0x0A8CF4A1EE838F2E`. */
-declare function IsPedVaulting(this: void, entity: AmericasmEntity): boolean;
+declare function IsPedVaulting(entity: AmericasmEntity): boolean;
 
 /** Native `0x17786714AEFDCF83`. */
-declare function IsPedVisibilityTracked(this: void, entity: AmericasmEntity): boolean;
+declare function IsPedVisibilityTracked(entity: AmericasmEntity): boolean;
 
 /** Native `0xD464F8E521B3E7B4`. */
-declare function IsPedWalking(this: void, entity: AmericasmEntity): boolean;
+declare function IsPedWalking(entity: AmericasmEntity): boolean;
 
 /** Native `0x0D0D98B647F35D6B`. */
-declare function IsPedWeaponReadyToShoot(this: void, entity: AmericasmEntity): boolean;
+declare function IsPedWeaponReadyToShoot(entity: AmericasmEntity): boolean;
 
 /** Native `0x59F8BD2814674C73`. */
-declare function IsPersistentCharacterDead(this: void, entity: AmericasmEntity): boolean;
+declare function IsPersistentCharacterDead(entity: AmericasmEntity): boolean;
 
 /** Native `0x6ECCAA0C7FF20C03`. */
-declare function IsPersistentCharacterValid(this: void, entity: AmericasmEntity): boolean;
+declare function IsPersistentCharacterValid(entity: AmericasmEntity): boolean;
 
 /** Native `0xC7F3EAEFAB7558ED`. */
-declare function IsPlayerBeingArrestedC7f3(this: void): boolean;
+declare function IsPlayerBeingArrestedC7f3(): boolean;
 
 /** Native `0x98670C68D163C034`. */
-declare function IsPlayerDead(this: void, p0: number): boolean;
+declare function IsPlayerDead(p0: number): boolean;
 
 /** Native `0xB41E31626C906982`. */
-declare function IsPlayerFreeAiming(this: void, p0: number): boolean;
+declare function IsPlayerFreeAiming(p0: number): boolean;
 
 /** Native `0x978EC2DA73983EE3`. */
-declare function IsPlayerFreeAimingAtEntity(
-  this: void,
-  p0: number,
-  entity: AmericasmEntity
-): boolean;
+declare function IsPlayerFreeAimingAtEntity(p0: number, entity: AmericasmEntity): boolean;
 
 /** Native `0xF8F71B7DE5AE4019`. */
-declare function IsPlayerFreeFocusing(this: void, p0: number): boolean;
+declare function IsPlayerFreeFocusing(p0: number): boolean;
 
 /** Native `0xBD224F14ACBC17C1`. */
-declare function IsPlayerOnline(this: void): boolean;
+declare function IsPlayerOnline(): boolean;
 
 /** Native `0x93551A734004CA67`. */
-declare function IsPlayerPlaying(this: void, p0: number): boolean;
+declare function IsPlayerPlaying(p0: number): boolean;
 
 /** Native `0xAD6886E212DF34E0`. */
-declare function IsPlayerSwitchInProgress(this: void): boolean;
+declare function IsPlayerSwitchInProgress(): boolean;
 
 /** Native `0xF06CA07CB9FA3991`. */
-declare function IsPlayerTargettingAnything(this: void, p0: number): boolean;
+declare function IsPlayerTargettingAnything(p0: number): boolean;
 
 /** Native `0xE9977585D8076023`. */
 declare function IsPlayerTargettingEntity(
-  this: void,
   p0: number,
   entity: AmericasmEntity,
   p2: boolean
 ): boolean;
 
 /** Native `0x787C014AF7A11514`. */
-declare function IsPlayerTeleportActive(this: void): boolean;
+declare function IsPlayerTeleportActive(): boolean;
 
 /** Native `0xDBCDB3C91E3F52B3`. */
-declare function IsPlayerWantedLevelGreater(
-  this: void,
-  entity: AmericasmEntity,
-  p1: number
-): boolean;
+declare function IsPlayerWantedLevelGreater(entity: AmericasmEntity, p1: number): boolean;
 
 /** Native `0x77C1B37ED58F4517`. */
 declare function IsPointInAngledArea(
-  this: void,
   entity: AmericasmEntity,
   x: number,
   y: number,
@@ -4471,20 +3837,13 @@ declare function IsPointInAngledArea(
 ): boolean;
 
 /** Native `0xEF3A3F140DA958AD`. */
-declare function IsPointInVolume(this: void, p0: number, x: number, y: number, z: number): boolean;
+declare function IsPointInVolume(p0: number, x: number, y: number, z: number): boolean;
 
 /** Native `0x03AC94F6EDA40B54`. */
-declare function IsPointOnRoad(
-  this: void,
-  x: number,
-  y: number,
-  z: number,
-  entity: AmericasmEntity
-): boolean;
+declare function IsPointOnRoad(x: number, y: number, z: number, entity: AmericasmEntity): boolean;
 
 /** Native `0xBC7CEFEA7DA35C12`. */
 declare function IsPositionOccupied(
-  this: void,
   x: number,
   y: number,
   z: number,
@@ -4500,7 +3859,6 @@ declare function IsPositionOccupied(
 
 /** Native `0x020376BEFA4FF9E1`. */
 declare function IsProjectileInArea(
-  this: void,
   x: number,
   y: number,
   z: number,
@@ -4512,7 +3870,6 @@ declare function IsProjectileInArea(
 
 /** Native `0x1EBDCA38FB69A046`. */
 declare function IsProjectileTypeInArea(
-  this: void,
   x: number,
   y: number,
   z: number,
@@ -4525,7 +3882,6 @@ declare function IsProjectileTypeInArea(
 
 /** Native `0x26129B3B0AE36455`. */
 declare function IsProjectileTypeWithinDistance(
-  this: void,
   x: number,
   y: number,
   z: number,
@@ -4535,58 +3891,56 @@ declare function IsProjectileTypeWithinDistance(
 ): boolean;
 
 /** Native `0xB5DEB19A5EAE58C6`. */
-declare function IsRadioRetuning(this: void): boolean;
+declare function IsRadioRetuning(): boolean;
 
 /** Native `0x144626C96E5A0634`. */
-declare function IsScenarioBlockingAreaValid(this: void, p0: number): boolean;
+declare function IsScenarioBlockingAreaValid(p0: number): boolean;
 
 /** Native `0xA9FF9AF6F33C92BE`. */
-declare function IsScenarioPointActive(this: void, entity: AmericasmEntity): boolean;
+declare function IsScenarioPointActive(entity: AmericasmEntity): boolean;
 
 /** Native `0xD047F9AF7A963C72`. */
-declare function IsScenarioPointFlagSet(this: void, p0: unknown, p1: number, p2: number): boolean;
+declare function IsScenarioPointFlagSet(p0: unknown, p1: number, p2: number): boolean;
 
 /** Native `0x0430B50DC8065BD9`. */
-declare function IsScreenFadedIn(this: void): boolean;
+declare function IsScreenFadedIn(): boolean;
 
 /** Native `0x20D007B80AB8D37F`. */
-declare function IsScreenFadedOut(this: void): boolean;
+declare function IsScreenFadedOut(): boolean;
 
 /** Native `0x005D10DBF313339C`. */
-declare function IsScreenFadingIn(this: void): boolean;
+declare function IsScreenFadingIn(): boolean;
 
 /** Native `0x184772FFFD0C6410`. */
-declare function IsScreenFadingOut(this: void): boolean;
+declare function IsScreenFadingOut(): boolean;
 
 /** Native `0x37FE7726C15C4CAF`. */
-declare function IsScriptGlobalShaking(this: void): boolean;
+declare function IsScriptGlobalShaking(): boolean;
 
 /** Native `0x562C7EF61621054C`. */
 declare function IsScriptNamedPedValidWithFlags(
-  this: void,
   hash: number | string,
   p1: number,
   p2: boolean
 ): boolean;
 
 /** Native `0x282AFA82276AFB26`. */
-declare function IsScriptedConversationCreated(this: void, p0: number): boolean;
+declare function IsScriptedConversationCreated(p0: number): boolean;
 
 /** Native `0x858898C820F2AB41`. */
-declare function IsScriptedConversationLoaded(this: void, p0: number): boolean;
+declare function IsScriptedConversationLoaded(p0: number): boolean;
 
 /** Native `0xD099E30AE1338986`. */
-declare function IsScriptedConversationPlaying(this: void, p0: number): boolean;
+declare function IsScriptedConversationPlaying(p0: number): boolean;
 
 /** Native `0xF5F5E1980FE3A8F1`. */
-declare function IsScriptedConversionOngoing(this: void, p0: number): boolean;
+declare function IsScriptedConversionOngoing(p0: number): boolean;
 
 /** Native `0x338F7B0B33655E72`. */
-declare function IsScriptedSpeechPlaying(this: void, entity: AmericasmEntity): boolean;
+declare function IsScriptedSpeechPlaying(entity: AmericasmEntity): boolean;
 
 /** Native `0xF9F29CAB624B81E9`. */
 declare function IsShockingEventInSphere(
-  this: void,
   p0: number,
   x: number,
   y: number,
@@ -4595,206 +3949,178 @@ declare function IsShockingEventInSphere(
 ): boolean;
 
 /** Native `0x82569A0F4E9DDC34`. */
-declare function IsSpecialAbilityActive(this: void, entity: AmericasmEntity, p1: number): boolean;
+declare function IsSpecialAbilityActive(entity: AmericasmEntity, p1: number): boolean;
 
 /** Native `0xA062B76B21937A68`. */
-declare function IsSpecialAbilityEnabled(this: void, entity: AmericasmEntity, p1: number): boolean;
+declare function IsSpecialAbilityEnabled(entity: AmericasmEntity, p1: number): boolean;
 
 /** Native `0x05D67639D16BE4A0`. */
-declare function IsSphereVisible(this: void, x: number, y: number, z: number, p1: number): boolean;
+declare function IsSphereVisible(x: number, y: number, z: number, p1: number): boolean;
 
 /** Native `0xA48BC4EA86630383`. */
-declare function IsThisModelABoat(this: void, hash: number | string): boolean;
+declare function IsThisModelABoat(hash: number | string): boolean;
 
 /** Native `0x3E120E8B03F73707`. */
-declare function IsThisModelATrain(this: void, hash: number | string): boolean;
+declare function IsThisModelATrain(hash: number | string): boolean;
 
 /** Native `0x27059BE8B91651C9`. */
-declare function IsThreadActive(this: void, p0: number, p1: boolean): boolean;
+declare function IsThreadActive(p0: number, p1: boolean): boolean;
 
 /** Native `0x1CF8044161B109EA`. */
-declare function IsThreadExitRequested(this: void): boolean;
+declare function IsThreadExitRequested(): boolean;
 
 /** Native `0xD043456D3733248E`. */
-declare function IsTrackedEntityVisible(this: void, entity: AmericasmEntity): boolean;
+declare function IsTrackedEntityVisible(entity: AmericasmEntity): boolean;
 
 /** Native `0xEA604B72344FA945`. */
-declare function IsTrackedPointVisible(this: void, p0: number): boolean;
+declare function IsTrackedPointVisible(p0: number): boolean;
 
 /** Native `0xC2F89CE1D1D1F9FD`. */
-declare function IsTransportSeatOccupied(this: void, entity: AmericasmEntity, p1: number): boolean;
+declare function IsTransportSeatOccupied(entity: AmericasmEntity, p1: number): boolean;
 
 /** Native `0xD81D48E75A8E2B98`. */
-declare function IsUsingKeyboardAndMouse(this: void, p0: number): number;
+declare function IsUsingKeyboardAndMouse(p0: number): number;
 
 /** Native `0xA6086093FE83E4CE`. */
-declare function IsValidInterior(this: void, p0: number): boolean;
+declare function IsValidInterior(p0: number): boolean;
 
 /** Native `0x4393C2F18484220C`. */
-declare function IsVehicleAConvertible(this: void, entity: AmericasmEntity, p1: boolean): boolean;
+declare function IsVehicleAConvertible(entity: AmericasmEntity, p1: boolean): boolean;
 
 /** Native `0xBADBA0A62170658B`. */
-declare function IsVehicleAlarmActivated(this: void, entity: AmericasmEntity): boolean;
+declare function IsVehicleAlarmActivated(entity: AmericasmEntity): boolean;
 
 /** Native `0xFC25F193BFBAD843`. */
-declare function IsVehicleBroughtToHalt(this: void, entity: AmericasmEntity): boolean;
+declare function IsVehicleBroughtToHalt(entity: AmericasmEntity): boolean;
 
 /** Native `0xFD52CBFD168644A9`. */
-declare function IsVehicleDoorBroken(this: void, entity: AmericasmEntity, p1: number): boolean;
+declare function IsVehicleDoorBroken(entity: AmericasmEntity, p1: number): boolean;
 
 /** Native `0xC3856EF8851E6EEB`. */
-declare function IsVehicleDoorFullyOpen(this: void, entity: AmericasmEntity, p1: number): boolean;
+declare function IsVehicleDoorFullyOpen(entity: AmericasmEntity, p1: number): boolean;
 
 /** Native `0xF09D8C864792D64E`. */
-declare function IsVehicleDriveable(
-  this: void,
-  entity: AmericasmEntity,
-  p1: boolean,
-  p2: boolean
-): boolean;
+declare function IsVehicleDriveable(entity: AmericasmEntity, p1: boolean, p2: boolean): boolean;
 
 /** Native `0xDAE82BAE3137EEBD`. */
-declare function IsVehicleExtraTurnedOn(this: void, entity: AmericasmEntity, p1: number): boolean;
+declare function IsVehicleExtraTurnedOn(entity: AmericasmEntity, p1: number): boolean;
 
 /** Native `0x03F9F3B7C0AFD657`. */
-declare function IsVehicleInBurnout(this: void, entity: AmericasmEntity): boolean;
+declare function IsVehicleInBurnout(entity: AmericasmEntity): boolean;
 
 /** Native `0x385DDBAAFFBA5AB1`. */
-declare function IsVehicleModel(
-  this: void,
-  entity: AmericasmEntity,
-  hash: number | string
-): boolean;
+declare function IsVehicleModel(entity: AmericasmEntity, hash: number | string): boolean;
 
 /** Native `0x0B0F4C34A7D65FD5`. */
-declare function IsVehicleNodeIdValid(this: void, p0: number): boolean;
+declare function IsVehicleNodeIdValid(p0: number): boolean;
 
 /** Native `0xD69AB11FF2A2EE6A`. */
-declare function IsVehicleOnAllWheels(this: void, entity: AmericasmEntity): boolean;
+declare function IsVehicleOnAllWheels(entity: AmericasmEntity): boolean;
 
 /** Native `0x355B131B1FAD3E4E`. */
-declare function IsVehicleSeatFree(this: void, entity: AmericasmEntity, p1: number): boolean;
+declare function IsVehicleSeatFree(entity: AmericasmEntity, p1: number): boolean;
 
 /** Native `0xC32047AEEAF9E21B`. */
-declare function IsVehicleSirenAudioOn(this: void, entity: AmericasmEntity): boolean;
+declare function IsVehicleSirenAudioOn(entity: AmericasmEntity): boolean;
 
 /** Native `0x2BD8340A7E0612F6`. */
-declare function IsVehicleSirenOn(this: void, entity: AmericasmEntity): boolean;
+declare function IsVehicleSirenOn(entity: AmericasmEntity): boolean;
 
 /** Native `0x72A056E47F0055EC`. */
-declare function IsVehicleSprayable(this: void, entity: AmericasmEntity): boolean;
+declare function IsVehicleSprayable(entity: AmericasmEntity): boolean;
 
 /** Native `0x14E9193CDDCCA2CF`. */
-declare function IsVehicleStolen(this: void, entity: AmericasmEntity): boolean;
+declare function IsVehicleStolen(entity: AmericasmEntity): boolean;
 
 /** Native `0x8CECADBE873CCEE5`. */
-declare function IsVehicleStopped(this: void, entity: AmericasmEntity): boolean;
+declare function IsVehicleStopped(entity: AmericasmEntity): boolean;
 
 /** Native `0xA6F8F9EADD35F464`. */
-declare function IsVehicleStoppedAtTrafficLights(this: void, entity: AmericasmEntity): boolean;
+declare function IsVehicleStoppedAtTrafficLights(entity: AmericasmEntity): boolean;
 
 /** Native `0x7A7FC329F4A12926`. */
-declare function IsVehicleStuckOnRoof(this: void, entity: AmericasmEntity): boolean;
+declare function IsVehicleStuckOnRoof(entity: AmericasmEntity): boolean;
 
 /** Native `0x6C6AFC3AE54568AC`. */
-declare function IsVehicleStuckTimerUp(
-  this: void,
-  entity: AmericasmEntity,
-  p1: number,
-  p2: number
-): boolean;
+declare function IsVehicleStuckTimerUp(entity: AmericasmEntity, p1: number, p2: number): boolean;
 
 /** Native `0x0522993D57192214`. */
-declare function IsVehicleTyreBurst(
-  this: void,
-  entity: AmericasmEntity,
-  p1: number,
-  p2: boolean
-): boolean;
+declare function IsVehicleTyreBurst(entity: AmericasmEntity, p1: number, p2: boolean): boolean;
 
 /** Native `0x8153E3B13D5ED0D2`. */
-declare function IsVehicleWeaponDisabled(this: void, entity: AmericasmEntity): boolean;
+declare function IsVehicleWeaponDisabled(entity: AmericasmEntity): boolean;
 
 /** Native `0xC1FA4ED3F186EF59`. */
-declare function IsVehicleWindowIntact(this: void, entity: AmericasmEntity, p1: number): boolean;
+declare function IsVehicleWindowIntact(entity: AmericasmEntity, p1: number): boolean;
 
 /** Native `0x3F617F44825B0699`. */
-declare function IsVehicleWrecked(this: void, entity: AmericasmEntity): boolean;
+declare function IsVehicleWrecked(entity: AmericasmEntity): boolean;
 
 /** Native `0x594E7932095759AD`. */
-declare function IsVolumeLockRequestValid_2(this: void, p0: number): boolean;
+declare function IsVolumeLockRequestValid_2(p0: number): boolean;
 
 /** Native `0x3954A11BDFD4E440`. */
-declare function IsWaypointActive(this: void): boolean;
+declare function IsWaypointActive(): boolean;
 
 /** Native `0xC23A649B1FC4C0D2`. */
-declare function IsWaypointPlaybackGoingOnForPed(
-  this: void,
-  entity: AmericasmEntity,
-  p1: number
-): boolean;
+declare function IsWaypointPlaybackGoingOnForPed(entity: AmericasmEntity, p1: number): boolean;
 
 /** Native `0x15D679730AECB6BC`. */
-declare function IsWaypointPlaybackGoingOnForVehicle(
-  this: void,
-  entity: AmericasmEntity,
-  p1: number
-): boolean;
+declare function IsWaypointPlaybackGoingOnForVehicle(entity: AmericasmEntity, p1: number): boolean;
 
 /** Native `0x114246A28FA41D68`. */
-declare function IsWeaponAGun(this: void, hash: number | string): boolean;
+declare function IsWeaponAGun(hash: number | string): boolean;
 
 /** Native `0x895EAD2037ACDCF1`. */
-declare function IsWeaponBinoculars(this: void, hash: number | string): boolean;
+declare function IsWeaponBinoculars(hash: number | string): boolean;
 
 /** Native `0x57AB07049545284F`. */
-declare function IsWeaponKit(this: void, hash: number | string): boolean;
+declare function IsWeaponKit(hash: number | string): boolean;
 
 /** Native `0x6B750F9DB61BFB7C`. */
-declare function IsWeaponKit_2(this: void, hash: number | string): boolean;
+declare function IsWeaponKit_2(hash: number | string): boolean;
 
 /** Native `0x936EE6A686D1C108`. */
-declare function IsWeaponKnife(this: void, hash: number | string): boolean;
+declare function IsWeaponKnife(hash: number | string): boolean;
 
 /** Native `0x2BDFBF256A6C7C23`. */
-declare function IsWeaponMeleeWeapon(this: void, hash: number | string): boolean;
+declare function IsWeaponMeleeWeapon(hash: number | string): boolean;
 
 /** Native `0x478505F826AA011B`. */
-declare function IsWeaponOneHanded(this: void, hash: number | string): boolean;
+declare function IsWeaponOneHanded(hash: number | string): boolean;
 
 /** Native `0xCE1125492239B0A1`. */
-declare function IsWeaponPistol(this: void, hash: number | string): boolean;
+declare function IsWeaponPistol(hash: number | string): boolean;
 
 /** Native `0x4FF564622CF523FA`. */
-declare function IsWeaponRepeater(this: void, hash: number | string): boolean;
+declare function IsWeaponRepeater(hash: number | string): boolean;
 
 /** Native `0xA57DCD443DED0E2F`. */
-declare function IsWeaponRevolver(this: void, hash: number | string): boolean;
+declare function IsWeaponRevolver(hash: number | string): boolean;
 
 /** Native `0x81403BDFF57DCE84`. */
-declare function IsWeaponRifle(this: void, hash: number | string): boolean;
+declare function IsWeaponRifle(hash: number | string): boolean;
 
 /** Native `0xB1316A2A38AC79E8`. */
-declare function IsWeaponShotgun(this: void, hash: number | string): boolean;
+declare function IsWeaponShotgun(hash: number | string): boolean;
 
 /** Native `0xF5C837D4A7F62435`. */
-declare function IsWeaponSilent(this: void, hash: number | string): boolean;
+declare function IsWeaponSilent(hash: number | string): boolean;
 
 /** Native `0x7BFB8D1A95299AB7`. */
-declare function IsWeaponSniper(this: void, hash: number | string): boolean;
+declare function IsWeaponSniper(hash: number | string): boolean;
 
 /** Native `0xED257DEECF183E94`. */
-declare function IsWeaponThrowable(this: void, hash: number | string): boolean;
+declare function IsWeaponThrowable(hash: number | string): boolean;
 
 /** Native `0x130C62FEFAA9162D`. */
-declare function IsWeaponTwoHanded(this: void, hash: number | string): boolean;
+declare function IsWeaponTwoHanded(hash: number | string): boolean;
 
 /** Native `0xA30CCB4C6C838EE9`. */
-declare function IsWeaponValid(this: void, hash: number | string): boolean;
+declare function IsWeaponValid(hash: number | string): boolean;
 
 /** Native `0xA88BD51A7A9006D3`. */
 declare function ItemdatabaseCanEquipItemOnCategory(
-  this: void,
   p0: number,
   hash: number | string,
   hash2: number | string,
@@ -4803,7 +4129,6 @@ declare function ItemdatabaseCanEquipItemOnCategory(
 
 /** Native `0xA52A97A900A04A9F`. */
 declare function ItemdatabaseDoesItemHaveTag(
-  this: void,
   hash: number | string,
   hash2: number | string,
   hash3: number | string
@@ -4811,144 +4136,88 @@ declare function ItemdatabaseDoesItemHaveTag(
 
 /** Native `0x229BB694EDE2DFFA`. */
 declare function ItemdatabaseFilloutAwardItemInfo(
-  this: void,
   hash: number | string,
   p1: number,
   p3: number
-): LuaMultiReturn<[boolean, number]>;
+): [boolean, number];
 
 /** Native `0x8985F65D4AD1DF09`. */
 declare function ItemdatabaseFilloutBuyAwardAcquireCosts(
-  this: void,
   hash: number | string,
   p2: number
-): LuaMultiReturn<[boolean, number]>;
+): [boolean, number];
 
 /** Native `0x6D2FBEBBFE02252C`. */
-declare function ItemdatabaseGetAcquireCostsCount(
-  this: void,
-  p0: number,
-  hash: number | string
-): number;
+declare function ItemdatabaseGetAcquireCostsCount(p0: number, hash: number | string): number;
 
 /** Native `0x86A6E89EC0556D75`. */
-declare function ItemdatabaseGetAwardItemCount(
-  this: void,
-  p0: number,
-  hash: number | string
-): number;
+declare function ItemdatabaseGetAwardItemCount(p0: number, hash: number | string): number;
 
 /** Native `0x386C7DC8B7DD631F`. */
-declare function ItemdatabaseGetAwardUnlockFlagCount(
-  this: void,
-  p0: number,
-  hash: number | string
-): number;
+declare function ItemdatabaseGetAwardUnlockFlagCount(p0: number, hash: number | string): number;
 
 /** Native `0x96D4162485CA58D5`. */
-declare function ItemdatabaseGetBundleAcquireCostsCount(
-  this: void,
-  p0: number,
-  hash: number | string
-): number;
+declare function ItemdatabaseGetBundleAcquireCostsCount(p0: number, hash: number | string): number;
 
 /** Native `0xF494897576E5BA69`. */
-declare function ItemdatabaseGetBundleId(this: void, p0: number, hash: number | string): number;
+declare function ItemdatabaseGetBundleId(p0: number, hash: number | string): number;
 
 /** Native `0x8DF3D1BE78AF0965`. */
-declare function ItemdatabaseGetComponentItem(
-  this: void,
-  p0: number,
-  p1: number
-): LuaMultiReturn<[boolean, number]>;
+declare function ItemdatabaseGetComponentItem(p0: number, p1: number): [boolean, number];
 
 /** Native `0x403064B9D68F2E29`. */
-declare function ItemdatabaseGetFitsSlotCount(
-  this: void,
-  p0: number,
-  hash: number | string
-): number;
+declare function ItemdatabaseGetFitsSlotCount(p0: number, hash: number | string): number;
 
 /** Native `0x9312AD9E88DEF3EB`. */
 declare function ItemdatabaseGetFitsSlotInfo(
-  this: void,
   hash: number | string,
   p1: number,
   p3: number
-): LuaMultiReturn<[boolean, number]>;
+): [boolean, number];
 
 /** Native `0xA86288EFBB6EAF97`. */
-declare function ItemdatabaseGetHasSlotCount(this: void, p0: number, hash: number | string): number;
+declare function ItemdatabaseGetHasSlotCount(p0: number, hash: number | string): number;
 
 /** Native `0x817C893075642F24`. */
 declare function ItemdatabaseGetHasSlotInfo(
-  this: void,
   hash: number | string,
   p1: number,
   p3: number
-): LuaMultiReturn<[boolean, number]>;
+): [boolean, number];
 
 /** Native `0xCEE738C70BBAD317`. */
 declare function ItemdatabaseGetItemPathset(
-  this: void,
   p0: number,
   hash: number | string,
   hash2: number | string
 ): number;
 
 /** Native `0xB3F7481910DAB0E5`. */
-declare function ItemdatabaseGetPriorityAccessAward(
-  this: void,
-  p0: number,
-  hash: number | string
-): boolean;
+declare function ItemdatabaseGetPriorityAccessAward(p0: number, hash: number | string): boolean;
 
 /** Native `0x916359D1BCF77ED5`. */
-declare function ItemdatabaseIsBundleValid(this: void, hash: number | string, p1: number): boolean;
+declare function ItemdatabaseIsBundleValid(hash: number | string, p1: number): boolean;
 
 /** Native `0xC05BDDEBB318ACDF`. */
-declare function ItemdatabaseIsBuyableAwardValid(
-  this: void,
-  p0: number,
-  hash: number | string
-): boolean;
+declare function ItemdatabaseIsBuyableAwardValid(p0: number, hash: number | string): boolean;
 
 /** Native `0x5F9C66A1CC80771C`. */
-declare function ItemdatabaseIsIntrinsicItem(
-  this: void,
-  p0: number,
-  hash: number | string
-): boolean;
+declare function ItemdatabaseIsIntrinsicItem(p0: number, hash: number | string): boolean;
 
 /** Native `0x77CCC02E92A2AE4E`. */
-declare function ItemdatabaseIsKeyValid(this: void, hash: number | string, p1: number): boolean;
+declare function ItemdatabaseIsKeyValid(hash: number | string, p1: number): boolean;
 
 /** Native `0x76EFB79531395BE1`. */
-declare function ItemdatabaseLocalizationGetNumLabelTypes(
-  this: void,
-  p0: number,
-  p1: number
-): number;
+declare function ItemdatabaseLocalizationGetNumLabelTypes(p0: number, p1: number): number;
 
 /** Native `0x5EC11515B677A27D`. */
-declare function ItemdatabaseLocalizationGetNumValues(
-  this: void,
-  p0: number,
-  p1: number,
-  p2: number
-): number;
+declare function ItemdatabaseLocalizationGetNumValues(p0: number, p1: number, p2: number): number;
 
 /** Native `0x2FF8C2B53540A2BE`. */
-declare function ItemdatabaseLocalizationGetType(
-  this: void,
-  p0: number,
-  p1: number,
-  p2: number
-): number;
+declare function ItemdatabaseLocalizationGetType(p0: number, p1: number, p2: number): number;
 
 /** Native `0x23129158651A9EF0`. */
 declare function ItemdatabaseLocalizationGetValue(
-  this: void,
   p0: number,
   p1: number,
   hash: number | string,
@@ -4956,11 +4225,10 @@ declare function ItemdatabaseLocalizationGetValue(
 ): number;
 
 /** Native `0x056CC52134484912`. */
-declare function ItemdatabaseReleaseItemCollection(this: void, p0: number): boolean;
+declare function ItemdatabaseReleaseItemCollection(p0: number): boolean;
 
 /** Native `0xC99EA0B790287E95`. */
 declare function KnockOffPedProp(
-  this: void,
   entity: AmericasmEntity,
   p1: boolean,
   p2: boolean,
@@ -4969,20 +4237,19 @@ declare function KnockOffPedProp(
 ): void;
 
 /** Native `0x83D657BEBA443458`. */
-declare function KnockPedOffVehicle(this: void, entity: AmericasmEntity): void;
+declare function KnockPedOffVehicle(entity: AmericasmEntity): void;
 
 /** Native `0x389BC6BE95B2DDB0`. */
-declare function LoadCameraDataDict(this: void, p0: number): void;
+declare function LoadCameraDataDict(p0: number): void;
 
 /** Native `0x5B0D1BD10525D76C`. */
-declare function LowerForkliftForks(this: void, entity: AmericasmEntity): void;
+declare function LowerForkliftForks(entity: AmericasmEntity): void;
 
 /** Native `0xD6F67CB29840312D`. */
-declare function MakeObjectNotCarriable(this: void, entity: AmericasmEntity): void;
+declare function MakeObjectNotCarriable(entity: AmericasmEntity): void;
 
 /** Native `0x1AFD2C98310B39A2`. */
 declare function MakePedDropWeapon(
-  this: void,
   entity: AmericasmEntity,
   p1: boolean,
   p2: number,
@@ -4991,19 +4258,13 @@ declare function MakePedDropWeapon(
 ): AmericasmEntity;
 
 /** Native `0x008104EC861E1AEE`. */
-declare function MakePedReload(this: void, entity: AmericasmEntity): boolean;
+declare function MakePedReload(entity: AmericasmEntity): boolean;
 
 /** Native `0x4FA3C27CD75EC409`. */
-declare function ModifyInfiniteTrailVision(
-  this: void,
-  entity: AmericasmEntity,
-  p1: number,
-  p2: boolean
-): void;
+declare function ModifyInfiniteTrailVision(entity: AmericasmEntity, p1: number, p2: boolean): void;
 
 /** Native `0x0F91BE31F8AE2B9E`. */
 declare function ModifyPlayerUiPrompt(
-  this: void,
   p0: number,
   hash: number | string,
   p2: number,
@@ -5012,7 +4273,6 @@ declare function ModifyPlayerUiPrompt(
 
 /** Native `0x0658B9CA5C24C812`. */
 declare function ModifyPlayerUiPromptForPed(
-  this: void,
   p0: number,
   entity: AmericasmEntity,
   hash: number | string,
@@ -5021,32 +4281,25 @@ declare function ModifyPlayerUiPromptForPed(
 ): void;
 
 /** Native `0x8B353295CA526C73`. */
-declare function ModifyVehicleTopSpeed(this: void, entity: AmericasmEntity, p1: number): void;
+declare function ModifyVehicleTopSpeed(entity: AmericasmEntity, p1: number): void;
 
 /** Native `0x48F1C0CF13BC3D00`. */
-declare function ModifyVolumeLockLocation(
-  this: void,
-  p0: number,
-  x: number,
-  y: number,
-  z: number
-): void;
+declare function ModifyVolumeLockLocation(p0: number, x: number, y: number, z: number): void;
 
 /** Native `0x26DEA6ED83CCB00B`. */
-declare function NavmeshActivateSwap(this: void, text: string): number;
+declare function NavmeshActivateSwap(text: string): number;
 
 /** Native `0x00888BD299E44E1E`. */
-declare function NavmeshClearRequestedPath(this: void, p0: number): boolean;
+declare function NavmeshClearRequestedPath(p0: number): boolean;
 
 /** Native `0xFC4479F9AD84683D`. */
-declare function NavmeshDeactivateSwap(this: void, text: string): number;
+declare function NavmeshDeactivateSwap(text: string): number;
 
 /** Native `0xEA91A0BBA53F6BB3`. */
-declare function NavmeshIsSwapActive(this: void, text: string): boolean;
+declare function NavmeshIsSwapActive(text: string): boolean;
 
 /** Native `0x5DBFBFC6CB70DEE3`. */
 declare function NavmeshRequestPath(
-  this: void,
   entity: AmericasmEntity,
   x: number,
   y: number,
@@ -5058,68 +4311,67 @@ declare function NavmeshRequestPath(
 ): number;
 
 /** Native `0xF8FC2DD02B8F8DA1`. */
-declare function NavmeshRequestedPathNumWaypoints(this: void, p0: number): number;
+declare function NavmeshRequestedPathNumWaypoints(p0: number): number;
 
 /** Native `0x11DD6E37C5F07D09`. */
-declare function NavmeshRequestedPathQueryStatus(this: void, p0: number): number;
+declare function NavmeshRequestedPathQueryStatus(p0: number): number;
 
 /** Native `0x51A93756BCF07CE6`. */
-declare function NavmeshRequestedPathWaypointByIndex(this: void, p0: number, p1: number): vector3;
+declare function NavmeshRequestedPathWaypointByIndex(p0: number, p1: number): vector3;
 
 /** Native `0xBEF1499677FF8891`. */
-declare function NavmeshRequestedPathWaypointsFound(this: void, p0: number): boolean;
+declare function NavmeshRequestedPathWaypointsFound(p0: number): boolean;
 
 /** Native `0x549D840509E30121`. */
-declare function NavmeshRequestedPathWaypointsTerrain(this: void, p0: number): number;
+declare function NavmeshRequestedPathWaypointsTerrain(p0: number): number;
 
 /** Native `0x7B86339EA7F31BBC`. */
-declare function NetworkCanBail(this: void): number;
+declare function NetworkCanBail(): number;
 
 /** Native `0x8B21E109D57EED56`. */
-declare function NetworkCheckAccessAndAlertIfFail(this: void): number;
+declare function NetworkCheckAccessAndAlertIfFail(): number;
 
 /** Native `0xB8623387387D86A6`. */
-declare function NetworkGetEntityIsNetworked(this: void, entity: AmericasmEntity): number;
+declare function NetworkGetEntityIsNetworked(entity: AmericasmEntity): number;
 
 /** Native `0xDA9EFD8793F1D1FE`. */
-declare function NetworkGetPlayerIndexFromPed(this: void, entity: AmericasmEntity): boolean;
+declare function NetworkGetPlayerIndexFromPed(entity: AmericasmEntity): boolean;
 
 /** Native `0xBC36A7C1593F878B`. */
-declare function NetworkGetPlayerOwnerOfNetworkId(this: void, entity: AmericasmEntity): number;
+declare function NetworkGetPlayerOwnerOfNetworkId(entity: AmericasmEntity): number;
 
 /** Native `0x9616ACA1D6EF9966`. */
-declare function NetworkGetThisScriptIsNetworkScript(this: void): number;
+declare function NetworkGetThisScriptIsNetworkScript(): number;
 
 /** Native `0x29E1A3B35F02DE41`. */
-declare function NetworkHandleFromMemberId(this: void, text: string, p1: number): void;
+declare function NetworkHandleFromMemberId(text: string, p1: number): void;
 
 /** Native `0x078513A3232AE227`. */
-declare function NetworkHandleFromUserId(this: void, text: string, p1: number): void;
+declare function NetworkHandleFromUserId(text: string, p1: number): void;
 
 /** Native `0x766B9DF8ECAC0781`. */
-declare function NetworkHasAgeRestrictions(this: void): boolean;
+declare function NetworkHasAgeRestrictions(): boolean;
 
 /** Native `0x1FDEAE79B2C9F8F0`. */
-declare function NetworkHasControlOfNetworkId(this: void, entity: AmericasmEntity): number;
+declare function NetworkHasControlOfNetworkId(entity: AmericasmEntity): number;
 
 /** Native `0x19F9E54A7C32665E`. */
-declare function NetworkIsHostOfThisScript(this: void): number;
+declare function NetworkIsHostOfThisScript(): number;
 
 /** Native `0x4834287BC35A7093`. */
-declare function NetworkIsPlayerAParticipant(this: void, p0: number): boolean;
+declare function NetworkIsPlayerAParticipant(p0: number): boolean;
 
 /** Native `0x968C1ECA47202CF2`. */
-declare function NetworkIsPlayerActive(this: void, p0: number): boolean;
+declare function NetworkIsPlayerActive(p0: number): boolean;
 
 /** Native `0xA1256E98DAA5A109`. */
-declare function NetworkIsPlayerIndexValid(this: void, p0: number): boolean;
+declare function NetworkIsPlayerIndexValid(p0: number): boolean;
 
 /** Native `0xD050042F598F4C99`. */
-declare function NetworkRequestControlOfNetworkId(this: void, entity: AmericasmEntity): void;
+declare function NetworkRequestControlOfNetworkId(entity: AmericasmEntity): void;
 
 /** Native `0x557C530415DC3B61`. */
 declare function NetworkResurrectLocalPlayer(
-  this: void,
   x: number,
   y: number,
   z: number,
@@ -5131,36 +4383,31 @@ declare function NetworkResurrectLocalPlayer(
 ): void;
 
 /** Native `0x7A229EFFC2F1539C`. */
-declare function NetworkSetScriptIsSafeForNetworkGame(this: void): void;
+declare function NetworkSetScriptIsSafeForNetworkGame(): void;
 
 /** Native `0xC7A904DF8538ADEF`. */
-declare function NetworkSetScriptReadyForEvents(this: void, p0: boolean): void;
+declare function NetworkSetScriptReadyForEvents(p0: boolean): void;
 
 /** Native `0xDABC8A2006B5F2A4`. */
-declare function NetworkSpawnConfigSetFlags(this: void, p0: number): void;
+declare function NetworkSpawnConfigSetFlags(p0: number): void;
 
 /** Native `0x0951D0CBA6A88866`. */
-declare function NetworkSpawnConfigSetGroundToRootOffset(this: void, p0: number): void;
+declare function NetworkSpawnConfigSetGroundToRootOffset(p0: number): void;
 
 /** Native `0x6EEFBF06423398E4`. */
-declare function NetworkSpawnConfigSetLevelWaterDepth(this: void, p0: number): void;
+declare function NetworkSpawnConfigSetLevelWaterDepth(p0: number): void;
 
 /** Native `0x84673F72F9F7CD90`. */
-declare function NetworkSpawnConfigSetTuningFloat(
-  this: void,
-  hash: number | string,
-  p1: number
-): void;
+declare function NetworkSpawnConfigSetTuningFloat(hash: number | string, p1: number): void;
 
 /** Native `0x446FC7298C97197C`. */
-declare function NetworkUnregisterNetworkedEntity(this: void, entity: AmericasmEntity): void;
+declare function NetworkUnregisterNetworkedEntity(entity: AmericasmEntity): void;
 
 /** Native `0xBE5AA4907B9D41DC`. */
-declare function NetworkUseLogarithmicBlendingThisFrame(this: void, entity: AmericasmEntity): void;
+declare function NetworkUseLogarithmicBlendingThisFrame(entity: AmericasmEntity): void;
 
 /** Native `0x1C49648FC78528B6`. */
 declare function NewLoadSceneStart(
-  this: void,
   x: number,
   y: number,
   z: number,
@@ -5173,7 +4420,6 @@ declare function NewLoadSceneStart(
 
 /** Native `0x40D0E830AEC0755A`. */
 declare function NewLoadSceneStartSphere(
-  this: void,
   x: number,
   y: number,
   z: number,
@@ -5182,48 +4428,43 @@ declare function NewLoadSceneStartSphere(
 ): boolean;
 
 /** Native `0x63C1863CA574FEE6`. */
-declare function NewLoadSceneStop(this: void): void;
+declare function NewLoadSceneStop(): void;
 
 /** Native `0x6E0B837F3F717FB3`. */
-declare function NumCrimesSuppressed(
-  this: void,
-  entity: AmericasmEntity,
-  hash: number | string
-): number;
+declare function NumCrimesSuppressed(entity: AmericasmEntity, hash: number | string): number;
 
 /** Native `0x25901836201CCD5A`. */
-declare function NumPixelsVisibleAtTrackedPoint(this: void, p0: number): number;
+declare function NumPixelsVisibleAtTrackedPoint(p0: number): number;
 
 /** Native `0x0E606D855241B7F6`. */
-declare function OnlyCleanUpObjectWhenOutOfRange(this: void, entity: AmericasmEntity): void;
+declare function OnlyCleanUpObjectWhenOutOfRange(entity: AmericasmEntity): void;
 
 /** Native `0x450048896ACC781D`. */
-declare function OpenReportugcMenu(this: void): void;
+declare function OpenReportugcMenu(): void;
 
 /** Native `0xD9461ED4177AB5BC`. */
-declare function OpenSequenceTask(this: void): number;
+declare function OpenSequenceTask(): number;
 
 /** Native `0xAE6A18549414E972`. */
-declare function ParseddataGetNumChildren(this: void, p0: number, p1: number): number;
+declare function ParseddataGetNumChildren(p0: number, p1: number): number;
 
 /** Native `0x2B9FD3899FC53CA0`. */
-declare function ParseddataIsFileLoaded(this: void, p0: number): boolean;
+declare function ParseddataIsFileLoaded(p0: number): boolean;
 
 /** Native `0xA0EA9D0D2682726F`. */
-declare function ParseddataLoadFileHash(this: void, hash: number | string): number;
+declare function ParseddataLoadFileHash(hash: number | string): number;
 
 /** Native `0x3FA07E46ED6A980F`. */
-declare function ParseddataUnloadFile(this: void, p0: number): void;
+declare function ParseddataUnloadFile(p0: number): void;
 
 /** Native `0xC8E7BC3D89BC19D4`. */
-declare function PauseBinkMovie(this: void, p0: number): void;
+declare function PauseBinkMovie(p0: number): void;
 
 /** Native `0x6D40C881B2E5A6F3`. */
-declare function PauseClock(this: void, p0: boolean, p1: boolean): void;
+declare function PauseClock(p0: boolean, p1: boolean): void;
 
 /** Native `0x9328D4ED7ACF5288`. */
 declare function PauseScriptedConversation(
-  this: void,
   p0: number,
   p1: boolean,
   p2: boolean,
@@ -5233,17 +4474,15 @@ declare function PauseScriptedConversation(
 
 /** Native `0x87B5595CE1FE8BFB`. */
 declare function PedApplySpeechRelationship(
-  this: void,
   entity: AmericasmEntity,
   hash: number | string
 ): boolean;
 
 /** Native `0xD45080B26CA3091B`. */
-declare function PedClearLocoMotion(this: void, entity: AmericasmEntity): void;
+declare function PedClearLocoMotion(entity: AmericasmEntity): void;
 
 /** Native `0xB74A8687554FAF25`. */
 declare function PedEmotionalPresetLocoMotion(
-  this: void,
   entity: AmericasmEntity,
   p1: number,
   entity2: AmericasmEntity,
@@ -5252,27 +4491,22 @@ declare function PedEmotionalPresetLocoMotion(
 ): void;
 
 /** Native `0x37863328D6A1C331`. */
-declare function PedHasUseScenarioTask(this: void, entity: AmericasmEntity): boolean;
+declare function PedHasUseScenarioTask(entity: AmericasmEntity): boolean;
 
 /** Native `0x7648196AFD1444C6`. */
-declare function PedIsInScenarioBase(this: void, entity: AmericasmEntity): boolean;
+declare function PedIsInScenarioBase(entity: AmericasmEntity): boolean;
 
 /** Native `0x21F60CB9D4B31E8F`. */
-declare function PedRemoveSpeechRelationship(
-  this: void,
-  entity: AmericasmEntity,
-  hash: number | string
-): void;
+declare function PedRemoveSpeechRelationship(entity: AmericasmEntity, hash: number | string): void;
 
 /** Native `0xCBD9917D3B6B3895`. */
-declare function PedSetSimplePlayerMemory(this: void, entity: AmericasmEntity, p1: number): void;
+declare function PedSetSimplePlayerMemory(entity: AmericasmEntity, p1: number): void;
 
 /** Native `0xCA87839BF9056B37`. */
-declare function PedWasKilledByHeadshot(this: void, entity: AmericasmEntity): boolean;
+declare function PedWasKilledByHeadshot(entity: AmericasmEntity): boolean;
 
 /** Native `0x75B661AD90CF97DA`. */
 declare function PinClosestMapEntity(
-  this: void,
   hash: number | string,
   x: number,
   y: number,
@@ -5281,44 +4515,38 @@ declare function PinClosestMapEntity(
 ): number;
 
 /** Native `0x4097FE9742C2CC15`. */
-declare function PinInteriorInMemory(this: void, p0: number): void;
+declare function PinInteriorInMemory(p0: number): void;
 
 /** Native `0xBD3E412C555348BB`. */
-declare function PinMapEntity(this: void, entity: AmericasmEntity): number;
+declare function PinMapEntity(entity: AmericasmEntity): number;
 
 /** Native `0x6188D2D66A786EC4`. */
-declare function PlaceEntityOnGroundProperly(
-  this: void,
-  entity: AmericasmEntity,
-  p1: boolean
-): boolean;
+declare function PlaceEntityOnGroundProperly(entity: AmericasmEntity, p1: boolean): boolean;
 
 /** Native `0x11DF055CA757AF15`. */
 declare function PlaceObjectOnGroundProperly(
-  this: void,
   entity: AmericasmEntity,
   p1: boolean,
   p2: boolean
 ): boolean;
 
 /** Native `0xA5016779EEC949E3`. */
-declare function PlayBinkMovie(this: void, p0: number): void;
+declare function PlayBinkMovie(p0: number): void;
 
 /** Native `0x5363FF121E19A357`. */
-declare function PlayFacialAnim(this: void, entity: AmericasmEntity, p1: number, p2: number): void;
+declare function PlayFacialAnim(entity: AmericasmEntity, p1: number, p2: number): void;
 
 /** Native `0xC38393964E7013EC`. */
-declare function PlaySoundFromScriptedPedAmbientSpeech(this: void, p0: number): number;
+declare function PlaySoundFromScriptedPedAmbientSpeech(p0: number): number;
 
 /** Native `0x6471F11FF69D8A77`. */
-declare function PlayerPedId(this: void): AmericasmEntity;
+declare function PlayerPedId(): AmericasmEntity;
 
 /** Native `0xE3C5BF3D6B74C6CB`. */
-declare function PointCamAtCoord(this: void, p0: number, x: number, y: number, z: number): void;
+declare function PointCamAtCoord(p0: number, x: number, y: number, z: number): void;
 
 /** Native `0xF8B2C59E03D79819`. */
 declare function PointCamAtEntity(
-  this: void,
   p0: number,
   entity: AmericasmEntity,
   x: number,
@@ -5329,7 +4557,6 @@ declare function PointCamAtEntity(
 
 /** Native `0x631C84D85C0A271F`. */
 declare function PointCamAtPedBone(
-  this: void,
   p0: number,
   entity: AmericasmEntity,
   p2: number,
@@ -5340,60 +4567,57 @@ declare function PointCamAtPedBone(
 ): void;
 
 /** Native `0x4AF6ED37F0E84EF1`. */
-declare function PopVolumeComponentTypeC2(this: void, p0: number): boolean;
+declare function PopVolumeComponentTypeC2(p0: number): boolean;
 
 /** Native `0x91D6BFDC6D5104A0`. */
 declare function PreventCollectionOfPortablePickup(
-  this: void,
   entity: AmericasmEntity,
   p1: boolean,
   p2: boolean
 ): void;
 
 /** Native `0x62632AEC5980F4FC`. */
-declare function Printbool(this: void, p0: boolean): void;
+declare function Printbool(p0: boolean): void;
 
 /** Native `0x9610EA9C780FFA36`. */
-declare function Printfloat(this: void, p0: number): void;
+declare function Printfloat(p0: number): void;
 
 /** Native `0xCF25848518D1DCB4`. */
-declare function Printint(this: void, p0: number): void;
+declare function Printint(p0: number): void;
 
 /** Native `0x5B0F1F5A271C2DD5`. */
-declare function Printstring(this: void, text: string): void;
+declare function Printstring(text: string): void;
 
 /** Native `0xBF463411DC335470`. */
-declare function Printvector(this: void, x: number, y: number, z: number): void;
+declare function Printvector(x: number, y: number, z: number): void;
 
 /** Native `0x4EFAAA8B00E43911`. */
-declare function PushVolumeComponentTypeC2(this: void, p0: number, p1: unknown): boolean;
+declare function PushVolumeComponentTypeC2(p0: number, p1: unknown): boolean;
 
 /** Native `0x778CB5815BD120E1`. */
-declare function QueueOperationToCreateSortedListOfPhotos(this: void): boolean;
+declare function QueueOperationToCreateSortedListOfPhotos(): boolean;
 
 /** Native `0x25B9A814D864F969`. */
-declare function QueueSavegameOperation(this: void, p0: number): boolean;
+declare function QueueSavegameOperation(p0: number): boolean;
 
 /** Native `0xD5CD19991353BE92`. */
-declare function QueueStageUpdate(this: void, p0: number): void;
+declare function QueueStageUpdate(p0: number): void;
 
 /** Native `0x83B0DF0FFCBE9C28`. */
-declare function QueueStageUpdateWithOptions(this: void, p0: number, p1: number): void;
+declare function QueueStageUpdateWithOptions(p0: number, p1: number): void;
 
 /** Native `0x11C1E06D679085AE`. */
 declare function ReactivatePedHeadshotExecuteSlowcam(
-  this: void,
   entity: AmericasmEntity,
   p1: boolean,
   p2: boolean
 ): void;
 
 /** Native `0x543FAA0BF5D54848`. */
-declare function RefillAmmoInCurrentPedWeapon(this: void, entity: AmericasmEntity): boolean;
+declare function RefillAmmoInCurrentPedWeapon(entity: AmericasmEntity): boolean;
 
 /** Native `0xFCF521ABE199E7EF`. */
 declare function RegisterControlFlagRequestEx(
-  this: void,
   hash: number | string,
   p1: number,
   p2: number
@@ -5401,7 +4625,6 @@ declare function RegisterControlFlagRequestEx(
 
 /** Native `0x51ABEE187023A594`. */
 declare function RegisterEntityCallback(
-  this: void,
   entity: AmericasmEntity,
   p1: number,
   p2: unknown
@@ -5409,18 +4632,16 @@ declare function RegisterEntityCallback(
 
 /** Native `0x47AD80BB81FD40B6`. */
 declare function RegisterEntityCallbackChannel_2(
-  this: void,
   entity: AmericasmEntity,
   p1: number,
   p2: unknown
 ): AmericasmEntity;
 
 /** Native `0xDB9375109C264048`. */
-declare function RegisterFlowFlag(this: void, p0: unknown): number;
+declare function RegisterFlowFlag(p0: unknown): number;
 
 /** Native `0x407CAB016DDD0CFF`. */
 declare function RegisterHatedTargetsAroundPed(
-  this: void,
   entity: AmericasmEntity,
   p1: number,
   p2: boolean
@@ -5428,7 +4649,6 @@ declare function RegisterHatedTargetsAroundPed(
 
 /** Native `0x5C7123A3278C9102`. */
 declare function RegisterHatedTargetsInArea(
-  this: void,
   entity: AmericasmEntity,
   x: number,
   y: number,
@@ -5439,7 +4659,6 @@ declare function RegisterHatedTargetsInArea(
 
 /** Native `0x3416604EA3AAF407`. */
 declare function RegisterScopedEntityKey(
-  this: void,
   p0: number,
   p1: number,
   p2: number,
@@ -5448,126 +4667,107 @@ declare function RegisterScopedEntityKey(
 ): void;
 
 /** Native `0xB08642659114809D`. */
-declare function RegisterScopedResourceKeyAlias(
-  this: void,
-  p0: number,
-  p1: number,
-  p2: number
-): void;
+declare function RegisterScopedResourceKeyAlias(p0: number, p1: number, p2: number): void;
 
 /** Native `0x05CB045DD0DA2651`. */
 declare function RegisterTarget(
-  this: void,
   entity: AmericasmEntity,
   entity2: AmericasmEntity,
   p2: boolean
 ): void;
 
 /** Native `0x5B9DDC114B38F026`. */
-declare function ReleaseAllCommerceItemImages(this: void): void;
+declare function ReleaseAllCommerceItemImages(): void;
 
 /** Native `0x812D762A67DFAAF8`. */
-declare function ReleaseAnimSceneBySecondaryKey(this: void, p0: number): void;
+declare function ReleaseAnimSceneBySecondaryKey(p0: number): void;
 
 /** Native `0x1F33DC2C833FD48B`. */
-declare function ReleaseBinkMovie(this: void, p0: number): void;
+declare function ReleaseBinkMovie(p0: number): void;
 
 /** Native `0x1BB6E1EE02013391`. */
-declare function ReleaseLockVolume(this: void, p0: number, p1: number): void;
+declare function ReleaseLockVolume(p0: number, p1: number): void;
 
 /** Native `0x8D7FC24751107432`. */
-declare function ReleaseOutfitCollection(this: void, p0: number): void;
+declare function ReleaseOutfitCollection(p0: number): void;
 
 /** Native `0xEB6E2CA502645108`. */
-declare function ReleaseScopedResourceKey(this: void, p0: number): void;
+declare function ReleaseScopedResourceKey(p0: number): void;
 
 /** Native `0x1AED1E50F066E3A8`. */
-declare function ReleaseScriptAudioBank(this: void): void;
+declare function ReleaseScriptAudioBank(): void;
 
 /** Native `0x245E17293069B62F`. */
-declare function ReleaseStageNamedHandles(
-  this: void,
-  hash: number | string,
-  hash2: number | string
-): void;
+declare function ReleaseStageNamedHandles(hash: number | string, hash2: number | string): void;
 
 /** Native `0x14344DEBE47C3F21`. */
-declare function RemoveAllPedAmmo(this: void, entity: AmericasmEntity): void;
+declare function RemoveAllPedAmmo(entity: AmericasmEntity): void;
 
 /** Native `0xD546F23B2B85E973`. */
-declare function RemoveAllShockingEvents(this: void, p0: boolean): void;
+declare function RemoveAllShockingEvents(p0: boolean): void;
 
 /** Native `0xAC7B6F4BEE778C22`. */
-declare function RemoveAllShockingEventsOfType(
-  this: void,
-  hash: number | string,
-  p1: boolean
-): void;
+declare function RemoveAllShockingEventsOfType(hash: number | string, p1: boolean): void;
 
 /** Native `0x47D536F28EAECA0B`. */
-declare function RemoveAllStickyBombsFromEntity(this: void, p0: unknown, p1: unknown): void;
+declare function RemoveAllStickyBombsFromEntity(p0: unknown, p1: unknown): void;
 
 /** Native `0xF4D6BEFD8B3D4C23`. */
-declare function RemoveAmbientAvoidanceRestriction(this: void, p0: number): void;
+declare function RemoveAmbientAvoidanceRestriction(p0: number): void;
 
 /** Native `0xAC5CC2B9B89CEBAF`. */
-declare function RemoveAnimDict(this: void, p0: number): void;
+declare function RemoveAnimDict(p0: number): void;
 
 /** Native `0x8FBDCB9F60CB7219`. */
-declare function RemoveAnimSet(this: void, p0: number): void;
+declare function RemoveAnimSet(p0: number): void;
 
 /** Native `0x1183290F7E805E4E`. */
-declare function RemoveClipSet(this: void, p0: number): void;
+declare function RemoveClipSet(p0: number): void;
 
 /** Native `0xB02B860C01D73770`. */
-declare function RemoveControlFlagRequest(this: void, p0: number): boolean;
+declare function RemoveControlFlagRequest(p0: number): boolean;
 
 /** Native `0xC276E8EA51D7836D`. */
-declare function RemoveCoverPoint(this: void, p0: number): void;
+declare function RemoveCoverPoint(p0: number): void;
 
 /** Native `0xD14F4477B658DFAA`. */
-declare function RemoveDecal(this: void, p0: number): void;
+declare function RemoveDecal(p0: number): void;
 
 /** Native `0x1FFECEBF04768D45`. */
-declare function RemoveDecalsFromObject(this: void, entity: AmericasmEntity): void;
+declare function RemoveDecalsFromObject(entity: AmericasmEntity): void;
 
 /** Native `0x28D1EA2EEAD34512`. */
-declare function RemoveDecalsFromVehicle(this: void, entity: AmericasmEntity): void;
+declare function RemoveDecalsFromVehicle(entity: AmericasmEntity): void;
 
 /** Native `0xFD6FD4BF7921A605`. */
-declare function RemoveDecalsInRange(this: void, x: number, y: number, z: number, p1: number): void;
+declare function RemoveDecalsInRange(x: number, y: number, z: number, p1: number): void;
 
 /** Native `0x797223A4B608AE09`. */
-declare function RemoveDispatchSpawnBlockingArea(this: void, p0: number): void;
+declare function RemoveDispatchSpawnBlockingArea(p0: number): void;
 
 /** Native `0x3BE0D15FE714B730`. */
-declare function RemoveEntityFromAudioMixGroup(
-  this: void,
-  entity: AmericasmEntity,
-  p1: number
-): void;
+declare function RemoveEntityFromAudioMixGroup(entity: AmericasmEntity, p1: number): void;
 
 /** Native `0x800ACB87A9587917`. */
-declare function RemoveEntityFromEntityMask(this: void, entity: AmericasmEntity): void;
+declare function RemoveEntityFromEntityMask(entity: AmericasmEntity): void;
 
 /** Native `0x4BD623DB3A455BCD`. */
-declare function RemoveFromItemset(this: void, p0: number, p1: number): void;
+declare function RemoveFromItemset(p0: number, p1: number): void;
 
 /** Native `0x89508FAC714D096F`. */
-declare function RemoveGroup(this: void, entity: AmericasmEntity): void;
+declare function RemoveGroup(entity: AmericasmEntity): void;
 
 /** Native `0xD00BBC05BA38C563`. */
-declare function RemoveInteractionPrompt(this: void, p0: number): void;
+declare function RemoveInteractionPrompt(p0: number): void;
 
 /** Native `0x4BFEB469A5C1A308`. */
-declare function RemoveIpl(this: void, text: string): void;
+declare function RemoveIpl(text: string): void;
 
 /** Native `0xE52EA7D1124F58AF`. */
-declare function RemoveMapStateRequest(this: void, p0: number, p1: number, p2: boolean): void;
+declare function RemoveMapStateRequest(p0: number, p1: number, p2: boolean): void;
 
 /** Native `0x8909DEC5C0C7567A`. */
 declare function RemoveModelHide(
-  this: void,
   x: number,
   y: number,
   z: number,
@@ -5578,7 +4778,6 @@ declare function RemoveModelHide(
 
 /** Native `0x5EB347E87DB1E3D9`. */
 declare function RemoveModelSwap(
-  this: void,
   x: number,
   y: number,
   z: number,
@@ -5589,134 +4788,118 @@ declare function RemoveModelSwap(
 ): void;
 
 /** Native `0xBB6F93202184D4BE`. */
-declare function RemoveMotionTypeAsset(
-  this: void,
-  hash: number | string,
-  entity: AmericasmEntity
-): void;
+declare function RemoveMotionTypeAsset(hash: number | string, entity: AmericasmEntity): void;
 
 /** Native `0x61E37E5D0DF7997D`. */
-declare function RemoveNamedPtfxAsset(this: void, hash: number | string): void;
+declare function RemoveNamedPtfxAsset(hash: number | string): void;
 
 /** Native `0x3846911DD3783C1E`. */
-declare function RemoveNavmeshBlockingVolume(this: void, p0: number): void;
+declare function RemoveNavmeshBlockingVolume(p0: number): void;
 
 /** Native `0x9C50EA5369F459D8`. */
-declare function RemoveObjectHighDetailModel(this: void, p0: unknown): void;
+declare function RemoveObjectHighDetailModel(p0: unknown): void;
 
 /** Native `0x015459341C6A1F83`. */
-declare function RemoveOutfitCollectionItem(this: void, p0: number, p1: number): boolean;
+declare function RemoveOutfitCollectionItem(p0: number, p1: number): boolean;
 
 /** Native `0x863676D6BA6A670A`. */
-declare function RemoveParticleFx(this: void, p0: number, p1: boolean): void;
+declare function RemoveParticleFx(p0: number, p1: boolean): void;
 
 /** Native `0x359DC497784A6FA1`. */
-declare function RemoveParticleFxInRange(
-  this: void,
-  x: number,
-  y: number,
-  z: number,
-  p1: number
-): void;
+declare function RemoveParticleFxInRange(x: number, y: number, z: number, p1: number): void;
 
 /** Native `0xACC865CD59098413`. */
-declare function RemovePedBlackboardBool(this: void, entity: AmericasmEntity, p1: number): void;
+declare function RemovePedBlackboardBool(entity: AmericasmEntity, p1: number): void;
 
 /** Native `0xE47FDF45BEEE761A`. */
-declare function RemovePedBlackboardFloat(this: void, entity: AmericasmEntity, p1: number): void;
+declare function RemovePedBlackboardFloat(entity: AmericasmEntity, p1: number): void;
 
 /** Native `0xBDEA986FF1E8C879`. */
-declare function RemovePedBlackboardHash(this: void, entity: AmericasmEntity, p1: number): void;
+declare function RemovePedBlackboardHash(entity: AmericasmEntity, p1: number): void;
 
 /** Native `0x587EC1987E48ABD7`. */
-declare function RemovePedBlackboardInt(this: void, entity: AmericasmEntity, p1: number): void;
+declare function RemovePedBlackboardInt(entity: AmericasmEntity, p1: number): void;
 
 /** Native `0xEF8BAF568B2B1FD7`. */
-declare function RemovePedDefensiveArea(this: void, entity: AmericasmEntity, p1: boolean): void;
+declare function RemovePedDefensiveArea(entity: AmericasmEntity, p1: boolean): void;
 
 /** Native `0xFE57DAA503C454E7`. */
-declare function RemovePedEmotionalPreset(this: void, entity: AmericasmEntity, p1: number): void;
+declare function RemovePedEmotionalPreset(entity: AmericasmEntity, p1: number): void;
 
 /** Native `0x04EB943D128BFF80`. */
-declare function RemovePedFromGroup(this: void, entity: AmericasmEntity): void;
+declare function RemovePedFromGroup(entity: AmericasmEntity): void;
 
 /** Native `0x3AE77C56ACC848DE`. */
-declare function RemovePedFromMount(
-  this: void,
-  entity: AmericasmEntity,
-  p1: boolean,
-  p2: boolean
-): void;
+declare function RemovePedFromMount(entity: AmericasmEntity, p1: boolean, p2: boolean): void;
 
 /** Native `0x2D24BE0AF354BFB3`. */
-declare function RemovePedStayOutVolume(this: void, entity: AmericasmEntity, p1: number): boolean;
+declare function RemovePedStayOutVolume(entity: AmericasmEntity, p1: number): boolean;
 
 /** Native `0x5132D54DCD772753`. */
-declare function RemovePickup(this: void, entity: AmericasmEntity): void;
+declare function RemovePickup(entity: AmericasmEntity): void;
 
 /** Native `0xCCFB5B184D9361EA`. */
-declare function RemovePlayerReasonOverride(this: void, p0: number, p1: number, p2: number): void;
+declare function RemovePlayerReasonOverride(p0: number, p1: number, p2: number): void;
 
 /** Native `0x5DD14C111FA80156`. */
-declare function RemovePropFromMinimap(this: void, hash: number | string): void;
+declare function RemovePropFromMinimap(hash: number | string): void;
 
 /** Native `0x54C6C25D4945DBBB`. */
-declare function RemoveRelationshipGroup(this: void, hash: number | string): void;
+declare function RemoveRelationshipGroup(hash: number | string): void;
 
 /** Native `0x35A5067AB1222616`. */
-declare function RemoveScenarioAsset(this: void, hash: number | string): boolean;
+declare function RemoveScenarioAsset(hash: number | string): boolean;
 
 /** Native `0x391D6299CE2E948B`. */
-declare function RemoveScenarioBlockingArea(this: void, p0: number, p1: boolean): void;
+declare function RemoveScenarioBlockingArea(p0: number, p1: boolean): void;
 
 /** Native `0x756D65B62C8BFE28`. */
-declare function RemoveScenarioBlockingAreas(this: void): void;
+declare function RemoveScenarioBlockingAreas(): void;
 
 /** Native `0x3354F168955D6D0C`. */
-declare function RemoveScopedKeyRegistration(this: void, p0: number, p1: number): void;
+declare function RemoveScopedKeyRegistration(p0: number, p1: number): void;
 
 /** Native `0x35DECF1A3B15507B`. */
-declare function RemoveScriptFirePosition(this: void): void;
+declare function RemoveScriptFirePosition(): void;
 
 /** Native `0xAC5CBAA61744C33D`. */
-declare function RemoveShockingEvent(this: void, p0: number): boolean;
+declare function RemoveShockingEvent(p0: number): boolean;
 
 /** Native `0x9ADBDF3A24DB6FDE`. */
-declare function RemoveShockingEventSpawnBlockingAreas(this: void): void;
+declare function RemoveShockingEventSpawnBlockingAreas(): void;
 
 /** Native `0xC2735C01B8F8163D`. */
-declare function RemoveTarget(this: void, entity: AmericasmEntity, entity2: AmericasmEntity): void;
+declare function RemoveTarget(entity: AmericasmEntity, entity2: AmericasmEntity): void;
 
 /** Native `0xFC04985D630E7C93`. */
-declare function RemoveVegModifierSphere(this: void, p0: number, p1: boolean): void;
+declare function RemoveVegModifierSphere(p0: number, p1: boolean): void;
 
 /** Native `0xA4C70A527775B198`. */
-declare function RemoveVehicleAsset(this: void, p0: number): void;
+declare function RemoveVehicleAsset(p0: number): void;
 
 /** Native `0xBCFFB9AACDAD9EAE`. */
-declare function RemoveVehicleCombatAvoidanceArea(this: void, p0: number): void;
+declare function RemoveVehicleCombatAvoidanceArea(p0: number): void;
 
 /** Native `0x80843699C4B400F2`. */
-declare function RemoveVehicleCrewEmblem(this: void, entity: AmericasmEntity, p1: number): void;
+declare function RemoveVehicleCrewEmblem(entity: AmericasmEntity, p1: number): void;
 
 /** Native `0xBAF45734DD937C4E`. */
-declare function RemoveVehicleCustomItem(this: void, entity: AmericasmEntity, p1: number): void;
+declare function RemoveVehicleCustomItem(entity: AmericasmEntity, p1: number): void;
 
 /** Native `0xEA0D220E8BA0EA5D`. */
-declare function RemoveVehicleWindow(this: void, entity: AmericasmEntity, p1: number): void;
+declare function RemoveVehicleWindow(entity: AmericasmEntity, p1: number): void;
 
 /** Native `0x375442F85CEAD890`. */
-declare function RemoveVolumeById(this: void, p0: number): number;
+declare function RemoveVolumeById(p0: number): number;
 
 /** Native `0x09E3FC0CC35714E5`. */
-declare function RemoveVolumeKey(this: void, p0: number, p1: number): void;
+declare function RemoveVolumeKey(p0: number, p1: number): void;
 
 /** Native `0x5E3DA23700E474B5`. */
-declare function RemoveWaypointRecording(this: void, p0: number): void;
+declare function RemoveWaypointRecording(p0: number): void;
 
 /** Native `0x1B6BD1B0CCD7EE98`. */
 declare function RenderScriptCams(
-  this: void,
   p0: boolean,
   p1: boolean,
   p2: number,
@@ -5726,14 +4909,13 @@ declare function RenderScriptCams(
 ): void;
 
 /** Native `0xF787567009FC7988`. */
-declare function ReportCrime(this: void, p0: number): void;
+declare function ReportCrime(p0: number): void;
 
 /** Native `0x05963394343308C0`. */
-declare function ReportPoliceSpottedPlayer(this: void, entity: AmericasmEntity, p1: number): void;
+declare function ReportPoliceSpottedPlayer(entity: AmericasmEntity, p1: number): void;
 
 /** Native `0xE16D7CEF323886E4`. */
 declare function ReportScriptState(
-  this: void,
   p0: number,
   p1: number,
   p2: number,
@@ -5742,210 +4924,190 @@ declare function ReportScriptState(
 ): void;
 
 /** Native `0xAF2E76B07C5728E9`. */
-declare function RequestAdditionalCollisionAtCoord(
-  this: void,
-  x: number,
-  y: number,
-  z: number
-): void;
+declare function RequestAdditionalCollisionAtCoord(x: number, y: number, z: number): void;
 
 /** Native `0xCDE06B4B579D5D52`. */
-declare function RequestAnimDict(this: void, p0: number): void;
+declare function RequestAnimDict(p0: number): void;
 
 /** Native `0xB91E61D3008BA4FC`. */
-declare function RequestCarriableConfig(
-  this: void,
-  hash: number | string,
-  entity: AmericasmEntity
-): void;
+declare function RequestCarriableConfig(hash: number | string, entity: AmericasmEntity): void;
 
 /** Native `0x857DFED91089EE4A`. */
-declare function RequestClipSet(this: void, p0: number): void;
+declare function RequestClipSet(p0: number): void;
 
 /** Native `0x9D5FCC36F5C8DF0E`. */
-declare function RequestCollisionAtCoord(this: void, x: number, y: number, z: number): void;
+declare function RequestCollisionAtCoord(x: number, y: number, z: number): void;
 
 /** Native `0x8C866061FC2240D2`. */
-declare function RequestCollisionForModel(this: void, hash: number | string): void;
+declare function RequestCollisionForModel(hash: number | string): void;
 
 /** Native `0xC5B54E29C0F739E9`. */
-declare function RequestEntityVisibilityTracking(this: void, entity: AmericasmEntity): void;
+declare function RequestEntityVisibilityTracking(entity: AmericasmEntity): void;
 
 /** Native `0x9DB903CF05D701C5`. */
-declare function RequestModel(this: void, hash: number | string, p1: boolean): void;
+declare function RequestModel(hash: number | string, p1: boolean): void;
 
 /** Native `0x656E61FC0815DAF4`. */
-declare function RequestMotionTypeAsset(
-  this: void,
-  hash: number | string,
-  entity: AmericasmEntity
-): void;
+declare function RequestMotionTypeAsset(hash: number | string, entity: AmericasmEntity): void;
 
 /** Native `0x43F2B1700D4DCAC4`. */
-declare function RequestNamedPtfxAsset(this: void, hash: number | string): void;
+declare function RequestNamedPtfxAsset(hash: number | string): void;
 
 /** Native `0xF3C87E2F9F2FF6B1`. */
-declare function RequestOutfitCollection(this: void): number;
+declare function RequestOutfitCollection(): number;
 
 /** Native `0x52E66EA0A3C3AA15`. */
-declare function RequestPedEmotionalPreset(this: void, entity: AmericasmEntity, p1: number): void;
+declare function RequestPedEmotionalPreset(entity: AmericasmEntity, p1: number): void;
 
 /** Native `0xA70C535418D0A6E6`. */
-declare function RequestPropSet_2(this: void, hash: number | string): boolean;
+declare function RequestPropSet_2(hash: number | string): boolean;
 
 /** Native `0x7564A64B94C1FF5E`. */
-declare function RequestStreamedTextureDict(this: void, text: string, p1: boolean): void;
+declare function RequestStreamedTextureDict(text: string, p1: boolean): void;
 
 /** Native `0x4B9BA7B224E42F80`. */
-declare function RequestStreamedTxd(this: void, hash: number | string, p1: boolean): void;
+declare function RequestStreamedTxd(hash: number | string, p1: boolean): void;
 
 /** Native `0xA8529B93821B9BCE`. */
-declare function RequestThreadExit(this: void, p0: number): void;
+declare function RequestThreadExit(p0: number): void;
 
 /** Native `0xB9F054C57E5EA7EE`. */
-declare function RequestVehicleAsset(this: void, hash: number | string, p1: number): void;
+declare function RequestVehicleAsset(hash: number | string, p1: number): void;
 
 /** Native `0x742DDCA87B47E108`. */
-declare function RequestVehicleHighDetailModel(this: void, entity: AmericasmEntity): void;
+declare function RequestVehicleHighDetailModel(entity: AmericasmEntity): void;
 
 /** Native `0x4D84A86D611049D1`. */
-declare function RequestWaypointRecording(this: void, p0: number): void;
+declare function RequestWaypointRecording(p0: number): void;
 
 /** Native `0x2570FD4B126A7D4C`. */
-declare function ReserveAmbientPeds(this: void, p0: number): void;
+declare function ReserveAmbientPeds(p0: number): void;
 
 /** Native `0xE01E29BB0FF71F45`. */
-declare function ReserveAmbientPedsTotal(this: void, p0: number): void;
+declare function ReserveAmbientPedsTotal(p0: number): void;
 
 /** Native `0x2E29C3C0B91A9583`. */
-declare function ResetAiMeleeWeaponDamageModifier(this: void): void;
+declare function ResetAiMeleeWeaponDamageModifier(): void;
 
 /** Native `0xE6FAEF125DAE0161`. */
-declare function ResetAiWeaponDamageModifier(this: void, entity: AmericasmEntity): void;
+declare function ResetAiWeaponDamageModifier(entity: AmericasmEntity): void;
 
 /** Native `0xB88626548BB4610B`. */
-declare function ResetEntityAlpha(this: void, entity: AmericasmEntity): void;
+declare function ResetEntityAlpha(entity: AmericasmEntity): void;
 
 /** Native `0x9388A28D14C34CC7`. */
-declare function ResetMinimapFow(this: void, hash: number | string): void;
+declare function ResetMinimapFow(hash: number | string): void;
 
 /** Native `0x0818D210D8B4C254`. */
-declare function ResetParticleFxOverride(this: void, p0: number): void;
+declare function ResetParticleFxOverride(p0: number): void;
 
 /** Native `0x9572274444721730`. */
-declare function ResetPedLastVehicle(this: void, entity: AmericasmEntity): void;
+declare function ResetPedLastVehicle(entity: AmericasmEntity): void;
 
 /** Native `0x38FC39F2C9AEC500`. */
-declare function ResetPedStamina(this: void, entity: AmericasmEntity): void;
+declare function ResetPedStamina(entity: AmericasmEntity): void;
 
 /** Native `0x6D32BF9374BBD8C5`. */
-declare function ResetPerscharSchedule(this: void, hash: number | string): void;
+declare function ResetPerscharSchedule(hash: number | string): void;
 
 /** Native `0x3CE0E8AFED6E86CE`. */
-declare function ResetPlayerArrestState(this: void, entity: AmericasmEntity): void;
+declare function ResetPlayerArrestState(entity: AmericasmEntity): void;
 
 /** Native `0x4D8B7D649E5D1135`. */
-declare function ResetPlayerInputGait(this: void, p0: number): void;
+declare function ResetPlayerInputGait(p0: number): void;
 
 /** Native `0x39D4C7A1A4BE6172`. */
-declare function ResetPlayerProfileSelection(this: void, p0: number): void;
+declare function ResetPlayerProfileSelection(p0: number): void;
 
 /** Native `0xBD6EFF58FEBCBE8E`. */
-declare function ResetScriptPlaybackSlot(this: void, entity: AmericasmEntity, p1: number): void;
+declare function ResetScriptPlaybackSlot(entity: AmericasmEntity, p1: number): void;
 
 /** Native `0x70827749DCD674B9`. */
-declare function ResetVehicleStuckTimer(this: void, entity: AmericasmEntity, p1: number): void;
+declare function ResetVehicleStuckTimer(entity: AmericasmEntity, p1: number): void;
 
 /** Native `0x2D591A002FDD2F1D`. */
-declare function ResetVehicleWheels(this: void, entity: AmericasmEntity, p1: boolean): void;
+declare function ResetVehicleWheels(entity: AmericasmEntity, p1: boolean): void;
 
 /** Native `0x7174F351F9D2EB0E`. */
-declare function ResetWantedLevelDifficulty(this: void, entity: AmericasmEntity): void;
+declare function ResetWantedLevelDifficulty(entity: AmericasmEntity): void;
 
 /** Native `0x76405DE098A97F2F`. */
-declare function RestorePedStamina(this: void, entity: AmericasmEntity, p1: number): void;
+declare function RestorePedStamina(entity: AmericasmEntity, p1: number): void;
 
 /** Native `0x74639FCA8E43717C`. */
-declare function ResurrectPed(this: void, entity: AmericasmEntity): void;
+declare function ResurrectPed(entity: AmericasmEntity): void;
 
 /** Native `0xA0E940A3A429E98C`. */
-declare function RetainEntityInInterior(this: void, entity: AmericasmEntity, p1: number): void;
+declare function RetainEntityInInterior(entity: AmericasmEntity, p1: number): void;
 
 /** Native `0x8023FCE99CE32D28`. */
-declare function RetaskPersistentCharacter(this: void, entity: AmericasmEntity): void;
+declare function RetaskPersistentCharacter(entity: AmericasmEntity): void;
 
 /** Native `0x773266317275327C`. */
-declare function ReviveInjuredPed(this: void, entity: AmericasmEntity): void;
+declare function ReviveInjuredPed(entity: AmericasmEntity): void;
 
 /** Native `0x687EADEAB6573D32`. */
-declare function RevivePerschar(this: void, entity: AmericasmEntity): boolean;
+declare function RevivePerschar(entity: AmericasmEntity): boolean;
 
 /** Native `0x4CEEDCC24AA10604`. */
-declare function RevokeScreenFadeOut(this: void, p0: number, p1: number, p2: number): void;
+declare function RevokeScreenFadeOut(p0: number, p1: number, p2: number): void;
 
 /** Native `0x295C2A6C00FD3840`. */
-declare function RollDownWindow(this: void, entity: AmericasmEntity, p1: number): void;
+declare function RollDownWindow(entity: AmericasmEntity, p1: number): void;
 
 /** Native `0x96BAA334B9DDFC73`. */
-declare function RollDownWindows(this: void, entity: AmericasmEntity): void;
+declare function RollDownWindows(entity: AmericasmEntity): void;
 
 /** Native `0xDA11EA31D6B94BA3`. */
-declare function RollUpWindow(this: void, entity: AmericasmEntity, p1: number): void;
+declare function RollUpWindow(entity: AmericasmEntity, p1: number): void;
 
 /** Native `0x8949756EA89C6027`. */
-declare function SaveHighQualityPhoto(this: void, p0: boolean): boolean;
+declare function SaveHighQualityPhoto(p0: boolean): boolean;
 
 /** Native `0xA1F17A1773FC3294`. */
 declare function ScriptOverrideEntityLootTablePermanent(
-  this: void,
   entity: AmericasmEntity,
   hash: number | string
 ): boolean;
 
 /** Native `0x817C8283C31C04E9`. */
-declare function ScriptThreadIteratorGetNextThreadId(this: void): number;
+declare function ScriptThreadIteratorGetNextThreadId(): number;
 
 /** Native `0x232797B2C6C7D147`. */
-declare function ScriptThreadIteratorReset(this: void): void;
+declare function ScriptThreadIteratorReset(): void;
 
 /** Native `0xE899752C3DD99559`. */
-declare function SetAccuracyAgainstLocalPlayerModifier(
-  this: void,
-  entity: AmericasmEntity,
-  p1: number
-): void;
+declare function SetAccuracyAgainstLocalPlayerModifier(entity: AmericasmEntity, p1: number): void;
 
 /** Native `0x106F150ABF9EC807`. */
 declare function SetActivateObjectPhysicsAsSoonAsItIsUnfrozen(
-  this: void,
   entity: AmericasmEntity,
   p1: boolean
 ): void;
 
 /** Native `0x22BE8DAB99B9F212`. */
-declare function SetAiMeleeWeaponDamageModifier(this: void, p0: number): void;
+declare function SetAiMeleeWeaponDamageModifier(p0: number): void;
 
 /** Native `0x6C50D96D6EBF8E00`. */
-declare function SetAiPlayerDefenseModifierAgainstAi(this: void, p0: number, p1: number): void;
+declare function SetAiPlayerDefenseModifierAgainstAi(p0: number, p1: number): void;
 
 /** Native `0x102CF7460E47B459`. */
-declare function SetAiWeaponDamageModifier(this: void, entity: AmericasmEntity): void;
+declare function SetAiWeaponDamageModifier(entity: AmericasmEntity): void;
 
 /** Native `0x17B625E9A259AFF0`. */
-declare function SetAirDragMultiplierForPlayersVehicle(this: void, p0: number, p1: number): void;
+declare function SetAirDragMultiplierForPlayersVehicle(p0: number, p1: number): void;
 
 /** Native `0x8192C08DE98AD255`. */
-declare function SetAllNeutralRandomPedsFleeThisFrame(this: void, entity: AmericasmEntity): void;
+declare function SetAllNeutralRandomPedsFleeThisFrame(entity: AmericasmEntity): void;
 
 /** Native `0xD0E214F52A3E6759`. */
-declare function SetAllRandomPedsFleeThisFrame(this: void, entity: AmericasmEntity): void;
+declare function SetAllRandomPedsFleeThisFrame(entity: AmericasmEntity): void;
 
 /** Native `0x775FD3DBC2A69191`. */
-declare function SetAllVehicleGeneratorsActive(this: void): void;
+declare function SetAllVehicleGeneratorsActive(): void;
 
 /** Native `0x62AF3F33444ECB04`. */
 declare function SetAllVehicleGeneratorsActiveInArea(
-  this: void,
   x: number,
   y: number,
   z: number,
@@ -5958,70 +5120,53 @@ declare function SetAllVehicleGeneratorsActiveInArea(
 
 /** Native `0x0F2D2B4ABDB00346`. */
 declare function SetAllVehicleGeneratorsDisabledForVolume(
-  this: void,
   p0: number,
   p1: boolean,
   p2: boolean
 ): void;
 
 /** Native `0x9827464987FCF387`. */
-declare function SetAllowAnyWeaponDrop(this: void, entity: AmericasmEntity, p1: boolean): void;
+declare function SetAllowAnyWeaponDrop(entity: AmericasmEntity, p1: boolean): void;
 
 /** Native `0x12821C6072CDCF5F`. */
-declare function SetAllowVehicleExplodesOnContact(
-  this: void,
-  entity: AmericasmEntity,
-  p1: boolean
-): void;
+declare function SetAllowVehicleExplodesOnContact(entity: AmericasmEntity, p1: boolean): void;
 
 /** Native `0x1DF591DA54F2AAC0`. */
-declare function SetAmbientPedDensityMultiplierThisFrame(this: void, p0: number): void;
+declare function SetAmbientPedDensityMultiplierThisFrame(p0: number): void;
 
 /** Native `0xFA3FF61B2CBDA50C`. */
-declare function SetAmbientVehicleRangeMultiplierThisFrame(this: void, p0: number): void;
+declare function SetAmbientVehicleRangeMultiplierThisFrame(p0: number): void;
 
 /** Native `0xAFF7A1B9425F81A6`. */
-declare function SetAmbientZoneState(this: void, p0: number, p1: boolean, p2: boolean): void;
+declare function SetAmbientZoneState(p0: number, p1: boolean, p2: boolean): void;
 
 /** Native `0x29A34B68232D56CB`. */
-declare function SetAmmoInClip(
-  this: void,
-  entity: AmericasmEntity,
-  hash: number | string,
-  p2: number
-): boolean;
+declare function SetAmmoInClip(entity: AmericasmEntity, hash: number | string, p2: number): boolean;
 
 /** Native `0xADC7CC1D3363BC6C`. */
 declare function SetAmmoTypeForPedWeapon(
-  this: void,
   entity: AmericasmEntity,
   hash: number | string,
   hash2: number | string
 ): void;
 
 /** Native `0xF19471FB56B0CACB`. */
-declare function SetAnimSceneFlag_21bBit_5(this: void, p0: number, p1: boolean): void;
+declare function SetAnimSceneFlag_21bBit_5(p0: number, p1: boolean): void;
 
 /** Native `0xB953E92F0DCD3D3A`. */
-declare function SetAnimSceneManagerSceneId(this: void, p0: number): void;
+declare function SetAnimSceneManagerSceneId(p0: number): void;
 
 /** Native `0x46272AFABF3599A5`. */
-declare function SetAnimSceneOptionValue(this: void, p0: number, p1: number): void;
+declare function SetAnimSceneOptionValue(p0: number, p1: number): void;
 
 /** Native `0x320C3FF45146827B`. */
-declare function SetAnimalIsWild(this: void, entity: AmericasmEntity, p1: number): void;
+declare function SetAnimalIsWild(entity: AmericasmEntity, p1: number): void;
 
 /** Native `0xA2B82B1AA25ED1FD`. */
-declare function SetAttributeBaseRank(
-  this: void,
-  entity: AmericasmEntity,
-  p1: number,
-  p2: number
-): void;
+declare function SetAttributeBaseRank(entity: AmericasmEntity, p1: number, p2: number): void;
 
 /** Native `0x41A3B779106F0024`. */
 declare function SetBinkMovie(
-  this: void,
   p0: number,
   p1: boolean,
   p2: boolean,
@@ -6031,77 +5176,68 @@ declare function SetBinkMovie(
 ): number;
 
 /** Native `0x68E60CFD8037E898`. */
-declare function SetBinkMovieTime(this: void, p0: number, p1: number): void;
+declare function SetBinkMovieTime(p0: number, p1: number): void;
 
 /** Native `0x1EB7555E83290BD6`. */
-declare function SetBinkMovieVolume(this: void, p0: number, p1: number): void;
+declare function SetBinkMovieVolume(p0: number, p1: number): void;
 
 /** Native `0xF2E464A4CC623307`. */
-declare function SetBlipCategoryFlagByKey(this: void, hash: number | string, p1: boolean): void;
+declare function SetBlipCategoryFlagByKey(hash: number | string, p1: boolean): void;
 
 /** Native `0x1DC2B631B0098B0A`. */
-declare function SetBlipCoords(this: void, p0: number, x: number, y: number, z: number): boolean;
+declare function SetBlipCoords(p0: number, x: number, y: number, z: number): boolean;
 
 /** Native `0xDDBB343E2839E45E`. */
-declare function SetBlipLabelKey(this: void, p0: number, p1: number): void;
+declare function SetBlipLabelKey(p0: number, p1: number): void;
 
 /** Native `0xE43D4BA6F6C22A5C`. */
-declare function SetBlipNameToPlayerName(this: void, p0: number, p1: number): void;
+declare function SetBlipNameToPlayerName(p0: number, p1: number): void;
 
 /** Native `0x84D05DA82C78BBE9`. */
-declare function SetBlipScale(this: void, p0: number, p1: number): boolean;
+declare function SetBlipScale(p0: number, p1: number): boolean;
 
 /** Native `0xF812ADA38B08B2CD`. */
-declare function SetBlipSprite(this: void, p0: number, hash: number | string, p2: boolean): void;
+declare function SetBlipSprite(p0: number, hash: number | string, p2: boolean): void;
 
 /** Native `0x9268240B607556B2`. */
-declare function SetBlockingOfNonTemporaryEvents(
-  this: void,
-  entity: AmericasmEntity,
-  p1: boolean
-): void;
+declare function SetBlockingOfNonTemporaryEvents(entity: AmericasmEntity, p1: boolean): void;
 
 /** Native `0xBB7A09AC66EE0B5D`. */
-declare function SetBlockingOfNonTemporaryEventsForAmbientPedsThisFrame(
-  this: void,
-  p0: boolean
-): void;
+declare function SetBlockingOfNonTemporaryEventsForAmbientPedsThisFrame(p0: boolean): void;
 
 /** Native `0xFA46D9A65154FBB0`. */
-declare function SetBoatAnchor(this: void, entity: AmericasmEntity, p1: boolean): void;
+declare function SetBoatAnchor(entity: AmericasmEntity, p1: boolean): void;
 
 /** Native `0xC680D1B468E61AB3`. */
-declare function SetBoatDisableAvoidance(this: void, entity: AmericasmEntity, p1: boolean): void;
+declare function SetBoatDisableAvoidance(entity: AmericasmEntity, p1: boolean): void;
 
 /** Native `0x5CFCF7E3AD0088ED`. */
-declare function SetBoatIgnoreLandProbes(this: void, entity: AmericasmEntity, p1: boolean): void;
+declare function SetBoatIgnoreLandProbes(entity: AmericasmEntity, p1: boolean): void;
 
 /** Native `0xAAF295601CD9EACD`. */
-declare function SetBoatLowLodAnchorDistance(this: void, entity: AmericasmEntity, p1: number): void;
+declare function SetBoatLowLodAnchorDistance(entity: AmericasmEntity, p1: number): void;
 
 /** Native `0xFA65C858D7988E0C`. */
 declare function SetBoatRemainsAnchoredWhilePlayerIsDriver(
-  this: void,
   entity: AmericasmEntity,
   p1: boolean,
   p2: boolean
 ): void;
 
 /** Native `0x5FEE15E29D592CE8`. */
-declare function SetBoatSinksWhenWrecked(this: void, entity: AmericasmEntity, p1: boolean): void;
+declare function SetBoatSinksWhenWrecked(entity: AmericasmEntity, p1: boolean): void;
 
 /** Native `0x9AA2150E664D5D1C`. */
-declare function SetBreakoutArchetype(this: void, entity: AmericasmEntity, p1: number): number;
+declare function SetBreakoutArchetype(entity: AmericasmEntity, p1: number): number;
 
 /** Native `0x72311B09CC69CACF`. */
-declare function SetCalmedWaveHeightScaler(this: void, p0: number): void;
+declare function SetCalmedWaveHeightScaler(p0: number): void;
 
 /** Native `0x9EC7FF3778D6A435`. */
-declare function SetCamActive(this: void, p0: number, p1: boolean): void;
+declare function SetCamActive(p0: number, p1: boolean): void;
 
 /** Native `0x783E537074EA51D6`. */
 declare function SetCamActiveWithInterp(
-  this: void,
   p0: number,
   p1: number,
   p2: number,
@@ -6110,36 +5246,28 @@ declare function SetCamActiveWithInterp(
 ): void;
 
 /** Native `0x59FFED67E470C31A`. */
-declare function SetCamControlsMiniMapHeading(this: void, p0: number, p1: boolean): void;
+declare function SetCamControlsMiniMapHeading(p0: number, p1: boolean): void;
 
 /** Native `0x611B6219061182BE`. */
-declare function SetCamCoord(
-  this: void,
-  p0: number,
-  x: number,
-  y: number,
-  z: number,
-  p2: boolean
-): void;
+declare function SetCamCoord(p0: number, x: number, y: number, z: number, p2: boolean): void;
 
 /** Native `0x09CFDEEEA1CD7E84`. */
-declare function SetCamFarClip(this: void, p0: number, p1: number): void;
+declare function SetCamFarClip(p0: number, p1: number): void;
 
 /** Native `0xE48A98CDEE0CD449`. */
-declare function SetCamFocusDistance(this: void, p0: number, p1: number): void;
+declare function SetCamFocusDistance(p0: number, p1: number): void;
 
 /** Native `0x77262BD6D89991A6`. */
-declare function SetCamFov(this: void, p0: number, p1: number): void;
+declare function SetCamFov(p0: number, p1: number): void;
 
 /** Native `0x9BE7E061BA0276EC`. */
-declare function SetCamMotionBlurStrength(this: void, p0: number, p1: number): void;
+declare function SetCamMotionBlurStrength(p0: number, p1: number): void;
 
 /** Native `0x8D59EC9B56DBFD7D`. */
-declare function SetCamNearClip(this: void, p0: number, p1: number): void;
+declare function SetCamNearClip(p0: number, p1: number): void;
 
 /** Native `0x47C2B2F55B844000`. */
 declare function SetCamParams(
-  this: void,
   p0: number,
   x: number,
   y: number,
@@ -6158,7 +5286,6 @@ declare function SetCamParams(
 
 /** Native `0xF52878E69C20597E`. */
 declare function SetCamRot(
-  this: void,
   p0: number,
   x: number,
   y: number,
@@ -6168,21 +5295,16 @@ declare function SetCamRot(
 ): void;
 
 /** Native `0x12BF570B582320B2`. */
-declare function SetCanAdjustGroundClearance(
-  this: void,
-  entity: AmericasmEntity,
-  p1: boolean
-): void;
+declare function SetCanAdjustGroundClearance(entity: AmericasmEntity, p1: boolean): void;
 
 /** Native `0x057706287F9B98BB`. */
-declare function SetCanAutoVaultOnEntity(this: void, entity: AmericasmEntity, p1: boolean): void;
+declare function SetCanAutoVaultOnEntity(entity: AmericasmEntity, p1: boolean): void;
 
 /** Native `0xF706C3B3DB512D59`. */
-declare function SetCanClimbOnEntity(this: void, entity: AmericasmEntity, p1: boolean): void;
+declare function SetCanClimbOnEntity(entity: AmericasmEntity, p1: boolean): void;
 
 /** Native `0x962F0852091C2C77`. */
 declare function SetCargoCompartmentOpen(
-  this: void,
   entity: AmericasmEntity,
   p1: boolean,
   p2: boolean,
@@ -6190,49 +5312,37 @@ declare function SetCargoCompartmentOpen(
 ): void;
 
 /** Native `0x2142081B5B71B7FE`. */
-declare function SetCarriablePickupLight(this: void, entity: AmericasmEntity, p1: boolean): void;
+declare function SetCarriablePickupLight(entity: AmericasmEntity, p1: boolean): void;
 
 /** Native `0x42C4796C12979D28`. */
-declare function SetCharacterStateFlag_1a0ByName(this: void, hash: number | string): void;
+declare function SetCharacterStateFlag_1a0ByName(hash: number | string): void;
 
 /** Native `0xA9D6BE1DFD52CF6D`. */
-declare function SetClockDate(this: void, p0: number, p1: number, p2: number): void;
+declare function SetClockDate(p0: number, p1: number, p2: number): void;
 
 /** Native `0x04D21127C5AD3A60`. */
-declare function SetClockTime(this: void, p0: number, p1: number, p2: number, p3: boolean): void;
+declare function SetClockTime(p0: number, p1: number, p2: number, p3: boolean): void;
 
 /** Native `0xBE1267E300BE4B4E`. */
-declare function SetCombatFloat(this: void, entity: AmericasmEntity, p1: number, p2: number): void;
+declare function SetCombatFloat(entity: AmericasmEntity, p1: number, p2: number): void;
 
 /** Native `0x36F111084DF563F4`. */
-declare function SetCompoundFlagByIndex(
-  this: void,
-  p0: number,
-  p1: number,
-  p2: boolean,
-  p3: number
-): void;
+declare function SetCompoundFlagByIndex(p0: number, p1: number, p2: boolean, p3: number): void;
 
 /** Native `0xECA72F2AB74C7793`. */
-declare function SetControlShake(this: void, p0: number, p1: number, p2: number): void;
+declare function SetControlShake(p0: number, p1: number, p2: number): void;
 
 /** Native `0x045C4FA1175DA798`. */
-declare function SetControlValueNextFrame(
-  this: void,
-  p0: number,
-  hash: number | string,
-  p2: number
-): boolean;
+declare function SetControlValueNextFrame(p0: number, hash: number | string, p2: number): boolean;
 
 /** Native `0x8794E410D8CADCC5`. */
-declare function SetCorpseRagdollFriction(this: void, entity: AmericasmEntity, p1: number): void;
+declare function SetCorpseRagdollFriction(entity: AmericasmEntity, p1: number): void;
 
 /** Native `0xFDB2AC92EFD1974D`. */
-declare function SetCreateRandomCops(this: void, p0: boolean): void;
+declare function SetCreateRandomCops(p0: boolean): void;
 
 /** Native `0x5E2192A205C1C357`. */
 declare function SetCurrWeatherState(
-  this: void,
   hash: number | string,
   hash2: number | string,
   p2: number,
@@ -6240,22 +5350,16 @@ declare function SetCurrWeatherState(
 ): void;
 
 /** Native `0x02B214F5F961220E`. */
-declare function SetCurrentDefenseAgainstPlayersModifier(
-  this: void,
-  entity: AmericasmEntity,
-  p1: number
-): void;
+declare function SetCurrentDefenseAgainstPlayersModifier(entity: AmericasmEntity, p1: number): void;
 
 /** Native `0x3D3C62558A3AA67C`. */
 declare function SetCurrentPedVehicleWeapon(
-  this: void,
   entity: AmericasmEntity,
   hash: number | string
 ): boolean;
 
 /** Native `0xAB6883F352096D4D`. */
 declare function SetCurrentPedWeapon(
-  this: void,
   entity: AmericasmEntity,
   hash: number | string,
   p2: boolean,
@@ -6267,101 +5371,77 @@ declare function SetCurrentPedWeapon(
 
 /** Native `0x668D3D67FF63065D`. */
 declare function SetCustomLawDispatchResponse(
-  this: void,
   entity: AmericasmEntity,
   hash: number | string,
   p2: number
 ): void;
 
 /** Native `0x3224705B751D067E`. */
-declare function SetDecisionMaker(this: void, entity: AmericasmEntity, hash: number | string): void;
+declare function SetDecisionMaker(entity: AmericasmEntity, hash: number | string): void;
 
 /** Native `0x7C7049199463A3C7`. */
-declare function SetDecisionMakerToDefault(this: void, entity: AmericasmEntity): void;
+declare function SetDecisionMakerToDefault(entity: AmericasmEntity): void;
 
 /** Native `0xE34DDDDEB5DCE9F9`. */
-declare function SetDisableAmbientMeleeMove(this: void, entity: AmericasmEntity, p1: boolean): void;
+declare function SetDisableAmbientMeleeMove(entity: AmericasmEntity, p1: boolean): void;
 
 /** Native `0x9DF182A4A313E57B`. */
-declare function SetDisableBreaking(this: void, entity: AmericasmEntity, p1: boolean): void;
+declare function SetDisableBreaking(entity: AmericasmEntity, p1: boolean): void;
 
 /** Native `0xDE3E9304FE45C512`. */
-declare function SetDisableFragDamage(this: void, entity: AmericasmEntity, p1: boolean): void;
+declare function SetDisableFragDamage(entity: AmericasmEntity, p1: boolean): void;
 
 /** Native `0xC6E004E4798B2EC7`. */
-declare function SetDisablePlayerWantedLevel(
-  this: void,
-  entity: AmericasmEntity,
-  p1: boolean
-): void;
+declare function SetDisablePlayerWantedLevel(entity: AmericasmEntity, p1: boolean): void;
 
 /** Native `0x178990082BD779FC`. */
-declare function SetDisableRandomTrainsThisFrame(this: void, p0: boolean): void;
+declare function SetDisableRandomTrainsThisFrame(p0: boolean): void;
 
 /** Native `0x2646BDFDE8E92878`. */
-declare function SetDisableSuperdummy(this: void, entity: AmericasmEntity, p1: boolean): void;
+declare function SetDisableSuperdummy(entity: AmericasmEntity, p1: boolean): void;
 
 /** Native `0xD4F946A12EB911A0`. */
-declare function SetDisableVehicleEngineFires(
-  this: void,
-  entity: AmericasmEntity,
-  p1: boolean
-): void;
+declare function SetDisableVehicleEngineFires(entity: AmericasmEntity, p1: boolean): void;
 
 /** Native `0x5DFFE3EBA86A0418`. */
-declare function SetDisableVehiclePetrolTankDamage(
-  this: void,
-  entity: AmericasmEntity,
-  p1: boolean
-): void;
+declare function SetDisableVehiclePetrolTankDamage(entity: AmericasmEntity, p1: boolean): void;
 
 /** Native `0xE64FB50048F67954`. */
-declare function SetDisableVehiclePetrolTankFires(
-  this: void,
-  entity: AmericasmEntity,
-  p1: boolean
-): void;
+declare function SetDisableVehiclePetrolTankFires(entity: AmericasmEntity, p1: boolean): void;
 
 /** Native `0x36FC48F69C23E0DD`. */
 declare function SetDontAllowPlayerToEnterVehicleIfLockedForPlayer(
-  this: void,
   entity: AmericasmEntity,
   p1: boolean
 ): void;
 
 /** Native `0xBDD07FB3F7E04629`. */
 declare function SetDoorAllowedToBeBrokenOff(
-  this: void,
   entity: AmericasmEntity,
   p1: number,
   p2: boolean
 ): void;
 
 /** Native `0x82CE26F7A3647B42`. */
-declare function SetDriveTaskCruiseSpeed(this: void, entity: AmericasmEntity, p1: number): void;
+declare function SetDriveTaskCruiseSpeed(entity: AmericasmEntity, p1: number): void;
 
 /** Native `0x827750982531E41C`. */
-declare function SetDriveTaskDrivingStyle(
-  this: void,
-  entity: AmericasmEntity,
-  hash: number | string
-): void;
+declare function SetDriveTaskDrivingStyle(entity: AmericasmEntity, hash: number | string): void;
 
 /** Native `0x460F48B9BFB5A556`. */
-declare function SetDriveTaskMaxCruiseSpeed(this: void, entity: AmericasmEntity, p1: number): void;
+declare function SetDriveTaskMaxCruiseSpeed(entity: AmericasmEntity, p1: number): void;
 
 /** Native `0xFBD03A3C4E6A0057`. */
-declare function SetDriverAbility(this: void, entity: AmericasmEntity, p1: number): void;
+declare function SetDriverAbility(entity: AmericasmEntity, p1: number): void;
 
 /** Native `0x35EFB1C358CE09F7`. */
-declare function SetDriverAggressiveness(this: void, entity: AmericasmEntity, p1: number): void;
+declare function SetDriverAggressiveness(entity: AmericasmEntity, p1: number): void;
 
 /** Native `0xF15B4D68212A50A5`. */
-declare function SetDriverRacingModifier(this: void, entity: AmericasmEntity, p1: number): void;
+declare function SetDriverRacingModifier(entity: AmericasmEntity, p1: number): void;
 
 /** Native `0x23E82748BCEE97B8`. */
 declare function SetEmergencyVehicleSirenState(
-  this: void,
   entity: AmericasmEntity,
   p1: number,
   p2: number,
@@ -6369,28 +5449,22 @@ declare function SetEmergencyVehicleSirenState(
 ): void;
 
 /** Native `0xA3A703D13AD1F07A`. */
-declare function SetEnableBoundAnkles(this: void, entity: AmericasmEntity, p1: boolean): void;
+declare function SetEnableBoundAnkles(entity: AmericasmEntity, p1: boolean): void;
 
 /** Native `0x2A9ABD0520E5074A`. */
-declare function SetEnableHandcuffs(
-  this: void,
-  entity: AmericasmEntity,
-  p1: boolean,
-  p2: boolean
-): void;
+declare function SetEnableHandcuffs(entity: AmericasmEntity, p1: boolean, p2: boolean): void;
 
 /** Native `0x59A52021D56E49E8`. */
-declare function SetEnablePedEnveffScale(this: void, entity: AmericasmEntity, p1: boolean): void;
+declare function SetEnablePedEnveffScale(entity: AmericasmEntity, p1: boolean): void;
 
 /** Native `0x20D901CF8C0E1B09`. */
-declare function SetEnableVehicleSlipstreaming(this: void, p0: boolean): void;
+declare function SetEnableVehicleSlipstreaming(p0: boolean): void;
 
 /** Native `0xE2618458F20896D4`. */
-declare function SetEntityAlpha(this: void, entity: AmericasmEntity, p1: number, p2: boolean): void;
+declare function SetEntityAlpha(entity: AmericasmEntity, p1: number, p2: boolean): void;
 
 /** Native `0x6C024422F1CAC1EA`. */
 declare function SetEntityAngularVelocity(
-  this: void,
   entity: AmericasmEntity,
   x: number,
   y: number,
@@ -6398,49 +5472,32 @@ declare function SetEntityAngularVelocity(
 ): void;
 
 /** Native `0xF7D1A79123E63D77`. */
-declare function SetEntityAsMissionEntity(
-  this: void,
-  entity: AmericasmEntity,
-  p1: boolean,
-  p2: boolean
-): void;
+declare function SetEntityAsMissionEntity(entity: AmericasmEntity, p1: boolean, p2: boolean): void;
 
 /** Native `0x46F179E0F2F92ADD`. */
-declare function SetEntityCanBeDamaged(this: void, entity: AmericasmEntity, p1: boolean): void;
+declare function SetEntityCanBeDamaged(entity: AmericasmEntity, p1: boolean): void;
 
 /** Native `0x79B61FEAF10E504E`. */
 declare function SetEntityCanBeDamagedByRelationshipGroup(
-  this: void,
   entity: AmericasmEntity,
   p1: boolean,
   hash: number | string
 ): void;
 
 /** Native `0xD7B2F04892F60CD1`. */
-declare function SetEntityCanBeTargetedWithoutLos(
-  this: void,
-  entity: AmericasmEntity,
-  p1: boolean
-): void;
+declare function SetEntityCanBeTargetedWithoutLos(entity: AmericasmEntity, p1: boolean): void;
 
 /** Native `0xBEA94C66007C50AC`. */
 declare function SetEntityCanOnlyBeDamagedByScriptParticipants(
-  this: void,
   entity: AmericasmEntity,
   p1: boolean
 ): void;
 
 /** Native `0x30B8EEA2E700CEEF`. */
-declare function SetEntityCarryingFlag(
-  this: void,
-  entity: AmericasmEntity,
-  p1: number,
-  p2: boolean
-): void;
+declare function SetEntityCarryingFlag(entity: AmericasmEntity, p1: number, p2: boolean): void;
 
 /** Native `0xF6BAC47309907DF6`. */
 declare function SetEntityCollision(
-  this: void,
   entity: AmericasmEntity,
   p1: boolean,
   p2: boolean,
@@ -6449,7 +5506,6 @@ declare function SetEntityCollision(
 
 /** Native `0xB7EC78A51FA7F137`. */
 declare function SetEntityCompletelyDisableCollision(
-  this: void,
   entity: AmericasmEntity,
   p1: boolean,
   p2: boolean
@@ -6457,7 +5513,6 @@ declare function SetEntityCompletelyDisableCollision(
 
 /** Native `0x7B6D151AC33AA2EA`. */
 declare function SetEntityComponent_22Flag(
-  this: void,
   entity: AmericasmEntity,
   p1: number,
   p2: boolean,
@@ -6465,11 +5520,10 @@ declare function SetEntityComponent_22Flag(
 ): void;
 
 /** Native `0x3C83482294263CEA`. */
-declare function SetEntityComponent_33Key(this: void, entity: AmericasmEntity, p1: number): void;
+declare function SetEntityComponent_33Key(entity: AmericasmEntity, p1: number): void;
 
 /** Native `0xF9F5FD94F97BC258`. */
 declare function SetEntityCoords(
-  this: void,
   entity: AmericasmEntity,
   x: number,
   y: number,
@@ -6483,7 +5537,6 @@ declare function SetEntityCoords(
 
 /** Native `0x41ED1695DFC41002`. */
 declare function SetEntityCoordsAndHeading(
-  this: void,
   entity: AmericasmEntity,
   x: number,
   y: number,
@@ -6496,7 +5549,6 @@ declare function SetEntityCoordsAndHeading(
 
 /** Native `0xA3DF0FC3F6E71CA9`. */
 declare function SetEntityCoordsAndHeadingNoOffset(
-  this: void,
   entity: AmericasmEntity,
   x: number,
   y: number,
@@ -6509,7 +5561,6 @@ declare function SetEntityCoordsAndHeadingNoOffset(
 
 /** Native `0x53E25C7ADC65CCAE`. */
 declare function SetEntityCoordsNoOffset(
-  this: void,
   entity: AmericasmEntity,
   x: number,
   y: number,
@@ -6522,7 +5573,6 @@ declare function SetEntityCoordsNoOffset(
 
 /** Native `0x8A3BB2FCB3507760`. */
 declare function SetEntityCoordsNoOffsetDeferred(
-  this: void,
   entity: AmericasmEntity,
   x: number,
   y: number,
@@ -6534,40 +5584,38 @@ declare function SetEntityCoordsNoOffsetDeferred(
 ): void;
 
 /** Native `0x9D8C4DD8A91F8CA2`. */
-declare function SetEntityDisableFire(this: void, entity: AmericasmEntity, p1: boolean): void;
+declare function SetEntityDisableFire(entity: AmericasmEntity, p1: boolean): void;
 
 /** Native `0xB565357909C05D62`. */
-declare function SetEntityDiscoverableName(this: void, entity: AmericasmEntity, p1: number): void;
+declare function SetEntityDiscoverableName(entity: AmericasmEntity, p1: number): void;
 
 /** Native `0x09931CBB0403BB8C`. */
-declare function SetEntityDynamic(this: void, entity: AmericasmEntity, p1: boolean): void;
+declare function SetEntityDynamic(entity: AmericasmEntity, p1: boolean): void;
 
 /** Native `0xBBFB173656E19306`. */
-declare function SetEntityFadeIn(this: void, entity: AmericasmEntity): void;
+declare function SetEntityFadeIn(entity: AmericasmEntity): void;
 
 /** Native `0x26DDBE5C164B6E62`. */
-declare function SetEntityFlag_34Bit_20(this: void, entity: AmericasmEntity, p1: boolean): void;
+declare function SetEntityFlag_34Bit_20(entity: AmericasmEntity, p1: boolean): void;
 
 /** Native `0x0CC9F90A76D49547`. */
 declare function SetEntityForNullConvPed(
-  this: void,
   p0: number,
   hash: number | string,
   entity: AmericasmEntity
 ): void;
 
 /** Native `0x700167729430A0C2`. */
-declare function SetEntityFullyLooted(this: void, entity: AmericasmEntity, p1: boolean): void;
+declare function SetEntityFullyLooted(entity: AmericasmEntity, p1: boolean): void;
 
 /** Native `0x5EF7C058F31248D7`. */
-declare function SetEntityHasGravity(this: void, entity: AmericasmEntity, p1: boolean): void;
+declare function SetEntityHasGravity(entity: AmericasmEntity, p1: boolean): void;
 
 /** Native `0xBA3B9AE430D463F9`. */
-declare function SetEntityHeading(this: void, entity: AmericasmEntity, p1: number): void;
+declare function SetEntityHeading(entity: AmericasmEntity, p1: number): void;
 
 /** Native `0x742054EA53D89812`. */
 declare function SetEntityHealth(
-  this: void,
   entity: AmericasmEntity,
   p1: number,
   entity2: AmericasmEntity,
@@ -6576,23 +5624,22 @@ declare function SetEntityHealth(
 ): void;
 
 /** Native `0x3BD903475A3C78C9`. */
-declare function SetEntityInvincible(this: void, entity: AmericasmEntity, p1: boolean): void;
+declare function SetEntityInvincible(entity: AmericasmEntity, p1: boolean): void;
 
 /** Native `0xBB34DE76F5A2E8F3`. */
-declare function SetEntityIsTargetPriority(this: void, entity: AmericasmEntity, p1: boolean): void;
+declare function SetEntityIsTargetPriority(entity: AmericasmEntity, p1: boolean): void;
 
 /** Native `0x470123D0D1D2BAAB`. */
-declare function SetEntityLights(this: void, entity: AmericasmEntity): void;
+declare function SetEntityLights(entity: AmericasmEntity): void;
 
 /** Native `0xE2F865451423ED79`. */
-declare function SetEntityLightsEnabled(this: void, entity: AmericasmEntity, p1: boolean): void;
+declare function SetEntityLightsEnabled(entity: AmericasmEntity, p1: boolean): void;
 
 /** Native `0x12B7F8D164611CE5`. */
-declare function SetEntityLoadCollisionFlag(this: void, entity: AmericasmEntity, p1: boolean): void;
+declare function SetEntityLoadCollisionFlag(entity: AmericasmEntity, p1: boolean): void;
 
 /** Native `0x46014ACA5080CF66`. */
 declare function SetEntityLockonPointOffset(
-  this: void,
   entity: AmericasmEntity,
   x: number,
   y: number,
@@ -6600,51 +5647,39 @@ declare function SetEntityLockonPointOffset(
 ): void;
 
 /** Native `0x58378840A04BF80F`. */
-declare function SetEntityLodDist(this: void, entity: AmericasmEntity, p1: number): void;
+declare function SetEntityLodDist(entity: AmericasmEntity, p1: number): void;
 
 /** Native `0x7A68274AE9918309`. */
-declare function SetEntityMaxHealth(this: void, entity: AmericasmEntity, p1: number): void;
+declare function SetEntityMaxHealth(entity: AmericasmEntity, p1: number): void;
 
 /** Native `0x92685101D5F8B3BF`. */
-declare function SetEntityMaxSpeed(this: void, entity: AmericasmEntity, p1: number): void;
+declare function SetEntityMaxSpeed(entity: AmericasmEntity, p1: number): void;
 
 /** Native `0x7DDC3C721FC840F9`. */
 declare function SetEntityNoCollisionEntity(
-  this: void,
   entity: AmericasmEntity,
   entity2: AmericasmEntity,
   p2: boolean
 ): void;
 
 /** Native `0x7C4165E239B1A688`. */
-declare function SetEntityNoweapondecals(this: void, entity: AmericasmEntity, p1: boolean): void;
+declare function SetEntityNoweapondecals(entity: AmericasmEntity, p1: boolean): void;
 
 /** Native `0xCF6A2BCFB8CA6797`. */
-declare function SetEntityOnlyDamagedByPlayer(
-  this: void,
-  entity: AmericasmEntity,
-  p1: boolean
-): void;
+declare function SetEntityOnlyDamagedByPlayer(entity: AmericasmEntity, p1: boolean): void;
 
 /** Native `0x0F522EFB93E0955D`. */
 declare function SetEntityOnlyDamagedByRelationshipGroup(
-  this: void,
   entity: AmericasmEntity,
   p1: boolean,
   hash: number | string
 ): void;
 
 /** Native `0x9076F4470511F663`. */
-declare function SetEntityProofs(
-  this: void,
-  entity: AmericasmEntity,
-  p1: number,
-  p2: boolean
-): void;
+declare function SetEntityProofs(entity: AmericasmEntity, p1: number, p2: boolean): void;
 
 /** Native `0x0121BBE16337CEB2`. */
 declare function SetEntityRotation(
-  this: void,
   entity: AmericasmEntity,
   x: number,
   y: number,
@@ -6655,7 +5690,6 @@ declare function SetEntityRotation(
 
 /** Native `0xAC03F3022BA44764`. */
 declare function SetEntityRotationParallelToLine(
-  this: void,
   entity: AmericasmEntity,
   x: number,
   y: number,
@@ -6668,63 +5702,36 @@ declare function SetEntityRotationParallelToLine(
 
 /** Native `0x09FD360B8BF34B0C`. */
 declare function SetEntityShouldFreezeWaitingOnCollision(
-  this: void,
   entity: AmericasmEntity,
   p1: boolean
 ): void;
 
 /** Native `0x734164F8B4BC9453`. */
-declare function SetEntityThreatTier(
-  this: void,
-  entity: AmericasmEntity,
-  p1: number,
-  p2: boolean
-): void;
+declare function SetEntityThreatTier(entity: AmericasmEntity, p1: number, p2: boolean): void;
 
 /** Native `0xB47B9FED1E77D95E`. */
-declare function SetEntityTrafficlightOverride(
-  this: void,
-  entity: AmericasmEntity,
-  p1: number
-): void;
+declare function SetEntityTrafficlightOverride(entity: AmericasmEntity, p1: number): void;
 
 /** Native `0x91692E90E3664484`. */
-declare function SetEntityVelocity(
-  this: void,
-  entity: AmericasmEntity,
-  x: number,
-  y: number,
-  z: number
-): void;
+declare function SetEntityVelocity(entity: AmericasmEntity, x: number, y: number, z: number): void;
 
 /** Native `0x37B27ED0E86B4B03`. */
-declare function SetEntityVisible(this: void, entity: AmericasmEntity, p1: boolean): void;
+declare function SetEntityVisible(entity: AmericasmEntity, p1: boolean): void;
 
 /** Native `0xC2C39DAF44E1BE22`. */
-declare function SetEventTrackerForPed(
-  this: void,
-  entity: AmericasmEntity,
-  p1: number,
-  p2: number
-): void;
+declare function SetEventTrackerForPed(entity: AmericasmEntity, p1: number, p2: number): void;
 
 /** Native `0x76DA47ADCB9CF589`. */
-declare function SetEveryoneIgnorePlayer(this: void, entity: AmericasmEntity, p1: boolean): void;
+declare function SetEveryoneIgnorePlayer(entity: AmericasmEntity, p1: boolean): void;
 
 /** Native `0x9C1989D664F3805F`. */
-declare function SetFishingBait(
-  this: void,
-  entity: AmericasmEntity,
-  p1: number,
-  p2: boolean
-): boolean;
+declare function SetFishingBait(entity: AmericasmEntity, p1: number, p2: boolean): boolean;
 
 /** Native `0x70B42CF66AA5122A`. */
-declare function SetFocusEntity(this: void, entity: AmericasmEntity): void;
+declare function SetFocusEntity(entity: AmericasmEntity): void;
 
 /** Native `0x99BABF1DDA091077`. */
 declare function SetFocusPosAndVel(
-  this: void,
   x: number,
   y: number,
   z: number,
@@ -6734,52 +5741,37 @@ declare function SetFocusPosAndVel(
 ): void;
 
 /** Native `0x8132D53686975CF3`. */
-declare function SetForceFootstepUpdate(this: void, entity: AmericasmEntity, p1: number): void;
+declare function SetForceFootstepUpdate(entity: AmericasmEntity, p1: number): void;
 
 /** Native `0xEDCA3A43F7A24C2B`. */
-declare function SetForceHdVehicle(this: void, entity: AmericasmEntity, p1: boolean): void;
+declare function SetForceHdVehicle(entity: AmericasmEntity, p1: boolean): void;
 
 /** Native `0x791B61620AC7F7E6`. */
-declare function SetForceObjectThisFrame(
-  this: void,
-  x: number,
-  y: number,
-  z: number,
-  p1: number
-): void;
+declare function SetForceObjectThisFrame(x: number, y: number, z: number, p1: number): void;
 
 /** Native `0xE1E235938071D4EC`. */
-declare function SetForceVehicleEngineDamageByBullet(
-  this: void,
-  entity: AmericasmEntity,
-  p1: boolean
-): void;
+declare function SetForceVehicleEngineDamageByBullet(entity: AmericasmEntity, p1: boolean): void;
 
 /** Native `0xDFBB931DB8709466`. */
-declare function SetFormationAutoAssignPosition(
-  this: void,
-  entity: AmericasmEntity,
-  p1: boolean
-): void;
+declare function SetFormationAutoAssignPosition(entity: AmericasmEntity, p1: boolean): void;
 
 /** Native `0xD74E21B50513F772`. */
-declare function SetGamePaused(this: void, p0: boolean): void;
+declare function SetGamePaused(p0: boolean): void;
 
 /** Native `0x3B5BB7C7A8F1CA0A`. */
-declare function SetGameplayCamShakeAmplitude(this: void, p0: number): void;
+declare function SetGameplayCamShakeAmplitude(p0: number): void;
 
 /** Native `0x224E1DBA852E7778`. */
-declare function SetGameplayCamWorldHeading(this: void, p0: number, p1: number, p2: boolean): void;
+declare function SetGameplayCamWorldHeading(p0: number, p1: number, p2: boolean): void;
 
 /** Native `0x469B4D7149A5CD26`. */
-declare function SetGravityLevel(this: void, p0: number): void;
+declare function SetGravityLevel(p0: number): void;
 
 /** Native `0x508173E131D0A03C`. */
-declare function SetGroupFormation(this: void, entity: AmericasmEntity, p1: number): void;
+declare function SetGroupFormation(entity: AmericasmEntity, p1: number): void;
 
 /** Native `0xB3D736E9E262BAFF`. */
 declare function SetGroupFormationSpacing(
-  this: void,
   entity: AmericasmEntity,
   p1: number,
   p2: number,
@@ -6787,20 +5779,19 @@ declare function SetGroupFormationSpacing(
 ): void;
 
 /** Native `0x73011B1BBEFD387A`. */
-declare function SetGroupSeparationRange(this: void, entity: AmericasmEntity, p1: number): void;
+declare function SetGroupSeparationRange(entity: AmericasmEntity, p1: number): void;
 
 /** Native `0x05CA34B247746FA5`. */
-declare function SetHdArea(this: void, x: number, y: number, z: number, p1: number): void;
+declare function SetHdArea(x: number, y: number, z: number, p1: number): void;
 
 /** Native `0x57C5EAAF21E4E6F8`. */
-declare function SetHealthRechargeMultiplier(this: void, entity: AmericasmEntity, p1: number): void;
+declare function SetHealthRechargeMultiplier(entity: AmericasmEntity, p1: number): void;
 
 /** Native `0xF7A6B2F189297C3E`. */
-declare function SetHornEnabled(this: void, entity: AmericasmEntity, p1: boolean): void;
+declare function SetHornEnabled(entity: AmericasmEntity, p1: boolean): void;
 
 /** Native `0x903113263CD8863E`. */
 declare function SetIkTarget(
-  this: void,
   entity: AmericasmEntity,
   p1: number,
   entity2: AmericasmEntity,
@@ -6814,39 +5805,34 @@ declare function SetIkTarget(
 ): void;
 
 /** Native `0x11D6124E121B891A`. */
-declare function SetInputExclusive(this: void, p0: number, hash: number | string): void;
+declare function SetInputExclusive(p0: number, hash: number | string): void;
 
 /** Native `0xE269CCAD7058F5EE`. */
-declare function SetInteractionActionFlagBit_1(this: void, p0: number): void;
+declare function SetInteractionActionFlagBit_1(p0: number): void;
 
 /** Native `0x5CFF2D77BF7C43F5`. */
-declare function SetInteractionActionFlagBit_2(this: void, p0: number): void;
+declare function SetInteractionActionFlagBit_2(p0: number): void;
 
 /** Native `0x5960D85E51D7D4E1`. */
-declare function SetInteractionActionFlagBit_5(this: void, p0: number): void;
+declare function SetInteractionActionFlagBit_5(p0: number): void;
 
 /** Native `0x6377BDA09140EF83`. */
-declare function SetInteractionActionLabel(this: void, p0: number, p1: number): void;
+declare function SetInteractionActionLabel(p0: number, p1: number): void;
 
 /** Native `0xDA932CAEE92F54FB`. */
-declare function SetInteractionActionText(this: void, p0: number, p1: unknown): void;
+declare function SetInteractionActionText(p0: number, p1: unknown): void;
 
 /** Native `0xA8EB713BC9EADFD5`. */
-declare function SetInteractionPromptDiscoverableName(this: void, p0: number, p1: number): void;
+declare function SetInteractionPromptDiscoverableName(p0: number, p1: number): void;
 
 /** Native `0xEE180F2C60D99935`. */
-declare function SetInteractionPromptFlagBit_1(this: void, p0: number): void;
+declare function SetInteractionPromptFlagBit_1(p0: number): void;
 
 /** Native `0x1CEEAF1D4D21C514`. */
-declare function SetIsScriptedSpeechDisabled(
-  this: void,
-  entity: AmericasmEntity,
-  p1: boolean
-): void;
+declare function SetIsScriptedSpeechDisabled(entity: AmericasmEntity, p1: boolean): void;
 
 /** Native `0xCAC66A344CAC8F2A`. */
 declare function SetItemInteractionState(
-  this: void,
   entity: AmericasmEntity,
   hash: number | string,
   p2: number
@@ -6854,7 +5840,6 @@ declare function SetItemInteractionState(
 
 /** Native `0x9DD690B6913D5986`. */
 declare function SetLightsColorForEntity(
-  this: void,
   entity: AmericasmEntity,
   p1: number,
   p2: number,
@@ -6862,11 +5847,10 @@ declare function SetLightsColorForEntity(
 ): void;
 
 /** Native `0x53A80D1BF83F0785`. */
-declare function SetLightsIntensityForEntity(this: void, entity: AmericasmEntity, p1: number): void;
+declare function SetLightsIntensityForEntity(entity: AmericasmEntity, p1: number): void;
 
 /** Native `0x4D610E569969AA00`. */
 declare function SetMaterialFillLevelForEntity(
-  this: void,
   entity: AmericasmEntity,
   p1: number,
   p2: number,
@@ -6874,20 +5858,19 @@ declare function SetMaterialFillLevelForEntity(
 ): void;
 
 /** Native `0x11DC91E6D75B42D3`. */
-declare function SetMaxWantedLevel(this: void, p0: number): void;
+declare function SetMaxWantedLevel(p0: number): void;
 
 /** Native `0xEA51341D15921F32`. */
-declare function SetMaxWantedLevel_2(this: void, p0: number): void;
+declare function SetMaxWantedLevel_2(p0: number): void;
 
 /** Native `0xB7253097FB1124C7`. */
-declare function SetMillisecondsPerGameMinute(this: void, p0: number): void;
+declare function SetMillisecondsPerGameMinute(p0: number): void;
 
 /** Native `0x6B5AE56CDDA2D72A`. */
-declare function SetMinPetrolLevelFraction(this: void, entity: AmericasmEntity, p1: number): void;
+declare function SetMinPetrolLevelFraction(entity: AmericasmEntity, p1: number): void;
 
 /** Native `0xA99134918CCB7BFD`. */
 declare function SetMinimapFowRevealCoordinate(
-  this: void,
   x: number,
   y: number,
   z: number,
@@ -6895,17 +5878,16 @@ declare function SetMinimapFowRevealCoordinate(
 ): void;
 
 /** Native `0x0815AC2C9CD55EF4`. */
-declare function SetMinimapFowShouldUpdate(this: void, p0: boolean, hash: number | string): void;
+declare function SetMinimapFowShouldUpdate(p0: boolean, hash: number | string): void;
 
 /** Native `0x439336FF59A81362`. */
-declare function SetMinimapZone(this: void, hash: number | string): void;
+declare function SetMinimapZone(hash: number | string): void;
 
 /** Native `0xA57D0A7C46C570F5`. */
-declare function SetMissionFlag(this: void, p0: boolean): void;
+declare function SetMissionFlag(p0: boolean): void;
 
 /** Native `0xADCBB200795B4854`. */
 declare function SetMissionTrainCoords(
-  this: void,
   entity: AmericasmEntity,
   x: number,
   y: number,
@@ -6914,11 +5896,10 @@ declare function SetMissionTrainCoords(
 ): void;
 
 /** Native `0xD742B065B5269106`. */
-declare function SetModelAsNoLongerNeeded(this: void, hash: number | string): void;
+declare function SetModelAsNoLongerNeeded(hash: number | string): void;
 
 /** Native `0xD392D44633276DE6`. */
 declare function SetMountedWeaponTarget(
-  this: void,
   entity: AmericasmEntity,
   entity2: AmericasmEntity,
   entity3: AmericasmEntity,
@@ -6928,55 +5909,37 @@ declare function SetMountedWeaponTarget(
 ): void;
 
 /** Native `0x77059C371FA17E57`. */
-declare function SetNetworkIdExistsOnAllMachines(
-  this: void,
-  entity: AmericasmEntity,
-  p1: boolean
-): void;
+declare function SetNetworkIdExistsOnAllMachines(entity: AmericasmEntity, p1: boolean): void;
 
 /** Native `0xF8608BD96BB7A1E7`. */
-declare function SetNextDesiredMoveState(this: void, entity: AmericasmEntity, p1: number): void;
+declare function SetNextDesiredMoveState(entity: AmericasmEntity, p1: number): void;
 
 /** Native `0x55FC706AA347CEA9`. */
-declare function SetNoLoadingScreen(this: void, p0: boolean): void;
+declare function SetNoLoadingScreen(p0: boolean): void;
 
 /** Native `0x34C22E2DB27629F8`. */
-declare function SetObjectAllowLowLodBuoyancy(
-  this: void,
-  entity: AmericasmEntity,
-  p1: boolean
-): void;
+declare function SetObjectAllowLowLodBuoyancy(entity: AmericasmEntity, p1: boolean): void;
 
 /** Native `0xE809A77600466002`. */
-declare function SetObjectBreakScale(this: void, entity: AmericasmEntity, p1: number): void;
+declare function SetObjectBreakScale(entity: AmericasmEntity, p1: number): void;
 
 /** Native `0x2324453AD86839CC`. */
-declare function SetObjectBurnLevel(
-  this: void,
-  entity: AmericasmEntity,
-  p1: number,
-  p2: boolean
-): void;
+declare function SetObjectBurnLevel(entity: AmericasmEntity, p1: number, p2: boolean): void;
 
 /** Native `0x309B4C55880CC0D3`. */
-declare function SetObjectForceVehiclesToAvoid(
-  this: void,
-  entity: AmericasmEntity,
-  p1: boolean
-): void;
+declare function SetObjectForceVehiclesToAvoid(entity: AmericasmEntity, p1: boolean): void;
 
 /** Native `0x9CD391093154AB0B`. */
-declare function SetObjectGlowInSameTeam(this: void, entity: AmericasmEntity, p1: number): void;
+declare function SetObjectGlowInSameTeam(entity: AmericasmEntity, p1: number): void;
 
 /** Native `0x010C80883550D433`. */
-declare function SetObjectInteractionPreset(this: void, entity: AmericasmEntity, p1: number): void;
+declare function SetObjectInteractionPreset(entity: AmericasmEntity, p1: number): void;
 
 /** Native `0x2B67D96048FE825B`. */
-declare function SetObjectKickable(this: void, entity: AmericasmEntity, p1: boolean): void;
+declare function SetObjectKickable(entity: AmericasmEntity, p1: boolean): void;
 
 /** Native `0x218206F00920916F`. */
 declare function SetObjectPhysicsParams(
-  this: void,
   entity: AmericasmEntity,
   p1: number,
   p2: number,
@@ -6992,38 +5955,31 @@ declare function SetObjectPhysicsParams(
 ): void;
 
 /** Native `0x59989637210610E8`. */
-declare function SetObjectSpeedBoostAmount(this: void, entity: AmericasmEntity, p1: boolean): void;
+declare function SetObjectSpeedBoostAmount(entity: AmericasmEntity, p1: boolean): void;
 
 /** Native `0xAAEF5A2D1490E564`. */
 declare function SetObjectTakesDamageFromCollidingWithBuildings(
-  this: void,
   entity: AmericasmEntity,
   p1: boolean
 ): void;
 
 /** Native `0xF0A5027E758C6E96`. */
-declare function SetObjectTargettable(this: void, entity: AmericasmEntity, p1: boolean): void;
+declare function SetObjectTargettable(entity: AmericasmEntity, p1: boolean): void;
 
 /** Native `0xB8E55F715DD8ED17`. */
-declare function SetObjectTargettableFocus(
-  this: void,
-  entity: AmericasmEntity,
-  p1: boolean,
-  p2: boolean
-): void;
+declare function SetObjectTargettableFocus(entity: AmericasmEntity, p1: boolean, p2: boolean): void;
 
 /** Native `0xACDB2FCC68E25FFA`. */
-declare function SetObjectTintIndex(this: void, entity: AmericasmEntity, p1: number): void;
+declare function SetObjectTintIndex(entity: AmericasmEntity, p1: number): void;
 
 /** Native `0xC729E2B501205689`. */
-declare function SetParkedVehicleDensityMultiplierThisFrame(this: void, p0: number): void;
+declare function SetParkedVehicleDensityMultiplierThisFrame(p0: number): void;
 
 /** Native `0xDCB08FAB77879189`. */
-declare function SetParticleFxLoopedAlpha(this: void, p0: number, p1: number): void;
+declare function SetParticleFxLoopedAlpha(p0: number, p1: number): void;
 
 /** Native `0x9E39EF33DC678603`. */
 declare function SetParticleFxLoopedColour(
-  this: void,
   p0: number,
   p1: number,
   p2: number,
@@ -7032,11 +5988,10 @@ declare function SetParticleFxLoopedColour(
 ): void;
 
 /** Native `0x25F5285564FB2B8E`. */
-declare function SetParticleFxLoopedFarClipDist(this: void, p0: number, p1: number): void;
+declare function SetParticleFxLoopedFarClipDist(p0: number, p1: number): void;
 
 /** Native `0x36B017C42C5B56A0`. */
 declare function SetParticleFxLoopedOffsets(
-  this: void,
   p0: number,
   x: number,
   y: number,
@@ -7047,20 +6002,19 @@ declare function SetParticleFxLoopedOffsets(
 ): void;
 
 /** Native `0x672F6C48E561E3F2`. */
-declare function SetParticleFxLoopedScale(this: void, p0: number, p1: number): void;
+declare function SetParticleFxLoopedScale(p0: number, p1: number): void;
 
 /** Native `0x58FD9315175CA6C7`. */
-declare function SetParticleFxNonLoopedAlpha(this: void, p0: number): void;
+declare function SetParticleFxNonLoopedAlpha(p0: number): void;
 
 /** Native `0x9A885CA49F47A412`. */
-declare function SetParticleFxNonLoopedColour(this: void, p0: number, p1: number, p2: number): void;
+declare function SetParticleFxNonLoopedColour(p0: number, p1: number, p2: number): void;
 
 /** Native `0x6163816A418EE5E9`. */
-declare function SetParticleFxOverride(this: void, p0: number, p1: number): void;
+declare function SetParticleFxOverride(p0: number, p1: number): void;
 
 /** Native `0xB8D738A41F77B3E7`. */
 declare function SetPausemapCoordsWithRadius(
-  this: void,
   x: number,
   y: number,
   z: number,
@@ -7069,11 +6023,10 @@ declare function SetPausemapCoordsWithRadius(
 ): void;
 
 /** Native `0xE2B62149851047A3`. */
-declare function SetPedAccuracy(this: void, entity: AmericasmEntity, p1: number): void;
+declare function SetPedAccuracy(entity: AmericasmEntity, p1: number): void;
 
 /** Native `0x18E46995002AB260`. */
 declare function SetPedActivateWoundEffect(
-  this: void,
   entity: AmericasmEntity,
   p1: number,
   p2: number,
@@ -7087,15 +6040,10 @@ declare function SetPedActivateWoundEffect(
 ): void;
 
 /** Native `0x378F4D204D7A52F1`. */
-declare function SetPedActivePlayerType(
-  this: void,
-  entity: AmericasmEntity,
-  hash: number | string
-): void;
+declare function SetPedActivePlayerType(entity: AmericasmEntity, hash: number | string): void;
 
 /** Native `0xEE189281A02E1E0F`. */
 declare function SetPedAmmoByType(
-  this: void,
   entity: AmericasmEntity,
   hash: number | string,
   p2: number,
@@ -7104,22 +6052,16 @@ declare function SetPedAmmoByType(
 
 /** Native `0xAB9A0431D587E69F`. */
 declare function SetPedAsGroupLeader(
-  this: void,
   entity: AmericasmEntity,
   entity2: AmericasmEntity,
   p2: boolean
 ): void;
 
 /** Native `0x9A24CE4A60CB7F01`. */
-declare function SetPedAsGroupMember(
-  this: void,
-  entity: AmericasmEntity,
-  entity2: AmericasmEntity
-): void;
+declare function SetPedAsGroupMember(entity: AmericasmEntity, entity2: AmericasmEntity): void;
 
 /** Native `0xE734F08A346BFE06`. */
 declare function SetPedBlackboardBool(
-  this: void,
   entity: AmericasmEntity,
   p1: number,
   p2: boolean,
@@ -7128,7 +6070,6 @@ declare function SetPedBlackboardBool(
 
 /** Native `0xB0141D42BC83F724`. */
 declare function SetPedBlackboardFloat(
-  this: void,
   entity: AmericasmEntity,
   p1: number,
   p2: number,
@@ -7137,7 +6078,6 @@ declare function SetPedBlackboardFloat(
 
 /** Native `0x30E9A1F2589D3629`. */
 declare function SetPedBlackboardHash(
-  this: void,
   entity: AmericasmEntity,
   p1: number,
   p2: number,
@@ -7146,7 +6086,6 @@ declare function SetPedBlackboardHash(
 
 /** Native `0xB3C09450A0ACFEF3`. */
 declare function SetPedBlackboardInt(
-  this: void,
   entity: AmericasmEntity,
   p1: number,
   p2: number,
@@ -7154,133 +6093,80 @@ declare function SetPedBlackboardInt(
 ): void;
 
 /** Native `0xF7BC525D02CEA2CF`. */
-declare function SetPedBoundsOrientation(this: void, entity: AmericasmEntity, p1: number): void;
+declare function SetPedBoundsOrientation(entity: AmericasmEntity, p1: number): void;
 
 /** Native `0xD7732A927457C33B`. */
-declare function SetPedBrawlingStyle(
-  this: void,
-  entity: AmericasmEntity,
-  hash: number | string
-): void;
+declare function SetPedBrawlingStyle(entity: AmericasmEntity, hash: number | string): void;
 
 /** Native `0xEC4B37BE93C4B292`. */
-declare function SetPedCanArmIk(this: void, entity: AmericasmEntity, p1: boolean): void;
+declare function SetPedCanArmIk(entity: AmericasmEntity, p1: boolean): void;
 
 /** Native `0xE4B883B7859ACA96`. */
-declare function SetPedCanBeKnockedOffVehicle(
-  this: void,
-  entity: AmericasmEntity,
-  p1: number
-): void;
+declare function SetPedCanBeKnockedOffVehicle(entity: AmericasmEntity, p1: number): void;
 
 /** Native `0x20881BB60296BC49`. */
-declare function SetPedCanBeLassoed(this: void, entity: AmericasmEntity, p1: boolean): void;
+declare function SetPedCanBeLassoed(entity: AmericasmEntity, p1: boolean): void;
 
 /** Native `0x067870A89C73FC4F`. */
-declare function SetPedCanBeTargetedWhenInjured(
-  this: void,
-  entity: AmericasmEntity,
-  p1: boolean
-): void;
+declare function SetPedCanBeTargetedWhenInjured(entity: AmericasmEntity, p1: boolean): void;
 
 /** Native `0xD3AACF233EE3E7F6`. */
-declare function SetPedCanHeadIk(this: void, entity: AmericasmEntity, p1: boolean): void;
+declare function SetPedCanHeadIk(entity: AmericasmEntity, p1: boolean): void;
 
 /** Native `0x66DA58F19C8C2ECB`. */
-declare function SetPedCanPlayAmbientAnims(this: void, entity: AmericasmEntity, p1: boolean): void;
+declare function SetPedCanPlayAmbientAnims(entity: AmericasmEntity, p1: boolean): void;
 
 /** Native `0xEADAB8BFF14FA7A2`. */
-declare function SetPedCanPlayAmbientBaseAnims(
-  this: void,
-  entity: AmericasmEntity,
-  p1: boolean
-): void;
+declare function SetPedCanPlayAmbientBaseAnims(entity: AmericasmEntity, p1: boolean): void;
 
 /** Native `0xCDFA7FDB450DF3AB`. */
-declare function SetPedCanPlayGestureAnims(
-  this: void,
-  entity: AmericasmEntity,
-  p1: boolean,
-  p2: number
-): void;
+declare function SetPedCanPlayGestureAnims(entity: AmericasmEntity, p1: boolean, p2: number): void;
 
 /** Native `0xA95AB1D54ED7C88F`. */
-declare function SetPedCanRagdoll(this: void, entity: AmericasmEntity, p1: boolean): void;
+declare function SetPedCanRagdoll(entity: AmericasmEntity, p1: boolean): void;
 
 /** Native `0x16F545DA2066C11A`. */
-declare function SetPedCanRagdollFromPlayerImpact(
-  this: void,
-  entity: AmericasmEntity,
-  p1: boolean
-): void;
+declare function SetPedCanRagdollFromPlayerImpact(entity: AmericasmEntity, p1: boolean): void;
 
 /** Native `0x4C0DB9B8D1D0BDBF`. */
 declare function SetPedCanTeleportToGroupLeader(
-  this: void,
   entity: AmericasmEntity,
   entity2: AmericasmEntity,
   p2: boolean
 ): void;
 
 /** Native `0xF9BCB98713B97913`. */
-declare function SetPedCanUseAutoConversationLookat(
-  this: void,
-  entity: AmericasmEntity,
-  p1: boolean
-): void;
+declare function SetPedCanUseAutoConversationLookat(entity: AmericasmEntity, p1: boolean): void;
 
 /** Native `0x137CC21DC9B20A99`. */
-declare function SetPedCapsule(this: void, entity: AmericasmEntity, p1: number, p2: boolean): void;
+declare function SetPedCapsule(entity: AmericasmEntity, p1: number, p2: boolean): void;
 
 /** Native `0x6DD4FCE4589628AC`. */
-declare function SetPedChanceOfFiringBlanks(
-  this: void,
-  entity: AmericasmEntity,
-  p1: number,
-  p2: number
-): void;
+declare function SetPedChanceOfFiringBlanks(entity: AmericasmEntity, p1: number, p2: number): void;
 
 /** Native `0xC94D0257389DD3F2`. */
-declare function SetPedCombatAbility(this: void, entity: AmericasmEntity, p1: number): void;
+declare function SetPedCombatAbility(entity: AmericasmEntity, p1: number): void;
 
 /** Native `0xBE1B8DA3428AAFFE`. */
-declare function SetPedCombatAttributeHash(
-  this: void,
-  entity: AmericasmEntity,
-  hash: number | string
-): void;
+declare function SetPedCombatAttributeHash(entity: AmericasmEntity, hash: number | string): void;
 
 /** Native `0xF86A1FE660886B8C`. */
-declare function SetPedCombatAttributes(
-  this: void,
-  entity: AmericasmEntity,
-  p1: number,
-  p2: boolean
-): void;
+declare function SetPedCombatAttributes(entity: AmericasmEntity, p1: number, p2: boolean): void;
 
 /** Native `0x8F444F566DC75C26`. */
-declare function SetPedCombatBehaviour(
-  this: void,
-  entity: AmericasmEntity,
-  hash: number | string
-): void;
+declare function SetPedCombatBehaviour(entity: AmericasmEntity, hash: number | string): void;
 
 /** Native `0x65042FA8B2635EFF`. */
-declare function SetPedCombatMovement(this: void, entity: AmericasmEntity, p1: number): void;
+declare function SetPedCombatMovement(entity: AmericasmEntity, p1: number): void;
 
 /** Native `0x65906998C42CE8FF`. */
-declare function SetPedCombatProfile(
-  this: void,
-  entity: AmericasmEntity,
-  hash: number | string
-): void;
+declare function SetPedCombatProfile(entity: AmericasmEntity, hash: number | string): void;
 
 /** Native `0x4DC1B684C39F98B8`. */
-declare function SetPedCombatRange(this: void, entity: AmericasmEntity, p1: number): void;
+declare function SetPedCombatRange(entity: AmericasmEntity, p1: number): void;
 
 /** Native `0x8BC575A37533FAF9`. */
 declare function SetPedCombatStyle(
-  this: void,
   entity: AmericasmEntity,
   hash: number | string,
   p2: number,
@@ -7289,25 +6175,19 @@ declare function SetPedCombatStyle(
 
 /** Native `0x5917EB1574E171CA`. */
 declare function SetPedCombatStyleMod(
-  this: void,
   entity: AmericasmEntity,
   hash: number | string,
   p2: number
 ): void;
 
 /** Native `0xB296653CEE857CE8`. */
-declare function SetPedComponentFlag_15d4Bit_6(
-  this: void,
-  entity: AmericasmEntity,
-  p1: boolean
-): void;
+declare function SetPedComponentFlag_15d4Bit_6(entity: AmericasmEntity, p1: boolean): void;
 
 /** Native `0xD4284D0DB6C62766`. */
-declare function SetPedComponentModeIndex(this: void, entity: AmericasmEntity, p1: number): void;
+declare function SetPedComponentModeIndex(entity: AmericasmEntity, p1: number): void;
 
 /** Native `0x1E9DC3DD4AF70C88`. */
 declare function SetPedComponent_20Flag(
-  this: void,
   entity: AmericasmEntity,
   p1: number,
   p2: boolean,
@@ -7315,30 +6195,19 @@ declare function SetPedComponent_20Flag(
 ): void;
 
 /** Native `0x934298353F8068EE`. */
-declare function SetPedComponent_2aFlag(this: void, entity: AmericasmEntity, p1: number): void;
+declare function SetPedComponent_2aFlag(entity: AmericasmEntity, p1: number): void;
 
 /** Native `0x575318448FBD32EA`. */
-declare function SetPedComponent_3bMode(
-  this: void,
-  entity: AmericasmEntity,
-  p1: number,
-  p2: number
-): void;
+declare function SetPedComponent_3bMode(entity: AmericasmEntity, p1: number, p2: number): void;
 
 /** Native `0x40BE3B9CE6EC01B3`. */
-declare function SetPedConfigFlag(
-  this: void,
-  entity: AmericasmEntity,
-  p1: number,
-  p2: boolean
-): void;
+declare function SetPedConfigFlag(entity: AmericasmEntity, p1: number, p2: boolean): void;
 
 /** Native `0xEB91589DF2AD15B8`. */
-declare function SetPedControllerFlag(this: void, entity: AmericasmEntity, p1: number): void;
+declare function SetPedControllerFlag(entity: AmericasmEntity, p1: number): void;
 
 /** Native `0x6943D1B100141A55`. */
 declare function SetPedCrimeListMembership(
-  this: void,
   entity: AmericasmEntity,
   hash: number | string,
   p2: boolean
@@ -7346,7 +6215,6 @@ declare function SetPedCrimeListMembership(
 
 /** Native `0x0212658FF8DA5B33`. */
 declare function SetPedCurrentWeaponVisible(
-  this: void,
   entity: AmericasmEntity,
   p1: boolean,
   p2: boolean,
@@ -7354,11 +6222,10 @@ declare function SetPedCurrentWeaponVisible(
 ): void;
 
 /** Native `0xFE57F85A8AD78DFE`. */
-declare function SetPedDamageCleanliness(this: void, entity: AmericasmEntity, p1: number): void;
+declare function SetPedDamageCleanliness(entity: AmericasmEntity, p1: number): void;
 
 /** Native `0xC5B50052BEC39389`. */
 declare function SetPedDefensiveAreaDirection(
-  this: void,
   entity: AmericasmEntity,
   x: number,
   y: number,
@@ -7368,7 +6235,6 @@ declare function SetPedDefensiveAreaDirection(
 
 /** Native `0x7EBB327E03C24663`. */
 declare function SetPedDefensiveAreaVolume(
-  this: void,
   entity: AmericasmEntity,
   p1: number,
   p2: boolean,
@@ -7378,7 +6244,6 @@ declare function SetPedDefensiveAreaVolume(
 
 /** Native `0x9BF4C613E7ABDE83`. */
 declare function SetPedDefensiveSphereAttachedToEntity(
-  this: void,
   entity: AmericasmEntity,
   entity2: AmericasmEntity,
   x: number,
@@ -7390,30 +6255,25 @@ declare function SetPedDefensiveSphereAttachedToEntity(
 ): void;
 
 /** Native `0x20E10293D13ADD21`. */
-declare function SetPedDensityMultiplierThisFrame(this: void, p0: number): void;
+declare function SetPedDensityMultiplierThisFrame(p0: number): void;
 
 /** Native `0xD557018F55A58131`. */
-declare function SetPedDesiredHeading(this: void, entity: AmericasmEntity, p1: number): void;
+declare function SetPedDesiredHeading(entity: AmericasmEntity, p1: number): void;
 
 /** Native `0x13334B63760A1852`. */
-declare function SetPedDesiredLocoMotionType(this: void, entity: AmericasmEntity, p1: number): void;
+declare function SetPedDesiredLocoMotionType(entity: AmericasmEntity, p1: number): void;
 
 /** Native `0x8E96ED3AE167D537`. */
-declare function SetPedDesiredMoveBlendRatio(this: void, entity: AmericasmEntity, p1: number): void;
+declare function SetPedDesiredMoveBlendRatio(entity: AmericasmEntity, p1: number): void;
 
 /** Native `0x9985AF28452D5CEE`. */
-declare function SetPedDesiresGroup(this: void, entity: AmericasmEntity, p1: boolean): void;
+declare function SetPedDesiresGroup(entity: AmericasmEntity, p1: boolean): void;
 
 /** Native `0x7E61DEB7D20A1709`. */
-declare function SetPedDistractionProfile(
-  this: void,
-  entity: AmericasmEntity,
-  hash: number | string
-): void;
+declare function SetPedDistractionProfile(entity: AmericasmEntity, hash: number | string): void;
 
 /** Native `0xFF803F19DF75E777`. */
 declare function SetPedDropsInventoryWeapon(
-  this: void,
   entity: AmericasmEntity,
   hash: number | string,
   x: number,
@@ -7423,158 +6283,102 @@ declare function SetPedDropsInventoryWeapon(
 ): void;
 
 /** Native `0xA4FB052CBF9330AA`. */
-declare function SetPedDrunkness(
-  this: void,
-  entity: AmericasmEntity,
-  p1: boolean,
-  p2: number
-): void;
+declare function SetPedDrunkness(entity: AmericasmEntity, p1: boolean, p2: number): void;
 
 /** Native `0x904A2993EA9F3327`. */
-declare function SetPedEmissiveScale(this: void, entity: AmericasmEntity, p1: number): void;
+declare function SetPedEmissiveScale(entity: AmericasmEntity, p1: number): void;
 
 /** Native `0x5ED52756653A880A`. */
-declare function SetPedFiringPattern(
-  this: void,
-  entity: AmericasmEntity,
-  hash: number | string
-): void;
+declare function SetPedFiringPattern(entity: AmericasmEntity, hash: number | string): void;
 
 /** Native `0x495269F5600BB849`. */
-declare function SetPedGravity(this: void, entity: AmericasmEntity, p1: boolean): void;
+declare function SetPedGravity(entity: AmericasmEntity, p1: boolean): void;
 
 /** Native `0x139430C3F4224726`. */
-declare function SetPedGroupMemberPassengerIndex(
-  this: void,
-  entity: AmericasmEntity,
-  p1: number
-): void;
+declare function SetPedGroupMemberPassengerIndex(entity: AmericasmEntity, p1: number): void;
 
 /** Native `0xDC4745A9D456E737`. */
-declare function SetPedHeadshotDamageMultiplier(
-  this: void,
-  entity: AmericasmEntity,
-  p1: number
-): void;
+declare function SetPedHeadshotDamageMultiplier(entity: AmericasmEntity, p1: number): void;
 
 /** Native `0xFC4BC5C80947D031`. */
-declare function SetPedHealthConfig(
-  this: void,
-  entity: AmericasmEntity,
-  hash: number | string
-): void;
+declare function SetPedHealthConfig(entity: AmericasmEntity, hash: number | string): void;
 
 /** Native `0x307E45B8298490C4`. */
-declare function SetPedIncapacitationFlags(
-  this: void,
-  entity: AmericasmEntity,
-  p1: number,
-  p2: boolean
-): void;
+declare function SetPedIncapacitationFlags(entity: AmericasmEntity, p1: number, p2: boolean): void;
 
 /** Native `0xBB571B3FB0D89FC1`. */
 declare function SetPedIndexedComponentFlagBit_2(
-  this: void,
   entity: AmericasmEntity,
   p1: number,
   p2: boolean
 ): void;
 
 /** Native `0x3E81CFC1C0233E07`. */
-declare function SetPedIndexedComponentFloat(
-  this: void,
-  entity: AmericasmEntity,
-  p1: number,
-  p2: number
-): void;
+declare function SetPedIndexedComponentFloat(entity: AmericasmEntity, p1: number, p2: number): void;
 
 /** Native `0x494358BE0455E1F9`. */
-declare function SetPedInfiniteAmmoClip(this: void, entity: AmericasmEntity, p1: boolean): void;
+declare function SetPedInfiniteAmmoClip(entity: AmericasmEntity, p1: boolean): void;
 
 /** Native `0xF8EFA055DB37D109`. */
-declare function SetPedInteractionPersonality(
-  this: void,
-  entity: AmericasmEntity,
-  hash: number | string
-): void;
+declare function SetPedInteractionPersonality(entity: AmericasmEntity, hash: number | string): void;
 
 /** Native `0x61E3F9C208A4F29D`. */
 declare function SetPedIntoVehicle(
-  this: void,
   entity: AmericasmEntity,
   entity2: AmericasmEntity,
   p2: number
 ): void;
 
 /** Native `0x2291AF73CC59F274`. */
-declare function SetPedIsIgnoredByAutoOpenDoors(
-  this: void,
-  entity: AmericasmEntity,
-  p1: boolean
-): void;
+declare function SetPedIsIgnoredByAutoOpenDoors(entity: AmericasmEntity, p1: boolean): void;
 
 /** Native `0xF043FD1068E2C789`. */
-declare function SetPedKeepTask(this: void, entity: AmericasmEntity, p1: boolean): void;
+declare function SetPedKeepTask(entity: AmericasmEntity, p1: boolean): void;
 
 /** Native `0xF3E72068519FFBED`. */
-declare function SetPedLassoHogtieFlag(
-  this: void,
-  entity: AmericasmEntity,
-  p1: number,
-  p2: boolean
-): void;
+declare function SetPedLassoHogtieFlag(entity: AmericasmEntity, p1: number, p2: boolean): void;
 
 /** Native `0x0E8BD0B87E6522A1`. */
-declare function SetPedLawBehaviour(this: void, entity: AmericasmEntity, p1: number): void;
+declare function SetPedLawBehaviour(entity: AmericasmEntity, p1: number): void;
 
 /** Native `0x900601423C690A47`. */
-declare function SetPedLegIkMode(this: void, entity: AmericasmEntity, p1: number): void;
+declare function SetPedLegIkMode(entity: AmericasmEntity, p1: number): void;
 
 /** Native `0xB0CBE62C0A09C873`. */
-declare function SetPedMaxHealth(this: void, entity: AmericasmEntity, p1: number): void;
+declare function SetPedMaxHealth(entity: AmericasmEntity, p1: number): void;
 
 /** Native `0xBD882D146BFE0D2D`. */
-declare function SetPedMaxMoveBlendRatio(this: void, entity: AmericasmEntity, p1: number): void;
+declare function SetPedMaxMoveBlendRatio(entity: AmericasmEntity, p1: number): void;
 
 /** Native `0xF99DEEC2BC37AE96`. */
-declare function SetPedMaxTimeInWater(this: void, entity: AmericasmEntity, p1: number): void;
+declare function SetPedMaxTimeInWater(entity: AmericasmEntity, p1: number): void;
 
 /** Native `0xD7261ADD945BD73A`. */
-declare function SetPedMaxTimeUnderwater(this: void, entity: AmericasmEntity, p1: number): void;
+declare function SetPedMaxTimeUnderwater(entity: AmericasmEntity, p1: number): void;
 
 /** Native `0xC8E38BF83B750BDF`. */
-declare function SetPedMeleeAction(
-  this: void,
-  entity: AmericasmEntity,
-  hash: number | string
-): boolean;
+declare function SetPedMeleeAction(entity: AmericasmEntity, hash: number | string): boolean;
 
 /** Native `0x797B3E4A563769F1`. */
-declare function SetPedMoney(this: void, entity: AmericasmEntity, p1: number): void;
+declare function SetPedMoney(entity: AmericasmEntity, p1: number): void;
 
 /** Native `0x5AF5C62EF7A407F0`. */
-declare function SetPedMoveRateOverride(this: void, entity: AmericasmEntity, p1: number): void;
+declare function SetPedMoveRateOverride(entity: AmericasmEntity, p1: number): void;
 
 /** Native `0xBCFAC802777927C5`. */
-declare function SetPedOffTransportSeat(this: void, entity: AmericasmEntity, p1: number): void;
+declare function SetPedOffTransportSeat(entity: AmericasmEntity, p1: number): void;
 
 /** Native `0x52D2DBC84749BCF1`. */
-declare function SetPedPersonality(
-  this: void,
-  entity: AmericasmEntity,
-  hash: number | string
-): void;
+declare function SetPedPersonality(entity: AmericasmEntity, hash: number | string): void;
 
 /** Native `0x58A512C26B26B40E`. */
 declare function SetPedPlaysHeadOnHornAnimWhenDiesInVehicle(
-  this: void,
   entity: AmericasmEntity,
   p1: boolean
 ): void;
 
 /** Native `0x703C39E53E856B33`. */
 declare function SetPedRagdollBoneScale(
-  this: void,
   entity: AmericasmEntity,
   p1: number,
   x: number,
@@ -7584,34 +6388,24 @@ declare function SetPedRagdollBoneScale(
 
 /** Native `0xAE786617524C0DF9`. */
 declare function SetPedRelationshipGroupDefaultHash(
-  this: void,
   entity: AmericasmEntity,
   hash: number | string
 ): void;
 
 /** Native `0x7D62226D37F58B53`. */
-declare function SetPedRelationshipGroupHash(
-  this: void,
-  entity: AmericasmEntity,
-  hash: number | string
-): void;
+declare function SetPedRelationshipGroupHash(entity: AmericasmEntity, hash: number | string): void;
 
 /** Native `0xA57AD1B55EB4E1D8`. */
-declare function SetPedScriptFlagInBank_628(this: void, entity: AmericasmEntity, p1: number): void;
+declare function SetPedScriptFlagInBank_628(entity: AmericasmEntity, p1: number): void;
 
 /** Native `0x66F8AD239EB25FDD`. */
-declare function SetPedShootRate(this: void, entity: AmericasmEntity, p1: number): void;
+declare function SetPedShootRate(entity: AmericasmEntity, p1: number): void;
 
 /** Native `0xBFE6D77B08B1ECB0`. */
-declare function SetPedShouldIgnoreAvoidanceVolumes(
-  this: void,
-  entity: AmericasmEntity,
-  p1: number
-): void;
+declare function SetPedShouldIgnoreAvoidanceVolumes(entity: AmericasmEntity, p1: number): void;
 
 /** Native `0x81C4E1157FDF6D4F`. */
 declare function SetPedShouldPlayCombatScenarioExit(
-  this: void,
   entity: AmericasmEntity,
   x: number,
   y: number,
@@ -7621,7 +6415,6 @@ declare function SetPedShouldPlayCombatScenarioExit(
 
 /** Native `0x1F7B846F1396CA14`. */
 declare function SetPedShouldPlayDirectedNormalScenarioExit(
-  this: void,
   entity: AmericasmEntity,
   x: number,
   y: number,
@@ -7630,7 +6423,6 @@ declare function SetPedShouldPlayDirectedNormalScenarioExit(
 
 /** Native `0x13CCE58F11127050`. */
 declare function SetPedShouldPlayFleeScenarioExit(
-  this: void,
   entity: AmericasmEntity,
   x: number,
   y: number,
@@ -7639,14 +6431,13 @@ declare function SetPedShouldPlayFleeScenarioExit(
 ): boolean;
 
 /** Native `0xADDBC5CF0E3FC5AC`. */
-declare function SetPedShouldPlayImmediateScenarioExit(this: void, entity: AmericasmEntity): void;
+declare function SetPedShouldPlayImmediateScenarioExit(entity: AmericasmEntity): void;
 
 /** Native `0xB0D524675C56D663`. */
-declare function SetPedShouldPlayNormalScenarioExit(this: void, entity: AmericasmEntity): void;
+declare function SetPedShouldPlayNormalScenarioExit(entity: AmericasmEntity): void;
 
 /** Native `0x6D68EE83B9C7FCBD`. */
 declare function SetPedShouldPlayQuickScenarioExit(
-  this: void,
   entity: AmericasmEntity,
   x: number,
   y: number,
@@ -7655,11 +6446,10 @@ declare function SetPedShouldPlayQuickScenarioExit(
 ): boolean;
 
 /** Native `0x4B82B05DFBDE3A99`. */
-declare function SetPedSideFlags(this: void, entity: AmericasmEntity, p1: number): void;
+declare function SetPedSideFlags(entity: AmericasmEntity, p1: number): void;
 
 /** Native `0x8C68B7FB62CEAE5C`. */
 declare function SetPedSphereDefensiveArea(
-  this: void,
   entity: AmericasmEntity,
   x: number,
   y: number,
@@ -7671,20 +6461,19 @@ declare function SetPedSphereDefensiveArea(
 ): void;
 
 /** Native `0xA69C82E0D84FBFA0`. */
-declare function SetPedSweat(this: void, entity: AmericasmEntity, p1: number): void;
+declare function SetPedSweat(entity: AmericasmEntity, p1: number): void;
 
 /** Native `0x67DC25B5F8FC46F8`. */
-declare function SetPedTargetLossResponse(this: void, entity: AmericasmEntity, p1: number): void;
+declare function SetPedTargetLossResponse(entity: AmericasmEntity, p1: number): void;
 
 /** Native `0xB6B00B5C2A0CCECA`. */
-declare function SetPedTaskDeFlag_1c0(this: void, entity: AmericasmEntity, p1: boolean): void;
+declare function SetPedTaskDeFlag_1c0(entity: AmericasmEntity, p1: boolean): void;
 
 /** Native `0xAA6EFD3E734DAAC3`. */
-declare function SetPedUpperBodyDamageOnly(this: void, entity: AmericasmEntity, p1: boolean): void;
+declare function SetPedUpperBodyDamageOnly(entity: AmericasmEntity, p1: boolean): void;
 
 /** Native `0x8D7698A948F860B3`. */
 declare function SetPedUseTransportSeatPreference(
-  this: void,
   entity: AmericasmEntity,
   entity2: AmericasmEntity,
   p2: number,
@@ -7693,69 +6482,57 @@ declare function SetPedUseTransportSeatPreference(
 ): void;
 
 /** Native `0x1F04AC9828A5330A`. */
-declare function SetPedUsingActionMode(
-  this: void,
-  entity: AmericasmEntity,
-  p1: boolean,
-  p2: number
-): void;
+declare function SetPedUsingActionMode(entity: AmericasmEntity, p1: boolean, p2: number): void;
 
 /** Native `0xD7E6EB2F7F2ABEB3`. */
-declare function SetPedVehicleComponentFlagBit_4(
-  this: void,
-  entity: AmericasmEntity,
-  p1: boolean
-): void;
+declare function SetPedVehicleComponentFlagBit_4(entity: AmericasmEntity, p1: boolean): void;
 
 /** Native `0xDBD39D942FA529E0`. */
-declare function SetPedVoiceVolume(this: void, entity: AmericasmEntity, p1: number): void;
+declare function SetPedVoiceVolume(entity: AmericasmEntity, p1: number): void;
 
 /** Native `0xA3F368F3981DE533`. */
 declare function SetPedWeaponAttachPointVisibility(
-  this: void,
   entity: AmericasmEntity,
   p1: number,
   p2: boolean
 ): void;
 
 /** Native `0x8F175D3406300A44`. */
-declare function SetPedWetnessAmount(this: void, entity: AmericasmEntity, p1: number): void;
+declare function SetPedWetnessAmount(entity: AmericasmEntity, p1: number): void;
 
 /** Native `0xF84ACFE64AB7A1B6`. */
-declare function SetPedWetnessEnabledThisFrame(this: void, entity: AmericasmEntity): void;
+declare function SetPedWetnessEnabledThisFrame(entity: AmericasmEntity): void;
 
 /** Native `0x2DA8E55FBB349BB8`. */
-declare function SetPedWetnessHeight(this: void, entity: AmericasmEntity, p1: number): void;
+declare function SetPedWetnessHeight(entity: AmericasmEntity, p1: number): void;
 
 /** Native `0x12E2F421D207632D`. */
-declare function SetPerscharOutfit(this: void, hash: number | string, hash2: number | string): void;
+declare function SetPerscharOutfit(hash: number | string, hash2: number | string): void;
 
 /** Native `0x513A2986E7829A0C`. */
-declare function SetPerscharSchedule(this: void, hash: number | string, p1: number): void;
+declare function SetPerscharSchedule(hash: number | string, p1: number): void;
 
 /** Native `0x27AF2B2CB362AC7B`. */
-declare function SetPetrolLevelFraction(this: void, entity: AmericasmEntity, p1: number): void;
+declare function SetPetrolLevelFraction(entity: AmericasmEntity, p1: number): void;
 
 /** Native `0x0DE5F3C56D17809F`. */
-declare function SetPickupNotLootable(this: void, entity: AmericasmEntity, p1: boolean): void;
+declare function SetPickupNotLootable(entity: AmericasmEntity, p1: boolean): void;
 
 /** Native `0x109F8E3B535BA223`. */
-declare function SetPlayerCanPickupHat(this: void, p0: number, p1: boolean): void;
+declare function SetPlayerCanPickupHat(p0: number, p1: boolean): void;
 
 /** Native `0xD7A5B49889717E51`. */
 declare function SetPlayerDeadEyeAuraByHash(
-  this: void,
   entity: AmericasmEntity,
   p1: number,
   hash: number | string
 ): void;
 
 /** Native `0x1AC032FA6C0B6635`. */
-declare function SetPlayerDefenseTypeModifier(this: void, p0: number, p1: number, p2: number): void;
+declare function SetPlayerDefenseTypeModifier(p0: number, p1: number, p2: number): void;
 
 /** Native `0x514D02F02A033E99`. */
 declare function SetPlayerForcedAim(
-  this: void,
   p0: number,
   p1: boolean,
   entity: AmericasmEntity,
@@ -7766,7 +6543,6 @@ declare function SetPlayerForcedAim(
 
 /** Native `0xEAC984ABE6E8C3C0`. */
 declare function SetPlayerGreetDisabledForPed(
-  this: void,
   entity: AmericasmEntity,
   p1: number,
   p2: number
@@ -7774,7 +6550,6 @@ declare function SetPlayerGreetDisabledForPed(
 
 /** Native `0x920468BD6B92B932`. */
 declare function SetPlayerHasDiscoveredCharacterNameSp(
-  this: void,
   p0: number,
   p1: number,
   hash: number | string,
@@ -7783,20 +6558,19 @@ declare function SetPlayerHasDiscoveredCharacterNameSp(
 ): void;
 
 /** Native `0x14308F2177663DBB`. */
-declare function SetPlayerHealthRechargeMultiplier(this: void, p0: number, p1: number): void;
+declare function SetPlayerHealthRechargeMultiplier(p0: number, p1: number): void;
 
 /** Native `0x04319582B1596E77`. */
-declare function SetPlayerLocalAccuracyFloorModifier(this: void, p0: number, p1: number): void;
+declare function SetPlayerLocalAccuracyFloorModifier(p0: number, p1: number): void;
 
 /** Native `0x895CEAF912BFC7FF`. */
-declare function SetPlayerModel(this: void, p0: number, hash: number | string, p2: boolean): void;
+declare function SetPlayerModel(p0: number, hash: number | string, p2: boolean): void;
 
 /** Native `0x7E33202D1FBB8210`. */
-declare function SetPlayerSimulateAiming(this: void, p0: number, p1: boolean): void;
+declare function SetPlayerSimulateAiming(p0: number, p1: boolean): void;
 
 /** Native `0xC13AA2AD9E8B21B2`. */
 declare function SetPlayerSwitchOutro(
-  this: void,
   x: number,
   y: number,
   z: number,
@@ -7809,14 +6583,13 @@ declare function SetPlayerSwitchOutro(
 ): void;
 
 /** Native `0xBFE18CFD29956BE0`. */
-declare function SetPlayerTargetingMode(this: void, p0: number, p1: boolean): void;
+declare function SetPlayerTargetingMode(p0: number, p1: boolean): void;
 
 /** Native `0x3CDC5451252F7504`. */
-declare function SetPoliceIgnorePlayer(this: void, entity: AmericasmEntity, p1: boolean): void;
+declare function SetPoliceIgnorePlayer(entity: AmericasmEntity, p1: boolean): void;
 
 /** Native `0xC8DA141170B917D8`. */
 declare function SetPopControlSphereThisFrame(
-  this: void,
   x: number,
   y: number,
   z: number,
@@ -7826,7 +6599,6 @@ declare function SetPopControlSphereThisFrame(
 
 /** Native `0x0D0F4AF9CC1C3939`. */
 declare function SetPositionForNullConvPed(
-  this: void,
   p0: number,
   p1: number,
   x: number,
@@ -7835,352 +6607,248 @@ declare function SetPositionForNullConvPed(
 ): void;
 
 /** Native `0x988D727BD996A138`. */
-declare function SetRagdollBlockingFlags(this: void, entity: AmericasmEntity, p1: number): void;
+declare function SetRagdollBlockingFlags(entity: AmericasmEntity, p1: number): void;
 
 /** Native `0xD97CF029E6C203FA`. */
-declare function SetRain(this: void, p0: number): void;
+declare function SetRain(p0: number): void;
 
 /** Native `0xB1C924780BB2BB92`. */
-declare function SetRandomBoats(this: void, p0: boolean): void;
+declare function SetRandomBoats(p0: boolean): void;
 
 /** Native `0x817D5675EEA93911`. */
-declare function SetRandomTrains(this: void, p0: boolean): void;
+declare function SetRandomTrains(p0: boolean): void;
 
 /** Native `0x6F1E15F3E06E2BBB`. */
-declare function SetRandomVehicleDensityMultiplierThisFrame(this: void, p0: number): void;
+declare function SetRandomVehicleDensityMultiplierThisFrame(p0: number): void;
 
 /** Native `0x1354C38D91A58041`. */
-declare function SetRandomWeatherType(this: void, p0: boolean, p1: boolean): void;
+declare function SetRandomWeatherType(p0: boolean, p1: boolean): void;
 
 /** Native `0xC8A5C85240DA1476`. */
 declare function SetRelationshipBetweenGroups(
-  this: void,
   p0: number,
   hash: number | string,
   hash2: number | string
 ): void;
 
 /** Native `0x72B764C3DFEE0542`. */
-declare function SetRelationshipGroupAffectsWantedLevel(
-  this: void,
-  hash: number | string,
-  p1: boolean
-): void;
+declare function SetRelationshipGroupAffectsWantedLevel(hash: number | string, p1: boolean): void;
 
 /** Native `0x0AA5AD4EC65D03A5`. */
-declare function SetRemovePedNetworked(this: void, entity: AmericasmEntity, p1: number): void;
+declare function SetRemovePedNetworked(entity: AmericasmEntity, p1: number): void;
 
 /** Native `0x9154773266DA1224`. */
-declare function SetScenarioGroupEnabledHash(this: void, hash: number | string, p1: boolean): void;
+declare function SetScenarioGroupEnabledHash(hash: number | string, p1: boolean): void;
 
 /** Native `0x5E3FC76785AA9EBC`. */
-declare function SetScenarioPedDensityMultiplierThisFrame(this: void, p0: number): void;
+declare function SetScenarioPedDensityMultiplierThisFrame(p0: number): void;
 
 /** Native `0xFB06C111111B7D6C`. */
-declare function SetScenarioPointActive(this: void, entity: AmericasmEntity, p1: boolean): void;
+declare function SetScenarioPointActive(entity: AmericasmEntity, p1: boolean): void;
 
 /** Native `0x3DEEA2CBA50E6493`. */
-declare function SetScenarioPointFlag(
-  this: void,
-  entity: AmericasmEntity,
-  p1: number,
-  p2: boolean
-): void;
+declare function SetScenarioPointFlag(entity: AmericasmEntity, p1: number, p2: boolean): void;
 
 /** Native `0x0B980F3A6C922340`. */
-declare function SetScriptContextFlag(this: void, p0: number, p1: boolean): void;
+declare function SetScriptContextFlag(p0: number, p1: boolean): void;
 
 /** Native `0xE7B4FE10ADC1E3B8`. */
-declare function SetScriptControlOverrideFlag(
-  this: void,
-  p0: unknown,
-  p1: unknown,
-  p2: boolean
-): void;
+declare function SetScriptControlOverrideFlag(p0: unknown, p1: unknown, p2: boolean): void;
 
 /** Native `0xE374C7EB303387C6`. */
-declare function SetScriptGfxDrawOrder(this: void, p0: number): void;
+declare function SetScriptGfxDrawOrder(p0: number): void;
 
 /** Native `0x1739EA0648CE27FD`. */
-declare function SetScriptPlacementKey(this: void, p0: number, p1: number): void;
+declare function SetScriptPlacementKey(p0: number, p1: number): void;
 
 /** Native `0x4ADBA08B32C26691`. */
 declare function SetScriptPlaybackPedParticipant(
-  this: void,
   entity: AmericasmEntity,
   p1: number,
   entity2: AmericasmEntity
 ): void;
 
 /** Native `0xA029C510F280295A`. */
-declare function SetScriptSpeechOption(this: void, p0: number, p1: number, p2: boolean): void;
+declare function SetScriptSpeechOption(p0: number, p1: number, p2: boolean): void;
 
 /** Native `0x9837C9E1AF8DC5EA`. */
-declare function SetScriptWithNameHashAsNoLongerNeeded(this: void, hash: number | string): void;
+declare function SetScriptWithNameHashAsNoLongerNeeded(hash: number | string): void;
 
 /** Native `0xD9020AF1FD9C13AF`. */
-declare function SetScriptedAnimSeatOffset(this: void, entity: AmericasmEntity, p1: number): void;
+declare function SetScriptedAnimSeatOffset(entity: AmericasmEntity, p1: number): void;
 
 /** Native `0x5BE1B518A738F30C`. */
-declare function SetSequenceToRepeat(this: void, p0: number, p1: number): void;
+declare function SetSequenceToRepeat(p0: number, p1: number): void;
 
 /** Native `0x4C0C8FDC23977D64`. */
-declare function SetShowInfoCard(this: void, p0: number, p1: boolean): void;
+declare function SetShowInfoCard(p0: number, p1: boolean): void;
 
 /** Native `0x04D0F85B323D4C0B`. */
-declare function SetSirenBypassMpDriverCheck(
-  this: void,
-  entity: AmericasmEntity,
-  p1: boolean
-): void;
+declare function SetSirenBypassMpDriverCheck(entity: AmericasmEntity, p1: boolean): void;
 
 /** Native `0x4691430DE010F97C`. */
-declare function SetSirenWithNoDriver(this: void, entity: AmericasmEntity, p1: boolean): void;
+declare function SetSirenWithNoDriver(entity: AmericasmEntity, p1: boolean): void;
 
 /** Native `0xF0738B2F5AC37282`. */
-declare function SetSkidmarkRangeScale(this: void, p0: number): void;
+declare function SetSkidmarkRangeScale(p0: number): void;
 
 /** Native `0x5FA523DCFF45CCC2`. */
-declare function SetSpecialAbilityType(
-  this: void,
-  entity: AmericasmEntity,
-  p1: number,
-  p2: number
-): void;
+declare function SetSpecialAbilityType(entity: AmericasmEntity, p1: number, p2: number): void;
 
 /** Native `0x097595D7B800F25D`. */
-declare function SetSpecialFlightModeRatio(this: void, entity: AmericasmEntity, p1: number): void;
+declare function SetSpecialFlightModeRatio(entity: AmericasmEntity, p1: number): void;
 
 /** Native `0x45F42D03FD7184C4`. */
-declare function SetStagedPedFlag(this: void, entity: AmericasmEntity): void;
+declare function SetStagedPedFlag(entity: AmericasmEntity): void;
 
 /** Native `0x7A276DB410A5C2DD`. */
-declare function SetStaminaDepletionMultiplier(
-  this: void,
-  entity: AmericasmEntity,
-  p1: number
-): void;
+declare function SetStaminaDepletionMultiplier(entity: AmericasmEntity, p1: number): void;
 
 /** Native `0xC5754B5BCBA36066`. */
-declare function SetStaminaRechargeMultiplier(
-  this: void,
-  entity: AmericasmEntity,
-  p1: number
-): void;
+declare function SetStaminaRechargeMultiplier(entity: AmericasmEntity, p1: number): void;
 
 /** Native `0x089D534D7DCD0C82`. */
-declare function SetStreamedTxdAsNoLongerNeeded(this: void, p0: unknown): void;
+declare function SetStreamedTxdAsNoLongerNeeded(p0: unknown): void;
 
 /** Native `0x58B086DFD377A745`. */
-declare function SetStuntJumpsCanTrigger(this: void, p0: boolean): void;
+declare function SetStuntJumpsCanTrigger(p0: boolean): void;
 
 /** Native `0xC9F2CE183399A553`. */
 declare function SetTaskVehicleChaseBehaviorFlag(
-  this: void,
   entity: AmericasmEntity,
   p1: number,
   p2: boolean
 ): void;
 
 /** Native `0x5341B1229C649BD0`. */
-declare function SetTaskVehicleChaseIdealPursuitDistance(
-  this: void,
-  entity: AmericasmEntity,
-  p1: number
-): void;
+declare function SetTaskVehicleChaseIdealPursuitDistance(entity: AmericasmEntity, p1: number): void;
 
 /** Native `0xD72A98A81AAF321E`. */
-declare function SetTextRenderId(this: void, p0: number): void;
+declare function SetTextRenderId(p0: number): void;
 
 /** Native `0x860915E7CDEAC891`. */
-declare function SetThisScriptCanBePaused(this: void, p0: boolean): void;
+declare function SetThisScriptCanBePaused(p0: boolean): void;
 
 /** Native `0x0D120D5EBD49A211`. */
-declare function SetThisThreadPriority(this: void, p0: number): void;
+declare function SetThisThreadPriority(p0: number): void;
 
 /** Native `0xAF7AB7A9697D509F`. */
-declare function SetTimeScale(this: void, p0: number): void;
+declare function SetTimeScale(p0: number): void;
 
 /** Native `0x3AB3C0C80248B363`. */
-declare function SetTimecycleModifierStrength(this: void, p0: number): void;
+declare function SetTimecycleModifierStrength(p0: number): void;
 
 /** Native `0x46EC379F8C4906F8`. */
-declare function SetTotalPedDamageFromAi(this: void, entity: AmericasmEntity, p1: number): void;
+declare function SetTotalPedDamageFromAi(entity: AmericasmEntity, p1: number): void;
 
 /** Native `0xBFB2B0D309025C2B`. */
-declare function SetTrackedPointInfo(
-  this: void,
-  p0: number,
-  x: number,
-  y: number,
-  z: number,
-  p2: number
-): void;
+declare function SetTrackedPointInfo(p0: number, x: number, y: number, z: number, p2: number): void;
 
 /** Native `0x169486C3FEFDE14D`. */
-declare function SetTrainCruiseSpeed(this: void, entity: AmericasmEntity, p1: number): void;
+declare function SetTrainCruiseSpeed(entity: AmericasmEntity, p1: number): void;
 
 /** Native `0x866F7F5FF81D1DE1`. */
-declare function SetTrainDestructionEnabled(this: void, entity: AmericasmEntity, p1: boolean): void;
+declare function SetTrainDestructionEnabled(entity: AmericasmEntity, p1: boolean): void;
 
 /** Native `0x88B978908781BCB8`. */
-declare function SetTrainLeaveStation(this: void, entity: AmericasmEntity): void;
+declare function SetTrainLeaveStation(entity: AmericasmEntity): void;
 
 /** Native `0x0833504420459440`. */
-declare function SetTrainSpeed(this: void, entity: AmericasmEntity, p1: number): void;
+declare function SetTrainSpeed(entity: AmericasmEntity, p1: number): void;
 
 /** Native `0x55E0FF6EBE7D3FC8`. */
-declare function SetTrainStopsForStations(this: void, entity: AmericasmEntity, p1: boolean): void;
+declare function SetTrainStopsForStations(entity: AmericasmEntity, p1: boolean): void;
 
 /** Native `0x99464807E038E5FF`. */
-declare function SetTransformRateForAnimation(
-  this: void,
-  entity: AmericasmEntity,
-  p1: number
-): void;
+declare function SetTransformRateForAnimation(entity: AmericasmEntity, p1: number): void;
 
 /** Native `0xDF26AA2B44938F80`. */
-declare function SetTransitionOutOfTimecycleModifier(this: void, p0: number): void;
+declare function SetTransitionOutOfTimecycleModifier(p0: number): void;
 
 /** Native `0x0B7E27F3006D85F6`. */
-declare function SetTransitionTimecycleModifier(this: void, p0: number, p1: number): void;
+declare function SetTransitionTimecycleModifier(p0: number, p1: number): void;
 
 /** Native `0xD9CCAFF54577E7DE`. */
-declare function SetTransportConfigFlag(
-  this: void,
-  entity: AmericasmEntity,
-  p1: number,
-  p2: boolean
-): void;
+declare function SetTransportConfigFlag(entity: AmericasmEntity, p1: number, p2: boolean): void;
 
 /** Native `0xF407B85AD006F6F0`. */
-declare function SetVehHasNormalRadio(this: void, entity: AmericasmEntity): void;
+declare function SetVehHasNormalRadio(entity: AmericasmEntity): void;
 
 /** Native `0x313396396BBC68B5`. */
-declare function SetVehicleActAsIfHasSirenOn(
-  this: void,
-  entity: AmericasmEntity,
-  p1: boolean
-): void;
+declare function SetVehicleActAsIfHasSirenOn(entity: AmericasmEntity, p1: boolean): void;
 
 /** Native `0x17DF6BE4854EEE0A`. */
 declare function SetVehicleActAsIfHighSpeedForFragSmashing(
-  this: void,
   entity: AmericasmEntity,
   p1: boolean
 ): void;
 
 /** Native `0xCEE10C4718B0D4AD`. */
-declare function SetVehicleActiveDuringPlayback(
-  this: void,
-  entity: AmericasmEntity,
-  p1: boolean
-): void;
+declare function SetVehicleActiveDuringPlayback(entity: AmericasmEntity, p1: boolean): void;
 
 /** Native `0x10F7701F2CDFDC59`. */
-declare function SetVehicleActiveForPedNavigation(
-  this: void,
-  entity: AmericasmEntity,
-  p1: number
-): void;
+declare function SetVehicleActiveForPedNavigation(entity: AmericasmEntity, p1: number): void;
 
 /** Native `0x0598EEF1F76C2504`. */
-declare function SetVehicleAiCanUseExclusiveSeats(
-  this: void,
-  entity: AmericasmEntity,
-  p1: boolean
-): void;
+declare function SetVehicleAiCanUseExclusiveSeats(entity: AmericasmEntity, p1: boolean): void;
 
 /** Native `0xAF1B44ADE11A2AB3`. */
-declare function SetVehicleAlarm(this: void, entity: AmericasmEntity, p1: boolean): void;
+declare function SetVehicleAlarm(entity: AmericasmEntity, p1: boolean): void;
 
 /** Native `0x957CF746EDBF17A6`. */
-declare function SetVehicleAllowHomingMissleLockon(
-  this: void,
-  entity: AmericasmEntity,
-  p1: boolean
-): void;
+declare function SetVehicleAllowHomingMissleLockon(entity: AmericasmEntity, p1: boolean): void;
 
 /** Native `0x330984446DA4D737`. */
 declare function SetVehicleAllowHomingMissleLockonSynced(
-  this: void,
   entity: AmericasmEntity,
   p1: boolean
 ): void;
 
 /** Native `0xE326BD21AFECAB6A`. */
 declare function SetVehicleAutomaticallyAttaches(
-  this: void,
   entity: AmericasmEntity,
   p1: boolean,
   p2: boolean
 ): void;
 
 /** Native `0x0D73985FAA33551B`. */
-declare function SetVehicleBodyHealth(this: void, entity: AmericasmEntity, p1: number): void;
+declare function SetVehicleBodyHealth(entity: AmericasmEntity, p1: number): void;
 
 /** Native `0x59D3075D3CDA5945`. */
-declare function SetVehicleBurnout(this: void, entity: AmericasmEntity, p1: boolean): void;
+declare function SetVehicleBurnout(entity: AmericasmEntity, p1: boolean): void;
 
 /** Native `0x4BB523E9FADAB45F`. */
-declare function SetVehicleCanBeTargetted(this: void, entity: AmericasmEntity, p1: boolean): void;
+declare function SetVehicleCanBeTargetted(entity: AmericasmEntity, p1: boolean): void;
 
 /** Native `0x1BB2A2C634077DA9`. */
-declare function SetVehicleCanBeUsedByFleeingPeds(
-  this: void,
-  entity: AmericasmEntity,
-  p1: boolean
-): void;
+declare function SetVehicleCanBeUsedByFleeingPeds(entity: AmericasmEntity, p1: boolean): void;
 
 /** Native `0x17EEABE3B407ECE5`. */
-declare function SetVehicleCanBeVisiblyDamaged(
-  this: void,
-  entity: AmericasmEntity,
-  p1: boolean
-): void;
+declare function SetVehicleCanBeVisiblyDamaged(entity: AmericasmEntity, p1: boolean): void;
 
 /** Native `0x4B9B99EE3A1262A6`. */
-declare function SetVehicleCanBreak(this: void, entity: AmericasmEntity, p1: boolean): void;
+declare function SetVehicleCanBreak(entity: AmericasmEntity, p1: boolean): void;
 
 /** Native `0xAD41E5E73182066B`. */
-declare function SetVehicleCheatPowerIncrease(
-  this: void,
-  entity: AmericasmEntity,
-  p1: number
-): void;
+declare function SetVehicleCheatPowerIncrease(entity: AmericasmEntity, p1: number): void;
 
 /** Native `0x54C380911DBA2857`. */
-declare function SetVehicleComponentByte_3c00(
-  this: void,
-  entity: AmericasmEntity,
-  p1: number
-): void;
+declare function SetVehicleComponentByte_3c00(entity: AmericasmEntity, p1: number): void;
 
 /** Native `0x13832A0BA744C884`. */
-declare function SetVehicleConversationsPersist(
-  this: void,
-  p0: boolean,
-  p1: boolean,
-  p2: boolean
-): void;
+declare function SetVehicleConversationsPersist(p0: boolean, p1: boolean, p2: boolean): void;
 
 /** Native `0x03D84ECC9F9C8B14`. */
-declare function SetVehicleDensityMultiplierThisFrame(this: void, p0: number): void;
+declare function SetVehicleDensityMultiplierThisFrame(p0: number): void;
 
 /** Native `0x116EA2F58A73CB9F`. */
-declare function SetVehicleDirtLevel(this: void, entity: AmericasmEntity, p1: number): void;
+declare function SetVehicleDirtLevel(entity: AmericasmEntity, p1: number): void;
 
 /** Native `0x5E39287F699930DF`. */
-declare function SetVehicleDoorBroken(
-  this: void,
-  entity: AmericasmEntity,
-  p1: number,
-  p2: boolean
-): void;
+declare function SetVehicleDoorBroken(entity: AmericasmEntity, p1: number, p2: boolean): void;
 
 /** Native `0x457EB1302A80EF14`. */
 declare function SetVehicleDoorControl(
-  this: void,
   entity: AmericasmEntity,
   p1: number,
   p2: number,
@@ -8189,7 +6857,6 @@ declare function SetVehicleDoorControl(
 
 /** Native `0x14CED5C3F9075DFD`. */
 declare function SetVehicleDoorLatched(
-  this: void,
   entity: AmericasmEntity,
   p1: number,
   p2: boolean,
@@ -8199,7 +6866,6 @@ declare function SetVehicleDoorLatched(
 
 /** Native `0x5B98DBEDAAF31C6D`. */
 declare function SetVehicleDoorOpen(
-  this: void,
   entity: AmericasmEntity,
   p1: number,
   p2: boolean,
@@ -8207,26 +6873,16 @@ declare function SetVehicleDoorOpen(
 ): void;
 
 /** Native `0xE02F15F695C3DB46`. */
-declare function SetVehicleDoorShut(
-  this: void,
-  entity: AmericasmEntity,
-  p1: number,
-  p2: boolean
-): void;
+declare function SetVehicleDoorShut(entity: AmericasmEntity, p1: number, p2: boolean): void;
 
 /** Native `0xF8A2AA2669087595`. */
-declare function SetVehicleDoorsLocked(this: void, entity: AmericasmEntity, p1: number): void;
+declare function SetVehicleDoorsLocked(entity: AmericasmEntity, p1: number): void;
 
 /** Native `0x56B70723DC7E6882`. */
-declare function SetVehicleDoorsLockedForAllPlayers(
-  this: void,
-  entity: AmericasmEntity,
-  p1: boolean
-): void;
+declare function SetVehicleDoorsLockedForAllPlayers(entity: AmericasmEntity, p1: boolean): void;
 
 /** Native `0x047290F0CA65715E`. */
 declare function SetVehicleDoorsLockedForPlayer(
-  this: void,
   p0: unknown,
   p1: unknown,
   p2: unknown,
@@ -8234,17 +6890,16 @@ declare function SetVehicleDoorsLockedForPlayer(
 ): void;
 
 /** Native `0xA4EE0DA55B00329B`. */
-declare function SetVehicleDoorsShut(this: void, entity: AmericasmEntity, p1: boolean): void;
+declare function SetVehicleDoorsShut(entity: AmericasmEntity, p1: boolean): void;
 
 /** Native `0x58E3D977B71B3EC8`. */
-declare function SetVehicleEngineCanDegrade(this: void, entity: AmericasmEntity, p1: boolean): void;
+declare function SetVehicleEngineCanDegrade(entity: AmericasmEntity, p1: boolean): void;
 
 /** Native `0x74B9AB107423A466`. */
-declare function SetVehicleEngineHealth(this: void, entity: AmericasmEntity, p1: number): void;
+declare function SetVehicleEngineHealth(entity: AmericasmEntity, p1: number): void;
 
 /** Native `0x3465D18749B305EB`. */
 declare function SetVehicleEngineOn(
-  this: void,
   entity: AmericasmEntity,
   p1: boolean,
   p2: boolean,
@@ -8253,7 +6908,6 @@ declare function SetVehicleEngineOn(
 
 /** Native `0xC46B9C49394640ED`. */
 declare function SetVehicleExclusiveDriver(
-  this: void,
   entity: AmericasmEntity,
   entity2: AmericasmEntity,
   p2: number
@@ -8261,146 +6915,104 @@ declare function SetVehicleExclusiveDriver(
 
 /** Native `0x989E1E5C5BFD6C63`. */
 declare function SetVehicleExplodesOnHighExplosionDamage(
-  this: void,
   entity: AmericasmEntity,
   p1: boolean
 ): void;
 
 /** Native `0x562E51A9867EED7D`. */
-declare function SetVehicleFixed(this: void, entity: AmericasmEntity): void;
+declare function SetVehicleFixed(entity: AmericasmEntity): void;
 
 /** Native `0x60ED09180606D50B`. */
-declare function SetVehicleForwardSpeed(
-  this: void,
-  entity: AmericasmEntity,
-  p1: number,
-  p2: boolean
-): void;
+declare function SetVehicleForwardSpeed(entity: AmericasmEntity, p1: number, p2: boolean): void;
 
 /** Native `0x080B82B65DBB2DCF`. */
-declare function SetVehicleFrictionOverride(this: void, entity: AmericasmEntity, p1: number): void;
+declare function SetVehicleFrictionOverride(entity: AmericasmEntity, p1: number): void;
 
 /** Native `0x9408EC238C9C66B2`. */
-declare function SetVehicleFullbeam(this: void, entity: AmericasmEntity, p1: boolean): void;
+declare function SetVehicleFullbeam(entity: AmericasmEntity, p1: boolean): void;
 
 /** Native `0x588ADBCC60B33179`. */
-declare function SetVehicleGravity(this: void, entity: AmericasmEntity, p1: boolean): void;
+declare function SetVehicleGravity(entity: AmericasmEntity, p1: boolean): void;
 
 /** Native `0x3B1668EF6E41AE51`. */
-declare function SetVehicleHandbrake(this: void, entity: AmericasmEntity, p1: boolean): void;
+declare function SetVehicleHandbrake(entity: AmericasmEntity, p1: boolean): void;
 
 /** Native `0x12C6863A44A5C057`. */
-declare function SetVehicleHasBeenOwnedByPlayer(
-  this: void,
-  entity: AmericasmEntity,
-  p1: boolean
-): void;
+declare function SetVehicleHasBeenOwnedByPlayer(entity: AmericasmEntity, p1: boolean): void;
 
 /** Native `0xA8F21F3C1960BF50`. */
-declare function SetVehicleHasMutedSirens(this: void, entity: AmericasmEntity, p1: boolean): void;
+declare function SetVehicleHasMutedSirens(entity: AmericasmEntity, p1: boolean): void;
 
 /** Native `0x5BA55E03DADDAC37`. */
-declare function SetVehicleHasStrongAxles(this: void, entity: AmericasmEntity, p1: boolean): void;
+declare function SetVehicleHasStrongAxles(entity: AmericasmEntity, p1: boolean): void;
 
 /** Native `0xFD75FA0D36FC7AA1`. */
-declare function SetVehicleHasUnbreakableLights(
-  this: void,
-  entity: AmericasmEntity,
-  p1: boolean
-): void;
+declare function SetVehicleHasUnbreakableLights(entity: AmericasmEntity, p1: boolean): void;
 
 /** Native `0x1AD3930C68CFA872`. */
 declare function SetVehicleIndexedComponentValue_230(
-  this: void,
   entity: AmericasmEntity,
   p1: number,
   p2: number
 ): void;
 
 /** Native `0x1561A233A564614A`. */
-declare function SetVehicleIndicatorLights(
-  this: void,
-  entity: AmericasmEntity,
-  p1: boolean,
-  p2: boolean
-): void;
+declare function SetVehicleIndicatorLights(entity: AmericasmEntity, p1: boolean, p2: boolean): void;
 
 /** Native `0x6A33BF09560E28AE`. */
 declare function SetVehicleIndividualDoorsLocked(
-  this: void,
   entity: AmericasmEntity,
   p1: number,
   p2: number
 ): void;
 
 /** Native `0x02AFE25D3E7BD0BF`. */
-declare function SetVehicleInfluencesWantedLevel(
-  this: void,
-  entity: AmericasmEntity,
-  p1: boolean
-): void;
+declare function SetVehicleInfluencesWantedLevel(entity: AmericasmEntity, p1: boolean): void;
 
 /** Native `0x0A0EB658A09199B2`. */
-declare function SetVehicleInteriorlight(this: void, entity: AmericasmEntity, p1: boolean): void;
+declare function SetVehicleInteriorlight(entity: AmericasmEntity, p1: boolean): void;
 
 /** Native `0x93A7DA1AAB7FF2C7`. */
-declare function SetVehicleIsConsideredByPlayer(
-  this: void,
-  entity: AmericasmEntity,
-  p1: boolean
-): void;
+declare function SetVehicleIsConsideredByPlayer(entity: AmericasmEntity, p1: boolean): void;
 
 /** Native `0x8B9E8081D61EC556`. */
-declare function SetVehicleIsRacing(this: void, entity: AmericasmEntity, p1: boolean): void;
+declare function SetVehicleIsRacing(entity: AmericasmEntity, p1: boolean): void;
 
 /** Native `0x200DA36593CD037E`. */
-declare function SetVehicleIsStolen(this: void, entity: AmericasmEntity, p1: boolean): void;
+declare function SetVehicleIsStolen(entity: AmericasmEntity, p1: boolean): void;
 
 /** Native `0x17C5DC7CEAB64580`. */
-declare function SetVehicleKeepEngineOnWhenAbandoned(
-  this: void,
-  entity: AmericasmEntity,
-  p1: boolean
-): void;
+declare function SetVehicleKeepEngineOnWhenAbandoned(entity: AmericasmEntity, p1: boolean): void;
 
 /** Native `0xD5CB7CBD91099B78`. */
-declare function SetVehicleLightMultiplier(this: void, entity: AmericasmEntity, p1: boolean): void;
+declare function SetVehicleLightMultiplier(entity: AmericasmEntity, p1: boolean): void;
 
 /** Native `0x6AD351829D60F5F1`. */
-declare function SetVehicleLights(this: void, entity: AmericasmEntity, p1: number): void;
+declare function SetVehicleLights(entity: AmericasmEntity, p1: number): void;
 
 /** Native `0x79114035708A6BE3`. */
-declare function SetVehicleLimitSpeedWhenPlayerInactive(
-  this: void,
-  entity: AmericasmEntity,
-  p1: boolean
-): void;
+declare function SetVehicleLimitSpeedWhenPlayerInactive(entity: AmericasmEntity, p1: boolean): void;
 
 /** Native `0x615133F0A0A1D4E4`. */
-declare function SetVehicleLodMultiplier(this: void, entity: AmericasmEntity, p1: number): void;
+declare function SetVehicleLodMultiplier(entity: AmericasmEntity, p1: number): void;
 
 /** Native `0xD264EE6C33562751`. */
-declare function SetVehicleMaxSpeed(this: void, entity: AmericasmEntity, p1: number): void;
+declare function SetVehicleMaxSpeed(entity: AmericasmEntity, p1: number): void;
 
 /** Native `0x3A33F4F946FA55EE`. */
-declare function SetVehicleModKit(this: void, entity: AmericasmEntity, p1: number): void;
+declare function SetVehicleModKit(entity: AmericasmEntity, p1: number): void;
 
 /** Native `0x7991D342A806DA20`. */
-declare function SetVehicleModelIsSuppressed(this: void, hash: number | string, p1: boolean): void;
+declare function SetVehicleModelIsSuppressed(hash: number | string, p1: boolean): void;
 
 /** Native `0x9B34CD75B2EA1B68`. */
-declare function SetVehicleMudLevel(this: void, entity: AmericasmEntity, p1: number): void;
+declare function SetVehicleMudLevel(entity: AmericasmEntity, p1: number): void;
 
 /** Native `0xA654094DF6368F51`. */
-declare function SetVehicleNotStealableAmbiently(
-  this: void,
-  entity: AmericasmEntity,
-  p1: boolean
-): void;
+declare function SetVehicleNotStealableAmbiently(entity: AmericasmEntity, p1: boolean): void;
 
 /** Native `0xFE1F80AD8D9CCCDA`. */
 declare function SetVehicleOnGroundProperly(
-  this: void,
   entity: AmericasmEntity,
   p1: boolean,
   p2: number,
@@ -8409,7 +7021,6 @@ declare function SetVehicleOnGroundProperly(
 
 /** Native `0x6F3C6EA75E7D4D13`. */
 declare function SetVehicleOutOfControl(
-  this: void,
   entity: AmericasmEntity,
   p1: boolean,
   p2: boolean,
@@ -8417,19 +7028,13 @@ declare function SetVehicleOutOfControl(
 ): void;
 
 /** Native `0x1C4136B3954D6E71`. */
-declare function SetVehiclePetrolTankHealth(this: void, entity: AmericasmEntity, p1: number): void;
+declare function SetVehiclePetrolTankHealth(entity: AmericasmEntity, p1: number): void;
 
 /** Native `0x70E8DE0B9AD8EDB8`. */
-declare function SetVehicleProvidesCover(
-  this: void,
-  entity: AmericasmEntity,
-  p1: boolean,
-  p2: boolean
-): void;
+declare function SetVehicleProvidesCover(entity: AmericasmEntity, p1: boolean, p2: boolean): void;
 
 /** Native `0x29FD7AC33D19D987`. */
 declare function SetVehicleRoadLinkForced(
-  this: void,
   entity: AmericasmEntity,
   x: number,
   y: number,
@@ -8440,11 +7045,10 @@ declare function SetVehicleRoadLinkForced(
 ): void;
 
 /** Native `0x9329D1192BF3BB2D`. */
-declare function SetVehicleScriptFlagByIndex(this: void, entity: AmericasmEntity, p1: number): void;
+declare function SetVehicleScriptFlagByIndex(entity: AmericasmEntity, p1: number): void;
 
 /** Native `0x99A4C19248641873`. */
 declare function SetVehicleShootAtTarget(
-  this: void,
   entity: AmericasmEntity,
   entity2: AmericasmEntity,
   entity3: AmericasmEntity,
@@ -8453,28 +7057,22 @@ declare function SetVehicleShootAtTarget(
 ): void;
 
 /** Native `0x1F7F88DEDC5C5479`. */
-declare function SetVehicleStaysFrozenWhenCleanedUp(
-  this: void,
-  entity: AmericasmEntity,
-  p1: boolean
-): void;
+declare function SetVehicleStaysFrozenWhenCleanedUp(entity: AmericasmEntity, p1: boolean): void;
 
 /** Native `0x1611B03C7B2551EE`. */
-declare function SetVehicleSteerBias(this: void, entity: AmericasmEntity, p1: number): void;
+declare function SetVehicleSteerBias(entity: AmericasmEntity, p1: number): void;
 
 /** Native `0xB7AF8A9837B1EC7B`. */
 declare function SetVehicleStopInstantlyWhenPlayerInactive(
-  this: void,
   entity: AmericasmEntity,
   p1: boolean
 ): void;
 
 /** Native `0x36077FC254CEAAEA`. */
-declare function SetVehicleStrong(this: void, entity: AmericasmEntity, p1: boolean): void;
+declare function SetVehicleStrong(entity: AmericasmEntity, p1: boolean): void;
 
 /** Native `0x7EBEF0D1E7E88C8D`. */
 declare function SetVehicleTyreBurst(
-  this: void,
   entity: AmericasmEntity,
   p1: number,
   p2: boolean,
@@ -8482,58 +7080,43 @@ declare function SetVehicleTyreBurst(
 ): void;
 
 /** Native `0xE96DF8FD94B93678`. */
-declare function SetVehicleTyreFixed(this: void, entity: AmericasmEntity, p1: number): void;
+declare function SetVehicleTyreFixed(entity: AmericasmEntity, p1: number): void;
 
 /** Native `0xCAEF901A142F5B16`. */
-declare function SetVehicleTyresCanBurst(this: void, entity: AmericasmEntity, p1: boolean): void;
+declare function SetVehicleTyresCanBurst(entity: AmericasmEntity, p1: boolean): void;
 
 /** Native `0x8EC5D56B9177B454`. */
-declare function SetVehicleUndriveable(this: void, entity: AmericasmEntity, p1: boolean): void;
+declare function SetVehicleUndriveable(entity: AmericasmEntity, p1: boolean): void;
 
 /** Native `0x9042E078A5544F60`. */
-declare function SetVehicleWetLevel(this: void, entity: AmericasmEntity, p1: number): void;
+declare function SetVehicleWetLevel(entity: AmericasmEntity, p1: number): void;
 
 /** Native `0xFD8A04887C6EC83B`. */
-declare function SetVehicleWheelsCanBreak(this: void, entity: AmericasmEntity, p1: boolean): void;
+declare function SetVehicleWheelsCanBreak(entity: AmericasmEntity, p1: boolean): void;
 
 /** Native `0x8654434E3B9D386C`. */
-declare function SetVehicleWheelsCanBreakOffWhenBlowUp(
-  this: void,
-  entity: AmericasmEntity,
-  p1: boolean
-): void;
+declare function SetVehicleWheelsCanBreakOffWhenBlowUp(entity: AmericasmEntity, p1: boolean): void;
 
 /** Native `0x9EA3CC21ABE47A89`. */
-declare function SetVolumeCoords(this: void, p0: number, x: number, y: number, z: number): boolean;
+declare function SetVolumeCoords(p0: number, x: number, y: number, z: number): boolean;
 
 /** Native `0xE4A90FBE5F830E4D`. */
-declare function SetVolumeRotation(
-  this: void,
-  p0: number,
-  x: number,
-  y: number,
-  z: number
-): boolean;
+declare function SetVolumeRotation(p0: number, x: number, y: number, z: number): boolean;
 
 /** Native `0x3BF81DC25B916742`. */
-declare function SetVolumeScale(this: void, p0: number, x: number, y: number, z: number): boolean;
+declare function SetVolumeScale(p0: number, x: number, y: number, z: number): boolean;
 
 /** Native `0xC556D3E2BE065033`. */
-declare function SetWaitForCollisionsBeforeProbe(
-  this: void,
-  entity: AmericasmEntity,
-  p1: boolean
-): void;
+declare function SetWaitForCollisionsBeforeProbe(entity: AmericasmEntity, p1: boolean): void;
 
 /** Native `0x6A7ECA88BD1256CE`. */
-declare function SetWantedLevelDifficulty(this: void, entity: AmericasmEntity, p1: number): void;
+declare function SetWantedLevelDifficulty(entity: AmericasmEntity, p1: number): void;
 
 /** Native `0xFDF2CBC60573BE17`. */
-declare function SetWaypointOff(this: void): void;
+declare function SetWaypointOff(): void;
 
 /** Native `0x01F6A4A5A6E8B0E5`. */
 declare function SetWeatherType(
-  this: void,
   hash: number | string,
   p1: boolean,
   p2: boolean,
@@ -8544,37 +7127,31 @@ declare function SetWeatherType(
 ): void;
 
 /** Native `0x247EEB5028B53208`. */
-declare function SetWeatherTypeFrozen(this: void, p0: boolean): void;
+declare function SetWeatherTypeFrozen(p0: boolean): void;
 
 /** Native `0x8FB505306D7A104C`. */
-declare function SetWheelieEnabled(this: void, entity: AmericasmEntity, p1: boolean): void;
+declare function SetWheelieEnabled(entity: AmericasmEntity, p1: boolean): void;
 
 /** Native `0x7439640C669C97E5`. */
-declare function SetWhistleConfigForPed(
-  this: void,
-  entity: AmericasmEntity,
-  p1: number,
-  p2: number
-): void;
+declare function SetWhistleConfigForPed(entity: AmericasmEntity, p1: number, p2: number): void;
 
 /** Native `0xA0A82DD5D52BBF6E`. */
-declare function SetWindDirection(this: void, p0: number): void;
+declare function SetWindDirection(p0: number): void;
 
 /** Native `0x23FB56602FF3D27D`. */
-declare function SetWindSpeed(this: void, p0: number): void;
+declare function SetWindSpeed(p0: number): void;
 
 /** Native `0x2FAF2B180658430A`. */
-declare function ShakeCam(this: void, p0: number, p1: number, p2: number): void;
+declare function ShakeCam(p0: number, p1: number, p2: number): void;
 
 /** Native `0x5C4C3EF3514BE106`. */
-declare function ShakeCinematicCam(this: void, p0: number, p1: number): void;
+declare function ShakeCinematicCam(p0: number, p1: number): void;
 
 /** Native `0xAFADFAD6264CE4B9`. */
-declare function ShakeGameplayCam(this: void, p0: number, p1: number): void;
+declare function ShakeGameplayCam(p0: number, p1: number): void;
 
 /** Native `0x389F90D37989AB34`. */
 declare function ShootSingleBulletBetweenCoords(
-  this: void,
   x: number,
   y: number,
   z: number,
@@ -8592,7 +7169,6 @@ declare function ShootSingleBulletBetweenCoords(
 
 /** Native `0xF485D0741C588BD1`. */
 declare function ShootSingleBulletBetweenCoordsIgnoreEntity(
-  this: void,
   x: number,
   y: number,
   z: number,
@@ -8612,7 +7188,6 @@ declare function ShootSingleBulletBetweenCoordsIgnoreEntity(
 
 /** Native `0x8BF8F9B5401A8A91`. */
 declare function ShootSingleBulletBetweenCoordsIgnoreEntityNew(
-  this: void,
   x: number,
   y: number,
   z: number,
@@ -8634,7 +7209,6 @@ declare function ShootSingleBulletBetweenCoordsIgnoreEntityNew(
 
 /** Native `0xEAAB194FB3A80D82`. */
 declare function ShootTriggerAtCoords(
-  this: void,
   entity: AmericasmEntity,
   x: number,
   y: number,
@@ -8646,29 +7220,28 @@ declare function ShootTriggerAtCoords(
 ): AmericasmEntity;
 
 /** Native `0xFCB571B66B36854D`. */
-declare function ShouldUseMetricMeasurements(this: void): boolean;
+declare function ShouldUseMetricMeasurements(): boolean;
 
 /** Native `0x45ADEEF5A743238A`. */
-declare function ShouldUseMetricMeasurements_2(this: void): boolean;
+declare function ShouldUseMetricMeasurements_2(): boolean;
 
 /** Native `0x8A4554B000B550CD`. */
-declare function ShouldUseMetricTemperature(this: void): boolean;
+declare function ShouldUseMetricTemperature(): boolean;
 
 /** Native `0x1247A15D70DBEA80`. */
-declare function ShouldUseMetricWeight(this: void): boolean;
+declare function ShouldUseMetricWeight(): boolean;
 
 /** Native `0xCBA0BB22FE8830DF`. */
-declare function ShouldUse_24HourClock(this: void): boolean;
+declare function ShouldUse_24HourClock(): boolean;
 
 /** Native `0xBB8C275AF34A2E1E`. */
-declare function ShowObjectiveText(this: void, p0: unknown): void;
+declare function ShowObjectiveText(p0: unknown): void;
 
 /** Native `0x7779252003E86281`. */
-declare function ShutdownLoadingScreen(this: void): void;
+declare function ShutdownLoadingScreen(): void;
 
 /** Native `0xBDD3BCAA05F3F9C3`. */
 declare function SimulatePlayerInputGait(
-  this: void,
   p0: number,
   p1: number,
   p2: number,
@@ -8679,7 +7252,6 @@ declare function SimulatePlayerInputGait(
 
 /** Native `0x547C02B702A44CA5`. */
 declare function SimulatedRouteCreate(
-  this: void,
   x: number,
   y: number,
   z: number,
@@ -8689,57 +7261,49 @@ declare function SimulatedRouteCreate(
 ): number;
 
 /** Native `0x04D9119AB6F82F1B`. */
-declare function SimulatedRouteDelete(this: void, p0: number): void;
+declare function SimulatedRouteDelete(p0: number): void;
 
 /** Native `0x7280A1F49A57E694`. */
-declare function SimulatedRouteExists(this: void, p0: number): boolean;
+declare function SimulatedRouteExists(p0: number): boolean;
 
 /** Native `0x6111FBB121476EE9`. */
-declare function SimulatedRouteGetEta(this: void, p0: number): number;
+declare function SimulatedRouteGetEta(p0: number): number;
 
 /** Native `0xC3486628DBF6EAFB`. */
-declare function SimulatedRouteIsLoaded(this: void, p0: number): boolean;
+declare function SimulatedRouteIsLoaded(p0: number): boolean;
 
 /** Native `0x71D163DA92244226`. */
-declare function SkipRadioForward(this: void): void;
+declare function SkipRadioForward(): void;
 
 /** Native `0xAB0EAE71BC5183FC`. */
-declare function SkipTimeInPlaybackRecordedVehicle(
-  this: void,
-  entity: AmericasmEntity,
-  p1: number
-): void;
+declare function SkipTimeInPlaybackRecordedVehicle(entity: AmericasmEntity, p1: number): void;
 
 /** Native `0x859E14FF699C0194`. */
-declare function SkipToNextScriptedConversationLine(this: void, p0: number): void;
+declare function SkipToNextScriptedConversationLine(p0: number): void;
 
 /** Native `0x6E20D1C36CF323AE`. */
-declare function SmashVehicleWindow(this: void, entity: AmericasmEntity, p1: number): void;
+declare function SmashVehicleWindow(entity: AmericasmEntity, p1: number): void;
 
 /** Native `0x6B8D5607011B5ABA`. */
-declare function SpawnpointsCancelSearch(this: void): void;
+declare function SpawnpointsCancelSearch(): void;
 
 /** Native `0x73BB503D59CA3EE4`. */
-declare function SpawnpointsGetNumSearchResults(this: void): number;
+declare function SpawnpointsGetNumSearchResults(): number;
 
 /** Native `0x380A916FD7F381C5`. */
-declare function SpawnpointsGetSearchResult(
-  this: void,
-  p0: number
-): LuaMultiReturn<[vector3, vector3, vector3]>;
+declare function SpawnpointsGetSearchResult(p0: number): [vector3, vector3, vector3];
 
 /** Native `0x69FFE0A1C398AF96`. */
-declare function SpawnpointsIsSearchActive(this: void): boolean;
+declare function SpawnpointsIsSearchActive(): boolean;
 
 /** Native `0xCD5AC2445A790414`. */
-declare function SpawnpointsIsSearchComplete(this: void): boolean;
+declare function SpawnpointsIsSearchComplete(): boolean;
 
 /** Native `0x57F5E86D0BBA2172`. */
-declare function SpawnpointsIsSearchFailed(this: void): boolean;
+declare function SpawnpointsIsSearchFailed(): boolean;
 
 /** Native `0x6F52AD9BD206FC73`. */
 declare function SpawnpointsStartSearch(
-  this: void,
   x: number,
   y: number,
   z: number,
@@ -8753,28 +7317,16 @@ declare function SpawnpointsStartSearch(
 ): void;
 
 /** Native `0xD4EA5753445EBFF9`. */
-declare function SpecialAbilitySetActivate(this: void, entity: AmericasmEntity, p1: number): void;
+declare function SpecialAbilitySetActivate(entity: AmericasmEntity, p1: number): void;
 
 /** Native `0x10FE878A519C8447`. */
-declare function SpecialAbilitySetDisabled(
-  this: void,
-  entity: AmericasmEntity,
-  p1: number,
-  p2: boolean
-): void;
+declare function SpecialAbilitySetDisabled(entity: AmericasmEntity, p1: number, p2: boolean): void;
 
 /** Native `0x5BB297DD3B238BE7`. */
-declare function StartEntityFire(
-  this: void,
-  entity: AmericasmEntity,
-  p1: number,
-  p2: number,
-  p3: number
-): void;
+declare function StartEntityFire(entity: AmericasmEntity, p1: number, p2: number, p3: number): void;
 
 /** Native `0x5CE1AA79C886F927`. */
 declare function StartExpensiveSynchronousShapeTestLosProbe(
-  this: void,
   x: number,
   y: number,
   z: number,
@@ -8787,11 +7339,10 @@ declare function StartExpensiveSynchronousShapeTestLosProbe(
 ): number;
 
 /** Native `0xAFB0FFCEB90DB929`. */
-declare function StartPetrolTrailDecals(this: void, p0: number, p1: number): void;
+declare function StartPetrolTrailDecals(p0: number, p1: number): void;
 
 /** Native `0xA12259A42077DD3A`. */
 declare function StartPlayerTeleport(
-  this: void,
   p0: number,
   x: number,
   y: number,
@@ -8807,7 +7358,6 @@ declare function StartPlayerTeleport(
 
 /** Native `0xFBAFC777947C9E81`. */
 declare function StartScriptFire(
-  this: void,
   x: number,
   y: number,
   z: number,
@@ -8819,7 +7369,6 @@ declare function StartScriptFire(
 
 /** Native `0x3BBFE2E701B99E9D`. */
 declare function StartShapeTestBox(
-  this: void,
   x: number,
   y: number,
   z: number,
@@ -8837,7 +7386,6 @@ declare function StartShapeTestBox(
 
 /** Native `0x7075537FD7A862E4`. */
 declare function StartShapeTestCapsule(
-  this: void,
   x: number,
   y: number,
   z: number,
@@ -8852,7 +7400,6 @@ declare function StartShapeTestCapsule(
 
 /** Native `0xC22B06F181160A27`. */
 declare function StartShapeTestLosProbe(
-  this: void,
   x: number,
   y: number,
   z: number,
@@ -8866,7 +7413,6 @@ declare function StartShapeTestLosProbe(
 
 /** Native `0xF608CDCF55A4837C`. */
 declare function StartShapeTestSweptSphere(
-  this: void,
   x: number,
   y: number,
   z: number,
@@ -8880,89 +7426,61 @@ declare function StartShapeTestSweptSphere(
 ): number;
 
 /** Native `0xCD98285EC4AEF8CA`. */
-declare function StatIdSetBool(this: void, p0: boolean, p1: boolean): boolean;
+declare function StatIdSetBool(p0: boolean, p1: boolean): boolean;
 
 /** Native `0xA9D50FC8EDC2D109`. */
-declare function StatIsPlayerVehicleAboveOcean(this: void): boolean;
+declare function StatIsPlayerVehicleAboveOcean(): boolean;
 
 /** Native `0x4877AC4CC9AA6EB7`. */
-declare function StopAllScriptedConversions(
-  this: void,
-  p0: boolean,
-  p1: boolean,
-  p2: boolean
-): void;
+declare function StopAllScriptedConversions(p0: boolean, p1: boolean, p2: boolean): void;
 
 /** Native `0x2DC73A2E11F7366D`. */
-declare function StopAnimPlayback(
-  this: void,
-  entity: AmericasmEntity,
-  p1: number,
-  p2: boolean
-): void;
+declare function StopAnimPlayback(entity: AmericasmEntity, p1: number, p2: boolean): void;
 
 /** Native `0x2BF15FF56800C95E`. */
-declare function StopAnimTask(
-  this: void,
-  entity: AmericasmEntity,
-  p1: number,
-  p2: number,
-  p3: number
-): void;
+declare function StopAnimTask(entity: AmericasmEntity, p1: number, p2: number, p3: number): void;
 
 /** Native `0x2A7CF556B27DD496`. */
-declare function StopBinkMovie(this: void, p0: number): void;
+declare function StopBinkMovie(p0: number): void;
 
 /** Native `0x0225E7D183F9CCF4`. */
-declare function StopBringingVehicleToHalt(this: void, entity: AmericasmEntity): void;
+declare function StopBringingVehicleToHalt(entity: AmericasmEntity): void;
 
 /** Native `0xCA838E0E35E4CF5C`. */
-declare function StopCamPointing(this: void, p0: number): void;
+declare function StopCamPointing(p0: number): void;
 
 /** Native `0x8F99EB4F48733B4B`. */
-declare function StopCamShaking(this: void, p0: number, p1: boolean): void;
+declare function StopCamShaking(p0: number, p1: boolean): void;
 
 /** Native `0xA1732372C73E95CF`. */
-declare function StopControlShake(this: void, p0: number): void;
+declare function StopControlShake(p0: number): void;
 
 /** Native `0x907E26F2862D0F19`. */
-declare function StopCurrentPlayingSpeech(this: void, entity: AmericasmEntity, p1: number): void;
+declare function StopCurrentPlayingSpeech(entity: AmericasmEntity, p1: number): void;
 
 /** Native `0x79216EA6879A6E26`. */
-declare function StopEntityAnim(
-  this: void,
-  entity: AmericasmEntity,
-  p1: number,
-  p2: number,
-  p3: number
-): void;
+declare function StopEntityAnim(entity: AmericasmEntity, p1: number, p2: number, p3: number): void;
 
 /** Native `0x3BF3E1677C6F8AE2`. */
-declare function StopEntityFire(
-  this: void,
-  entity: AmericasmEntity,
-  p1: boolean,
-  p2: boolean
-): void;
+declare function StopEntityFire(entity: AmericasmEntity, p1: boolean, p2: boolean): void;
 
 /** Native `0x42BDE8F724C70DB8`. */
-declare function StopFireInRange(this: void, x: number, y: number, z: number, p1: number): void;
+declare function StopFireInRange(x: number, y: number, z: number, p1: number): void;
 
 /** Native `0x6F049A061F21BC2D`. */
-declare function StopGameplayCamShaking(this: void, p0: boolean): void;
+declare function StopGameplayCamShaking(p0: boolean): void;
 
 /** Native `0xF774ECC4DD68F0C5`. */
-declare function StopParticleFxLooped(this: void, p0: number, p1: boolean): void;
+declare function StopParticleFxLooped(p0: number, p1: boolean): void;
 
 /** Native `0x528B413D75A2E3E8`. */
-declare function StopPlaybackRecordedVehicle(this: void, entity: AmericasmEntity): void;
+declare function StopPlaybackRecordedVehicle(entity: AmericasmEntity): void;
 
 /** Native `0xB99FE417F7A7479E`. */
-declare function StopPlayerTeleport(this: void): void;
+declare function StopPlayerTeleport(): void;
 
 /** Native `0x30F1AEAC73838008`. */
 declare function StopRenderingScriptCamsUsingCatchUp(
-  this: void,
   p0: boolean,
   p1: number,
   p2: number,
@@ -8970,14 +7488,13 @@ declare function StopRenderingScriptCamsUsingCatchUp(
 ): void;
 
 /** Native `0xACBAA14528621104`. */
-declare function StopScriptedConversation(this: void, p0: number, p1: boolean, p2: boolean): number;
+declare function StopScriptedConversation(p0: number, p1: boolean, p2: boolean): number;
 
 /** Native `0x329EE9EE5730DA8C`. */
-declare function SubmitKeyedScriptFieldReference(this: void, p0: number, p1: unknown): void;
+declare function SubmitKeyedScriptFieldReference(p0: number, p1: unknown): void;
 
 /** Native `0x2A828C7687AE881B`. */
 declare function SuppressCrimeThisFrame(
-  this: void,
   entity: AmericasmEntity,
   hash: number | string,
   p2: number,
@@ -8986,41 +7503,29 @@ declare function SuppressCrimeThisFrame(
 ): void;
 
 /** Native `0x2D3301DFFC5A2B99`. */
-declare function SuppressNeonsOnVehicle(this: void, entity: AmericasmEntity, p1: boolean): void;
+declare function SuppressNeonsOnVehicle(entity: AmericasmEntity, p1: boolean): void;
 
 /** Native `0xB1B1B1967B66B052`. */
-declare function SuppressShockingEventsNextFrame(this: void): void;
+declare function SuppressShockingEventsNextFrame(): void;
 
 /** Native `0x6780E0C26C46C5C8`. */
-declare function TaskAchieveHeading(
-  this: void,
-  entity: AmericasmEntity,
-  p1: number,
-  p2: number
-): void;
+declare function TaskAchieveHeading(entity: AmericasmEntity, p1: number, p2: number): void;
 
 /** Native `0xD0373A9A68626CC8`. */
 declare function TaskAnimalAlerted(
-  this: void,
   entity: AmericasmEntity,
   entity2: AmericasmEntity,
   p2: number
 ): void;
 
 /** Native `0xE87A8D4E0C465875`. */
-declare function TaskArrestPed(this: void, entity: AmericasmEntity, entity2: AmericasmEntity): void;
+declare function TaskArrestPed(entity: AmericasmEntity, entity2: AmericasmEntity): void;
 
 /** Native `0xC94D0C0D7C403E07`. */
-declare function TaskBark(
-  this: void,
-  entity: AmericasmEntity,
-  entity2: AmericasmEntity,
-  p2: boolean
-): void;
+declare function TaskBark(entity: AmericasmEntity, entity2: AmericasmEntity, p2: boolean): void;
 
 /** Native `0x7C8340831AC2E852`. */
 declare function TaskBoardVehicle(
-  this: void,
   entity: AmericasmEntity,
   entity2: AmericasmEntity,
   p2: number,
@@ -9031,7 +7536,6 @@ declare function TaskBoardVehicle(
 
 /** Native `0xED8319C0EA379FEC`. */
 declare function TaskBoatMission(
-  this: void,
   entity: AmericasmEntity,
   entity2: AmericasmEntity,
   entity3: AmericasmEntity,
@@ -9048,7 +7552,6 @@ declare function TaskBoatMission(
 
 /** Native `0x0CA3380A0F4B08A6`. */
 declare function TaskCarriable(
-  this: void,
   entity: AmericasmEntity,
   hash: number | string,
   entity2: AmericasmEntity,
@@ -9057,17 +7560,16 @@ declare function TaskCarriable(
 ): void;
 
 /** Native `0xCE2E6E826A593B95`. */
-declare function TaskClearDefensiveArea(this: void, entity: AmericasmEntity): void;
+declare function TaskClearDefensiveArea(entity: AmericasmEntity): void;
 
 /** Native `0x4E646976F07FB0E2`. */
-declare function TaskClearLookAt(this: void, entity: AmericasmEntity): void;
+declare function TaskClearLookAt(entity: AmericasmEntity): void;
 
 /** Native `0xBCAEED0E7626033D`. */
-declare function TaskClimb(this: void, entity: AmericasmEntity, p1: boolean): void;
+declare function TaskClimb(entity: AmericasmEntity, p1: boolean): void;
 
 /** Native `0xD7A5C7EB49367806`. */
 declare function TaskClimbLadder(
-  this: void,
   entity: AmericasmEntity,
   p1: number,
   p2: boolean,
@@ -9081,7 +7583,6 @@ declare function TaskClimbLadder(
 
 /** Native `0x30660C9711C55BEB`. */
 declare function TaskCombatAnimalChargePed(
-  this: void,
   entity: AmericasmEntity,
   entity2: AmericasmEntity,
   p2: unknown,
@@ -9090,7 +7591,6 @@ declare function TaskCombatAnimalChargePed(
 
 /** Native `0x8499F169069F0C2A`. */
 declare function TaskCombatAnimalWarn(
-  this: void,
   entity: AmericasmEntity,
   entity2: AmericasmEntity,
   p2: number
@@ -9098,7 +7598,6 @@ declare function TaskCombatAnimalWarn(
 
 /** Native `0x5D642A687E7D4A9E`. */
 declare function TaskCombatHatedTargets(
-  this: void,
   entity: AmericasmEntity,
   x: number,
   y: number,
@@ -9113,7 +7612,6 @@ declare function TaskCombatHatedTargets(
 
 /** Native `0xF8453B7B0E991B7B`. */
 declare function TaskCombatPed(
-  this: void,
   entity: AmericasmEntity,
   entity2: AmericasmEntity,
   hash: number | string,
@@ -9123,11 +7621,10 @@ declare function TaskCombatPed(
 ): void;
 
 /** Native `0x20A33A96C5D5DF8E`. */
-declare function TaskConfront(this: void, entity: AmericasmEntity, p1: number): boolean;
+declare function TaskConfront(entity: AmericasmEntity, p1: number): boolean;
 
 /** Native `0x716F71EAC14E0161`. */
 declare function TaskCower(
-  this: void,
   entity: AmericasmEntity,
   p1: number,
   entity2: AmericasmEntity,
@@ -9136,7 +7633,6 @@ declare function TaskCower(
 
 /** Native `0x4A5BE6D558397AB4`. */
 declare function TaskDisembarkVehicle(
-  this: void,
   entity: AmericasmEntity,
   entity2: AmericasmEntity,
   p2: number,
@@ -9147,7 +7643,6 @@ declare function TaskDisembarkVehicle(
 
 /** Native `0xD88C5E8ED0750F17`. */
 declare function TaskDriveBy(
-  this: void,
   entity: AmericasmEntity,
   entity2: AmericasmEntity,
   entity3: AmericasmEntity,
@@ -9161,14 +7656,13 @@ declare function TaskDriveBy(
 ): void;
 
 /** Native `0x679453DC5EB4A040`. */
-declare function TaskDuck(this: void, entity: AmericasmEntity, p1: number): void;
+declare function TaskDuck(entity: AmericasmEntity, p1: number): void;
 
 /** Native `0xF9BD99BB3DCD64FD`. */
-declare function TaskEnterAnimScene(this: void, entity: AmericasmEntity, p1: number): number;
+declare function TaskEnterAnimScene(entity: AmericasmEntity, p1: number): number;
 
 /** Native `0xB92F63573DF1AF55`. */
 declare function TaskEnterVehicle(
-  this: void,
   entity: AmericasmEntity,
   entity2: AmericasmEntity,
   p2: number,
@@ -9178,11 +7672,10 @@ declare function TaskEnterVehicle(
 ): void;
 
 /** Native `0x4B46DD8D806C96E5`. */
-declare function TaskEveryoneLeaveVehicle(this: void, entity: AmericasmEntity, p1: boolean): void;
+declare function TaskEveryoneLeaveVehicle(entity: AmericasmEntity, p1: boolean): void;
 
 /** Native `0x40B49B1BA7BD7DB7`. */
 declare function TaskFleeCoord(
-  this: void,
   entity: AmericasmEntity,
   x: number,
   y: number,
@@ -9193,7 +7686,6 @@ declare function TaskFleeCoord(
 
 /** Native `0x82DA150AC6F1F496`. */
 declare function TaskFleeCoordVia(
-  this: void,
   entity: AmericasmEntity,
   x: number,
   y: number,
@@ -9207,7 +7699,6 @@ declare function TaskFleeCoordVia(
 
 /** Native `0x9202831602BAE8A5`. */
 declare function TaskFleePed(
-  this: void,
   entity: AmericasmEntity,
   entity2: AmericasmEntity,
   p2: number,
@@ -9216,7 +7707,6 @@ declare function TaskFleePed(
 
 /** Native `0xEF1B30E2A7FD1F06`. */
 declare function TaskFleePedVia(
-  this: void,
   entity: AmericasmEntity,
   entity2: AmericasmEntity,
   x: number,
@@ -9227,11 +7717,10 @@ declare function TaskFleePedVia(
 ): void;
 
 /** Native `0xA5C3D6831795AC84`. */
-declare function TaskFlyAway(this: void, entity: AmericasmEntity, entity2: AmericasmEntity): void;
+declare function TaskFlyAway(entity: AmericasmEntity, entity2: AmericasmEntity): void;
 
 /** Native `0x6258DFBD29303D2A`. */
 declare function TaskFlyToCoord(
-  this: void,
   entity: AmericasmEntity,
   p1: number,
   x: number,
@@ -9243,7 +7732,6 @@ declare function TaskFlyToCoord(
 
 /** Native `0x404713338D66876C`. */
 declare function TaskFlyingCircle(
-  this: void,
   entity: AmericasmEntity,
   p1: number,
   x: number,
@@ -9254,11 +7742,10 @@ declare function TaskFlyingCircle(
 ): void;
 
 /** Native `0xB1BB46ECEA2C5862`. */
-declare function TaskFollowNavMeshToCoord(this: void, entity: AmericasmEntity, p1: number): void;
+declare function TaskFollowNavMeshToCoord(entity: AmericasmEntity, p1: number): void;
 
 /** Native `0xCA847381CFB51BD1`. */
 declare function TaskFollowToOffsetOfEntity(
-  this: void,
   entity: AmericasmEntity,
   entity2: AmericasmEntity,
   x: number,
@@ -9276,7 +7763,6 @@ declare function TaskFollowToOffsetOfEntity(
 
 /** Native `0xCE08AD99DBE913D0`. */
 declare function TaskForceFireAtEntityWhileAiming(
-  this: void,
   entity: AmericasmEntity,
   entity2: AmericasmEntity,
   p2: number,
@@ -9286,7 +7772,6 @@ declare function TaskForceFireAtEntityWhileAiming(
 
 /** Native `0x0010E854B0FA91E5`. */
 declare function TaskForceMotionState(
-  this: void,
   entity: AmericasmEntity,
   hash: number | string,
   p2: boolean
@@ -9294,7 +7779,6 @@ declare function TaskForceMotionState(
 
 /** Native `0x1FBF2ED19E1C9F48`. */
 declare function TaskGoStraightToCoordRelativeToEntity(
-  this: void,
   entity: AmericasmEntity,
   entity2: AmericasmEntity,
   x: number,
@@ -9307,7 +7791,6 @@ declare function TaskGoStraightToCoordRelativeToEntity(
 
 /** Native `0xE14CCE035AAAB87F`. */
 declare function TaskGoToCoordAndAimAtHatedEntitiesNearCoord(
-  this: void,
   entity: AmericasmEntity,
   x: number,
   y: number,
@@ -9324,7 +7807,6 @@ declare function TaskGoToCoordAndAimAtHatedEntitiesNearCoord(
 
 /** Native `0x8705C177A43BB734`. */
 declare function TaskGoToCoordAnyMeans(
-  this: void,
   entity: AmericasmEntity,
   x: number,
   y: number,
@@ -9338,7 +7820,6 @@ declare function TaskGoToCoordAnyMeans(
 
 /** Native `0x3024E436E22BA061`. */
 declare function TaskGoToCoordAnyMeansExtraParams(
-  this: void,
   entity: AmericasmEntity,
   x: number,
   y: number,
@@ -9356,7 +7837,6 @@ declare function TaskGoToCoordAnyMeansExtraParams(
 
 /** Native `0xACE584FD471329E0`. */
 declare function TaskGoToCoordAnyMeansExtraParamsWithCruiseSpeed(
-  this: void,
   entity: AmericasmEntity,
   x: number,
   y: number,
@@ -9376,7 +7856,6 @@ declare function TaskGoToCoordAnyMeansExtraParamsWithCruiseSpeed(
 
 /** Native `0xC7A4753FEECEA54C`. */
 declare function TaskGoToCoordWhileAimingAtCoord(
-  this: void,
   entity: AmericasmEntity,
   x: number,
   y: number,
@@ -9394,7 +7873,6 @@ declare function TaskGoToCoordWhileAimingAtCoord(
 
 /** Native `0x14F2E77D95F8EDBA`. */
 declare function TaskGoToEntity(
-  this: void,
   entity: AmericasmEntity,
   entity2: AmericasmEntity,
   p2: number,
@@ -9404,7 +7882,6 @@ declare function TaskGoToEntity(
 
 /** Native `0x48C6231AFB8FE7CD`. */
 declare function TaskGoToEntityWhileAimingAtCoord(
-  this: void,
   entity: AmericasmEntity,
   entity2: AmericasmEntity,
   x: number,
@@ -9419,7 +7896,6 @@ declare function TaskGoToEntityWhileAimingAtCoord(
 
 /** Native `0x021421D81C64B00B`. */
 declare function TaskGotoEntityOffset(
-  this: void,
   entity: AmericasmEntity,
   entity2: AmericasmEntity,
   p2: number,
@@ -9430,11 +7906,10 @@ declare function TaskGotoEntityOffset(
 ): void;
 
 /** Native `0x310515848865D005`. */
-declare function TaskGrapple(this: void, p0: number): number;
+declare function TaskGrapple(p0: number): number;
 
 /** Native `0x420677642D5DF811`. */
 declare function TaskGuardAssignedDefensiveArea(
-  this: void,
   entity: AmericasmEntity,
   x: number,
   y: number,
@@ -9446,7 +7921,6 @@ declare function TaskGuardAssignedDefensiveArea(
 
 /** Native `0x8D1C034BB5A75B85`. */
 declare function TaskGuardCurrentPosition(
-  this: void,
   entity: AmericasmEntity,
   p1: number,
   p2: number,
@@ -9455,7 +7929,6 @@ declare function TaskGuardCurrentPosition(
 
 /** Native `0x89453293E0364CC6`. */
 declare function TaskGuardDefensiveArea(
-  this: void,
   entity: AmericasmEntity,
   p1: number,
   entity2: AmericasmEntity,
@@ -9466,7 +7939,6 @@ declare function TaskGuardDefensiveArea(
 
 /** Native `0x865806EF0D154CE6`. */
 declare function TaskHandsUp(
-  this: void,
   entity: AmericasmEntity,
   p1: number,
   entity2: AmericasmEntity,
@@ -9476,7 +7948,6 @@ declare function TaskHandsUp(
 
 /** Native `0xC72F525F537C4E24`. */
 declare function TaskHeliChase(
-  this: void,
   entity: AmericasmEntity,
   entity2: AmericasmEntity,
   x: number,
@@ -9486,7 +7957,6 @@ declare function TaskHeliChase(
 
 /** Native `0x785D414B252FD61E`. */
 declare function TaskHeliMission(
-  this: void,
   entity: AmericasmEntity,
   entity2: AmericasmEntity,
   entity3: AmericasmEntity,
@@ -9511,7 +7981,6 @@ declare function TaskHeliMission(
 
 /** Native `0xE88E5D776CC533E5`. */
 declare function TaskIntimidated_2(
-  this: void,
   entity: AmericasmEntity,
   entity2: AmericasmEntity,
   p2: number,
@@ -9524,7 +7993,6 @@ declare function TaskIntimidated_2(
 
 /** Native `0xF2D80404A37AEBAB`. */
 declare function TaskInvestigate(
-  this: void,
   entity: AmericasmEntity,
   x: number,
   y: number,
@@ -9534,11 +8002,10 @@ declare function TaskInvestigate(
 ): void;
 
 /** Native `0xFB1F984EF51BF79E`. */
-declare function TaskJump(this: void, entity: AmericasmEntity, p1: boolean): void;
+declare function TaskJump(entity: AmericasmEntity, p1: boolean): void;
 
 /** Native `0xEC828DAB6EF7CEFC`. */
 declare function TaskJump_2(
-  this: void,
   entity: AmericasmEntity,
   x: number,
   y: number,
@@ -9547,25 +8014,19 @@ declare function TaskJump_2(
 ): void;
 
 /** Native `0xF5B6A5D706FBD80F`. */
-declare function TaskKnockedOut(this: void, entity: AmericasmEntity, p1: number, p2: boolean): void;
+declare function TaskKnockedOut(entity: AmericasmEntity, p1: number, p2: boolean): void;
 
 /** Native `0x1E908484004ADF5C`. */
-declare function TaskKnockedOutSetDuration(this: void, entity: AmericasmEntity, p1: number): void;
+declare function TaskKnockedOutSetDuration(entity: AmericasmEntity, p1: number): void;
 
 /** Native `0x3CE6C12574E0209C`. */
-declare function TaskKnockedOutSetTuning(this: void, entity: AmericasmEntity, p1: number): void;
+declare function TaskKnockedOutSetTuning(entity: AmericasmEntity, p1: number): void;
 
 /** Native `0xC090DDB8AFB2AB20`. */
-declare function TaskLeaveAnyVehicle(
-  this: void,
-  entity: AmericasmEntity,
-  p1: number,
-  p2: number
-): void;
+declare function TaskLeaveAnyVehicle(entity: AmericasmEntity, p1: number, p2: number): void;
 
 /** Native `0x5B6F41FD2C24319E`. */
 declare function TaskLeaveVehicle(
-  this: void,
   entity: AmericasmEntity,
   entity2: AmericasmEntity,
   p2: number,
@@ -9575,11 +8036,10 @@ declare function TaskLeaveVehicle(
 ): void;
 
 /** Native `0x4C72E4F5B7D3662F`. */
-declare function TaskMelee(this: void, p0: unknown): number;
+declare function TaskMelee(p0: unknown): number;
 
 /** Native `0xEEA36FAE7FABEB0A`. */
 declare function TaskMoveToPedWithParams(
-  this: void,
   entity: AmericasmEntity,
   entity2: AmericasmEntity,
   p2: number,
@@ -9591,7 +8051,6 @@ declare function TaskMoveToPedWithParams(
 
 /** Native `0x152651B84D5E9BBB`. */
 declare function TaskMoveWhileAimingAtEntity(
-  this: void,
   entity: AmericasmEntity,
   x: number,
   y: number,
@@ -9607,7 +8066,6 @@ declare function TaskMoveWhileAimingAtEntity(
 
 /** Native `0x5B775F9D69A86E56`. */
 declare function TaskOpenVehicleDoor(
-  this: void,
   entity: AmericasmEntity,
   entity2: AmericasmEntity,
   p2: number,
@@ -9616,17 +8074,16 @@ declare function TaskOpenVehicleDoor(
 ): void;
 
 /** Native `0x68117E542D0E3AC3`. */
-declare function TaskParachute(this: void, entity: AmericasmEntity, p1: boolean, p2: boolean): void;
+declare function TaskParachute(entity: AmericasmEntity, p1: boolean, p2: boolean): void;
 
 /** Native `0x4F356FBD18C5D992`. */
-declare function TaskPause(this: void, entity: AmericasmEntity, p1: number): void;
+declare function TaskPause(entity: AmericasmEntity, p1: number): void;
 
 /** Native `0x26F275C4A545C679`. */
-declare function TaskPerformSequence(this: void, entity: AmericasmEntity, p1: number): void;
+declare function TaskPerformSequence(entity: AmericasmEntity, p1: number): void;
 
 /** Native `0x8CFDCB0F76DDE4E9`. */
 declare function TaskPerformSequenceFromProgress(
-  this: void,
   entity: AmericasmEntity,
   p1: number,
   p2: number,
@@ -9635,7 +8092,6 @@ declare function TaskPerformSequenceFromProgress(
 
 /** Native `0x6291CF62B03F5079`. */
 declare function TaskPerformSequence_2(
-  this: void,
   entity: AmericasmEntity,
   p1: number,
   p2: number,
@@ -9643,11 +8099,10 @@ declare function TaskPerformSequence_2(
 ): void;
 
 /** Native `0x42763C27BC6E8FF3`. */
-declare function TaskPersistentCharacter(this: void, entity: AmericasmEntity): void;
+declare function TaskPersistentCharacter(entity: AmericasmEntity): void;
 
 /** Native `0xAB17C477DC8FC32E`. */
 declare function TaskPlaneMission(
-  this: void,
   entity: AmericasmEntity,
   entity2: AmericasmEntity,
   entity3: AmericasmEntity,
@@ -9670,7 +8125,6 @@ declare function TaskPlaneMission(
 
 /** Native `0xBF6EE7295731A94A`. */
 declare function TaskPlaneTaxi(
-  this: void,
   entity: AmericasmEntity,
   entity2: AmericasmEntity,
   x: number,
@@ -9684,7 +8138,6 @@ declare function TaskPlaneTaxi(
 
 /** Native `0x77F8B2C300962D33`. */
 declare function TaskPlantBomb(
-  this: void,
   entity: AmericasmEntity,
   x: number,
   y: number,
@@ -9693,11 +8146,10 @@ declare function TaskPlantBomb(
 ): void;
 
 /** Native `0xA3F46D34A1C2DB17`. */
-declare function TaskPolice(this: void, entity: AmericasmEntity, p1: boolean): boolean;
+declare function TaskPolice(entity: AmericasmEntity, p1: boolean): boolean;
 
 /** Native `0x941E0131BE8DC6C1`. */
 declare function TaskPutPedDirectlyIntoCover(
-  this: void,
   entity: AmericasmEntity,
   x: number,
   y: number,
@@ -9715,7 +8167,6 @@ declare function TaskPutPedDirectlyIntoCover(
 
 /** Native `0x460656842075A7AA`. */
 declare function TaskPutPedDirectlyIntoCoverFromCoords(
-  this: void,
   entity: AmericasmEntity,
   entity2: AmericasmEntity,
   entity3: AmericasmEntity,
@@ -9737,17 +8188,16 @@ declare function TaskPutPedDirectlyIntoCoverFromCoords(
 ): void;
 
 /** Native `0x776285A45FA0C0DF`. */
-declare function TaskPutPedDirectlyIntoGrapple(this: void, p0: number): void;
+declare function TaskPutPedDirectlyIntoGrapple(p0: number): void;
 
 /** Native `0x789001C6E3932EB5`. */
-declare function TaskPutPedDirectlyIntoMelee(this: void, p0: number): void;
+declare function TaskPutPedDirectlyIntoMelee(p0: number): void;
 
 /** Native `0xED06E9B6F696C4FC`. */
-declare function TaskRappelFromHeli(this: void, entity: AmericasmEntity, p1: number): void;
+declare function TaskRappelFromHeli(entity: AmericasmEntity, p1: number): void;
 
 /** Native `0x6DF1E48F3B3CD3CE`. */
 declare function TaskReact(
-  this: void,
   entity: AmericasmEntity,
   entity2: AmericasmEntity,
   x: number,
@@ -9760,11 +8210,10 @@ declare function TaskReact(
 ): void;
 
 /** Native `0xA94632D29D2D6E90`. */
-declare function TaskReloadWeapon(this: void, entity: AmericasmEntity, p1: boolean): void;
+declare function TaskReloadWeapon(entity: AmericasmEntity, p1: boolean): void;
 
 /** Native `0x9773DF5B7280D59C`. */
 declare function TaskSeekClearLosToEntity(
-  this: void,
   entity: AmericasmEntity,
   entity2: AmericasmEntity,
   p2: number,
@@ -9773,15 +8222,10 @@ declare function TaskSeekClearLosToEntity(
 ): void;
 
 /** Native `0x677CE2966F2DEA9E`. */
-declare function TaskSetBlockingOfNonTemporaryEvents(
-  this: void,
-  entity: AmericasmEntity,
-  p1: boolean
-): void;
+declare function TaskSetBlockingOfNonTemporaryEvents(entity: AmericasmEntity, p1: boolean): void;
 
 /** Native `0x74AD565B6CC3F9AE`. */
 declare function TaskSetSphereDefensiveArea(
-  this: void,
   entity: AmericasmEntity,
   x: number,
   y: number,
@@ -9790,30 +8234,23 @@ declare function TaskSetSphereDefensiveArea(
 ): void;
 
 /** Native `0x27C7F9A4BADBE634`. */
-declare function TaskShockingEventReact(
-  this: void,
-  entity: AmericasmEntity,
-  p1: number,
-  p2: boolean
-): void;
+declare function TaskShockingEventReact(entity: AmericasmEntity, p1: number, p2: boolean): void;
 
 /** Native `0x4259BC148557FDF6`. */
 declare function TaskShuffleToNextVehicleSeat(
-  this: void,
   entity: AmericasmEntity,
   entity2: AmericasmEntity,
   p2: number
 ): void;
 
 /** Native `0x1AC94F5F9FE8C930`. */
-declare function TaskSkyDive(this: void, entity: AmericasmEntity, p1: boolean): void;
+declare function TaskSkyDive(entity: AmericasmEntity, p1: boolean): void;
 
 /** Native `0x126CE6A66E641EC1`. */
-declare function TaskStandStill(this: void, entity: AmericasmEntity, p1: number): void;
+declare function TaskStandStill(entity: AmericasmEntity, p1: number): void;
 
 /** Native `0xCB50C32EB2E09E03`. */
 declare function TaskStartScenarioAtPosition(
-  this: void,
   entity: AmericasmEntity,
   hash: number | string,
   x: number,
@@ -9830,7 +8267,6 @@ declare function TaskStartScenarioAtPosition(
 
 /** Native `0xEDD6EAB0ADB4ABC9`. */
 declare function TaskStartScenarioInPlaceHash(
-  this: void,
   entity: AmericasmEntity,
   hash: number | string,
   p2: number,
@@ -9842,7 +8278,6 @@ declare function TaskStartScenarioInPlaceHash(
 
 /** Native `0xD3102DEA56E81C60`. */
 declare function TaskStartScenarioInPlace_2(
-  this: void,
   entity: AmericasmEntity,
   entity2: AmericasmEntity,
   text: string,
@@ -9854,7 +8289,6 @@ declare function TaskStartScenarioInPlace_2(
 
 /** Native `0xF53C7A8EE2256CF5`. */
 declare function TaskTurnPedToFaceCoord(
-  this: void,
   entity: AmericasmEntity,
   x: number,
   y: number,
@@ -9864,7 +8298,6 @@ declare function TaskTurnPedToFaceCoord(
 
 /** Native `0xEEACAC53A52DC2BF`. */
 declare function TaskTurnPedToFaceEntity(
-  this: void,
   entity: AmericasmEntity,
   entity2: AmericasmEntity,
   p2: number,
@@ -9875,7 +8308,6 @@ declare function TaskTurnPedToFaceEntity(
 
 /** Native `0x2422C90D7BE86BE6`. */
 declare function TaskTurnToFaceClosestPed(
-  this: void,
   entity: AmericasmEntity,
   p1: number,
   p2: number,
@@ -9884,7 +8316,6 @@ declare function TaskTurnToFaceClosestPed(
 
 /** Native `0x818FD74C6025E4C2`. */
 declare function TaskUseNearestScenarioChainToCoord(
-  this: void,
   entity: AmericasmEntity,
   entity2: AmericasmEntity,
   p2: number,
@@ -9896,7 +8327,6 @@ declare function TaskUseNearestScenarioChainToCoord(
 
 /** Native `0x9991D4F1CDD40215`. */
 declare function TaskUseNearestScenarioToCoord(
-  this: void,
   entity: AmericasmEntity,
   x: number,
   y: number,
@@ -9911,7 +8341,6 @@ declare function TaskUseNearestScenarioToCoord(
 
 /** Native `0xC094893CA71D1F0D`. */
 declare function TaskUseNearestScenarioToCoordWarp(
-  this: void,
   entity: AmericasmEntity,
   x: number,
   y: number,
@@ -9926,7 +8355,6 @@ declare function TaskUseNearestScenarioToCoordWarp(
 
 /** Native `0xB4957DE3332519CD`. */
 declare function TaskUseScenarioPoint(
-  this: void,
   entity: AmericasmEntity,
   entity2: AmericasmEntity,
   p2: number,
@@ -9942,7 +8370,6 @@ declare function TaskUseScenarioPoint(
 
 /** Native `0x143AE814E2EDA7EB`. */
 declare function TaskVehicleAddNextDestination(
-  this: void,
   entity: AmericasmEntity,
   x: number,
   y: number,
@@ -9951,7 +8378,6 @@ declare function TaskVehicleAddNextDestination(
 
 /** Native `0x07BB43F0BB83E161`. */
 declare function TaskVehicleAimAtCoord(
-  this: void,
   entity: AmericasmEntity,
   x: number,
   y: number,
@@ -9959,15 +8385,10 @@ declare function TaskVehicleAimAtCoord(
 ): void;
 
 /** Native `0xD4F74F681BE77AA6`. */
-declare function TaskVehicleAimAtPed(
-  this: void,
-  entity: AmericasmEntity,
-  entity2: AmericasmEntity
-): void;
+declare function TaskVehicleAimAtPed(entity: AmericasmEntity, entity2: AmericasmEntity): void;
 
 /** Native `0xFC9C4CACC3F7571C`. */
 declare function TaskVehicleChase(
-  this: void,
   entity: AmericasmEntity,
   entity2: AmericasmEntity,
   p2: number
@@ -9975,7 +8396,6 @@ declare function TaskVehicleChase(
 
 /** Native `0x9A6288581D5D55D0`. */
 declare function TaskVehicleDriveToCoord(
-  this: void,
   entity: AmericasmEntity,
   entity2: AmericasmEntity,
   x: number,
@@ -9991,7 +8411,6 @@ declare function TaskVehicleDriveToCoord(
 
 /** Native `0x04EFA25D0FEF70FE`. */
 declare function TaskVehicleDriveToCoord_2(
-  this: void,
   entity: AmericasmEntity,
   x: number,
   y: number,
@@ -10005,7 +8424,6 @@ declare function TaskVehicleDriveToCoord_2(
 
 /** Native `0xEBCABA7C80DBE5F2`. */
 declare function TaskVehicleDriveToDestination(
-  this: void,
   entity: AmericasmEntity,
   entity2: AmericasmEntity,
   x: number,
@@ -10022,7 +8440,6 @@ declare function TaskVehicleDriveToDestination(
 
 /** Native `0x2C331D45C6EF8C46`. */
 declare function TaskVehicleDriveToDestination_2(
-  this: void,
   entity: AmericasmEntity,
   x: number,
   y: number,
@@ -10036,7 +8453,6 @@ declare function TaskVehicleDriveToDestination_2(
 
 /** Native `0xE17418369ADB5767`. */
 declare function TaskVehicleDriveToPoint_2(
-  this: void,
   entity: AmericasmEntity,
   x: number,
   y: number,
@@ -10048,7 +8464,6 @@ declare function TaskVehicleDriveToPoint_2(
 
 /** Native `0x62CC82FFB7FEBD6A`. */
 declare function TaskVehicleDriveWander(
-  this: void,
   entity: AmericasmEntity,
   entity2: AmericasmEntity,
   p2: number,
@@ -10058,7 +8473,6 @@ declare function TaskVehicleDriveWander(
 
 /** Native `0xA0CFDBFFF0591B48`. */
 declare function TaskVehicleEscort(
-  this: void,
   entity: AmericasmEntity,
   entity2: AmericasmEntity,
   entity3: AmericasmEntity,
@@ -10070,7 +8484,6 @@ declare function TaskVehicleEscort(
 
 /** Native `0xF9D91C4903ABA560`. */
 declare function TaskVehicleFollow(
-  this: void,
   entity: AmericasmEntity,
   entity2: AmericasmEntity,
   entity3: AmericasmEntity,
@@ -10082,7 +8495,6 @@ declare function TaskVehicleFollow(
 
 /** Native `0xC3101D11E6A5114E`. */
 declare function TaskVehicleGotoNavmesh(
-  this: void,
   entity: AmericasmEntity,
   entity2: AmericasmEntity,
   x: number,
@@ -10095,7 +8507,6 @@ declare function TaskVehicleGotoNavmesh(
 
 /** Native `0x10C943219A6BD81F`. */
 declare function TaskVehicleMission(
-  this: void,
   entity: AmericasmEntity,
   entity2: AmericasmEntity,
   entity3: AmericasmEntity,
@@ -10109,7 +8520,6 @@ declare function TaskVehicleMission(
 
 /** Native `0x88CE073C0F50DF55`. */
 declare function TaskVehicleMissionCoorsTarget(
-  this: void,
   entity: AmericasmEntity,
   entity2: AmericasmEntity,
   x: number,
@@ -10125,7 +8535,6 @@ declare function TaskVehicleMissionCoorsTarget(
 
 /** Native `0x0EA29A856BABAD72`. */
 declare function TaskVehicleMissionPedTarget(
-  this: void,
   entity: AmericasmEntity,
   entity2: AmericasmEntity,
   entity3: AmericasmEntity,
@@ -10139,7 +8548,6 @@ declare function TaskVehicleMissionPedTarget(
 
 /** Native `0x9715C8B1F0C1CB16`. */
 declare function TaskVehiclePark(
-  this: void,
   entity: AmericasmEntity,
   entity2: AmericasmEntity,
   x: number,
@@ -10153,7 +8561,6 @@ declare function TaskVehiclePark(
 
 /** Native `0x2C636492AE6F8691`. */
 declare function TaskVehicleShootAtCoord(
-  this: void,
   entity: AmericasmEntity,
   x: number,
   y: number,
@@ -10163,7 +8570,6 @@ declare function TaskVehicleShootAtCoord(
 
 /** Native `0x778DEB27EF54EF84`. */
 declare function TaskVehicleShootAtPed(
-  this: void,
   entity: AmericasmEntity,
   entity2: AmericasmEntity,
   p2: number
@@ -10171,7 +8577,6 @@ declare function TaskVehicleShootAtPed(
 
 /** Native `0x4CC61ED63BD62311`. */
 declare function TaskVehicleTempAction(
-  this: void,
   entity: AmericasmEntity,
   entity2: AmericasmEntity,
   p2: number,
@@ -10179,11 +8584,10 @@ declare function TaskVehicleTempAction(
 ): void;
 
 /** Native `0xE197A706FB530538`. */
-declare function TaskWalkAway(this: void, entity: AmericasmEntity, entity2: AmericasmEntity): void;
+declare function TaskWalkAway(entity: AmericasmEntity, entity2: AmericasmEntity): void;
 
 /** Native `0xF78CE8CD753892EB`. */
 declare function TaskWanderAndConverseWithPed(
-  this: void,
   entity: AmericasmEntity,
   entity2: AmericasmEntity,
   p2: boolean,
@@ -10192,7 +8596,6 @@ declare function TaskWanderAndConverseWithPed(
 
 /** Native `0x5C5F0CEA1FABCB93`. */
 declare function TaskWanderInArea(
-  this: void,
   entity: AmericasmEntity,
   x: number,
   y: number,
@@ -10205,7 +8608,6 @@ declare function TaskWanderInArea(
 
 /** Native `0x884D7BDB6025E978`. */
 declare function TaskWanderInVolume(
-  this: void,
   entity: AmericasmEntity,
   p1: number,
   p2: number,
@@ -10214,51 +8616,43 @@ declare function TaskWanderInVolume(
 ): void;
 
 /** Native `0xD8B095E444631F88`. */
-declare function TaskWanderStandard(
-  this: void,
-  entity: AmericasmEntity,
-  p1: number,
-  p2: number
-): void;
+declare function TaskWanderStandard(entity: AmericasmEntity, p1: number, p2: number): void;
 
 /** Native `0x74380FC4AD815C24`. */
-declare function TaskWanderSwim(this: void, entity: AmericasmEntity, p1: number): void;
+declare function TaskWanderSwim(entity: AmericasmEntity, p1: number): void;
 
 /** Native `0xEE3A097B6582F6EB`. */
 declare function TaskWarpPedIntoVehicle(
-  this: void,
   entity: AmericasmEntity,
   entity2: AmericasmEntity,
   p2: number
 ): void;
 
 /** Native `0xBF15E5AD7812AD51`. */
-declare function TerminateThread(this: void, p0: number): void;
+declare function TerminateThread(p0: number): void;
 
 /** Native `0xE1CEBD1DD4CBAE05`. */
 declare function TestVerticalProbeAgainstAllWater(
-  this: void,
   x: number,
   y: number,
   z: number,
   p1: number
-): LuaMultiReturn<[number, vector3]>;
+): [number, vector3];
 
 /** Native `0xB256518B77DAB261`. */
-declare function TextBlockDelete(this: void, p0: number): void;
+declare function TextBlockDelete(p0: number): void;
 
 /** Native `0xDBAB40D05DCF1C47`. */
-declare function TextBlockIsLoaded(this: void, p0: number): boolean;
+declare function TextBlockIsLoaded(p0: number): boolean;
 
 /** Native `0x0AEFBBF666EBA88C`. */
-declare function TextBlockRequest(this: void, p0: number): boolean;
+declare function TextBlockRequest(p0: number): boolean;
 
 /** Native `0x38D4FA96D7A2C93A`. */
-declare function TimeSincePedLastShot(this: void, entity: AmericasmEntity): number;
+declare function TimeSincePedLastShot(entity: AmericasmEntity): number;
 
 /** Native `0xD4EBCC4AF61C873A`. */
 declare function TogglePlayerPedFlinch(
-  this: void,
   entity: AmericasmEntity,
   x: number,
   y: number,
@@ -10267,23 +8661,16 @@ declare function TogglePlayerPedFlinch(
 ): void;
 
 /** Native `0x868063AAEC38E430`. */
-declare function TrackVehicleVisibility(this: void, entity: AmericasmEntity): void;
+declare function TrackVehicleVisibility(entity: AmericasmEntity): void;
 
 /** Native `0x4B2BD70BFA29E6A0`. */
-declare function TriggerMusicEventWithHash(this: void, hash: number | string): boolean;
+declare function TriggerMusicEventWithHash(hash: number | string): boolean;
 
 /** Native `0xC3203F118D22BCD0`. */
-declare function TriggerSonarBlip(
-  this: void,
-  hash: number | string,
-  p1: number,
-  p2: number,
-  p3: number
-): void;
+declare function TriggerSonarBlip(hash: number | string, p1: number, p2: number, p3: number): void;
 
 /** Native `0x5A3B2836F385DD76`. */
 declare function TriggerSonarBlipOnEntity(
-  this: void,
   hash: number | string,
   entity: AmericasmEntity,
   p2: number
@@ -10291,7 +8678,6 @@ declare function TriggerSonarBlipOnEntity(
 
 /** Native `0x9CA33D4D301EDD13`. */
 declare function TriggerTrainWhistle(
-  this: void,
   entity: AmericasmEntity,
   p1: number,
   p2: boolean,
@@ -10300,7 +8686,6 @@ declare function TriggerTrainWhistle(
 
 /** Native `0x530F84B8F3334ACC`. */
 declare function TryGetContextPlacementByKeys(
-  this: void,
   p0: number,
   p1: number,
   p2: unknown,
@@ -10308,80 +8693,73 @@ declare function TryGetContextPlacementByKeys(
 ): boolean;
 
 /** Native `0x584C4944E94361AA`. */
-declare function TryRegisterAnimScene(this: void, p0: number, p1: number): boolean;
+declare function TryRegisterAnimScene(p0: number, p1: number): boolean;
 
 /** Native `0x7FD1CCEAE434BF6D`. */
-declare function Ui3dsceneClearPatchedData(this: void): void;
+declare function Ui3dsceneClearPatchedData(): void;
 
 /** Native `0xBEBD6CD59F6ACA73`. */
-declare function UiPromptClearHorizontalOrientation(this: void, p0: number): void;
+declare function UiPromptClearHorizontalOrientation(p0: number): void;
 
 /** Native `0xD3C7B04C517B3A11`. */
-declare function UiPromptContextSetPoint(
-  this: void,
-  p0: number,
-  x: number,
-  y: number,
-  z: number
-): void;
+declare function UiPromptContextSetPoint(p0: number, x: number, y: number, z: number): void;
 
 /** Native `0x48835B97F38E7FFE`. */
-declare function UiPromptContextSetRadius(this: void, p0: number, p1: number): void;
+declare function UiPromptContextSetRadius(p0: number, p1: number): void;
 
 /** Native `0x998BDC41B2EF8BF9`. */
-declare function UiPromptContextSetVolume(this: void, p0: number, entity: AmericasmEntity): void;
+declare function UiPromptContextSetVolume(p0: number, entity: AmericasmEntity): void;
 
 /** Native `0xB2EC30A6FF121772`. */
-declare function UiPromptDelete(this: void, p0: number): void;
+declare function UiPromptDelete(p0: number): void;
 
 /** Native `0xBF10F9E81F09A0F9`. */
-declare function UiPromptHasHoldModeCompleted(this: void, p0: number): boolean;
+declare function UiPromptHasHoldModeCompleted(p0: number): boolean;
 
 /** Native `0x4A7480D7F2FF1220`. */
-declare function UiPromptIsEnabled(this: void, p0: number): boolean;
+declare function UiPromptIsEnabled(p0: number): boolean;
 
 /** Native `0xE2C0533AD878339E`. */
-declare function UiPromptIsJustPressed(this: void, p0: number): boolean;
+declare function UiPromptIsJustPressed(p0: number): boolean;
 
 /** Native `0xFF799680DE19F1DC`. */
-declare function UiPromptIsPressed(this: void, p0: number): boolean;
+declare function UiPromptIsPressed(p0: number): boolean;
 
 /** Native `0x22EA7656CB8B9604`. */
-declare function UiPromptIsValid(this: void, p0: number): boolean;
+declare function UiPromptIsValid(p0: number): boolean;
 
 /** Native `0xA5AE6BE6FB06821B`. */
-declare function UiPromptRegisterBegin(this: void): number;
+declare function UiPromptRegisterBegin(): number;
 
 /** Native `0x5DD527460855D969`. */
-declare function UiPromptRegisterEnd(this: void, p0: number): void;
+declare function UiPromptRegisterEnd(p0: number): void;
 
 /** Native `0x7C34F150A9A3E31E`. */
-declare function UiPromptSetAllowedAction(this: void, p0: number, hash: number | string): void;
+declare function UiPromptSetAllowedAction(p0: number, hash: number | string): void;
 
 /** Native `0x1D1E7FC0A9F1892A`. */
-declare function UiPromptSetAttribute(this: void, p0: number, p1: number, p2: boolean): void;
+declare function UiPromptSetAttribute(p0: number, p1: number, p2: boolean): void;
 
 /** Native `0x6B5F7DA74ACAD48B`. */
-declare function UiPromptSetControlAction(this: void, p0: number, hash: number | string): number;
+declare function UiPromptSetControlAction(p0: number, hash: number | string): number;
 
 /** Native `0xC59CF2DE75F04B2F`. */
-declare function UiPromptSetEnabled(this: void, p0: number, p1: boolean): void;
+declare function UiPromptSetEnabled(p0: number, p1: boolean): void;
 
 /** Native `0xC83EBA29C316CD18`. */
-declare function UiPromptSetHoldAutoFillMode(this: void, p0: number, p1: number, p2: number): void;
+declare function UiPromptSetHoldAutoFillMode(p0: number, p1: number, p2: number): void;
 
 /** Native `0x14D07D2E15A330B1`. */
-declare function UiPromptSetHoldIndefinitelyMode(this: void, p0: number): void;
+declare function UiPromptSetHoldIndefinitelyMode(p0: number): void;
 
 /** Native `0x833997FE93C6A782`. */
-declare function UiPromptSetMashAutoFillMode(this: void, p0: number, p1: number, p2: number): void;
+declare function UiPromptSetMashAutoFillMode(p0: number, p1: number, p2: number): void;
 
 /** Native `0xED8D8D8B8499176C`. */
-declare function UiPromptSetMashIndefinitelyMode(this: void, p0: number): void;
+declare function UiPromptSetMashIndefinitelyMode(p0: number): void;
 
 /** Native `0x742C3E39CD208D62`. */
 declare function UiPromptSetMashManualMode(
-  this: void,
   p0: number,
   p1: number,
   p2: number,
@@ -10390,28 +8768,19 @@ declare function UiPromptSetMashManualMode(
 ): void;
 
 /** Native `0x80464BCE82C6C3DB`. */
-declare function UiPromptSetMashManualModeDecaySpeed(this: void, p0: number, p1: number): void;
+declare function UiPromptSetMashManualModeDecaySpeed(p0: number, p1: number): void;
 
 /** Native `0x9FC957AA5F2E2863`. */
-declare function UiPromptSetMashManualModeIncreasePerPress(
-  this: void,
-  p0: number,
-  p1: number
-): void;
+declare function UiPromptSetMashManualModeIncreasePerPress(p0: number, p1: number): void;
 
 /** Native `0x67A7D3D6A9244D90`. */
-declare function UiPromptSetMashManualModePressedGrowthSpeed(
-  this: void,
-  p0: number,
-  p1: number
-): void;
+declare function UiPromptSetMashManualModePressedGrowthSpeed(p0: number, p1: number): void;
 
 /** Native `0xF8E3808E209BDC40`. */
-declare function UiPromptSetMashMode(this: void, p0: number, p1: number): void;
+declare function UiPromptSetMashMode(p0: number, p1: number): void;
 
 /** Native `0xA105860A32E4200E`. */
 declare function UiPromptSetMashWithResistanceMode(
-  this: void,
   p0: number,
   p1: number,
   p2: number,
@@ -10419,71 +8788,70 @@ declare function UiPromptSetMashWithResistanceMode(
 ): void;
 
 /** Native `0xAE2ABD89EB8C2C50`. */
-declare function UiPromptSetPressedTimedMode(this: void, p0: number, p1: number): void;
+declare function UiPromptSetPressedTimedMode(p0: number, p1: number): void;
 
 /** Native `0x2F2E9D7635DB0AD7`. */
-declare function UiPromptSetPriority(this: void, p0: number, p1: number): void;
+declare function UiPromptSetPriority(p0: number, p1: number): void;
 
 /** Native `0x14DD376A26BA6EA8`. */
-declare function UiPromptSetRegisterHorizontalOrientation(this: void): number;
+declare function UiPromptSetRegisterHorizontalOrientation(): number;
 
 /** Native `0x04C2DA7E85418F6A`. */
-declare function UiPromptSetRotateMode(this: void, p0: number, p1: number, p2: number): void;
+declare function UiPromptSetRotateMode(p0: number, p1: number, p2: number): void;
 
 /** Native `0x66888BE43399A986`. */
-declare function UiPromptSetStandardMode(this: void, p0: number, p1: number): void;
+declare function UiPromptSetStandardMode(p0: number, p1: number): void;
 
 /** Native `0x38C599AA7891B5CA`. */
-declare function UiPromptSetTransportMode(this: void, p0: number, p1: number): void;
+declare function UiPromptSetTransportMode(p0: number, p1: number): void;
 
 /** Native `0x6406DC4E0B5A3BAF`. */
-declare function UiPromptSetType(this: void, p0: number, p1: number): void;
+declare function UiPromptSetType(p0: number, p1: number): void;
 
 /** Native `0xF70580D33A0BD711`. */
-declare function UiPromptSetUrgentPulsingEnabled(this: void, p0: number, p1: boolean): void;
+declare function UiPromptSetUrgentPulsingEnabled(p0: number, p1: boolean): void;
 
 /** Native `0x021F8A118EDEA533`. */
-declare function UiPromptSetVisible(this: void, p0: number, p1: boolean): void;
+declare function UiPromptSetVisible(p0: number, p1: boolean): void;
 
 /** Native `0xD884BE07200F2BE8`. */
-declare function UilogClearCachedObjective(this: void): void;
+declare function UilogClearCachedObjective(): void;
 
 /** Native `0x2138E9FF1666FAAD`. */
-declare function UilogPrintCachedObjective(this: void, p0: number): void;
+declare function UilogPrintCachedObjective(p0: number): void;
 
 /** Native `0x707803B098BF90D3`. */
-declare function UncuffPed(this: void, entity: AmericasmEntity): void;
+declare function UncuffPed(entity: AmericasmEntity): void;
 
 /** Native `0x6C6C9CD486741BC3`. */
-declare function UnloadCameraDataDict(this: void, p0: number): void;
+declare function UnloadCameraDataDict(p0: number): void;
 
 /** Native `0xF99FAF219940E681`. */
-declare function UnlockIsLootable(this: void, p0: number, hash: number | string): boolean;
+declare function UnlockIsLootable(p0: number, hash: number | string): boolean;
 
 /** Native `0x855B62159BBE9945`. */
-declare function UnlockIsNew(this: void, p0: number, hash: number | string): boolean;
+declare function UnlockIsNew(p0: number, hash: number | string): boolean;
 
 /** Native `0x49FBF18A3B499F38`. */
-declare function UnlockIsUnlocked(this: void, hash: number | string, p1: number): boolean;
+declare function UnlockIsUnlocked(hash: number | string, p1: number): boolean;
 
 /** Native `0x8A50F6947A775EB4`. */
-declare function UnlockIsVisible(this: void, hash: number | string, p1: number): boolean;
+declare function UnlockIsVisible(hash: number | string, p1: number): boolean;
 
 /** Native `0xE8643D5FAC8C2171`. */
-declare function UnlockMinimapAngle(this: void): void;
+declare function UnlockMinimapAngle(): void;
 
 /** Native `0xDB74D23E4E9A5483`. */
-declare function UnlockMissionNewsStory(this: void, p0: number): void;
+declare function UnlockMissionNewsStory(p0: number): void;
 
 /** Native `0x7EB09FAAF802E5F4`. */
-declare function UnpinInterior(this: void, p0: number): void;
+declare function UnpinInterior(p0: number): void;
 
 /** Native `0xC812A8A62D46387A`. */
-declare function UnpinMapEntity(this: void, p0: number): void;
+declare function UnpinMapEntity(p0: number): void;
 
 /** Native `0x82DF070BC4BF6B97`. */
 declare function UnregisterEntityCallback(
-  this: void,
   entity: AmericasmEntity,
   p1: number,
   entity2: AmericasmEntity
@@ -10491,18 +8859,16 @@ declare function UnregisterEntityCallback(
 
 /** Native `0xE742272164C8B8F5`. */
 declare function UnregisterEntityCallbackChannel_2(
-  this: void,
   entity: AmericasmEntity,
   p1: number,
   entity2: AmericasmEntity
 ): void;
 
 /** Native `0x859AE38E82B18F59`. */
-declare function UnreserveAmbientPeds(this: void, p0: number): void;
+declare function UnreserveAmbientPeds(p0: number): void;
 
 /** Native `0xC0D6F978EF6166C8`. */
 declare function UpdateNavmeshBlockingObject(
-  this: void,
   p0: number,
   x: number,
   y: number,
@@ -10515,17 +8881,16 @@ declare function UpdateNavmeshBlockingObject(
 ): void;
 
 /** Native `0x726EE0B6994E3488`. */
-declare function UpdatePedWoundEffect(this: void, entity: AmericasmEntity, p1: number): void;
+declare function UpdatePedWoundEffect(entity: AmericasmEntity, p1: number): void;
 
 /** Native `0x8D34043E3C6231B9`. */
-declare function UpdatePlayerTeleport(this: void, p0: number, p1: boolean): boolean;
+declare function UpdatePlayerTeleport(p0: number, p1: boolean): boolean;
 
 /** Native `0x876C37CB56703502`. */
-declare function UpdateTaskHandsUpDuration(this: void, entity: AmericasmEntity, p1: number): void;
+declare function UpdateTaskHandsUpDuration(entity: AmericasmEntity, p1: number): void;
 
 /** Native `0x2018D503E01EC7B9`. */
 declare function UpdateTaskSweepAimPosition(
-  this: void,
   entity: AmericasmEntity,
   x: number,
   y: number,
@@ -10534,18 +8899,16 @@ declare function UpdateTaskSweepAimPosition(
 
 /** Native `0xAE2EBD5AE0226149`. */
 declare function UseFootstepScriptSweeteners(
-  this: void,
   entity: AmericasmEntity,
   p1: number,
   hash: number | string
 ): void;
 
 /** Native `0x3DCB22ED5EF24F80`. */
-declare function UseParticleFxAsset(this: void, p0: number): void;
+declare function UseParticleFxAsset(p0: number): void;
 
 /** Native `0x94EF6A4AA5CAC471`. */
 declare function UseWaypointRecordingAsAssistedMovementRoute(
-  this: void,
   p0: number,
   p1: boolean,
   p2: number,
@@ -10556,30 +8919,25 @@ declare function UseWaypointRecordingAsAssistedMovementRoute(
 ): void;
 
 /** Native `0xE74F4F76B292CF54`. */
-declare function VehicleWaypointPlaybackGetIsPaused(this: void, entity: AmericasmEntity): boolean;
+declare function VehicleWaypointPlaybackGetIsPaused(entity: AmericasmEntity): boolean;
 
 /** Native `0x1F5BCE28EDE0FA6C`. */
-declare function VehicleWaypointPlaybackOverrideSpeed(
-  this: void,
-  entity: AmericasmEntity,
-  p1: number
-): void;
+declare function VehicleWaypointPlaybackOverrideSpeed(entity: AmericasmEntity, p1: number): void;
 
 /** Native `0x8C99943A75B1953C`. */
-declare function VehicleWaypointPlaybackPause(this: void, entity: AmericasmEntity): void;
+declare function VehicleWaypointPlaybackPause(entity: AmericasmEntity): void;
 
 /** Native `0x87C62B6D23FB0355`. */
-declare function VehicleWaypointPlaybackResume(this: void, entity: AmericasmEntity): void;
+declare function VehicleWaypointPlaybackResume(entity: AmericasmEntity): void;
 
 /** Native `0x2D7B769CA314DA58`. */
-declare function VehicleWaypointPlaybackUseDefaultSpeed(this: void, entity: AmericasmEntity): void;
+declare function VehicleWaypointPlaybackUseDefaultSpeed(entity: AmericasmEntity): void;
 
 /** Native `0x9260B80BE1CB2C3A`. */
-declare function ViAttachBinkMovieToEntity(this: void, p0: number, entity: AmericasmEntity): void;
+declare function ViAttachBinkMovieToEntity(p0: number, entity: AmericasmEntity): void;
 
 /** Native `0x8C63A2329E25363C`. */
 declare function ViChargeSpecialAbility(
-  this: void,
   entity: AmericasmEntity,
   p1: number,
   p2: number,
@@ -10589,7 +8947,6 @@ declare function ViChargeSpecialAbility(
 
 /** Native `0xB5D931480F975EE7`. */
 declare function ViCreateObjectAsync(
-  this: void,
   p0: unknown,
   x: number,
   y: number,
@@ -10606,7 +8963,6 @@ declare function ViCreateObjectAsync(
 
 /** Native `0x62D7F2A8EC299D67`. */
 declare function ViCreateObjectAsyncV2(
-  this: void,
   p0: unknown,
   x: number,
   y: number,
@@ -10622,7 +8978,6 @@ declare function ViCreateObjectAsyncV2(
 
 /** Native `0x84FAC91ED5FE7B56`. */
 declare function ViCreatePedAsync(
-  this: void,
   p0: unknown,
   x: number,
   y: number,
@@ -10641,7 +8996,6 @@ declare function ViCreatePedAsync(
 
 /** Native `0x0565F19B487129C6`. */
 declare function ViCreatePedAsyncV2(
-  this: void,
   p0: number,
   x: number,
   y: number,
@@ -10659,7 +9013,6 @@ declare function ViCreatePedAsyncV2(
 
 /** Native `0x2871A7B6560A108E`. */
 declare function ViCreatePedAsyncV3(
-  this: void,
   p0: number,
   x: number,
   y: number,
@@ -10677,7 +9030,6 @@ declare function ViCreatePedAsyncV3(
 
 /** Native `0xCF902F3C2A90438D`. */
 declare function ViCreatePedAsyncV4(
-  this: void,
   p0: number,
   x: number,
   y: number,
@@ -10695,7 +9047,6 @@ declare function ViCreatePedAsyncV4(
 
 /** Native `0xC3A8018F37C83A00`. */
 declare function ViCreatePedFromModelAsync(
-  this: void,
   p0: unknown,
   x: number,
   y: number,
@@ -10713,7 +9064,6 @@ declare function ViCreatePedFromModelAsync(
 
 /** Native `0xC66E5C39D8F38065`. */
 declare function ViCreatePedInsideVehicleAsync(
-  this: void,
   entity: AmericasmEntity,
   p1: number,
   p2: number,
@@ -10726,7 +9076,6 @@ declare function ViCreatePedInsideVehicleAsync(
 
 /** Native `0x38DF8677F06E106C`. */
 declare function ViCreatePropAsync(
-  this: void,
   p0: number,
   x: number,
   y: number,
@@ -10741,7 +9090,6 @@ declare function ViCreatePropAsync(
 
 /** Native `0x369B62E9F091CA37`. */
 declare function ViCreateWorldItemAsync(
-  this: void,
   p0: unknown,
   p1: unknown,
   p2: unknown,
@@ -10765,11 +9113,10 @@ declare function ViCreateWorldItemAsync(
 ): number;
 
 /** Native `0xCF71285B5BAF0D63`. */
-declare function ViDoesTextBlockExist(this: void, p0: number): boolean;
+declare function ViDoesTextBlockExist(p0: number): boolean;
 
 /** Native `0x9F47B86CD5A28148`. */
 declare function ViDrawSpriteByKey(
-  this: void,
   p0: unknown,
   p1: number,
   p2: number,
@@ -10789,7 +9136,6 @@ declare function ViDrawSpriteByKey(
 
 /** Native `0x8D4DB9B0A2CE7065`. */
 declare function ViDrawSpriteWithUv(
-  this: void,
   p0: unknown,
   p1: unknown,
   p2: number,
@@ -10809,102 +9155,88 @@ declare function ViDrawSpriteWithUv(
 
 /** Native `0xFBAEC2554BC03245`. */
 declare function ViFillPlayerSpecialAbilityPart(
-  this: void,
   entity: AmericasmEntity,
   p1: number,
   p2: number
 ): void;
 
 /** Native `0xF77F6F37AB9B41BA`. */
-declare function ViGetAreaCoords(this: void, p0: number): vector3;
+declare function ViGetAreaCoords(p0: number): vector3;
 
 /** Native `0x0435B9DE747F9CE2`. */
-declare function ViGetBinkMovieState(this: void, p0: number): number;
+declare function ViGetBinkMovieState(p0: number): number;
 
 /** Native `0xED1BC94D87027417`. */
-declare function ViGetClockEpochSeconds(this: void): number;
+declare function ViGetClockEpochSeconds(): number;
 
 /** Native `0x27306B56B7FA2D4E`. */
-declare function ViGetEntityBonePositionPacked(
-  this: void,
-  entity: AmericasmEntity,
-  p1: number
-): vector3;
+declare function ViGetEntityBonePositionPacked(entity: AmericasmEntity, p1: number): vector3;
 
 /** Native `0x8A0D044446E8FB87`. */
-declare function ViGetPedVital(this: void, entity: AmericasmEntity, p1: number): number;
+declare function ViGetPedVital(entity: AmericasmEntity, p1: number): number;
 
 /** Native `0x9B2B5774602469A3`. */
-declare function ViGetPedVitalMax(this: void, entity: AmericasmEntity, p1: number): number;
+declare function ViGetPedVitalMax(entity: AmericasmEntity, p1: number): number;
 
 /** Native `0xE14D40F7F7B2B95D`. */
-declare function ViGetPerscharCharacterHash(this: void, entity: AmericasmEntity): number;
+declare function ViGetPerscharCharacterHash(entity: AmericasmEntity): number;
 
 /** Native `0xCFF4391AEED220A9`. */
-declare function ViGetPersistentCharacter(this: void, hash: number | string): AmericasmEntity;
+declare function ViGetPersistentCharacter(hash: number | string): AmericasmEntity;
 
 /** Native `0x6BB683FC651CCE47`. */
-declare function ViGetPlayerCharacterHash(this: void, p0: number): number;
+declare function ViGetPlayerCharacterHash(p0: number): number;
 
 /** Native `0xCB46515410D66217`. */
-declare function ViGetPlayerSpecialAbilityAmount(
-  this: void,
-  entity: AmericasmEntity,
-  p1: number
-): number;
+declare function ViGetPlayerSpecialAbilityAmount(entity: AmericasmEntity, p1: number): number;
 
 /** Native `0x4696A1E656B0C1F5`. */
-declare function ViGetPlayersLastVehicleB(this: void): AmericasmEntity;
+declare function ViGetPlayersLastVehicleB(): AmericasmEntity;
 
 /** Native `0x2C024B662D58A645`. */
-declare function ViGetScriptAreaByName(this: void, p0: number): number;
+declare function ViGetScriptAreaByName(p0: number): number;
 
 /** Native `0x131BB29DFA1DB33C`. */
-declare function ViGetScriptArrayByName(this: void, hash: number | string): number;
+declare function ViGetScriptArrayByName(hash: number | string): number;
 
 /** Native `0xA74F3E653F07CF97`. */
-declare function ViGetScriptArrayElementByName(
-  this: void,
-  hash: number | string,
-  p1: number
-): number;
+declare function ViGetScriptArrayElementByName(hash: number | string, p1: number): number;
 
 /** Native `0xD7871DF8F0309F1A`. */
-declare function ViGetScriptArrayLengthByName(this: void, hash: number | string): number;
+declare function ViGetScriptArrayLengthByName(hash: number | string): number;
 
 /** Native `0x35AC71F2B30D834B`. */
-declare function ViGetScriptEntityByName(this: void, hash: number | string): AmericasmEntity;
+declare function ViGetScriptEntityByName(hash: number | string): AmericasmEntity;
 
 /** Native `0x56681708268EE031`. */
-declare function ViGetScriptIndexByName(this: void, hash: number | string): number;
+declare function ViGetScriptIndexByName(hash: number | string): number;
 
 /** Native `0x3A50DE2EA1CAA9DD`. */
-declare function ViGetScriptPerscharByName(this: void, hash: number | string): AmericasmEntity;
+declare function ViGetScriptPerscharByName(hash: number | string): AmericasmEntity;
 
 /** Native `0x50B831D1E99F53A5`. */
-declare function ViGetScriptPropByName(this: void, hash: number | string): AmericasmEntity;
+declare function ViGetScriptPropByName(hash: number | string): AmericasmEntity;
 
 /** Native `0xEB4FCC8E8A932C82`. */
-declare function ViGetScriptVehicleByName(this: void, hash: number | string): AmericasmEntity;
+declare function ViGetScriptVehicleByName(hash: number | string): AmericasmEntity;
 
 /** Native `0xDA47D31E9BE29968`. */
-declare function ViGetSecondaryPlayerPed(this: void): AmericasmEntity;
+declare function ViGetSecondaryPlayerPed(): AmericasmEntity;
 
 /** Native `0x6123E19EF13A5583`. */
-declare function ViHasPedProfileLoaded(this: void, p0: number): boolean;
+declare function ViHasPedProfileLoaded(p0: number): boolean;
 
 /** Native `0x2E7315027B8AAD03`. */
-declare function ViIsPedUsable(this: void, entity: AmericasmEntity, p1: number): boolean;
+declare function ViIsPedUsable(entity: AmericasmEntity, p1: number): boolean;
 
 /** Native `0x0EC7D28323E8FF56`. */
-declare function ViIsPointInArea(this: void, p0: number, x: number, y: number, z: number): boolean;
+declare function ViIsPointInArea(p0: number, x: number, y: number, z: number): boolean;
 
 /** Native `0x635B9DBEC306DF1D`. */
-declare function ViNotifyScriptFieldChanged(this: void, p0: unknown): void;
+declare function ViNotifyScriptFieldChanged(p0: unknown): void;
 
 /** Native `0x3980B5AE465105CB`. */
 declare function ViPinMapEntity(
-  this: void,
   entity: AmericasmEntity,
   x: number,
   y: number,
@@ -10913,38 +9245,37 @@ declare function ViPinMapEntity(
 ): number;
 
 /** Native `0x88C97E5E37D82C5F`. */
-declare function ViRaisePlayerWantedLevel(this: void, entity: AmericasmEntity, p1: number): void;
+declare function ViRaisePlayerWantedLevel(entity: AmericasmEntity, p1: number): void;
 
 /** Native `0xEF18DF7F60B7E66F`. */
-declare function ViReleaseAudioObject(this: void, p0: number): void;
+declare function ViReleaseAudioObject(p0: number): void;
 
 /** Native `0x4FFB01E04EA762C6`. */
-declare function ViReleaseAudioObjectSet(this: void, p0: number): void;
+declare function ViReleaseAudioObjectSet(p0: number): void;
 
 /** Native `0xEA1371159A8FA03D`. */
-declare function ViReleaseMixerScene(this: void, p0: number): void;
+declare function ViReleaseMixerScene(p0: number): void;
 
 /** Native `0xDD9CFCED8AC3AD81`. */
-declare function ViReleaseMixerSceneSet(this: void, p0: number): void;
+declare function ViReleaseMixerSceneSet(p0: number): void;
 
 /** Native `0xFA3EA7E79BDE845D`. */
-declare function ViReleasePedProfile(this: void, hash: number | string): void;
+declare function ViReleasePedProfile(hash: number | string): void;
 
 /** Native `0x91076E7ED67819C1`. */
-declare function ViReleasePropSet(this: void, p0: number): void;
+declare function ViReleasePropSet(p0: number): void;
 
 /** Native `0x06400395719392FD`. */
-declare function ViReleaseSound(this: void, p0: number): void;
+declare function ViReleaseSound(p0: number): void;
 
 /** Native `0x8CEF1452C8BFAFA2`. */
-declare function ViReleaseSoundSet(this: void, p0: number): void;
+declare function ViReleaseSoundSet(p0: number): void;
 
 /** Native `0x8D3BF9249A7145EE`. */
-declare function ViRequestModelAsync(this: void, p0: unknown, p1: unknown, p2: number): number;
+declare function ViRequestModelAsync(p0: unknown, p1: unknown, p2: number): number;
 
 /** Native `0x0D705C30D6E46F42`. */
 declare function ViRequestPedOutfitAsync(
-  this: void,
   entity: AmericasmEntity,
   p1: number,
   p2: unknown,
@@ -10952,55 +9283,37 @@ declare function ViRequestPedOutfitAsync(
 ): number;
 
 /** Native `0xDF53BC95D788C9F5`. */
-declare function ViRequestPedProfile(this: void, hash: number | string): void;
+declare function ViRequestPedProfile(hash: number | string): void;
 
 /** Native `0x7C6958A17E7DE0FA`. */
-declare function ViRequestPtfxAssetAsync(this: void, p0: number, p1: unknown, p2: number): number;
+declare function ViRequestPtfxAssetAsync(p0: number, p1: unknown, p2: number): number;
 
 /** Native `0x5C6F8422C801AE63`. */
-declare function ViResetPlayerSpecialAbility(this: void, entity: AmericasmEntity, p1: number): void;
+declare function ViResetPlayerSpecialAbility(entity: AmericasmEntity, p1: number): void;
 
 /** Native `0xB385BE27CFC70B7A`. */
-declare function ViSetEntityBinkMovie(
-  this: void,
-  entity: AmericasmEntity,
-  p1: number,
-  p2: number
-): boolean;
+declare function ViSetEntityBinkMovie(entity: AmericasmEntity, p1: number, p2: number): boolean;
 
 /** Native `0xE309B60C1D5C5EFE`. */
-declare function ViSetMapEntityBinkMovie(this: void, p0: number, p1: number, p2: number): boolean;
+declare function ViSetMapEntityBinkMovie(p0: number, p1: number, p2: number): boolean;
 
 /** Native `0x8355B9036B837360`. */
-declare function ViSetModelBinkMovie(this: void, p0: unknown, p1: number, p2: number): boolean;
+declare function ViSetModelBinkMovie(p0: unknown, p1: number, p2: number): boolean;
 
 /** Native `0xC3357AF4A6E5DEC9`. */
-declare function ViSetPedVital(this: void, entity: AmericasmEntity, p1: number, p2: number): void;
+declare function ViSetPedVital(entity: AmericasmEntity, p1: number, p2: number): void;
 
 /** Native `0x9C8B8128C3FA0054`. */
-declare function ViSetScriptEntityByName(
-  this: void,
-  hash: number | string,
-  entity: AmericasmEntity
-): boolean;
+declare function ViSetScriptEntityByName(hash: number | string, entity: AmericasmEntity): boolean;
 
 /** Native `0x81A8462CE17BB2C0`. */
-declare function ViSetScriptPropByName(
-  this: void,
-  hash: number | string,
-  entity: AmericasmEntity
-): boolean;
+declare function ViSetScriptPropByName(hash: number | string, entity: AmericasmEntity): boolean;
 
 /** Native `0x926D3FF8C25A2A61`. */
-declare function ViSetScriptVehicleByName(
-  this: void,
-  hash: number | string,
-  entity: AmericasmEntity
-): boolean;
+declare function ViSetScriptVehicleByName(hash: number | string, entity: AmericasmEntity): boolean;
 
 /** Native `0xA0A1CFBB9A79C349`. */
 declare function ViSwitchPlayerCharacterAsync(
-  this: void,
   hash: number | string,
   p1: boolean,
   p2: boolean,
@@ -11010,45 +9323,37 @@ declare function ViSwitchPlayerCharacterAsync(
 ): number;
 
 /** Native `0x44C88ED01F49E127`. */
-declare function WarpPedOutOfVehicle(this: void, entity: AmericasmEntity): void;
+declare function WarpPedOutOfVehicle(entity: AmericasmEntity): void;
 
 /** Native `0x588E4FFF067FF55E`. */
-declare function WasPedKilledByStealth(this: void, entity: AmericasmEntity): boolean;
+declare function WasPedKilledByStealth(entity: AmericasmEntity): boolean;
 
 /** Native `0xC638CB8380F71D9F`. */
-declare function WasPedKilledByTakedown(this: void, entity: AmericasmEntity): boolean;
+declare function WasPedKilledByTakedown(entity: AmericasmEntity): boolean;
 
 /** Native `0x153112DE9E89808C`. */
-declare function WasPedKnockedOut(this: void, entity: AmericasmEntity): boolean;
+declare function WasPedKnockedOut(entity: AmericasmEntity): boolean;
 
 /** Native `0x1F007AA6EE4B663E`. */
-declare function WasPedSkeletonUpdated(this: void, entity: AmericasmEntity): boolean;
+declare function WasPedSkeletonUpdated(entity: AmericasmEntity): boolean;
 
 /** Native `0x4DBA312A4981EA48`. */
-declare function WashDecalsFromVehicle(this: void, entity: AmericasmEntity, p1: number): void;
+declare function WashDecalsFromVehicle(entity: AmericasmEntity, p1: number): void;
 
 /** Native `0xA46CA2766B1A6B7D`. */
-declare function WashDecalsInRange(
-  this: void,
-  x: number,
-  y: number,
-  z: number,
-  p1: number,
-  p2: number
-): void;
+declare function WashDecalsInRange(x: number, y: number, z: number, p1: number, p2: number): void;
 
 /** Native `0x4D39395F74FBE457`. */
-declare function WaterOverrideSetStrength(this: void, p0: number): void;
+declare function WaterOverrideSetStrength(p0: number): void;
 
 /** Native `0xF2C2773992B8F9D5`. */
-declare function WaypointPlaybackGetIsAiming(this: void, entity: AmericasmEntity): boolean;
+declare function WaypointPlaybackGetIsAiming(entity: AmericasmEntity): boolean;
 
 /** Native `0x2BC0FE348FEC8A58`. */
-declare function WaypointPlaybackGetIsPaused(this: void, entity: AmericasmEntity): boolean;
+declare function WaypointPlaybackGetIsPaused(entity: AmericasmEntity): boolean;
 
 /** Native `0x0587717A8282D4B8`. */
 declare function WaypointPlaybackOverrideSpeed(
-  this: void,
   entity: AmericasmEntity,
   p1: number,
   p2: boolean,
@@ -11058,7 +9363,6 @@ declare function WaypointPlaybackOverrideSpeed(
 
 /** Native `0x55F9012AF0CBDAB9`. */
 declare function WaypointPlaybackPause(
-  this: void,
   entity: AmericasmEntity,
   p1: boolean,
   p2: boolean,
@@ -11067,7 +9371,6 @@ declare function WaypointPlaybackPause(
 
 /** Native `0xB3AB82D2DBB08F37`. */
 declare function WaypointPlaybackResume(
-  this: void,
   entity: AmericasmEntity,
   p1: boolean,
   p2: number,
@@ -11076,7 +9379,6 @@ declare function WaypointPlaybackResume(
 
 /** Native `0x83C662D6DF1CCF6C`. */
 declare function WaypointPlaybackStartAimingAtPed(
-  this: void,
   entity: AmericasmEntity,
   entity2: AmericasmEntity,
   p2: boolean,
@@ -11085,7 +9387,6 @@ declare function WaypointPlaybackStartAimingAtPed(
 
 /** Native `0x3362498EFA85DA30`. */
 declare function WaypointPlaybackStartShootingAtCoord(
-  this: void,
   entity: AmericasmEntity,
   x: number,
   y: number,
@@ -11097,7 +9398,6 @@ declare function WaypointPlaybackStartShootingAtCoord(
 
 /** Native `0xE3EE692DB50BA708`. */
 declare function WaypointPlaybackStartShootingAtEntity(
-  this: void,
   entity: AmericasmEntity,
   entity2: AmericasmEntity,
   p2: boolean,
@@ -11107,7 +9407,6 @@ declare function WaypointPlaybackStartShootingAtEntity(
 
 /** Native `0xF07C6F2318F45846`. */
 declare function WaypointPlaybackStartShootingAtPed(
-  this: void,
   entity: AmericasmEntity,
   entity2: AmericasmEntity,
   p2: boolean,
@@ -11116,41 +9415,32 @@ declare function WaypointPlaybackStartShootingAtPed(
 ): void;
 
 /** Native `0x14471D15B8105FBF`. */
-declare function WaypointPlaybackStopAimingOrShooting(this: void, entity: AmericasmEntity): void;
+declare function WaypointPlaybackStopAimingOrShooting(entity: AmericasmEntity): void;
 
 /** Native `0x4ED2F7FF9A6627CB`. */
-declare function WaypointPlaybackUseDefaultSpeed(this: void, entity: AmericasmEntity): void;
+declare function WaypointPlaybackUseDefaultSpeed(entity: AmericasmEntity): void;
 
 /** Native `0xF7E0789049D65D67`. */
 declare function WaypointRecordingGetClosestWaypoint(
-  this: void,
   p0: number,
   x: number,
   y: number,
   z: number,
   p3: number,
   p4: number
-): LuaMultiReturn<[boolean, number]>;
+): [boolean, number];
 
 /** Native `0xA36F4C9ED04768BF`. */
-declare function WaypointRecordingGetCoord(
-  this: void,
-  p0: number,
-  p1: number
-): LuaMultiReturn<[boolean, vector3]>;
+declare function WaypointRecordingGetCoord(p0: number, p1: number): [boolean, vector3];
 
 /** Native `0xFE5F8DCBACBCACD3`. */
-declare function WaypointRecordingGetNumPoints(
-  this: void,
-  p0: number
-): LuaMultiReturn<[boolean, number]>;
+declare function WaypointRecordingGetNumPoints(p0: number): [boolean, number];
 
 /** Native `0x43CC5356FFA9DD51`. */
-declare function WaypointRecordingGetSpeedAtPoint(this: void, p0: number, p1: number): number;
+declare function WaypointRecordingGetSpeedAtPoint(p0: number, p1: number): number;
 
 /** Native `0x6C00D67ECAB9054D`. */
 declare function WouldEntityBeOccluded(
-  this: void,
   hash: number | string,
   x: number,
   y: number,
