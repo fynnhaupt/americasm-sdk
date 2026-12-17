@@ -1,5 +1,13 @@
 # @americasm-sdk/tstl-types
 
+## 0.1.0-rc.2
+
+### Minor Changes
+
+- [#27](https://github.com/fynnhaupt/americasm-sdk/pull/27) [`c62bb87`](https://github.com/fynnhaupt/americasm-sdk/commit/c62bb874020eaa0fa539431ea02e1a8f877fb4a6) Thanks [@fynnhaupt](https://github.com/fynnhaupt)! - Remove the empty `server/compat` entry. AmericasM only lists natives for the client.
+
+  Breaking change: remove `@americasm-sdk/tstl-types/server/compat` from `types`. No declarations are lost, because the entry had none.
+
 ## 0.1.0-rc.1
 
 ### Minor Changes
