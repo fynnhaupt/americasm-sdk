@@ -24,11 +24,11 @@
     "./server": {
       "types": "./server/index.d.ts"
     },
-    "./web": {
-      "types": "./web/index.d.ts"
+    "./ui": {
+      "types": "./ui/index.d.ts"
     },
-    "./web/compat": {
-      "types": "./web/compat.d.ts"
+    "./ui/compat": {
+      "types": "./ui/compat.d.ts"
     }
   },
   "files": [
