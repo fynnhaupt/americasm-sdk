@@ -206,9 +206,12 @@ importers:
 
   packages/ts-types:
     dependencies:
-      '@americasm-sdk/tstl-types':
-        specifier: workspace:^
-        version: link:../tstl-types
+      '@typescript-to-lua/language-extensions':
+        specifier: ^1.19.0
+        version: 1.19.0
+      lua-types:
+        specifier: ^2.15.0
+        version: 2.15.0
     devDependencies:
       '@eslint/js':
         specifier: ^10.0.1
@@ -238,7 +241,7 @@ importers:
         specifier: ^1.19.0
         version: 1.19.0
       lua-types:
-        specifier: 2.15.0
+        specifier: ^2.15.0
         version: 2.15.0
     devDependencies:
       '@eslint/js':

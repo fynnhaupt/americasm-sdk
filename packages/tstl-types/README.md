@@ -49,13 +49,15 @@ Client and server scripts run separately: give each side its own `tsconfig.json`
 
 ### Sandbox
 
-AmericasM runs scripts in a sandbox without parts of the Lua 5.4 standard library. Every entry declares only what the sandbox keeps, so using a removed function is a compile error:
+AmericasM runs scripts in a sandbox without parts of the Lua 5.4 standard library. The entries include all of [lua-types](https://github.com/TypeScriptToLua/lua-types) for Lua 5.4, so TypeScript doesn't report the functions that are missing at runtime:
 
 - There is no `require`. Scripts that import other files need `luaBundle`, as above.
 - `io`, `package`, `debug`, `load`, `loadfile`, `dofile`, `collectgarbage` and `string.dump` are gone.
 - `os` only has `os.time`, `os.clock`, `os.date` and `os.difftime`.
 
-Don't add `lua-types` to `types` yourself: it declares the removed functions again.
+`utf8.offset` compiles to a wrong call, `utf8:offset(...)`, because of how `lua-types` declares it. Give it its `this` type first: `(utf8 as unknown as { offset(this: void, s: string, n: number, i?: number): number }).offset('abc', 2)`.
+
+The entries also include TypeScriptToLua's [language extensions](https://typescripttolua.github.io/docs/advanced/language-extensions), such as `LuaMultiReturn`. You don't need to add either to `types` yourself.
 
 ### Event types
 
@@ -101,7 +103,5 @@ Tables whose fields AmericasM doesn't describe, such as the `data` of `explosion
 ## License
 
 [MIT](LICENSE)
-
-Parts of `core/sandbox.d.ts` are copied from [lua-types](https://github.com/TypeScriptToLua/lua-types), MIT, Copyright (c) ark120202.
 
 The game natives in `client/natives.d.ts` are based on data from NativeDB, licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) and changed.

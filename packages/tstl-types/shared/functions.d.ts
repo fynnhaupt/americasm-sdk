@@ -1,4 +1,5 @@
-/// <reference types="../core/sandbox" />
+/// <reference types="@typescript-to-lua/language-extensions" />
+/// <reference types="lua-types/5.4" />
 
 /* eslint-disable @typescript-eslint/no-explicit-any -- event arguments and state bag values are free-form */
 

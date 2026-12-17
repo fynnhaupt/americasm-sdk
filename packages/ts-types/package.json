@@ -44,7 +44,8 @@
     "format:fix": "prettier --write --ignore-unknown ."
   },
   "dependencies": {
-    "@americasm-sdk/tstl-types": "workspace:^"
+    "@typescript-to-lua/language-extensions": "^1.19.0",
+    "lua-types": "^2.15.0"
   },
   "peerDependencies": {
     "typescript": "^6.0.2"

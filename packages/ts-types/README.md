@@ -34,7 +34,8 @@ AmericasM compiles the `.ts` files that `resource.toml` lists as client or share
 }
 ```
 
-- These are the types of [`@americasm-sdk/tstl-types`](https://www.npmjs.com/package/@americasm-sdk/tstl-types), because the scripts become Lua. Its README covers the sandbox and the types that are still loose.
+- The scripts become Lua, so these entries include the Lua 5.4 standard library from [lua-types](https://github.com/TypeScriptToLua/lua-types) and TypeScriptToLua's [language extensions](https://typescripttolua.github.io/docs/advanced/language-extensions).
+- AmericasM's sandbox removes parts of that library, such as `io`, `debug`, `load` and most of `os`. TypeScript doesn't report them.
 - Destructure a function with several results: `const [street, crossing] = GetStreetNameAtCoord(x, y, z)`.
 - For the named game natives, also add `@americasm-sdk/ts-types/client/natives`. They need the `americasm-compat-fivem` resource.
 - Shared `.ts` scripts are compiled to Lua even when the resource's server scripts run on Node.js.
@@ -90,3 +91,5 @@ The entry only declares what `sdk.json` lists. The globals that AmericasM adds f
 ## License
 
 [MIT](LICENSE)
+
+The game natives in `client/natives.d.ts` are based on data from NativeDB, licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) and changed.

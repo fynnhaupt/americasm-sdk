@@ -1,4 +1,5 @@
-/// <reference types="../core/sandbox" />
+/// <reference types="@typescript-to-lua/language-extensions" />
+/// <reference types="lua-types/5.4" />
 /// <reference types="../shared/functions" />
 
 /* eslint-disable @typescript-eslint/no-explicit-any -- event, callback and native values are free-form */
