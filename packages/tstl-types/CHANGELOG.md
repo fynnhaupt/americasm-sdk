@@ -1,5 +1,32 @@
 # @americasm-sdk/tstl-types
 
+## 0.1.0-rc.1
+
+### Minor Changes
+
+- [#23](https://github.com/fynnhaupt/americasm-sdk/pull/23) [`5a3ff7e`](https://github.com/fynnhaupt/americasm-sdk/commit/5a3ff7eb759402576edf37139434259d9fe30fd1) Thanks [@fynnhaupt](https://github.com/fynnhaupt)! - Make `lua-types` and `@typescript-to-lua/language-extensions` peer dependencies. Install both next to this package, because its types reference them.
+
+- [#19](https://github.com/fynnhaupt/americasm-sdk/pull/19) [`e166904`](https://github.com/fynnhaupt/americasm-sdk/commit/e16690498ef4396ef73661f2beb7916074519f0d) Thanks [@fynnhaupt](https://github.com/fynnhaupt)! - Rebuild the types from AmericasM 3.5.0's [sdk.json](https://americasm.tech/api/v1/sdk.json). This adds 29 functions, such as `PlayAudioStream`, `GetVehicleState` and `SetNetEventRateLimit`, and 19 natives.
+
+  Breaking changes:
+
+  - The Lua standard library comes from `lua-types/5.4`. Functions that AmericasM's sandbox removes, such as `io.open` and `require`, are no longer compile errors.
+  - Natives take positions as `x, y, z` instead of one `vector3`, and many parameters and results have other types.
+  - `PointerValueFloat`, `PointerValueVector` and the built-in events `americasm:photoMode` and `onNetEventRateLimited` are gone, because `sdk.json` has no entry for them.
+  - Tables only have the fields that `sdk.json` names. Others, such as the `data` of `explosionEvent` and database rows, are `Record<string, unknown>`.
+
+- [#25](https://github.com/fynnhaupt/americasm-sdk/pull/25) [`548bbc4`](https://github.com/fynnhaupt/americasm-sdk/commit/548bbc4363f06da7ba5d85f39c055f0c3f146489) Thanks [@fynnhaupt](https://github.com/fynnhaupt)! - Rename the `client/natives` and `server/natives` entries to `client/compat` and `server/compat`, after the `americasm-compat-fivem` resource that the natives need.
+
+  Breaking change: replace `@americasm-sdk/tstl-types/client/natives` with `@americasm-sdk/tstl-types/client/compat` in `types`, and the server entry likewise.
+
+### Patch Changes
+
+- [#21](https://github.com/fynnhaupt/americasm-sdk/pull/21) [`15d6bcf`](https://github.com/fynnhaupt/americasm-sdk/commit/15d6bcff74ec11b650bada6a0b99b45279705a2c) Thanks [@fynnhaupt](https://github.com/fynnhaupt)! - Say in the README that `@americasm-sdk/ts-types` is for server scripts that run on Node.js.
+
+- [#24](https://github.com/fynnhaupt/americasm-sdk/pull/24) [`67620c0`](https://github.com/fynnhaupt/americasm-sdk/commit/67620c0c6e454dd7c09e7a295f35672afe705bed) Thanks [@fynnhaupt](https://github.com/fynnhaupt)! - Say in the README that `@americasm-sdk/ts-types` also has the types for NUI, DUI and loading screen pages.
+
+- [#23](https://github.com/fynnhaupt/americasm-sdk/pull/23) [`5a3ff7e`](https://github.com/fynnhaupt/americasm-sdk/commit/5a3ff7eb759402576edf37139434259d9fe30fd1) Thanks [@fynnhaupt](https://github.com/fynnhaupt)! - Remove the `typescript-to-lua` peer dependency. Install it yourself if you compile your scripts; scripts that AmericasM compiles itself don't need it.
+
 ## 0.1.0-rc.0
 
 ### Minor Changes
