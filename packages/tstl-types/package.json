@@ -29,9 +29,6 @@
     "./server": {
       "types": "./server/index.d.ts"
     },
-    "./server/compat": {
-      "types": "./server/compat.d.ts"
-    },
     "./shared": {
       "types": "./shared/index.d.ts"
     }
