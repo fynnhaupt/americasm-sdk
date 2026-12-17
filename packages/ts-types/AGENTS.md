@@ -1,6 +1,6 @@
 ## Package
 
-`@americasm-sdk/ts-types`: global TypeScript type definitions for [AmericasM](https://github.com/Vonsek/AmericasM) scripts that are not compiled to Lua. Types for TypeScriptToLua belong in [`../ts2lua-types`](../ts2lua-types).
+`@americasm-sdk/ts-types`: global TypeScript type definitions for [AmericasM](https://github.com/Vonsek/AmericasM) scripts that are not compiled to Lua. Types for TypeScriptToLua belong in [`../tstl-types`](../tstl-types).
 
 ## Stack
 

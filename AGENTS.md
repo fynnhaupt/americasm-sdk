@@ -15,7 +15,7 @@ There are no tests and no build step.
 ## Layout
 
 - `packages/ts-types/` — `@americasm-sdk/ts-types`: types for TypeScript
-- `packages/ts2lua-types/` — `@americasm-sdk/ts2lua-types`: types for TypeScript compiled to Lua with TypeScriptToLua
+- `packages/tstl-types/` — `@americasm-sdk/tstl-types`: types for TypeScript compiled to Lua with TypeScriptToLua
 - `docs/` — conventions and glossary
 - `.changeset/` — pending changesets and their config
 - `turbo.json` — the tasks Turborepo runs across packages

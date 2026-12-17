@@ -14,4 +14,4 @@
 - Start boolean names with `is` or `has` (e.g. `isPopular`, `isSamePathname`).
 - Spell names out and pair related ones (e.g. `newUrl` / `currentUrl`).
 - Type tables with unknown fields as `Record<string, unknown>`; use `any` only for free-form values, such as custom event arguments.
-- In `ts2lua-types`, type every function and callback with `this: void`, so TypeScriptToLua passes no extra argument. Leave it out only for methods that Lua calls with a colon, such as `state:set(...)`.
+- In `tstl-types`, type every function and callback with `this: void`, so TypeScriptToLua passes no extra argument. Leave it out only for methods that Lua calls with a colon, such as `state:set(...)`.

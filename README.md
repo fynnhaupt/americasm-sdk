@@ -18,10 +18,10 @@ The packages are a work in progress: they don't contain the AmericasM types yet.
 
 ## Packages
 
-| Package                                                | Use it for                                                                                                |
-| ------------------------------------------------------ | --------------------------------------------------------------------------------------------------------- |
-| [`@americasm-sdk/ts-types`](packages/ts-types)         | Type definitions for TypeScript                                                                           |
-| [`@americasm-sdk/ts2lua-types`](packages/ts2lua-types) | Type definitions for TypeScript compiled to Lua with [TypeScriptToLua](https://typescripttolua.github.io) |
+| Package                                            | Use it for                                                                                                |
+| -------------------------------------------------- | --------------------------------------------------------------------------------------------------------- |
+| [`@americasm-sdk/ts-types`](packages/ts-types)     | Type definitions for TypeScript                                                                           |
+| [`@americasm-sdk/tstl-types`](packages/tstl-types) | Type definitions for TypeScript compiled to Lua with [TypeScriptToLua](https://typescripttolua.github.io) |
 
 Each package's README covers its installation and usage.
 
