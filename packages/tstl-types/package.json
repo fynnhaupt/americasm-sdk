@@ -53,6 +53,11 @@
   "peerDependencies": {
     "typescript-to-lua": "^1.37.5"
   },
+  "peerDependenciesMeta": {
+    "typescript-to-lua": {
+      "optional": true
+    }
+  },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
     "eslint": "^10.17.0",

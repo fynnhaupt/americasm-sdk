@@ -5,7 +5,7 @@
 ## Stack
 
 - TypeScript 6, checked with `tsc --noEmit`
-- `typescript-to-lua` (peer dependency): needs the exact TypeScript version it asks for, so upgrade the two together
+- `typescript-to-lua` (optional peer dependency, because scripts that AmericasM compiles itself only need the types): needs the exact TypeScript version it asks for, so upgrade the two together
 - `lua-types` and `@typescript-to-lua/language-extensions`: regular dependencies, because the published types reference them
 
 ## Layout

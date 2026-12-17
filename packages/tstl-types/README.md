@@ -10,7 +10,13 @@ Not compiling to Lua? Use [`@americasm-sdk/ts-types`](https://www.npmjs.com/pack
 
 ## Installation
 
-Install the compiler next to this package:
+If AmericasM compiles your scripts, install only the types:
+
+```sh
+pnpm add -D @americasm-sdk/tstl-types
+```
+
+To compile them yourself, install the compiler next to this package:
 
 ```sh
 pnpm add -D @americasm-sdk/tstl-types typescript-to-lua typescript@6.0.2
