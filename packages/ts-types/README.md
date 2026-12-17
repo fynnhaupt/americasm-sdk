@@ -2,7 +2,7 @@
 
 Type definitions for [AmericasM](https://github.com/Vonsek/AmericasM) TypeScript that runs as JavaScript: server scripts on Node.js, and the pages of NUI, DUI and loading screens. Types only: the package contains no runtime code.
 
-The types are made from AmericasM 3.5.0: the server functions from its [sdk.json](https://americasm.tech/api/v1/sdk.json), the rest from its guides and source code.
+The types are made from AmericasM 3.6.0: the server functions from its [sdk.json](https://americasm.tech/api/v1/sdk.json), the rest from its guides and source code.
 
 Server scripts run on Node only in resources that the server owner lists in `allow_node_resources`. AmericasM compiles all other TypeScript scripts to Lua, including every client and shared script. Use [`@americasm-sdk/tstl-types`](https://www.npmjs.com/package/@americasm-sdk/tstl-types) for those.
 
@@ -78,7 +78,7 @@ Some declarations use `any`, so TypeScript doesn't check these values. Annotate 
 - Arguments and results in `RegisterServerCallback`
 - SQL parameters in `DbQuery`, `DbExecute`, `MySqlExecute` and `MySqlTransaction`
 
-Tables whose fields AmericasM doesn't describe, such as the `data` of `explosionEvent`, are `Record<string, unknown>`.
+Tables whose fields AmericasM doesn't describe, such as database rows, are `Record<string, unknown>`.
 
 ## Pages
 
@@ -103,7 +103,7 @@ What a client script sends with `SendNUIMessage`, `SendDuiMessage` or `SendLoadi
 
 ### Callbacks
 
-NUI pages and loading screens can call a handler that a client script registered with `RegisterNUICallback`. DUI pages can't: they only receive messages.
+NUI pages, DUI pages and loading screens can call a handler that a client script registered with `RegisterNUICallback`.
 
 ```ts
 const message: AmericasmNuiCallback<{ item: string }> = {
@@ -125,7 +125,17 @@ window.addEventListener('message', (event) => {
 window.parent.postMessage(message, 'https://americasm-nui.local');
 ```
 
-The payload must be an object or array. The handler has to call `cb` before it returns: AmericasM sends the reply right after, so a later call is lost and the page gets `{}`.
+The payload must be an object or array. The handler may call `cb` later, for example after a server reply: the page gets its reply then, if `cb` is called within 60 seconds.
+
+AmericasM refuses a call that can't reach a handler. The reply then has `ok: false`, `empty: true` and a `status`:
+
+| Status | Reason                                                          |
+| ------ | --------------------------------------------------------------- |
+| 403    | The other resource only lets its own page call its callbacks    |
+| 404    | The callback doesn't exist, or the other resource isn't running |
+| 503    | Too many calls are waiting for a reply                          |
+
+To call a callback of another resource, put its name in `target`. That resource has to allow it with `callback_strict_mode = false` under `[nui]` in its `resource.toml`.
 
 ### Loading screens
 
@@ -133,7 +143,7 @@ A loading screen gets the progress of the join as `AmericasmLoadingMessage`, and
 
 ### FiveM-style pages
 
-Pages that load `https://americasm-nui.local/americasm-compat-fivem/nui/fivem-nui.js` as their first script can use `GetParentResourceName` and call callbacks with `fetch`. The script takes every reply for itself, so use `fetch` there instead of the `message` listener above. Add the entry for it:
+Pages that load `https://americasm-nui.local/americasm-compat-fivem/nui/fivem-nui.js` as their first script can use `GetParentResourceName` and call callbacks with `fetch`. The script takes every reply for itself, so use `fetch` there instead of the `message` listener above. `fetch` gives up after 10 seconds without a reply. Add the entry for it:
 
 ```json
 "types": ["@americasm-sdk/ts-types/ui", "@americasm-sdk/ts-types/ui/compat"]

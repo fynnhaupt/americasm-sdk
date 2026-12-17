@@ -1,7 +1,7 @@
 /// <reference types="./functions" />
 
 /*
- * Named game natives of AmericasM 3.5.0, from https://americasm.tech/api/v1/sdk.json.
+ * Named game natives of AmericasM 3.6.0, from https://americasm.tech/api/v1/sdk.json.
  * Data: NativeDB, CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), changed.
  *
  * The americasm-compat-fivem resource installs these globals; without it they are nil at runtime.
@@ -1253,14 +1253,26 @@ declare function DecrementEntityCounter(this: void, entity: AmericasmEntity): vo
 /** Native `0x7A0E80085CEDF5EC`. */
 declare function DeleteAllTrains(this: void): void;
 
+/** Native `0x42E65B68B32C7387`. */
+declare function DeleteEntity(this: void, entity: AmericasmEntity): AmericasmEntity;
+
 /** Native `0x9551F511A302F0F2`. */
 declare function DeleteIncident(this: void, p0: number): void;
+
+/** Native `0x78DD3D9C6CE6EBD9`. */
+declare function DeleteObject(this: void, entity: AmericasmEntity): AmericasmEntity;
+
+/** Native `0x066C9A3A33F10EBF`. */
+declare function DeletePed(this: void, entity: AmericasmEntity): AmericasmEntity;
 
 /** Native `0xB2A0083F03883A4B`. */
 declare function DeletePerschar(this: void, entity: AmericasmEntity): void;
 
 /** Native `0xAA26284BA753E8C5`. */
 declare function DeletePropSet(this: void, entity: AmericasmEntity, p1: boolean, p2: boolean): void;
+
+/** Native `0x73B58F071DF56F62`. */
+declare function DeleteVehicle(this: void, entity: AmericasmEntity): AmericasmEntity;
 
 /** Native `0xA3B9C5ACBC079810`. */
 declare function DeleteVolume(this: void, p0: number): void;
@@ -6405,6 +6417,9 @@ declare function SetEntityAsMissionEntity(
   p2: boolean
 ): void;
 
+/** Native `0xE9D4698BB68E2D07`. */
+declare function SetEntityAsNoLongerNeeded(this: void, entity: AmericasmEntity): AmericasmEntity;
+
 /** Native `0x46F179E0F2F92ADD`. */
 declare function SetEntityCanBeDamaged(this: void, entity: AmericasmEntity, p1: boolean): void;
 
@@ -6947,6 +6962,9 @@ declare function SetObjectAllowLowLodBuoyancy(
   p1: boolean
 ): void;
 
+/** Native `0xA45A5C19C51DD214`. */
+declare function SetObjectAsNoLongerNeeded(this: void, entity: AmericasmEntity): AmericasmEntity;
+
 /** Native `0xE809A77600466002`. */
 declare function SetObjectBreakScale(this: void, entity: AmericasmEntity, p1: number): void;
 
@@ -7116,6 +7134,9 @@ declare function SetPedAsGroupMember(
   entity: AmericasmEntity,
   entity2: AmericasmEntity
 ): void;
+
+/** Native `0xC9AB631CDA6A22BD`. */
+declare function SetPedAsNoLongerNeeded(this: void, entity: AmericasmEntity): AmericasmEntity;
 
 /** Native `0xE734F08A346BFE06`. */
 declare function SetPedBlackboardBool(
@@ -8107,6 +8128,9 @@ declare function SetVehicleAllowHomingMissleLockonSynced(
   entity: AmericasmEntity,
   p1: boolean
 ): void;
+
+/** Native `0xBE729DC69D64058B`. */
+declare function SetVehicleAsNoLongerNeeded(this: void, entity: AmericasmEntity): AmericasmEntity;
 
 /** Native `0xE326BD21AFECAB6A`. */
 declare function SetVehicleAutomaticallyAttaches(

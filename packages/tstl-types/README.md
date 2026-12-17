@@ -2,7 +2,7 @@
 
 Type definitions for [AmericasM](https://github.com/Vonsek/AmericasM) scripts written in TypeScript and compiled to Lua with [TypeScriptToLua](https://typescripttolua.github.io). Types only: the package contains no runtime code.
 
-The types are made from AmericasM 3.5.0, as described in its [sdk.json](https://americasm.tech/api/v1/sdk.json).
+The types are made from AmericasM 3.6.0, as described in its [sdk.json](https://americasm.tech/api/v1/sdk.json).
 
 They also fit the `.ts` scripts that AmericasM compiles to Lua itself; for those you only need the types, not the compiler setup below.
 
@@ -99,12 +99,11 @@ Some declarations still use `any` and will get more precise types later:
 - Arguments and results of server callbacks in `RegisterServerCallback`, `TriggerServerCallback` and `AwaitServerCallback`
 - The reply in `RegisterNUICallback`
 - Arguments and out-values of the `InvokeNative` functions
-- The first result of `PerformHttpRequest`: a request id with a callback, otherwise whether the webhook was queued
 - SQL parameters in `DbQuery`, `DbExecute`, `MySqlExecute` and `MySqlTransaction`
 
 Until then, TypeScript doesn't check these values, so annotate them yourself, for example `(playerId: number) => ...` in an event handler.
 
-Tables whose fields AmericasM doesn't describe, such as the `data` of `explosionEvent`, are `Record<string, unknown>`.
+Tables whose fields AmericasM doesn't describe, such as database rows, are `Record<string, unknown>`.
 
 ## License
 

@@ -6,8 +6,8 @@
 
 /**
  * Calls the handler that a client script registered with `RegisterNUICallback`. Send it with
- * `parent.postMessage(message, 'https://americasm-nui.local')`. Only NUI pages and loading screens
- * can: AmericasM ignores messages from a DUI page. A message over 64 KiB gets no reply.
+ * `parent.postMessage(message, 'https://americasm-nui.local')`. NUI pages, DUI pages and loading
+ * screens can send it. A message over 64 KiB gets no reply.
  */
 interface AmericasmNuiCallback<Payload extends object = object> {
   /** Name of the callback: 1 to 64 letters, digits, `_`, `:` or `-`. */
@@ -19,6 +19,11 @@ interface AmericasmNuiCallback<Payload extends object = object> {
    * `{}`.
    */
   payload?: Payload;
+  /**
+   * Name of another resource whose callback to call. By default, the call goes to the resource of the
+   * page. The other resource has to set `callback_strict_mode = false`, or the call is refused.
+   */
+  target?: string;
 }
 
 /**
@@ -34,17 +39,30 @@ type AmericasmNuiReply<Data extends object = Record<string, unknown>> = {
   | {
       ok: true;
       /**
-       * What the handler passed to `cb` before it returned, otherwise what it returned. A string,
-       * number or boolean arrives as `{ result: value }`, and `nil` as `{}`. A call to `cb` after
-       * the handler returned is lost.
+       * What the handler passed to `cb`, otherwise what it returned. A string, number or boolean
+       * arrives as `{ result: value }`, and `nil` as `{}`. The handler may call `cb` after it
+       * returns: the reply waits for it, up to 60 seconds. If `cb` is never called, `{}` arrives once
+       * Lua collects it.
        */
       data: Data;
     }
   | {
       /** The callback failed. */
       ok: false;
+      empty?: undefined;
       /** Describes the error, when AmericasM gives one. */
       data: unknown;
+    }
+  | {
+      /** The call was refused, so no handler ran. */
+      ok: false;
+      empty: true;
+      /**
+       * 403 when the `target` only lets its own page call its callbacks, 404 when the callback doesn't
+       * exist or the `target` isn't running, 503 when too many calls wait for a reply.
+       */
+      status: 403 | 404 | 503;
+      data: null;
     }
 );
 
