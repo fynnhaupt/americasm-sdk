@@ -13,7 +13,7 @@
 - `server/functions.d.ts` — the server and shared functions from `sdk.json`, after the types they use and the built-in events
 - `server/runtime.d.ts` — the globals AmericasM adds on Node, such as `onNet` and `setTick`
 - `web/index.d.ts` — the entry for pages: the messages between a page and its resource
-- `web/compat-fivem.d.ts` — the entry for pages that load the script of the `americasm-compat-fivem` resource. Never reference it from `web/index.d.ts`
+- `web/compat.d.ts` — the entry for pages that load the script of the `americasm-compat-fivem` resource. Never reference it from `web/index.d.ts`
 
 The entries are listed in `exports` in `package.json`.
 

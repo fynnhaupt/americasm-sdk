@@ -134,7 +134,7 @@ A loading screen gets the progress of the join as `AmericasmLoadingMessage`, and
 Pages that load `https://americasm-nui.local/americasm-compat-fivem/nui/fivem-nui.js` as their first script can use `GetParentResourceName` and call callbacks with `fetch`. Add the entry for it:
 
 ```json
-"types": ["@americasm-sdk/ts-types/web", "@americasm-sdk/ts-types/web/compat-fivem"]
+"types": ["@americasm-sdk/ts-types/web", "@americasm-sdk/ts-types/web/compat"]
 ```
 
 ## License

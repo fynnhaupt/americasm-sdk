@@ -22,15 +22,23 @@ interface AmericasmNuiCallback<Payload = unknown> {
  * The answer to an `AmericasmNuiCallback`, sent to the page as a `message` event. Check that
  * `event.source === window.parent` before using it.
  */
-interface AmericasmNuiReply<Data = unknown> {
+type AmericasmNuiReply<Data = unknown> = {
   __nuiReply: true;
   /** The `reqId` of the callback this answers. */
   reqId: number;
-  /** False when the callback failed. `data` then describes the error. */
-  ok: boolean;
-  /** What the handler passed to `cb`. */
-  data: Data;
-}
+} & (
+  | {
+      ok: true;
+      /** What the handler passed to `cb`. */
+      data: Data;
+    }
+  | {
+      /** The callback failed. */
+      ok: false;
+      /** Describes the error, when AmericasM gives one. */
+      data: unknown;
+    }
+);
 
 // Loading screen
 

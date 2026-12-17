@@ -27,8 +27,8 @@
     "./web": {
       "types": "./web/index.d.ts"
     },
-    "./web/compat-fivem": {
-      "types": "./web/compat-fivem.d.ts"
+    "./web/compat": {
+      "types": "./web/compat.d.ts"
     }
   },
   "files": [
