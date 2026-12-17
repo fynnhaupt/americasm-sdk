@@ -1,5 +1,5 @@
 {
-  "name": "@americasm-sdk/ts2lua-types",
+  "name": "@americasm-sdk/tstl-types",
   "description": "A npm package containing type definitions for americasm with typescript to lua.",
   "version": "0.0.0",
   "license": "MIT",
@@ -11,7 +11,7 @@
   "keywords": [
     "typescript",
     "lua",
-    "ts2lua",
+    "tstl",
     "types",
     "americasm"
   ],

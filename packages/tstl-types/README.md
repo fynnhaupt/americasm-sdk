@@ -1,4 +1,4 @@
-# @americasm-sdk/ts2lua-types
+# @americasm-sdk/tstl-types
 
 Type definitions for [AmericasM](https://github.com/Vonsek/AmericasM) scripts written in TypeScript and compiled to Lua with [TypeScriptToLua](https://typescripttolua.github.io). Types only: the package contains no runtime code.
 
@@ -9,7 +9,7 @@ Not compiling to Lua? Use [`@americasm-sdk/ts-types`](https://www.npmjs.com/pack
 Install the compiler and the Lua types next to this package:
 
 ```sh
-pnpm add -D @americasm-sdk/ts2lua-types typescript-to-lua lua-types typescript@6.0.2
+pnpm add -D @americasm-sdk/tstl-types typescript-to-lua lua-types typescript@6.0.2
 ```
 
 TypeScriptToLua only works with the exact TypeScript version it asks for as a peer dependency. `6.0.2` is the one for `typescript-to-lua` 1.37.5; newer releases may need another.
@@ -27,7 +27,7 @@ Add the package and the Lua 5.4 standard library to `types` in your `tsconfig.js
     "module": "ESNext",
     "moduleResolution": "bundler",
     "strict": true,
-    "types": ["lua-types/5.4", "@americasm-sdk/ts2lua-types"]
+    "types": ["lua-types/5.4", "@americasm-sdk/tstl-types"]
   },
   "include": ["client/**/*.ts"],
   "tstl": {

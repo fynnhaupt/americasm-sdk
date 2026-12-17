@@ -1,6 +1,6 @@
 ## Package
 
-`@americasm-sdk/ts2lua-types`: global type definitions for [AmericasM](https://github.com/Vonsek/AmericasM) scripts written in TypeScript and compiled to Lua 5.4 with [TypeScriptToLua](https://typescripttolua.github.io). Types for scripts that stay TypeScript or JavaScript belong in [`../ts-types`](../ts-types).
+`@americasm-sdk/tstl-types`: global type definitions for [AmericasM](https://github.com/Vonsek/AmericasM) scripts written in TypeScript and compiled to Lua 5.4 with [TypeScriptToLua](https://typescripttolua.github.io). Types for scripts that stay TypeScript or JavaScript belong in [`../ts-types`](../ts-types).
 
 ## Stack
 

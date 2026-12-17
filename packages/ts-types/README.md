@@ -2,7 +2,7 @@
 
 TypeScript type definitions for [AmericasM](https://github.com/Vonsek/AmericasM). Types only: the package contains no runtime code.
 
-Compiling to Lua with [TypeScriptToLua](https://typescripttolua.github.io)? Use [`@americasm-sdk/ts2lua-types`](https://www.npmjs.com/package/@americasm-sdk/ts2lua-types) instead.
+Compiling to Lua with [TypeScriptToLua](https://typescripttolua.github.io)? Use [`@americasm-sdk/tstl-types`](https://www.npmjs.com/package/@americasm-sdk/tstl-types) instead.
 
 ## Installation
 
