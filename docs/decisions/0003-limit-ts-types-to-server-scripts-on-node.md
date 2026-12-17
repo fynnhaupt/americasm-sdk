@@ -1,5 +1,7 @@
 # Limit ts-types to server scripts on Node
 
+Superseded by [0004](0004-limit-ts-types-to-typescript-that-runs-as-javascript.md).
+
 `ts-types` only describes server scripts that AmericasM runs on Node.js. It compiles every other TypeScript script to Lua, client and shared ones included, so those need `tstl-types`.
 
 ## Considered options
