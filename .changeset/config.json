@@ -6,7 +6,7 @@
   "changelog": [
     "@changesets/changelog-github",
     {
-      "repo": "fynnhaupt/americasm-types"
+      "repo": "fynnhaupt/americasm-sdk"
     }
   ],
   "commit": false,

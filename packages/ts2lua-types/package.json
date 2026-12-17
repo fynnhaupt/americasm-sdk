@@ -1,0 +1,49 @@
+{
+  "name": "@americasm-sdk/ts2lua-types",
+  "description": "A npm package containing type definitions for americasm with typescript to lua.",
+  "version": "0.0.0",
+  "license": "MIT",
+  "author": {
+    "name": "Fynn Haupt",
+    "email": "fynn.haupt2@gmail.com",
+    "url": "https://fynnhaupt.de"
+  },
+  "keywords": [
+    "typescript",
+    "lua",
+    "ts2lua",
+    "types",
+    "americasm"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/fynnhaupt/americasm-sdk"
+  },
+  "files": [
+    "**/*.d.ts"
+  ],
+  "scripts": {
+    "type-check": "tsc --noEmit",
+    "lint": "eslint --cache --max-warnings 0 --no-warn-ignored .",
+    "lint:fix": "eslint --cache --max-warnings 0 --no-warn-ignored --fix .",
+    "format": "prettier --check --ignore-unknown .",
+    "format:fix": "prettier --write --ignore-unknown ."
+  },
+  "dependencies": {
+    "@typescript-to-lua/language-extensions": "^1.19.0",
+    "lua-types": "^2.15.0"
+  },
+  "peerDependencies": {
+    "typescript-to-lua": "^1.37.5"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "eslint": "^10.17.0",
+    "globals": "^17.15.0",
+    "lint-staged": "^17.7.0",
+    "prettier": "^3.10.3",
+    "typescript": "^6.0.2",
+    "typescript-eslint": "^8.76.0",
+    "typescript-to-lua": "^1.37.5"
+  }
+}

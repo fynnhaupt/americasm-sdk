@@ -1,51 +1,48 @@
 ## Project
 
-AmericasM Types: TypeScript type definitions for [AmericasM](https://github.com/Vonsek/AmericasM). Shipped as a public npm package (`americasm-types`) on npm. Types only: no runtime code is published.
+AmericasM SDK: a monorepo of public npm packages for building on [AmericasM](https://github.com/Vonsek/AmericasM). Work in progress: the packages only hold placeholder types so far.
 
 ## Stack
 
-pnpm, Node 26.
+pnpm workspace, Turborepo, Node 26.
 
-- Language: TypeScript 6, `tsc`
-- Lua: `typescript-to-lua`, `lua-types`
-- Tests: `vitest`
-- Tooling: `eslint` (`typescript-eslint`), `prettier`, `husky`, `lint-staged`
+- Language: TypeScript 6
+- Tooling: `eslint` (`typescript-eslint`, per package), `prettier`, `husky`, `lint-staged`
 - Releases: `@changesets/cli`, `@changesets/changelog-github`
+
+There are no tests and no build step.
 
 ## Layout
 
-Source files hold global declarations: consumers' scripts use them, not this package.
+- `packages/ts-types/` — `@americasm-sdk/ts-types`: types for TypeScript
+- `packages/ts2lua-types/` — `@americasm-sdk/ts2lua-types`: types for TypeScript compiled to Lua with TypeScriptToLua
+- `docs/` — conventions and glossary
+- `.changeset/` — pending changesets and their config
+- `turbo.json` — the tasks Turborepo runs across packages
 
-- `src/client/` — types for client scripts
-- `src/server/` — types for server scripts
-- `src/shared/` — types for shared scripts
-- `src/*/lua/index.ts` — the side's `/lua` entry, for TypeScriptToLua
-- `src/*/lua/` — the declarations behind the `/lua` entries; `functions.ts` and `natives.ts` are generated
-- `src/*/lua/compat.ts` — the side's `/lua/compat` entry, for the globals of `americasm-compat-fivem`
-- `scripts/` — the generator: reads a pinned AmericasM release, with more precise types in `overrides.mjs`
-- `test/` — compiles scripts against the built entries with TypeScriptToLua
-- `dist/` — compiled output (git-ignored); only its `.d.ts` files get published
-
-Every entry is listed in both `exports` and `typesVersions` in `package.json`; keep the two in sync.
+Before working in a package, read its `AGENTS.md`. Each package has its own ESLint, Prettier and TypeScript config; the root has no ESLint or TypeScript config.
 
 ## Commands
 
-| Command           | Purpose                       |
-| ----------------- | ----------------------------- |
-| `pnpm dev`        | Compile in watch mode         |
-| `pnpm build`      | Compile to `dist/`            |
-| `pnpm generate`   | Generate types from AmericasM |
-| `pnpm test`       | Build, then run the tests     |
-| `pnpm lint`       | ESLint, zero warnings allowed |
-| `pnpm lint:fix`   | ESLint with fixes             |
-| `pnpm format`     | Prettier check                |
-| `pnpm format:fix` | Prettier                      |
+Run from the root:
 
-A Husky pre-commit hook runs lint-staged.
+| Command                     | Purpose                             |
+| --------------------------- | ----------------------------------- |
+| `pnpm turbo run type-check` | Check types in every package        |
+| `pnpm turbo run lint`       | ESLint, zero warnings allowed       |
+| `pnpm turbo run lint:fix`   | ESLint with fixes                   |
+| `pnpm turbo run format`     | Prettier check, root files included |
+| `pnpm turbo run format:fix` | Prettier, root files included       |
+| `pnpm format`               | Prettier check for root files only  |
+| `pnpm changeset`            | Add a changeset                     |
+
+For one package, add a filter, such as `--filter @americasm-sdk/ts-types`.
+
+A Husky pre-commit hook runs lint-staged (Prettier only). The Check workflow runs `format`, `lint` and `type-check` on every PR.
 
 ## Releases
 
-Every change that should ship needs a changeset (`pnpm changeset`). On push to `main`, the Deploy workflow opens a release PR; merging it publishes the package via `pnpm publish-package` (format, lint, build, then `changeset publish`).
+Every change that should ship needs a changeset that names the affected packages. On push to `main`, the Deploy workflow opens a release PR; merging it publishes the packages via `pnpm publish-package` (format, lint, type-check, then `changeset publish`).
 
 ## Conventions
 

@@ -1,0 +1,19 @@
+{
+  "$schema": "https://raw.githubusercontent.com/TypeScriptToLua/TypeScriptToLua/master/tsconfig-schema.json",
+  "compilerOptions": {
+    "target": "ES2017",
+    "lib": ["esnext"],
+    "strict": true,
+    "esModuleInterop": true,
+    "module": "nodenext",
+    "moduleDetection": "legacy",
+    "resolveJsonModule": true,
+    "isolatedModules": true,
+    "incremental": true
+  },
+  "tstl": {
+    "luaTarget": "5.4"
+  },
+  "include": ["**/*.d.ts"],
+  "exclude": ["node_modules"]
+}
