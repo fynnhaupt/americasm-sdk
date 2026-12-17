@@ -2,6 +2,8 @@
 
 Type definitions for [AmericasM](https://github.com/Vonsek/AmericasM) scripts written in TypeScript and compiled to Lua with [TypeScriptToLua](https://typescripttolua.github.io). Types only: the package contains no runtime code.
 
+The types are made from AmericasM 3.5.0, as described in its [sdk.json](https://americasm.tech/api/v1/sdk.json).
+
 Not compiling to Lua? Use [`@americasm-sdk/ts-types`](https://www.npmjs.com/package/@americasm-sdk/ts-types) instead.
 
 ## Installation
@@ -73,9 +75,10 @@ About 2,100 named game natives, such as `SetEntityVisible`, have their own entry
 
 There is a `server/natives` entry too, but it is empty for now: AmericasM only lists natives for the client.
 
-- Names, parameters and purposes come from community research. The doc comment says when a name is unconfirmed.
+- The doc comment holds the native's hash. Parameters whose purpose isn't known have names such as `p0`.
 - Parameters whose type isn't known are typed as `unknown`.
-- Pass positions as one `vector3`, for example `{ x: 0, y: 0, z: 70 }`, not as three numbers.
+- Pass positions as three numbers, `x, y, z`, not as one `vector3`.
+- Values that a native returns through out-parameters come back after its own result.
 
 ### Loose types
 
@@ -85,10 +88,13 @@ Some declarations still use `any` and will get more precise types later:
 - State bag values in `GetStateBag`, `SetStateBag` and `AddStateBagChangeHandler`
 - Arguments and results of server callbacks in `RegisterServerCallback`, `TriggerServerCallback` and `AwaitServerCallback`
 - The reply in `RegisterNUICallback`
-- Out-values of the `InvokeNative` functions
+- Arguments and out-values of the `InvokeNative` functions
+- The first result of `PerformHttpRequest`: a request id with a callback, otherwise whether the webhook was queued
 - SQL parameters in `DbQuery`, `DbExecute`, `MySqlExecute` and `MySqlTransaction`
 
 Until then, TypeScript doesn't check these values, so annotate them yourself, for example `(playerId: number) => ...` in an event handler.
+
+Tables whose fields AmericasM doesn't describe, such as the `data` of `explosionEvent`, are `Record<string, unknown>`.
 
 ## License
 

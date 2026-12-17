@@ -5,25 +5,16 @@
 
 // Types
 
-/** A database row by column name. A column that is NULL is `undefined`. */
-type AmericasmDbRow = Record<string, string | number | undefined>;
-
-interface AmericasmMySqlResult {
-  affectedRows: number;
-  changedRows: number;
-  insertId: number;
-}
-
 /**
- * Receives the answer of an HTTP request. `status` is 0 and `error` says why when there was no
- * answer; `error` is `HTTP <code>` for 4xx and 5xx.
+ * Receives the answer of an HTTP request. `status` is 0 and `errorData` says why when no answer
+ * arrived; `errorData` is `HTTP <code>` for 4xx and 5xx.
  */
 type AmericasmHttpCallback = (
   this: void,
   status: number,
   body: string | undefined,
   headers: Record<string, string> | undefined,
-  error: string | undefined
+  errorData: string | undefined
 ) => void;
 
 interface AmericasmSoundOptions {
@@ -36,7 +27,6 @@ interface AmericasmSoundOptions {
 
 /** Wardrobe slots count from 1; 0 removes the item. */
 interface AmericasmAppearance {
-  /** Ped model hash or name. */
   model?: number | string;
   hair?: number;
   hairColor?: number;
@@ -46,20 +36,15 @@ interface AmericasmAppearance {
   pants?: number;
   shoes?: number;
   accessories?: number;
-  hat?: number;
-  glasses?: number;
-  undershirt?: number;
 }
 
 interface AmericasmVehicleOptions {
   plate?: string;
-  /** RGB as one number, for example `0xff0000`. */
+  /** RGB colour. */
   color_primary?: number;
-  /** RGB as one number, for example `0xff0000`. */
+  /** RGB colour. */
   color_secondary?: number;
-  /** 0 to 1000. */
   body_health?: number;
-  /** 0 to 1000. */
   engine_health?: number;
   locked?: boolean;
   owner_identity?: string;
@@ -85,55 +70,16 @@ interface AmericasmPedOptions {
   meta_json?: string;
   max_health?: number;
   health?: number;
+  /** Seconds until a dead ped's body is removed, 30 by default. 0 keeps it. */
   death_seconds?: number;
 }
-
-// Built-in events
 
 /** Holds a connecting player back while the server decides. */
 interface AmericasmDeferrals {
   defer(this: void): void;
-  /** Shows the player a message while they wait. */
   update(this: void, message: string): void;
   /** Lets the player in, or refuses them when there is a reason. */
   done(this: void, reason?: string): void;
-}
-
-interface AmericasmWeaponDamage {
-  hitGlobalId: number;
-  hitGlobalIds: number[];
-  weaponType: number;
-  weaponDamage: number;
-  hitComponent: number;
-  damageType: number;
-  willKill: boolean;
-}
-
-interface AmericasmExplosion {
-  posX: number;
-  posY: number;
-  posZ: number;
-  explosionType: number;
-  damageScale: number;
-  cameraShake: number;
-  isAudible: boolean;
-  isInvisible: boolean;
-}
-
-interface AmericasmWeaponDrop {
-  weaponHash: number;
-  ammo: number;
-  attachments: number[];
-  x: number;
-  y: number;
-  z: number;
-  ownerId: number;
-}
-
-/** A weapon that lies on the ground. */
-interface AmericasmGroundWeapon extends AmericasmWeaponDrop {
-  dropId: number;
-  expiresAtMs: number;
 }
 
 interface AmericasmShot {
@@ -144,21 +90,22 @@ interface AmericasmShot {
   z: number;
   hit: boolean;
   victimId?: number;
-  /** Shots since the last event. */
+  /** How many shots this event stands for. */
   count: number;
 }
 
+// Built-in events
+
 interface AmericasmBuiltinEvents {
   /**
-   * A player is connecting. Use the deferrals to hold or refuse them; `source` is their id.
-   * `identity` is their verified `cta:<hex>` identity. Cancellable.
+   * A player is connecting. Use deferrals (defer, update, done) to hold or refuse them; `source` is
+   * their id. Cancellable.
    */
   playerConnecting: (
     this: void,
     name: string,
     setKickReason: (this: void, reason: string) => void,
-    deferrals: AmericasmDeferrals,
-    identity: string
+    deferrals: AmericasmDeferrals
   ) => void;
   /** A player has fully joined. */
   playerJoining: (this: void, source: number, name: string) => void;
@@ -183,8 +130,8 @@ interface AmericasmBuiltinEvents {
     damage: number,
     hitBone: number
   ) => void;
-  /** FiveM-shaped form of `OnWeaponDamage` for converted resources. Cancellable. */
-  weaponDamageEvent: (this: void, sender: number, data: AmericasmWeaponDamage) => void;
+  /** `OnWeaponDamage` with its details in a table. Cancellable. */
+  weaponDamageEvent: (this: void, sender: number, data: Record<string, unknown>) => void;
   /** A client wants to create an entity. Cancel to refuse it. Cancellable. */
   OnEntityCreating: (
     this: void,
@@ -196,7 +143,7 @@ interface AmericasmBuiltinEvents {
     z: number
   ) => void;
   /** A client caused an explosion. Cancel to stop it. Cancellable. */
-  explosionEvent: (this: void, sender: number, data: AmericasmExplosion) => void;
+  explosionEvent: (this: void, sender: number, data: Record<string, unknown>) => void;
   /** Anti-cheat flagged a player. */
   OnSuspiciousAction: (
     this: void,
@@ -206,32 +153,25 @@ interface AmericasmBuiltinEvents {
     strikes: number
   ) => void;
   /** A player is about to drop a weapon. Cancel to keep it in their hands. Cancellable. */
-  OnWeaponDrop: (
-    this: void,
-    source: number,
-    data: AmericasmWeaponDrop & { reason: string }
-  ) => void;
+  OnWeaponDrop: (this: void, source: number, data: Record<string, unknown>) => void;
   /** A weapon was dropped on the ground. */
-  weaponDropped: (
-    this: void,
-    source: number,
-    data: AmericasmGroundWeapon & { reason: string }
-  ) => void;
+  weaponDropped: (this: void, source: number, data: Record<string, unknown>) => void;
   /** A player is about to pick up a weapon. Cancel to refuse it. Cancellable. */
-  OnWeaponPickup: (this: void, source: number, data: AmericasmGroundWeapon) => void;
+  OnWeaponPickup: (this: void, source: number, data: Record<string, unknown>) => void;
   /** A weapon was picked up. */
-  weaponPickedUp: (this: void, source: number, data: AmericasmGroundWeapon) => void;
-  /** A player fired. Coalesced to about 10 per second per player. */
+  weaponPickedUp: (this: void, source: number, data: Record<string, unknown>) => void;
+  /**
+   * A player fired. `data` is { source, weaponHash, x, y, z, hit, victimId, count }, coalesced to
+   * about 10 per second per player.
+   */
   'americasm:shotFired': (this: void, source: number, data: AmericasmShot) => void;
-  /** A player sent an event more often than `SetNetEventRateLimit` allows. */
-  onNetEventRateLimited: (this: void, player: number, eventName: string) => void;
   /** A resource's settings were changed in the panel. */
   onResourceConfigChanged: (
     this: void,
     resourceName: string,
     values: Record<string, unknown>
   ) => void;
-  /** A player hit a server ped of this resource (needs the `ped_damage` capability). */
+  /** A player hit a server ped of this resource (needs the ped_damage capability). */
   pedDamaged: (
     this: void,
     netId: number,
@@ -411,7 +351,7 @@ declare function SetMapName(this: void, name: string): void;
  * @param sql Parameterized SELECT statement targeting `res_<resource>__*` tables.
  * @param params Optional array of positional `?` parameter values.
  */
-declare function DbQuery(this: void, sql: string, params?: any[]): AmericasmDbRow[];
+declare function DbQuery(this: void, sql: string, params?: any[]): Record<string, unknown>[];
 
 /**
  * Executes a parameterized SQL write (`CREATE TABLE`/`INSERT`/`UPDATE`/`DELETE`/`DROP TABLE`)
@@ -422,9 +362,9 @@ declare function DbQuery(this: void, sql: string, params?: any[]): AmericasmDbRo
 declare function DbExecute(this: void, sql: string, params?: any[]): number;
 
 /**
- * Runs one MySQL-dialect statement (as FiveM resources write them) on the server database in the
- * shared `res_mysql__*` tables. Used by `@americasm-mysql/lib/MySQL.lua`, which gives converted
- * resources `MySQL.query` / `MySQL.Async` / `exports.oxmysql`. Needs the `db` capability.
+ * Runs one MySQL-dialect statement on the server database in the shared `res_mysql__*` tables. Used
+ * by `@americasm-mysql/lib/MySQL.lua`, which gives converted resources `MySQL.query` /
+ * `MySQL.Async` / `exports.oxmysql`. Needs the `db` capability.
  * @param sql SELECT, INSERT (IGNORE, ... SET, ON DUPLICATE KEY UPDATE), REPLACE, UPDATE, DELETE,
  * TRUNCATE, CREATE TABLE or DROP TABLE; backtick names and MySQL table options are accepted.
  * @param params A list for `?`, or named values for `@name` / `:name` (keys with or without the
@@ -435,7 +375,7 @@ declare function MySqlExecute(
   sql: string,
   params?: any[] | Record<string, unknown>
 ): LuaMultiReturn<
-  [rows: AmericasmDbRow[], columns: string[]] | [result: AmericasmMySqlResult, columns: undefined]
+  [result: Record<string, unknown>[] | Record<string, unknown>, columns: string[] | undefined]
 >;
 
 /**
@@ -532,7 +472,7 @@ declare function TransferPlayerMoney(
  */
 declare function NetworkGetEntityOwner(this: void, entity: number): number;
 
-// Entity authority
+// EntityAuthority
 
 /**
  * Configures the server-authoritative orphan retention policy for a replicated entity (`0` =
@@ -544,6 +484,23 @@ declare function NetworkGetEntityOwner(this: void, entity: number): number;
 declare function SetEntityOrphanMode(this: void, netId: number, mode: number): void;
 
 // Events
+
+/**
+ * Lets each player send a network event to the server at most `count` times in any `windowMs`
+ * milliseconds. Extra events are dropped before any handler runs, in every resource. The server
+ * logs it and raises `onNetEventRateLimited(player, eventName)`, at most once per window (and once
+ * a second) for each player and event. The limit ends when the resource that set it stops. Events
+ * the server sends itself are not counted.
+ * @param eventName Name of the network event.
+ * @param count Events allowed per window, 1 to 1000.
+ * @param windowMs Window length in milliseconds, 1 to 3600000 (one hour).
+ */
+declare function SetNetEventRateLimit(
+  this: void,
+  eventName: string,
+  count: number,
+  windowMs: number
+): void;
 
 /**
  * Sends a bounded reliable NetEvent from the server to one player ID or -1 (broadcast).
@@ -627,7 +584,7 @@ declare function RemovePrincipal(this: void, child: string, parent: string): boo
 
 /**
  * Returns one identifier of a connected player, or nil. Without `index` it is the verified
- * persistent Ed25519 `cta:<hex>` identity; with it, entry `index` (from 0, as in FiveM) of
+ * persistent Ed25519 `cta:<hex>` identity; with it, entry `index` (from 0) of
  * `GetPlayerIdentifiers`.
  * @param playerId Connected player ID (`1..=65535`); a numeric string is accepted.
  * @param index Optional 0-based index into the player's identifiers.
@@ -708,21 +665,7 @@ declare function DropPlayer(this: void, targetId: number, reason?: string): bool
  */
 declare function BanPlayer(this: void, targetId: number, reason?: string): boolean;
 
-// RPC
-
-/**
- * Registers a named server-side RPC handler callable from clients via TriggerServerCallback /
- * AwaitServerCallback (auto-disposed on stop/restart).
- * @param name Unique RPC callback name (e.g. `'coffee:buy'`).
- * @param handler Server handler receiving caller PlayerId and request arguments.
- */
-declare function RegisterServerCallback(
-  this: void,
-  name: string,
-  handler: (this: void, source: number, ...args: any[]) => any
-): boolean;
-
-// Routing buckets
+// RoutingBuckets
 
 /**
  * Assigns a player to an instanced routing bucket (dimension ID; default 0). Players only sync
@@ -744,6 +687,37 @@ declare function GetPlayerRoutingBucket(this: void, playerId: number): number;
  * @param bucket Routing bucket / dimension ID (0 = default shared world).
  */
 declare function SetEntityRoutingBucket(this: void, netId: number, bucket: number): void;
+
+// RPC
+
+/**
+ * Registers a named server-side RPC handler callable from clients via TriggerServerCallback /
+ * AwaitServerCallback (auto-disposed on stop/restart).
+ * @param name Unique RPC callback name (e.g. `'coffee:buy'`).
+ * @param handler Server handler receiving caller PlayerId and request arguments.
+ */
+declare function RegisterServerCallback(
+  this: void,
+  name: string,
+  handler: (this: void, source: number, ...args: any[]) => any
+): boolean;
+
+// StateBags
+
+/**
+ * Makes a key of a player's State Bag private: replicated writes to it reach that player only,
+ * other clients lose the value they had, and server scripts still read it. Lasts until it is turned
+ * off or the player leaves. Call it before the first write of the key (the same tick is enough).
+ * @param playerId The player who owns the State Bag.
+ * @param key State Bag key name (1 to 128 bytes).
+ * @param isPrivate Defaults to true; false sends the key to every client again.
+ */
+declare function SetPlayerStatePrivate(
+  this: void,
+  playerId: number,
+  key: string,
+  isPrivate?: boolean
+): void;
 
 // Vehicles
 
@@ -785,48 +759,34 @@ declare function SetVehicleDirt(this: void, netId: number, level: number): boole
 // Webhooks
 
 /**
- * Sends an HTTP request off the tick and calls `cb` with the response.
- *
- * Needs the http capability (`allow_http_resources`) and a host in `webhook_allowed_hosts` (ports
- * 80/443, or a `host:port` entry) or an exact `host:port` in `private_backend_hosts`, such as
- * `127.0.0.1:3000`. Private, loopback and metadata addresses are blocked after DNS unless the target
- * is a listed private backend; metadata and link-local addresses are always blocked. At most 16
- * headers and 8 requests in flight per resource, 15 s timeout, no redirects.
- * @param url Target http:// or https:// URL.
- * @param cb Receives the status code, the body (at most 1 MiB), the headers and an error. `status` is
- * 0 when no answer arrived, and `errorData` says why; for 4xx and 5xx it is `HTTP <code>`.
- * @param method HTTP method. Defaults to `GET`.
- * @param data Request body (at most 16 KiB). Content-Type defaults to application/json.
- * @param headers Headers sent with the request, such as Authorization.
- * @returns A request id, or `nil` and an error.
+ * Two forms. With a callback (`PerformHttpRequest(url, cb, method, data, headers)`) it sends one
+ * request off the tick and later calls `cb(status, body, headers, errorData)` with the status code,
+ * the response body (max 1 MiB) and the response headers; it returns a request id, or nil and an
+ * error. `status` is 0 and `errorData` says why when no answer arrived; `errorData` is `'HTTP
+ * <code>'` for 4xx/5xx. Without a callback (`PerformHttpRequest(url, method, body, headers)`) it
+ * queues a reliable webhook with retries and returns `ok, message`. Both need the http capability
+ * (`allow_http_resources`) and a host in `webhook_allowed_hosts` (ports 80/443, or a `host:port`
+ * entry); private, loopback and metadata addresses are blocked after DNS. The callback form may
+ * also reach an exact `host:port` in `private_backend_hosts` (e.g. `127.0.0.1:3000`); metadata and
+ * link-local addresses stay blocked. Max 16 KiB request body, 16 headers, 8 requests in flight per
+ * resource, 15 s timeout, no redirects.
+ * @param url Target http:// or https:// URL (allowlisted host, or a listed private backend for the
+ * callback form).
+ * @param callbackOrMethod A function selects the callback form; a string is the method of the
+ * queued form (default 'POST').
+ * @param methodOrBody Callback form: HTTP method (default 'GET'). Queued form: request body.
+ * @param bodyOrHeaders Callback form: request body (max 16 KiB; Content-Type defaults to
+ * application/json). Queued form: header map.
+ * @param headers Callback form: flat header map sent with the request (e.g. Authorization).
  */
 declare function PerformHttpRequest(
   this: void,
   url: string,
-  cb: AmericasmHttpCallback,
-  method?: string,
-  data?: string,
+  callbackOrMethod?: AmericasmHttpCallback | string,
+  methodOrBody?: string,
+  bodyOrHeaders?: string | Record<string, string>,
   headers?: Record<string, string>
-): LuaMultiReturn<[requestId: number, error: undefined] | [requestId: undefined, error: string]>;
-
-/**
- * Queues a reliable webhook with retries.
- *
- * Needs the http capability (`allow_http_resources`) and a host in `webhook_allowed_hosts` (ports
- * 80/443, or a `host:port` entry). Private, loopback and metadata addresses are blocked after DNS.
- * @param url Target http:// or https:// URL.
- * @param method HTTP method. Defaults to `POST`.
- * @param body Request body (at most 16 KiB).
- * @param headers Headers sent with the request (at most 16).
- * @returns Whether the webhook was queued, and a message.
- */
-declare function PerformHttpRequest(
-  this: void,
-  url: string,
-  method?: string,
-  body?: string,
-  headers?: Record<string, string>
-): LuaMultiReturn<[ok: boolean, message: string | undefined]>;
+): LuaMultiReturn<[result: any, error: string | undefined]>;
 
 /**
  * Opens a WebSocket client connection to a backend off the tick thread and returns its id at once

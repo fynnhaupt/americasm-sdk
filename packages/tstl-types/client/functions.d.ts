@@ -5,6 +5,19 @@
 
 // Types
 
+/** An entity that a native returned. Pass it on as it is. */
+interface AmericasmEntityHandle {
+  readonly __internal__: unique symbol;
+}
+
+/** An entity for natives: a number such as a ped id, or a handle that a native returned. */
+type AmericasmEntity = number | AmericasmEntityHandle;
+
+/** An out-argument for the `InvokeNative` functions: its value comes back after the result. */
+interface AmericasmPointerValue {
+  readonly __internal__: unique symbol;
+}
+
 /** A weapon or handheld item the local player can draw. */
 interface AmericasmOwnedWeapon {
   hash: number;
@@ -25,17 +38,38 @@ interface AmericasmScreenEffect {
   stopping: boolean;
 }
 
+interface AmericasmAudioStreamOptions {
+  /** 0 to 1, 1 by default. */
+  volume?: number;
+  /** Seconds. */
+  fadeIn?: number;
+  /** Where to place the stream in the world. */
+  coords?: vector3;
+  /** A vehicle or player ped the stream follows. */
+  entity?: AmericasmEntity;
+  /** Metres it is heard, 30 by default, 500 at most. */
+  range?: number;
+}
+
+/** The game's own radio. */
+interface AmericasmRadioState {
+  /** `false` when this game build's radio cannot be read. */
+  known: boolean;
+  inVehicle: boolean;
+  on: boolean;
+  /** Name hash of the playing station, 0 when off. A passenger reads 0. */
+  station: number;
+  /** Whether it is the server's own station. */
+  custom: boolean;
+}
+
 interface AmericasmWorldMarkerOptions {
   x: number;
   y: number;
   z: number;
-  /** 0 to 255, 0 by default. */
   kind?: number;
-  /** 1 on each axis by default. */
-  scale?: vector3 | [x: number, y: number, z: number];
-  color?:
-    { r: number; g: number; b: number; a?: number } | [r: number, g: number, b: number, a?: number];
-  /** Metres, 40 by default. */
+  scale?: unknown;
+  color?: unknown;
   drawDist?: number;
 }
 
@@ -57,22 +91,17 @@ interface AmericasmShopAppearance {
   shoes_texture?: number;
   accessories_drawable?: number;
   accessories_texture?: number;
-  hat?: number;
-  glasses?: number;
-  undershirt?: number;
-  /** A game character's outfit hash. */
-  outfit?: number;
 }
 
 interface AmericasmSettingsSection {
-  title?: string;
+  title: string;
   rows: AmericasmSettingsRow[];
 }
 
 type AmericasmSettingsRow = {
-  /** 1 to 32 of `A-Z a-z 0-9 _ -`, unique in the tab. */
+  /** 1 to 32 of `A-Z a-z 0-9 _ -`. */
   id: string;
-  label?: string;
+  label: string;
   description?: string;
 } & (
   | { type: 'switch'; value?: boolean; off?: string; on?: string }
@@ -83,20 +112,6 @@ type AmericasmSettingsRow = {
   | { type: 'button' }
 );
 
-/** An out-argument for `InvokeNative`: the native's value comes back after its result. */
-interface AmericasmPointerValue {
-  readonly __americasm_native_pointer: 'int' | 'float' | 'vector';
-}
-
-/** An entity that a native returned. Pass it to other natives only. */
-interface AmericasmEntityHandle {
-  readonly __americasm_native_handle: true;
-  readonly [position: number]: number;
-}
-
-type AmericasmNativeArgument =
-  number | string | boolean | vector3 | AmericasmPointerValue | AmericasmEntityHandle | undefined;
-
 // Built-in events
 
 interface AmericasmBuiltinEvents {
@@ -104,12 +119,7 @@ interface AmericasmBuiltinEvents {
   onClientResourceStart: (this: void, resourceName: string) => void;
   /** A resource stopped on this client. */
   onClientResourceStop: (this: void, resourceName: string) => void;
-  /** Photo mode started or stopped, for example to hide your own HUD. */
-  'americasm:photoMode': (this: void, isActive: boolean) => void;
-  /**
-   * The player changed a row in one of this resource's settings tabs. `value` is a switch's
-   * boolean, a list's option number (from 1), a slider's number, or `true` for a button.
-   */
+  /** The player changed a row in one of this resource's settings tabs. */
   'americasm:settingChanged': (
     this: void,
     tab: string,
@@ -117,6 +127,118 @@ interface AmericasmBuiltinEvents {
     value: boolean | number
   ) => void;
 }
+
+// Audio
+
+/**
+ * Plays an internet stream (http or https, MP3 or AAC, such as an internet radio station) or an
+ * audio file the resource sends to players (.mp3, .m4a, .aac, .ogg, .wav; list it under files) for
+ * this player, decoded while it plays. Local and private network addresses are refused. Returns the
+ * stream id, or nil when the source or options are not valid. The resource hears how it goes
+ * through the local event audioStreamState(id, state, detail) with state playing, ended or error.
+ * Streams end with their resource.
+ * @param source An http:// or https:// address, or a file path inside the resource
+ * (music/song.mp3).
+ * @param opts volume (0.0-1.0, default 1), fadeIn (seconds), coords (vector3) or entity (a vehicle
+ * or player ped) to place it in the world, range (metres heard, default 30, at most 500).
+ */
+declare function PlayAudioStream(
+  this: void,
+  source: string,
+  opts?: AmericasmAudioStreamOptions
+): number | undefined;
+
+/**
+ * Fades out and ends an audio stream.
+ * @param id The id PlayAudioStream returned.
+ */
+declare function StopAudioStream(this: void, id: number): boolean;
+
+/**
+ * Changes an audio stream's volume.
+ * @param id The id PlayAudioStream returned.
+ * @param volume 0.0 to 1.0.
+ */
+declare function SetAudioStreamVolume(this: void, id: number, volume: number): boolean;
+
+/**
+ * Places an audio stream at a point: it fades with distance and comes from that side. Takes x, y, z
+ * or a vector3.
+ * @param id The id PlayAudioStream returned.
+ * @param x X, or a vector3.
+ * @param y Y (or the range after a vector3).
+ * @param z Z.
+ * @param range Metres it is heard, default 30.
+ */
+declare function SetAudioStreamCoords(
+  this: void,
+  id: number,
+  x: number,
+  y: number,
+  z: number,
+  range?: number
+): boolean;
+declare function SetAudioStreamCoords(
+  this: void,
+  id: number,
+  position: vector3,
+  range?: number
+): boolean;
+
+/**
+ * Makes an audio stream follow a vehicle or a player's ped. In the vehicle it plays at full volume,
+ * like the car's radio; outside it fades with distance.
+ * @param id The id PlayAudioStream returned.
+ * @param entity A vehicle handle or a player ped.
+ * @param range Metres it is heard, default 30.
+ */
+declare function AttachAudioStreamToEntity(
+  this: void,
+  id: number,
+  entity: number,
+  range?: number
+): boolean;
+
+/**
+ * Takes an audio stream out of the world: it plays at the same level in both ears.
+ * @param id The id PlayAudioStream returned.
+ */
+declare function DetachAudioStream(this: void, id: number): boolean;
+
+/**
+ * Reads the game's own radio for this player: { known, inVehicle, on, station, custom }. station is
+ * the playing station's name hash (0 when off); custom is true while it is the server's own station
+ * (SetCustomRadioStation). known is false when this game build's radio cannot be read. The station
+ * is known for the driver; a passenger reads 0.
+ */
+declare function GetPlayerRadioState(this: void): AmericasmRadioState;
+
+/**
+ * Puts the server's own 24/7 station on the game's radio wheel: name is shown on the wheel, url is
+ * a live MP3 or AAC stream (public http or https address). The stream plays through the game's own
+ * car radio (car speakers, doors, distance, the player's radio volume) and every player tunes in to
+ * the same live stream. picture is a PNG the resource ships under [stream] assets, shown on the
+ * wheel (cropped to a square, scaled to 256 x 256; 4 MB at most). Calling it again changes the
+ * name, address, volume or picture. Returns false for a bad name, address or picture path.
+ * @param name Name on the radio wheel (48 bytes at most).
+ * @param url Live stream address: http:// or https:// with a public host.
+ * @param volume 0.0 to 1.0 (default 1.0), on top of the player's radio volume.
+ * @param picture The resource's PNG for the wheel, such as "media/station.png" (listed under
+ * [stream] assets).
+ */
+declare function SetCustomRadioStation(
+  this: void,
+  name: string,
+  url: string,
+  volume?: number,
+  picture?: string
+): boolean;
+
+/**
+ * Takes the server's station off the air. It stays on the wheel as "Off air" until a station is set
+ * again; it also goes quiet when the resource that set it stops.
+ */
+declare function ClearCustomRadioStation(this: void): boolean;
 
 // Blips
 
@@ -127,7 +249,7 @@ interface AmericasmBuiltinEvents {
  * @param x World X coordinate.
  * @param y World Y coordinate.
  * @param z World Z coordinate.
- * @param label Name on the map (<= 64 bytes); FiveM scripts use BeginTextCommandSetBlipName.
+ * @param label Name on the map (<= 64 bytes). `BeginTextCommandSetBlipName` sets it too.
  */
 declare function AddBlipForCoord(
   this: void,
@@ -138,14 +260,14 @@ declare function AddBlipForCoord(
 ): number;
 
 /**
- * Removes a blip this resource made. FiveM passes the blip by reference; Lua passes the id.
+ * Removes a blip this resource made. Pass the id itself.
  * @param blipId Blip id from AddBlipForCoord, AddBlipForEntity or AddBlipForRadius.
  */
 declare function RemoveBlip(this: void, blipId: number): boolean;
 
 /**
- * Creates a blip that follows a player's ped. Ped handles are player server ids in AmericasM's
- * FiveM model (`PlayerPedId()`, `GetPlayerPed(id)`). Returns the blip id, or 0.
+ * Creates a blip that follows a player's ped. Ped handles are player server ids (`PlayerPedId()`,
+ * `GetPlayerPed(id)`). Returns the blip id, or 0.
  * @param entity The player's ped (their server id).
  */
 declare function AddBlipForEntity(this: void, entity: number): number;
@@ -173,12 +295,12 @@ declare function AddBlipForRadius(
 declare function DoesBlipExist(this: void, blip: number): boolean;
 
 /**
- * Sets the icon from a FiveM sprite id. Common ids map to the closest style of this game (1 plain,
- * 8 waypoint, 40 safehouse, 50/357 garage, 52 shop, 72 car mod, 73 clothes, 75 tattoo, 93 bar, 108
+ * Sets the icon from a sprite id. Common ids map to the closest style of this game (1 plain, 8
+ * waypoint, 40 safehouse, 50/357 garage, 52 shop, 72 car mod, 73 clothes, 75 tattoo, 93 bar, 108
  * bank, 109 golf, 110 gun shop, 225 car, 280 friend, 315 race, 361 gas, 446 spray shop); other ids
  * pass through raw and leave the icon as it is. A style hash or `BLIP_STYLE_*` name works too.
  * @param blip Blip id from AddBlipForCoord, AddBlipForEntity or AddBlipForRadius.
- * @param sprite FiveM sprite id, style hash or style name.
+ * @param sprite Sprite id, style hash or style name.
  */
 declare function SetBlipSprite(this: void, blip: number, sprite: number | string): boolean;
 
@@ -191,16 +313,16 @@ declare function SetBlipSprite(this: void, blip: number, sprite: number | string
 declare function SetBlipSpriteRaw(this: void, blip: number, style: number | string): boolean;
 
 /**
- * The FiveM sprite id of a blip's style where one is mapped, else the style hash.
+ * The sprite id of a blip's style where one is mapped, else the style hash.
  * @param blip Blip id from AddBlipForCoord, AddBlipForEntity or AddBlipForRadius.
  */
 declare function GetBlipSprite(this: void, blip: number): number;
 
 /**
- * Sets the icon colour from a FiveM colour id (0..85). Values above 255 are 0xRRGGBB.
- * `SetBlipColor` is the same.
+ * Sets the icon colour from a colour id (0..85). Values above 255 are 0xRRGGBB. `SetBlipColor` is
+ * the same.
  * @param blip Blip id from AddBlipForCoord, AddBlipForEntity or AddBlipForRadius.
- * @param colour FiveM colour id, or 0xRRGGBB.
+ * @param colour Colour id, or 0xRRGGBB.
  */
 declare function SetBlipColour(this: void, blip: number, colour: number): boolean;
 
@@ -225,15 +347,15 @@ declare function SetBlipScale(this: void, blip: number, scale: number): boolean;
 declare function SetBlipAsShortRange(this: void, blip: number, toggle: boolean): boolean;
 
 /**
- * FiveM display mode. 0 and 1 hide the blip; every other mode shows it (pause map and minimap are
- * not told apart yet).
+ * Display mode. 0 and 1 hide the blip; every other mode shows it (pause map and minimap are not
+ * told apart yet).
  * @param blip Blip id from AddBlipForCoord, AddBlipForEntity or AddBlipForRadius.
  * @param mode Display mode (0..255).
  */
 declare function SetBlipDisplay(this: void, blip: number, mode: number): boolean;
 
 /**
- * FiveM blip category. Kept only: the game has no list it changes yet.
+ * Blip category. Kept only: the game has no list it changes yet.
  * @param blip Blip id from AddBlipForCoord, AddBlipForEntity or AddBlipForRadius.
  * @param category Category (0..255).
  */
@@ -253,17 +375,17 @@ declare function SetBlipAlpha(this: void, blip: number, alpha: number): boolean;
 declare function GetBlipAlpha(this: void, blip: number): number;
 
 /**
- * FiveM GPS route to the blip. Kept only: no GPS route call is known in this build yet, so no route
- * line is drawn.
+ * GPS route to the blip. Kept only: no GPS route call is known in this build yet, so no route line
+ * is drawn.
  * @param blip Blip id from AddBlipForCoord, AddBlipForEntity or AddBlipForRadius.
  * @param enabled true for a route.
  */
 declare function SetBlipRoute(this: void, blip: number, enabled: boolean): boolean;
 
 /**
- * FiveM route colour. Kept only, like `SetBlipRoute`. `SetBlipRouteColor` is the same.
+ * Route colour. Kept only, like `SetBlipRoute`. `SetBlipRouteColor` is the same.
  * @param blip Blip id from AddBlipForCoord, AddBlipForEntity or AddBlipForRadius.
- * @param colour FiveM colour id.
+ * @param colour Colour id.
  */
 declare function SetBlipRouteColour(this: void, blip: number, colour: number): boolean;
 
@@ -285,15 +407,16 @@ declare function GetBlipCoords(this: void, blip: number): vector3;
 
 /**
  * Starts a blip name. Pass 'STRING' and add the text with `AddTextComponentString`; other entries
- * are kept as text.
+ * (GTA V labels) are kept as text.
  * @param entry Usually 'STRING'.
  */
 declare function BeginTextCommandSetBlipName(this: void, entry: string): void;
 
 /**
- * Adds text to the text command being built, for a blip name or for drawn text. A command holds at
- * most 32 components and 1024 bytes of text.
- * @param text Text to add. Drawn text may hold colour codes; a blip name is at most 64 bytes in all.
+ * Adds text to the text command being built. `AddTextComponentSubstringPlayerName` and
+ * `AddTextComponentSubstringPlainText` are the same. At most 32 components, 1024 bytes of text.
+ * @param text Text to add. Drawn text may hold colour codes; a blip name is at most 64 bytes in
+ * all.
  */
 declare function AddTextComponentString(this: void, text: string): void;
 
@@ -341,23 +464,25 @@ declare function RegisterKeyMapping(
 // Controls
 
 /**
- * FiveM form `IsControlJustPressed(group, control)`: true on the script tick after the control (an
- * `INPUT_*` index, see `docs/FIVEM_CONTROLS.md` in the AmericasM repository) went down, once per
- * press, even for a tap shorter than a tick; false while disabled. The older form
- * `IsControlJustPressed(keyName)` (`'E'`, `'G'`, `'Tab'`, `'Alt'`, letters, digits,
+ * `IsControlJustPressed(group, control)`: true on the script tick after the control (an `INPUT_*`
+ * index) went down, once per press, even for a tap shorter than a tick; false while disabled. The
+ * older form `IsControlJustPressed(keyName)` (`'E'`, `'G'`, `'Tab'`, `'Alt'`, letters, digits,
  * `'F1'`..`'F12'`) still works. Both are suppressed whenever chat, the F8 console or a focused NUI
  * is active.
- * @param group Input group (0, 1 or 2; ignored).
+ * @param groupOrKeyName Input group (0, 1 or 2; ignored), or a key name for the older one-argument
+ * form.
  * @param control Control index 0..360 (`38` = E, `51` = E context, `22` = Space).
  */
-declare function IsControlJustPressed(this: void, group: number, control: number): boolean;
-declare function IsControlJustPressed(this: void, keyName: string): boolean;
+declare function IsControlJustPressed(
+  this: void,
+  groupOrKeyName: number | string,
+  control?: number
+): boolean;
 
 /**
- * FiveM-style: true while the control (an `INPUT_*` index, see `docs/FIVEM_CONTROLS.md` in the
- * AmericasM repository) is held on keyboard, mouse or pad, or was pressed since the last script
- * tick. False while the control is disabled this tick, and while chat, the F8 console or a focused
- * NUI owns the input. The group is accepted and ignored.
+ * True while the control (an `INPUT_*` index) is held on keyboard, mouse or pad, or was pressed
+ * since the last script tick. False while the control is disabled this tick, and while chat, the F8
+ * console or a focused NUI owns the input. The group is accepted and ignored.
  * @param group Input group (0, 1 or 2; ignored).
  * @param control Control index 0..360 (`38` = E, `22` = Space, `24` = left mouse). Unknown ids read
  * false and are logged once.
@@ -419,7 +544,7 @@ declare function GetDisabledControlNormal(this: void, group: number, control: nu
 
 /**
  * Disables a control for the current script tick when `disable` is true or omitted (call it every
- * tick, as in FiveM); passing `false` re-enables it instead. Scripts then read it as up (except the
+ * tick); passing `false` re-enables it instead. Scripts then read it as up (except the
  * `IsDisabledControl*` reads), and its keys, mouse buttons and pad buttons are hidden from the game
  * too. A key shared with an enabled control is hidden as well; mouse look is never hidden.
  * @param group Input group (ignored).
@@ -456,7 +581,7 @@ declare function DisableAllControlActions(this: void, group: number): void;
 
 /**
  * True when the last input came from keyboard or mouse, false after pad input. `IsInputDisabled(2)`
- * returns the same (FiveM's idiom for keyboard and mouse).
+ * returns the same (a common check for keyboard and mouse).
  * @param padIndex Pad index (ignored).
  */
 declare function IsUsingKeyboard(this: void, padIndex: number): boolean;
@@ -475,6 +600,245 @@ declare function GetFrameTime(this: void): number;
 
 /** Game frames since the client started reading input. */
 declare function GetFrameCount(this: void): number;
+
+// Discord
+
+/**
+ * Sets the Discord application whose name and art assets the player's Rich Presence shows, and
+ * turns the presence on. Pass large ids as a string or an integer, not a float. Players can turn
+ * presence off with AMERICASM_DISCORD_PRESENCE=0; Streamer Mode hides everything scripts set.
+ * @param appId Discord application id (digits).
+ */
+declare function SetDiscordAppId(this: void, appId: string | number): boolean;
+
+/**
+ * Sets the first line of the player's Discord Rich Presence. The server name stays on the second
+ * line.
+ * @param text Text to show; empty clears it.
+ */
+declare function SetRichPresence(this: void, text: string): boolean;
+
+/**
+ * Sets the large image, by its key in the application's Rich Presence art assets (or an https image
+ * URL).
+ * @param key Art asset key; empty clears it.
+ */
+declare function SetDiscordRichPresenceAsset(this: void, key: string): boolean;
+
+/**
+ * Sets the large image's hover text.
+ * @param text Text to show; empty clears it.
+ */
+declare function SetDiscordRichPresenceAssetText(this: void, text: string): boolean;
+
+/**
+ * Sets the small image, by its art asset key (or an https image URL).
+ * @param key Art asset key; empty clears it.
+ */
+declare function SetDiscordRichPresenceAssetSmall(this: void, key: string): boolean;
+
+/**
+ * Sets the small image's hover text.
+ * @param text Text to show; empty clears it.
+ */
+declare function SetDiscordRichPresenceAssetSmallText(this: void, text: string): boolean;
+
+/**
+ * Sets button 0 or 1 of the presence. The URL must start with https:// or americasm://; a
+ * <scheme>://connect/<address> join link becomes americasm://connect/<address>. An empty label
+ * removes the button. Script buttons replace the built-in Join Server button.
+ * @param index 0 or 1.
+ * @param label Button text, up to 32 characters.
+ * @param url Where the button leads.
+ */
+declare function SetDiscordRichPresenceAction(
+  this: void,
+  index: number,
+  label: string,
+  url: string
+): boolean;
+
+// Drawing
+
+/**
+ * Font of the next drawn text. Font ids map to the overlay's fonts: 0 Chalet London -> Segoe UI, 1
+ * House Script -> Outfit, 2 monospace -> Consolas, 4 Chalet Comprime -> Segoe UI semibold, 7
+ * Pricedown -> Outfit extra bold, others -> Segoe UI. Text state applies to the next
+ * `EndTextCommandDisplayText` and then goes back to the defaults (font 0, scale 0.35, white, left,
+ * no outline or shadow).
+ * @param font Font id.
+ */
+declare function SetTextFont(this: void, font: number): void;
+
+/**
+ * Size of the next drawn text. `size` is used (as in GTA); `scale` stands in when `size` is 0. A
+ * scale of 0.35 is about 23 px tall at 1080p (approximate: the overlay's fonts are not the game's).
+ * Clamped to 0.05..5.
+ * @param scale Used only when `size` is 0.
+ * @param size Text scale.
+ */
+declare function SetTextScale(this: void, scale: number, size: number): void;
+
+/**
+ * Colour of the next drawn text (also `SetTextColor`). `~s~` in the text goes back to this colour.
+ * @param r Red 0-255.
+ * @param g Green 0-255.
+ * @param b Blue 0-255.
+ * @param a Alpha 0-255.
+ */
+declare function SetTextColour(this: void, r: number, g: number, b: number, a: number): void;
+
+/**
+ * Centres the next drawn text on its `x`.
+ * @param centre `true` (or 1) to centre.
+ */
+declare function SetTextCentre(this: void, centre: boolean): void;
+
+/**
+ * Ends the next drawn text at the wrap end (`SetTextWrap`, default the screen's right edge) instead
+ * of starting it at `x`. `SetTextJustification(0 centre | 1 left | 2 right)` sets the same.
+ * @param right `true` (or 1) to right-justify.
+ */
+declare function SetTextRightJustify(this: void, right: boolean): void;
+
+/**
+ * Horizontal room of the next drawn text (normalized): longer lines break between words;
+ * right-justified text ends at `endX`.
+ * @param startX Left edge, 0..1.
+ * @param endX Right edge, 0..1.
+ */
+declare function SetTextWrap(this: void, startX: number, endX: number): void;
+
+/**
+ * Draws the next text with a 1 px black outline. `SetTextEdge(p0, r, g, b, a)` does the same (its
+ * colour is not used).
+ */
+declare function SetTextOutline(this: void): void;
+
+/**
+ * Draws the next text with a black drop shadow. `SetTextDropshadow(distance, r, g, b, a)` does the
+ * same (distance 0 turns it off; colour not used). `SetTextProportional` and `SetTextLeading` are
+ * accepted and do nothing.
+ */
+declare function SetTextDropShadow(this: void): void;
+
+/**
+ * Starts a text command (legacy `SetTextEntry`). `STRING` and `CELL_EMAIL_BCON` show their
+ * components one after another; a name registered with `AddTextEntry` uses that text, with each
+ * `~a~` / `~1~` / `~f~` taking the next component.
+ * @param entry Text entry name, usually `"STRING"`.
+ */
+declare function BeginTextCommandDisplayText(this: void, entry: string): void;
+
+/**
+ * Adds a whole number to the current text command.
+ * @param value The number.
+ */
+declare function AddTextComponentInteger(this: void, value: number): void;
+
+/**
+ * Adds a number with `decimals` decimal places (0-9) to the current text command.
+ * @param value The number.
+ * @param decimals Decimal places.
+ */
+declare function AddTextComponentFloat(this: void, value: number, decimals: number): void;
+
+/**
+ * Draws the text command's text for this frame (legacy `DrawText(x, y)`), top edge at `y`, with the
+ * current text state, then resets the text state. Call it every frame (every tick of a `Wait(0)`
+ * loop) while it should show; a frame keeps showing until the next script tick replaces it. Colour
+ * codes `~r~ ~g~ ~b~ ~y~ ~p~ ~o~ ~c~ ~m~ ~u~ ~w~ ~s~` and `~n~` (new line) work; other `~codes~`
+ * are left out. At most 2000 drawn items per resource per frame.
+ * @param x 0..1 from the left edge.
+ * @param y 0..1 from the top edge.
+ */
+declare function EndTextCommandDisplayText(this: void, x: number, y: number): void;
+
+/**
+ * Starts a text command to measure (legacy `SetTextEntryForWidth`); add components, then
+ * `EndTextCommandGetWidth`.
+ * @param entry Text entry name, usually `"STRING"`.
+ */
+declare function BeginTextCommandGetWidth(this: void, entry: string): void;
+
+/**
+ * Approximate width of the text command's text in screen widths, for the current font scale (an
+ * average character width; the overlay's fonts are not the game's, so leave some margin).
+ * `GetTextScaleHeight(size, font)` gives the approximate line height in screen heights.
+ * @param font Ignored.
+ */
+declare function EndTextCommandGetWidth(this: void, font: boolean): number;
+
+/**
+ * Draws a filled box for this frame, centred on `(x, y)` (normalized), blended over what is below
+ * it. Call it every frame while it should show.
+ * @param x Centre, 0..1 from the left.
+ * @param y Centre, 0..1 from the top.
+ * @param width Width in screen widths.
+ * @param height Height in screen heights.
+ * @param r Red 0-255.
+ * @param g Green 0-255.
+ * @param b Blue 0-255.
+ * @param a Alpha 0-255.
+ */
+declare function DrawRect(
+  this: void,
+  x: number,
+  y: number,
+  width: number,
+  height: number,
+  r: number,
+  g: number,
+  b: number,
+  a: number
+): void;
+
+/**
+ * Where a world point is on the screen with the live game camera (also
+ * `GetScreenCoordFromWorldCoord`): `onScreen, x, y` normalized. Behind the camera: `false, -1, -1`;
+ * in front but off screen: `false` with the coordinates. Text and boxes drawn at exactly the
+ * returned `x` (and `y`, or a little below it) follow the point smoothly between script ticks.
+ * @param x World X (or a vector3).
+ * @param y World Y.
+ * @param z World Z.
+ */
+declare function World3dToScreen2d(
+  this: void,
+  x: number,
+  y: number,
+  z: number
+): LuaMultiReturn<[onScreen: boolean, x: number, y: number]>;
+declare function World3dToScreen2d(
+  this: void,
+  position: vector3
+): LuaMultiReturn<[onScreen: boolean, x: number, y: number]>;
+
+/**
+ * Makes this frame's later text and boxes offsets from a world point (drawn where the point is on
+ * screen, not drawn when it is behind the camera) until `ClearDrawOrigin()`.
+ * @param x World X (or a vector3).
+ * @param y World Y.
+ * @param z World Z.
+ */
+declare function SetDrawOrigin(this: void, x: number, y: number, z: number): void;
+declare function SetDrawOrigin(this: void, position: vector3): void;
+
+/** Ends `SetDrawOrigin`: later items use screen coordinates again. */
+declare function ClearDrawOrigin(this: void): void;
+
+/**
+ * The game's screen size in pixels (1920 x 1080 until the overlay has drawn a frame).
+ * `GetScreenResolution` returns the same.
+ */
+declare function GetActiveScreenResolution(
+  this: void
+): LuaMultiReturn<[width: number, height: number]>;
+
+/**
+ * The screen's width divided by its height.
+ * @param physical Ignored.
+ */
+declare function GetAspectRatio(this: void, physical: boolean): number;
 
 // DUI
 
@@ -607,245 +971,6 @@ declare function SetDuiWorldQuad(
  */
 declare function ClearDuiWorldQuad(this: void, dui: number): void;
 
-// Discord
-
-/**
- * Sets the Discord application whose name and art assets the player's Rich Presence shows, and
- * turns the presence on. Pass large ids as a string or an integer, not a float. Players can turn
- * presence off with AMERICASM_DISCORD_PRESENCE=0; Streamer Mode hides everything scripts set.
- * @param appId Discord application id (digits).
- */
-declare function SetDiscordAppId(this: void, appId: string | number): boolean;
-
-/**
- * Sets the first line of the player's Discord Rich Presence. The server name stays on the second
- * line.
- * @param text Text to show; empty clears it.
- */
-declare function SetRichPresence(this: void, text: string): boolean;
-
-/**
- * Sets the large image, by its key in the application's Rich Presence art assets (or an https image
- * URL).
- * @param key Art asset key; empty clears it.
- */
-declare function SetDiscordRichPresenceAsset(this: void, key: string): boolean;
-
-/**
- * Sets the large image's hover text.
- * @param text Text to show; empty clears it.
- */
-declare function SetDiscordRichPresenceAssetText(this: void, text: string): boolean;
-
-/**
- * Sets the small image, by its art asset key (or an https image URL).
- * @param key Art asset key; empty clears it.
- */
-declare function SetDiscordRichPresenceAssetSmall(this: void, key: string): boolean;
-
-/**
- * Sets the small image's hover text.
- * @param text Text to show; empty clears it.
- */
-declare function SetDiscordRichPresenceAssetSmallText(this: void, text: string): boolean;
-
-/**
- * Sets button 0 or 1 of the presence. The URL must start with https:// or americasm://; a
- * <scheme>://connect/<address> join link becomes americasm://connect/<address>. An empty label
- * removes the button. Script buttons replace the built-in Join Server button.
- * @param index 0 or 1.
- * @param label Button text, up to 32 characters.
- * @param url Where the button leads.
- */
-declare function SetDiscordRichPresenceAction(
-  this: void,
-  index: number,
-  label: string,
-  url: string
-): boolean;
-
-// Drawing
-
-/**
- * Font of the next drawn text. Font ids map to the overlay's fonts: 0 Chalet London -> Segoe UI, 1
- * House Script -> Outfit, 2 monospace -> Consolas, 4 Chalet Comprime -> Segoe UI semibold, 7
- * Pricedown -> Outfit extra bold, others -> Segoe UI. Text state applies to the next
- * `EndTextCommandDisplayText` and then goes back to the defaults (font 0, scale 0.35, white, left,
- * no outline or shadow).
- * @param font Font id.
- */
-declare function SetTextFont(this: void, font: number): void;
-
-/**
- * Size of the next drawn text. `size` is used; `scale` stands in when `size` is 0. A scale of 0.35
- * is about 23 px tall at 1080p (approximate: the overlay's fonts are not the game's). Clamped to
- * 0.05..5.
- * @param scale Used only when `size` is 0.
- * @param size Text scale.
- */
-declare function SetTextScale(this: void, scale: number, size: number): void;
-
-/**
- * Colour of the next drawn text (also `SetTextColor`). `~s~` in the text goes back to this colour.
- * @param r Red 0-255.
- * @param g Green 0-255.
- * @param b Blue 0-255.
- * @param a Alpha 0-255.
- */
-declare function SetTextColour(this: void, r: number, g: number, b: number, a: number): void;
-
-/**
- * Centres the next drawn text on its `x`.
- * @param centre `true` (or 1) to centre.
- */
-declare function SetTextCentre(this: void, centre: boolean): void;
-
-/**
- * Ends the next drawn text at the wrap end (`SetTextWrap`, default the screen's right edge) instead
- * of starting it at `x`. `SetTextJustification(0 centre | 1 left | 2 right)` sets the same.
- * @param right `true` (or 1) to right-justify.
- */
-declare function SetTextRightJustify(this: void, right: boolean): void;
-
-/**
- * Horizontal room of the next drawn text (normalized): longer lines break between words;
- * right-justified text ends at `endX`.
- * @param startX Left edge, 0..1.
- * @param endX Right edge, 0..1.
- */
-declare function SetTextWrap(this: void, startX: number, endX: number): void;
-
-/**
- * Draws the next text with a 1 px black outline. `SetTextEdge(p0, r, g, b, a)` does the same (its
- * colour is not used).
- */
-declare function SetTextOutline(this: void): void;
-
-/**
- * Draws the next text with a black drop shadow. `SetTextDropshadow(distance, r, g, b, a)` does the
- * same (distance 0 turns it off; colour not used). `SetTextProportional` and `SetTextLeading` are
- * accepted and do nothing.
- */
-declare function SetTextDropShadow(this: void): void;
-
-/**
- * Starts a text command (legacy `SetTextEntry`). `STRING` and `CELL_EMAIL_BCON` show their
- * components one after another; a name registered with `AddTextEntry` uses that text, with each
- * `~a~` / `~1~` / `~f~` taking the next component.
- * @param entry Text entry name, usually `"STRING"`.
- */
-declare function BeginTextCommandDisplayText(this: void, entry: string): void;
-
-/**
- * Adds a whole number to the current text command.
- * @param value The number.
- */
-declare function AddTextComponentInteger(this: void, value: number): void;
-
-/**
- * Adds a number with `decimals` decimal places (0-9) to the current text command.
- * @param value The number.
- * @param decimals Decimal places.
- */
-declare function AddTextComponentFloat(this: void, value: number, decimals: number): void;
-
-/**
- * Draws the text command's text for this frame (legacy `DrawText(x, y)`), top edge at `y`, with the
- * current text state, then resets the text state. Call it every frame (every tick of a `Wait(0)`
- * loop) while it should show; a frame keeps showing until the next script tick replaces it. Colour
- * codes `~r~ ~g~ ~b~ ~y~ ~p~ ~o~ ~c~ ~m~ ~u~ ~w~ ~s~` and `~n~` (new line) work; other `~codes~`
- * are left out. At most 2000 drawn items per resource per frame.
- * @param x 0..1 from the left edge.
- * @param y 0..1 from the top edge.
- */
-declare function EndTextCommandDisplayText(this: void, x: number, y: number): void;
-
-/**
- * Starts a text command to measure (legacy `SetTextEntryForWidth`); add components, then
- * `EndTextCommandGetWidth`.
- * @param entry Text entry name, usually `"STRING"`.
- */
-declare function BeginTextCommandGetWidth(this: void, entry: string): void;
-
-/**
- * Approximate width of the text command's text in screen widths, for the current font scale (an
- * average character width; the overlay's fonts are not the game's, so leave some margin).
- * `GetTextScaleHeight(size, font)` gives the approximate line height in screen heights.
- * @param font Ignored.
- */
-declare function EndTextCommandGetWidth(this: void, font: boolean): number;
-
-/**
- * Draws a filled box for this frame, centred on `(x, y)` (normalized), blended over what is below
- * it. Call it every frame while it should show.
- * @param x Centre, 0..1 from the left.
- * @param y Centre, 0..1 from the top.
- * @param width Width in screen widths.
- * @param height Height in screen heights.
- * @param r Red 0-255.
- * @param g Green 0-255.
- * @param b Blue 0-255.
- * @param a Alpha 0-255.
- */
-declare function DrawRect(
-  this: void,
-  x: number,
-  y: number,
-  width: number,
-  height: number,
-  r: number,
-  g: number,
-  b: number,
-  a: number
-): void;
-
-/**
- * Where a world point is on the screen with the live game camera (also
- * `GetScreenCoordFromWorldCoord`): `onScreen, x, y` normalized. Behind the camera: `false, -1, -1`;
- * in front but off screen: `false` with the coordinates. Text and boxes drawn at exactly the
- * returned `x` (and `y`, or a little below it) follow the point smoothly between script ticks.
- * @param x World X.
- * @param y World Y.
- * @param z World Z.
- */
-declare function World3dToScreen2d(
-  this: void,
-  x: number,
-  y: number,
-  z: number
-): LuaMultiReturn<[onScreen: boolean, x: number, y: number]>;
-declare function World3dToScreen2d(
-  this: void,
-  position: vector3
-): LuaMultiReturn<[onScreen: boolean, x: number, y: number]>;
-
-/**
- * Makes this frame's later text and boxes offsets from a world point (drawn where the point is on
- * screen, not drawn when it is behind the camera) until `ClearDrawOrigin()`.
- * @param x World X.
- * @param y World Y.
- * @param z World Z.
- */
-declare function SetDrawOrigin(this: void, x: number, y: number, z: number): void;
-declare function SetDrawOrigin(this: void, position: vector3): void;
-
-/** Ends `SetDrawOrigin`: later items use screen coordinates again. */
-declare function ClearDrawOrigin(this: void): void;
-
-/**
- * The game's screen size in pixels (1920 x 1080 until the overlay has drawn a frame).
- * `GetScreenResolution` returns the same.
- */
-declare function GetActiveScreenResolution(
-  this: void
-): LuaMultiReturn<[width: number, height: number]>;
-
-/**
- * The screen's width divided by its height.
- * @param physical Ignored.
- */
-declare function GetAspectRatio(this: void, physical: boolean): number;
-
 // Events
 
 /**
@@ -872,8 +997,8 @@ declare function ShowNotification(this: void, text: string): void;
  * when the feed is not available or AMERICASM_NATIVE_NOTIFY=0, is an overlay toast above the
  * minimap. `type` colours the toast (`info`/`inform`, `success`, `warning`, `error`); `duration` is
  * 1000-30000 ms (default 6000). The body is cut to 256 bytes and the title to 64. ESX's and
- * QBCore's notifications and the FiveM feed natives (`BeginTextCommandThefeedPost`...) show through
- * it in the compat resources.
+ * QBCore's notifications and the feed natives (`BeginTextCommandThefeedPost`...) show through it in
+ * the compat resources.
  * @param notice Text, or `{ title?, description (or text / message), type?, duration? }`.
  */
 declare function Notify(this: void, notice: string | AmericasmNotice): void;
@@ -886,6 +1011,92 @@ declare function Notify(this: void, notice: string | AmericasmNotice): void;
  * @param text Help prompt text (e.g. '[E] Open Shop').
  */
 declare function ShowHelpText(this: void, text: string): void;
+
+// Natives
+
+/**
+ * Calls any game native by its 64-bit hash on the game's script thread and returns its first result
+ * as an integer (also for handles and booleans as 0/1). Arguments: integers, floats, booleans,
+ * strings, vectors ({x, y, z}, two slots) and PointerValue*() out-arguments, whose values come back
+ * after the result. Errors for an unknown hash.
+ * @param hash Native hash, as an integer or "0x..." text.
+ * @param args The native's arguments (at most 24).
+ */
+declare function InvokeNative(
+  this: void,
+  hash: number | string,
+  ...args: any[]
+): LuaMultiReturn<[result: number, ...outValues: any[]]>;
+
+/**
+ * InvokeNative, with the result read as a float.
+ * @param hash Native hash.
+ * @param args The native's arguments (at most 24).
+ */
+declare function InvokeNativeFloat(
+  this: void,
+  hash: number | string,
+  ...args: any[]
+): LuaMultiReturn<[result: number, ...outValues: any[]]>;
+
+/**
+ * InvokeNative, with the result read as a boolean.
+ * @param hash Native hash.
+ * @param args The native's arguments (at most 24).
+ */
+declare function InvokeNativeBool(
+  this: void,
+  hash: number | string,
+  ...args: any[]
+): LuaMultiReturn<[result: boolean, ...outValues: any[]]>;
+
+/**
+ * InvokeNative, with the result read as a vector (two slots: x, y then z).
+ * @param hash Native hash.
+ * @param args The native's arguments (at most 24).
+ */
+declare function InvokeNativeVector(
+  this: void,
+  hash: number | string,
+  ...args: any[]
+): LuaMultiReturn<[result: vector3, ...outValues: any[]]>;
+
+/**
+ * InvokeNative, with the result read as a pointer to text (nil when unreadable).
+ * @param hash Native hash.
+ * @param args The native's arguments (at most 24).
+ */
+declare function InvokeNativeString(
+  this: void,
+  hash: number | string,
+  ...args: any[]
+): LuaMultiReturn<[result: string | undefined, ...outValues: any[]]>;
+
+/**
+ * Sets the label of one of the game's own interaction prompts (made with UiPromptRegisterBegin; set
+ * its button, mode and type with the UiPrompt natives, then UiPromptRegisterEnd). Up to 120 bytes,
+ * control characters dropped. True when set. Prompts a resource made are deleted when it stops.
+ * @param prompt Prompt handle from UiPromptRegisterBegin.
+ * @param text The label shown next to the button.
+ */
+declare function UiPromptSetText(this: void, prompt: number, text: string): boolean;
+
+/**
+ * An out-argument for InvokeNative*: the native writes an integer there, returned after the result.
+ * PointerValueFloat and PointerValueVector work the same way.
+ */
+declare function PointerValueInt(this: void): AmericasmPointerValue;
+
+/**
+ * True when the game has a native with this hash.
+ * @param hash Native hash.
+ */
+declare function DoesNativeExist(this: void, hash: number | string): boolean;
+
+/**
+ * How many game natives InvokeNative can call (0 until the table is built, a moment after start).
+ */
+declare function GetNativeCount(this: void): number;
 
 // NUI
 
@@ -929,7 +1140,7 @@ declare function SetNuiFocusKeepInput(this: void, keepInput: boolean): void;
 
 /**
  * Registers a client Lua handler invoked when this resource's sandboxed NUI page posts a callback
- * (drained <= 8/tick inside the 480 us watchdog budget; auto-disposed on stop/restart).
+ * (drained <= 8/tick inside the client tick watchdog budget; auto-disposed on stop/restart).
  * @param name Callback identifier (`[a-zA-Z0-9_:-]`, 1..=64 bytes).
  * @param handler Lua handler receiving parsed JSON payload and reply callback `cb(table)`.
  */
@@ -939,93 +1150,52 @@ declare function RegisterNUICallback(
   handler: (this: void, data: Record<string, unknown>, cb: (this: void, reply: any) => void) => void
 ): boolean;
 
-// Natives
-
-/**
- * Calls any game native by its 64-bit hash on the game's script thread and returns its first result
- * as an integer (also for handles and booleans as 0/1). Arguments: integers, floats, booleans,
- * strings, vectors ({x, y, z}, two slots) and PointerValue*() out-arguments, whose values come back
- * after the result. Errors for an unknown hash.
- * @param hash Native hash, as an integer or "0x..." text.
- * @param args The native's arguments (at most 24).
- */
-declare function InvokeNative(
-  this: void,
-  hash: number | string,
-  ...args: AmericasmNativeArgument[]
-): LuaMultiReturn<[result: number, ...outValues: any[]]>;
-
-/**
- * InvokeNative, with the result read as a float.
- * @param hash Native hash.
- * @param args The native's arguments (at most 24).
- */
-declare function InvokeNativeFloat(
-  this: void,
-  hash: number | string,
-  ...args: AmericasmNativeArgument[]
-): LuaMultiReturn<[result: number, ...outValues: any[]]>;
-
-/**
- * InvokeNative, with the result read as a boolean.
- * @param hash Native hash.
- * @param args The native's arguments (at most 24).
- */
-declare function InvokeNativeBool(
-  this: void,
-  hash: number | string,
-  ...args: AmericasmNativeArgument[]
-): LuaMultiReturn<[result: boolean, ...outValues: any[]]>;
-
-/**
- * InvokeNative, with the result read as a vector (two slots: x, y then z).
- * @param hash Native hash.
- * @param args The native's arguments (at most 24).
- */
-declare function InvokeNativeVector(
-  this: void,
-  hash: number | string,
-  ...args: AmericasmNativeArgument[]
-): LuaMultiReturn<[result: vector3, ...outValues: any[]]>;
-
-/**
- * InvokeNative, with the result read as a pointer to text (nil when unreadable).
- * @param hash Native hash.
- * @param args The native's arguments (at most 24).
- */
-declare function InvokeNativeString(
-  this: void,
-  hash: number | string,
-  ...args: AmericasmNativeArgument[]
-): LuaMultiReturn<[result: string | undefined, ...outValues: any[]]>;
-
-/**
- * An out-argument for InvokeNative*: the native writes an integer there, returned after the result.
- * PointerValueFloat and PointerValueVector work the same way.
- */
-declare function PointerValueInt(this: void): AmericasmPointerValue;
-
-/** An out-argument that returns a float. See `PointerValueInt`. */
-declare function PointerValueFloat(this: void): AmericasmPointerValue;
-
-/** An out-argument that returns a vector. See `PointerValueInt`. */
-declare function PointerValueVector(this: void): AmericasmPointerValue;
-
-/**
- * True when the game has a native with this hash.
- * @param hash Native hash.
- */
-declare function DoesNativeExist(this: void, hash: number | string): boolean;
-
-/**
- * How many game natives InvokeNative can call (0 until the table is built, a moment after start).
- */
-declare function GetNativeCount(this: void): number;
-
 // Players
 
 /** Returns this client's server player ID, or nil before the join completes. */
 declare function GetLocalPlayerServerId(this: void): number | undefined;
+
+/**
+ * Returns the player's language as a BCP 47 tag from their Windows settings, such as `pl-PL` or
+ * `pt-BR`, or `en-US` (English) when it cannot be read. Use it to pick a translation; it is the
+ * player's own setting, not the server's.
+ */
+declare function GetPlayerLanguage(this: void): string;
+
+/**
+ * Returns the local player's armor from 0 to 100: the armor pieces they wear, as a share of their
+ * full value. Returns 0 when they wear no armor. Another player's armor is the `ped:armor` value of
+ * their `player:<id>` state bag.
+ */
+declare function GetPlayerArmour(this: void): number;
+
+/**
+ * Fills the armor pieces the local player wears to a value from 0 to 100 (clamped). Returns false
+ * when they wear no armor: the game cannot give armor to a player without an armor piece. Other
+ * players see the new value within a second.
+ * @param armour Armor from 0 (empty) to 100 (full).
+ */
+declare function SetPlayerArmour(this: void, armour: number): boolean;
+
+/**
+ * Sets the local player's seatbelt flag, shared with everyone through the player state bag
+ * (player:custom:seatbelt). Only a flag for dashboards and scripts: the game has no seatbelt
+ * physics. false when there is no local player.
+ * @param on Belted or not.
+ */
+declare function SetPlayerSeatbelt(this: void, on: boolean): boolean;
+
+/**
+ * A ped's current stamina in the game's own units; divide by GetPedMaxStamina for a 0..1 bar.
+ * @param ped A ped handle, for example PlayerPedId().
+ */
+declare function GetPedStamina(this: void, ped: AmericasmEntity): number;
+
+/**
+ * A ped's maximum stamina in the game's own units.
+ * @param ped A ped handle, for example PlayerPedId().
+ */
+declare function GetPedMaxStamina(this: void, ped: AmericasmEntity): number;
 
 // RPC
 
@@ -1057,7 +1227,7 @@ declare function AwaitServerCallback(
   ...args: any[]
 ): LuaMultiReturn<[ok: boolean, result: any]>;
 
-// Screen effects
+// Screen Effects
 
 /**
  * Lists the game's running full-screen effects (story filters, the red death look) as tables with
@@ -1140,6 +1310,65 @@ declare function SetSettingsValue(
   value: boolean | number | string
 ): void;
 
+// Vehicles
+
+/**
+ * The gear a car is in: 0 is reverse, 1 the first forward gear. nil for anything that is not a car
+ * with a gearbox, and for a parked car whose gearbox the game has not woken yet (one nobody has
+ * driven); every gearbox function answers nil or false for such a car until it moves.
+ * @param vehicle Vehicle network ID, or a handle from GetVehicleNativeHandle or InvokeNativeHandle.
+ */
+declare function GetVehicleGear(this: void, vehicle: AmericasmEntity): number | undefined;
+
+/**
+ * Puts a car in a gear it has (0 is reverse). The game's own gearbox keeps shifting afterwards; set
+ * the highest gear too to hold a gear. false for a gear the car does not have. Works on the
+ * client's own copy of the car: other players do not see the change.
+ * @param vehicle Vehicle network ID, or a handle from GetVehicleNativeHandle or InvokeNativeHandle.
+ * @param gear Gear number: 0 is reverse, 1 the first forward gear.
+ */
+declare function SetVehicleGear(this: void, vehicle: AmericasmEntity, gear: number): boolean;
+
+/**
+ * The highest gear a car shifts up to, or nil.
+ * @param vehicle Vehicle network ID, or a handle from GetVehicleNativeHandle or InvokeNativeHandle.
+ */
+declare function GetVehicleHighGear(this: void, vehicle: AmericasmEntity): number | undefined;
+
+/**
+ * Sets the highest gear a car shifts up to, with the game's own setter: a forward gear the car has,
+ * not below its lowest. A car in a higher gear shifts down to it. false otherwise. Works on the
+ * client's own copy of the car: other players do not see the change.
+ * @param vehicle Vehicle network ID, or a handle from GetVehicleNativeHandle or InvokeNativeHandle.
+ * @param gear Gear number: 0 is reverse, 1 the first forward gear.
+ */
+declare function SetVehicleHighGear(this: void, vehicle: AmericasmEntity, gear: number): boolean;
+
+/**
+ * A gear's ratio (gear 0 is reverse), or nil for a gear the car does not have.
+ * @param vehicle Vehicle network ID, or a handle from GetVehicleNativeHandle or InvokeNativeHandle.
+ * @param gear Gear number: 0 is reverse, 1 the first forward gear.
+ */
+declare function GetVehicleGearRatio(
+  this: void,
+  vehicle: AmericasmEntity,
+  gear: number
+): number | undefined;
+
+/**
+ * Sets a gear's ratio: finite, not 0, at most 100 either way, and with the sign the gear has now.
+ * false otherwise. Works on the client's own copy of the car: other players do not see the change.
+ * @param vehicle Vehicle network ID, or a handle from GetVehicleNativeHandle or InvokeNativeHandle.
+ * @param gear Gear number: 0 is reverse, 1 the first forward gear.
+ * @param ratio The new ratio.
+ */
+declare function SetVehicleGearRatio(
+  this: void,
+  vehicle: AmericasmEntity,
+  gear: number,
+  ratio: number
+): boolean;
+
 // World
 
 /**
@@ -1156,7 +1385,22 @@ declare function GetCurrentShopZone(this: void): AmericasmShopZone | undefined;
 /** Whether the game's pause menu, map or settings screen is up (for example to hide a HUD). */
 declare function IsPauseMenuActive(this: void): boolean;
 
-// 3D world
+/**
+ * The street at a position. Gives two integers, the street name hash and the crossing street hash
+ * (0 for none). This build has no native that turns a hash into text, so match the hashes against a
+ * table of your own street names; zone names are not available yet.
+ * @param x World x.
+ * @param y World y.
+ * @param z World z.
+ */
+declare function GetStreetNameAtCoord(
+  this: void,
+  x: number,
+  y: number,
+  z: number
+): LuaMultiReturn<[street: number, crossing: number]>;
+
+// World3D
 
 /**
  * Registers a declarative native-framerate 3D ground/chevron marker (capped at 128 per resource,
@@ -1226,6 +1470,6 @@ declare function StopEmote(this: void): boolean;
 declare function SubmitShopAppearance(
   this: void,
   shopId: string,
-  kind: 'clothing' | 'barber' | 0 | 1,
+  kind: string | number,
   patchTable: AmericasmShopAppearance
 ): boolean;
