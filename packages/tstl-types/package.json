@@ -23,14 +23,14 @@
     "./client": {
       "types": "./client/index.d.ts"
     },
-    "./client/natives": {
-      "types": "./client/natives.d.ts"
+    "./client/compat": {
+      "types": "./client/compat.d.ts"
     },
     "./server": {
       "types": "./server/index.d.ts"
     },
-    "./server/natives": {
-      "types": "./server/natives.d.ts"
+    "./server/compat": {
+      "types": "./server/compat.d.ts"
     },
     "./shared": {
       "types": "./shared/index.d.ts"
