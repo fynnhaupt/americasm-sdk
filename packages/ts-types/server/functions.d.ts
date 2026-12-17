@@ -2,45 +2,67 @@
 
 // Types
 
-/** A clothing or barber shop zone. */
+/** A clothing or barber shop zone registered by the server. */
 interface AmericasmShopZone {
+  /** Zone id. */
   id: string;
+  /** Display name. */
   name: string;
+  /** Shop kind, for example clothing or barber. */
   kind: string;
+  /** World X of the centre. */
+  x: number;
+  /** World Y of the centre. */
+  y: number;
+  /** World Z of the centre. */
+  z: number;
+  /** Radius in metres. */
+  radius: number;
 }
 
-/** A notification, shaped as ox_lib's `lib.notify` takes it. */
+/** A notification for Notify and NotifyPlayer. */
 interface AmericasmNotice {
+  /** Title line. */
   title?: string;
+  /** Text. */
   description?: string;
   /** Used in place of `description`. */
   text?: string;
   /** Used in place of `description`. */
   message?: string;
+  /** info (or inform), success, warning or error. */
   type?: 'info' | 'inform' | 'success' | 'warning' | 'error';
-  /** Milliseconds, 1000 to 30000, 6000 by default. */
+  /** How long it shows, in milliseconds. */
   duration?: number;
 }
 
-/**
- * A car's tracked state. `lights`, `indicators` and `engine_on` are missing for a car known only from
- * a player's report.
- */
+/** A car's tracked state (GetVehicleState). */
 interface AmericasmVehicleState {
+  /** Model hash. */
   model: number;
+  /** World X. */
   x: number;
+  /** World Y. */
   y: number;
+  /** World Z. */
   z: number;
+  /** Heading. */
   heading: number;
+  /** Speed. */
   speed: number;
   /**
-   * Seat to player id. Seat 0 is the driver. When seat 0 is empty and the seats from 1 on are taken
+   * Seat (0 is the driver) to player id. When seat 0 is empty and the seats from 1 on are taken
    * without a gap, this arrives as an array that starts with seat 1.
    */
   occupants: Record<number, number>;
-  /** 0 off or game-controlled, 1 low beam, 2 high beam. */
+  /**
+   * 0 off or game-controlled, 1 low beam, 2 high beam. Missing for a car known only from a player's
+   * report.
+   */
   lights?: 0 | 1 | 2;
+  /** Indicator state. Missing for a car known only from a player's report. */
   indicators?: { left: boolean; right: boolean };
+  /** False after SetVehicleEngineOn(false). Missing for a car known only from a player's report. */
   engine_on?: boolean;
 }
 
@@ -55,81 +77,197 @@ type AmericasmHttpCallback = (
   errorData: string | null
 ) => void;
 
-interface AmericasmSoundOptions {
-  /** 0 to 1, 1 by default. */
+/** Options of PlayPlayerSound. */
+interface AmericasmPlayerSoundOptions {
+  /** 0.0 to 1.0, default 1.0. */
   volume?: number;
+  /** Play in a loop. */
   loop?: boolean;
-  /** Seconds, up to 30. */
+  /** Fade-in in seconds (up to 30). */
   fadeIn?: number;
 }
 
-/** Wardrobe slots count from 1; 0 removes the item. */
-interface AmericasmAppearance {
+/** Appearance fields for SetPlayerAppearance; give any of them. */
+interface AmericasmAppearancePatch {
+  /** Ped model. */
   model?: number | string;
+  /** Hair style. */
   hair?: number;
+  /** Hair colour. */
   hairColor?: number;
+  /** Beard style. */
   beard?: number;
+  /** Eyebrow style. */
   eyebrows?: number;
+  /** Top. */
   top?: number;
+  /** Trousers. */
   pants?: number;
+  /** Shoes. */
   shoes?: number;
+  /** Accessories. */
   accessories?: number;
 }
 
-interface AmericasmVehicleOptions {
+/** Options of SpawnServerVehicle. */
+interface AmericasmServerVehicleOptions {
+  /** Number plate text. */
   plate?: string;
-  /** RGB colour. */
+  /** Primary RGB colour, such as `0x5B8E1C`. */
   color_primary?: number;
-  /** RGB colour. */
+  /** Secondary RGB colour. */
   color_secondary?: number;
+  /** Body health. */
   body_health?: number;
+  /** Engine health. */
   engine_health?: number;
+  /** Doors locked. */
   locked?: boolean;
+  /** Identity that owns the car. */
   owner_identity?: string;
+  /** Routing bucket. */
   routing_bucket?: number;
-  /** Keeps the vehicle when the resource stops. */
+  /** Keep the car across restarts. */
   persist?: boolean;
 }
 
-interface AmericasmPropOptions {
+/** Options of SpawnWorldProp. */
+interface AmericasmWorldPropOptions {
+  /** Keep the prop in place. */
   frozen?: boolean;
+  /** Routing bucket. */
   routing_bucket?: number;
-  /** Keeps the prop when the resource stops. */
+  /** Keep the prop across restarts. */
   persist?: boolean;
+  /** Data of your own, as JSON. */
   meta_json?: string;
 }
 
-/** The health options need the `ped_damage` capability. */
-interface AmericasmPedOptions {
+/** Options of SpawnServerPed. The health options need the ped_damage capability. */
+interface AmericasmServerPedOptions {
+  /** Routing bucket. */
   routing_bucket?: number;
+  /** Keep the ped in place. */
   frozen?: boolean;
+  /** Takes no damage. */
   invincible?: boolean;
+  /** Scenario the ped plays. */
   scenario?: string;
+  /** Data of your own, as JSON. */
   meta_json?: string;
+  /** Maximum health. */
   max_health?: number;
+  /** Starting health. */
   health?: number;
-  /** Seconds until a dead ped's body is removed, 30 by default. 0 keeps it. */
+  /** Seconds a dead ped stays. */
   death_seconds?: number;
 }
 
-/** Holds a connecting player back while the server decides. */
+/**
+ * The `deferrals` of `playerConnecting`. Call `defer()` first to hold the player, `update(text)` to
+ * show progress and `done()` (or `done(reason)` to refuse).
+ */
 interface AmericasmDeferrals {
+  /** Holds the connection until done is called. */
   defer(): void;
+  /** Shows a message on the player's loading screen. */
   update(message: string): void;
-  /** Lets the player in, or refuses them when there is a reason. */
+  /** Lets the player in, or refuses them with a reason. */
   done(reason?: string): void;
 }
 
-interface AmericasmShot {
+/**
+ * The `data` of `americasm:shotFired(source, data)`, coalesced to about 10 per second per player.
+ */
+interface AmericasmShotFiredData {
+  /** Server id of the shooter. */
   source: number;
+  /** Weapon hash. */
   weaponHash: number;
+  /** World X of the shot. */
   x: number;
+  /** World Y of the shot. */
   y: number;
+  /** World Z of the shot. */
   z: number;
+  /** True when the shot hit a player. */
   hit: boolean;
+  /** Server id of the player hit; missing on a miss. */
   victimId?: number;
-  /** How many shots this event stands for. */
+  /** Shots folded into this event. */
   count: number;
+}
+
+/** The `data` of `explosionEvent(sender, data)` (FiveM layout). */
+interface AmericasmExplosionEventData {
+  /** World X of the explosion. */
+  posX: number;
+  /** World Y of the explosion. */
+  posY: number;
+  /** World Z of the explosion. */
+  posZ: number;
+  /** The game's explosion type. */
+  explosionType: number;
+  /** Always 0.0 (damage is handled by the server). */
+  damageScale: number;
+  /** Always 1.0. */
+  cameraShake: number;
+  /** Always true. */
+  isAudible: boolean;
+  /** Always false. */
+  isInvisible: boolean;
+}
+
+/** The `data` of `weaponDamageEvent(sender, data)` (FiveM layout). The hit is on a player. */
+interface AmericasmWeaponDamageEventData {
+  /** Server id of the player who was hit. */
+  hitGlobalId: number;
+  /** The same id as a list. */
+  hitGlobalIds: number[];
+  /** Weapon hash. */
+  weaponType: number;
+  /** Damage the server applies. */
+  weaponDamage: number;
+  /** The bone that was hit. */
+  hitComponent: number;
+  /** Always 3 (bullet). */
+  damageType: number;
+  /** Always false; use playerDied for deaths. */
+  willKill: boolean;
+}
+
+/** The `data` of `OnWeaponDrop`, `weaponDropped`, `OnWeaponPickup` and `weaponPickedUp`. */
+interface AmericasmWeaponDropData {
+  /** Id of the weapon on the ground (not set in OnWeaponDrop, before it exists). */
+  dropId?: number;
+  /** Weapon hash. */
+  weaponHash: number;
+  /** Ammunition in the weapon. */
+  ammo: number;
+  /** Attachment hashes. */
+  attachments: number[];
+  /** World X. */
+  x: number;
+  /** World Y. */
+  y: number;
+  /** World Z. */
+  z: number;
+  /** Server id of the player who dropped it. */
+  ownerId: number;
+  /** Why it was dropped (drop events only). */
+  reason?: string;
+  /** When it disappears, in server milliseconds (not set in OnWeaponDrop). */
+  expiresAtMs?: number;
+}
+
+/** What MySqlExecute returns for a write. A SELECT returns a list of row tables instead. */
+interface AmericasmMySqlWriteResult {
+  /** Rows written. */
+  affectedRows: number;
+  /** Id of the inserted row (0 when nothing was inserted). */
+  insertId: number;
+  /** Rows changed (0 for an insert). */
+  changedRows: number;
 }
 
 // Built-in events
@@ -174,7 +312,7 @@ interface AmericasmBuiltinEvents {
     hitBone: number
   ) => void;
   /** `OnWeaponDamage` with its details in a table. Cancellable. */
-  weaponDamageEvent: (sender: number, data: Record<string, unknown>) => void;
+  weaponDamageEvent: (sender: number, data: AmericasmWeaponDamageEventData) => void;
   /** A client wants to create an entity. Cancel to refuse it. Cancellable. */
   OnEntityCreating: (
     source: number,
@@ -185,22 +323,27 @@ interface AmericasmBuiltinEvents {
     z: number
   ) => void;
   /** A client caused an explosion. Cancel to stop it. Cancellable. */
-  explosionEvent: (sender: number, data: Record<string, unknown>) => void;
+  explosionEvent: (sender: number, data: AmericasmExplosionEventData) => void;
   /** Anti-cheat flagged a player. */
   OnSuspiciousAction: (source: number, category: string, details: string, strikes: number) => void;
   /** A player is about to drop a weapon. Cancel to keep it in their hands. Cancellable. */
-  OnWeaponDrop: (source: number, data: Record<string, unknown>) => void;
+  OnWeaponDrop: (source: number, data: AmericasmWeaponDropData) => void;
   /** A weapon was dropped on the ground. */
-  weaponDropped: (source: number, data: Record<string, unknown>) => void;
+  weaponDropped: (source: number, data: AmericasmWeaponDropData) => void;
   /** A player is about to pick up a weapon. Cancel to refuse it. Cancellable. */
-  OnWeaponPickup: (source: number, data: Record<string, unknown>) => void;
+  OnWeaponPickup: (source: number, data: AmericasmWeaponDropData) => void;
   /** A weapon was picked up. */
-  weaponPickedUp: (source: number, data: Record<string, unknown>) => void;
+  weaponPickedUp: (source: number, data: AmericasmWeaponDropData) => void;
   /**
    * A player fired. `data` is { source, weaponHash, x, y, z, hit, victimId, count }, coalesced to
    * about 10 per second per player.
    */
-  'americasm:shotFired': (source: number, data: AmericasmShot) => void;
+  'americasm:shotFired': (source: number, data: AmericasmShotFiredData) => void;
+  /**
+   * A player went over a SetNetEventRateLimit limit; the extra events were dropped. Raised at most
+   * once per window (and once a second) for each player and event.
+   */
+  onNetEventRateLimited: (player: number, eventName: string) => void;
   /** A resource's settings were changed in the panel. */
   onResourceConfigChanged: (resourceName: string, values: Record<string, unknown>) => void;
   /** A player hit a server ped of this resource (needs the ped_damage capability). */
@@ -279,7 +422,7 @@ declare function IsPlayerAudioMuted(source: number): boolean;
 declare function PlayPlayerSound(
   source: number,
   file: string,
-  opts?: AmericasmSoundOptions
+  opts?: AmericasmPlayerSoundOptions
 ): number | null;
 
 /**
@@ -433,11 +576,13 @@ declare function DbExecute(sql: string, params?: any[]): number;
  * TRUNCATE, CREATE TABLE or DROP TABLE; backtick names and MySQL table options are accepted.
  * @param params A list for `?`, or named values for `@name` / `:name` (keys with or without the
  * sigil).
+ * @returns Row tables for a SELECT, or the write result otherwise, then the column names in order
+ * (SELECT only).
  */
 declare function MySqlExecute(
   sql: string,
   params?: any[] | Record<string, unknown>
-): [result: Record<string, unknown>[] | Record<string, unknown>, columns: string[] | null];
+): [result: Record<string, unknown>[] | AmericasmMySqlWriteResult, columns: string[] | null];
 
 /**
  * Runs a list of MySQL-dialect statements as one transaction on the server database: every
@@ -873,7 +1018,7 @@ declare function GetPlayerIdentifierByType(playerId: number, type: string): stri
  * @param src Player id.
  * @param patch Any of model, hair, hairColor, beard, eyebrows, top, pants, shoes, accessories.
  */
-declare function SetPlayerAppearance(src: number, patch: AmericasmAppearance): boolean;
+declare function SetPlayerAppearance(src: number, patch: AmericasmAppearancePatch): boolean;
 
 /**
  * Server-authoritative teleport: moves the player to the given world coordinates (anticheat grace
@@ -1062,7 +1207,7 @@ declare function SpawnServerVehicle(
   y: number,
   z: number,
   heading: number,
-  opts?: AmericasmVehicleOptions
+  opts?: AmericasmServerVehicleOptions
 ): number;
 
 /**
@@ -1113,7 +1258,7 @@ declare function PerformHttpRequest(
   method?: string,
   body?: string,
   headers?: Record<string, string>
-): [ok: boolean, message: string];
+): [ok: boolean, message: string | null];
 
 /**
  * Opens a WebSocket client connection to a backend off the tick thread and returns its id at once
@@ -1228,7 +1373,7 @@ declare function SpawnWorldProp(
   y: number,
   z: number,
   heading: number,
-  opts?: AmericasmPropOptions
+  opts?: AmericasmWorldPropOptions
 ): number;
 
 /**
@@ -1257,7 +1402,7 @@ declare function SpawnServerPed(
   y: number,
   z: number,
   heading: number,
-  opts?: AmericasmPedOptions
+  opts?: AmericasmServerPedOptions
 ): number;
 
 /**

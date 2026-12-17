@@ -12,44 +12,66 @@ interface vector3 {
   z: number;
 }
 
-/** A clothing or barber shop zone. */
+/** A clothing or barber shop zone registered by the server. */
 interface AmericasmShopZone {
+  /** Zone id. */
   id: string;
+  /** Display name. */
   name: string;
+  /** Shop kind, for example clothing or barber. */
   kind: string;
+  /** World X of the centre. */
+  x: number;
+  /** World Y of the centre. */
+  y: number;
+  /** World Z of the centre. */
+  z: number;
+  /** Radius in metres. */
+  radius: number;
 }
 
-/** A notification, shaped as ox_lib's `lib.notify` takes it. */
+/** A notification for Notify and NotifyPlayer. */
 interface AmericasmNotice {
+  /** Title line. */
   title?: string;
+  /** Text. */
   description?: string;
   /** Used in place of `description`. */
   text?: string;
   /** Used in place of `description`. */
   message?: string;
+  /** info (or inform), success, warning or error. */
   type?: 'info' | 'inform' | 'success' | 'warning' | 'error';
-  /** Milliseconds, 1000 to 30000, 6000 by default. */
+  /** How long it shows, in milliseconds. */
   duration?: number;
 }
 
-/**
- * A car's tracked state. `lights`, `indicators` and `engine_on` are missing for a car known only from
- * a player's report.
- */
+/** A car's tracked state (GetVehicleState). */
 interface AmericasmVehicleState {
+  /** Model hash. */
   model: number;
+  /** World X. */
   x: number;
+  /** World Y. */
   y: number;
+  /** World Z. */
   z: number;
+  /** Heading. */
   heading: number;
+  /** Speed. */
   speed: number;
-  /** Seat to player id. */
+  /** Seat (0 is the driver) to player id. */
   occupants: Record<number, number>;
-  /** 0 off or game-controlled, 1 low beam, 2 high beam. */
+  /**
+   * 0 off or game-controlled, 1 low beam, 2 high beam. Nil for a car known only from a player's
+   * report.
+   */
   lights?: 0 | 1 | 2;
+  /** Indicator state. Nil for a car known only from a player's report. */
   indicators?: { left: boolean; right: boolean };
+  /** False after SetVehicleEngineOn(false). Nil for a car known only from a player's report. */
   engine_on?: boolean;
-  /** 0 is reverse, 1 first. Client only, and only while the game has the gearbox awake. */
+  /** Current gear (0 reverse, 1 first). Client only, while the gearbox is awake. */
   gear?: number;
 }
 

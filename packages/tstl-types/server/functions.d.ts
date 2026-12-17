@@ -18,81 +18,197 @@ type AmericasmHttpCallback = (
   errorData: string | undefined
 ) => void;
 
-interface AmericasmSoundOptions {
-  /** 0 to 1, 1 by default. */
+/** Options of PlayPlayerSound. */
+interface AmericasmPlayerSoundOptions {
+  /** 0.0 to 1.0, default 1.0. */
   volume?: number;
+  /** Play in a loop. */
   loop?: boolean;
-  /** Seconds, up to 30. */
+  /** Fade-in in seconds (up to 30). */
   fadeIn?: number;
 }
 
-/** Wardrobe slots count from 1; 0 removes the item. */
-interface AmericasmAppearance {
+/** Appearance fields for SetPlayerAppearance; give any of them. */
+interface AmericasmAppearancePatch {
+  /** Ped model. */
   model?: number | string;
+  /** Hair style. */
   hair?: number;
+  /** Hair colour. */
   hairColor?: number;
+  /** Beard style. */
   beard?: number;
+  /** Eyebrow style. */
   eyebrows?: number;
+  /** Top. */
   top?: number;
+  /** Trousers. */
   pants?: number;
+  /** Shoes. */
   shoes?: number;
+  /** Accessories. */
   accessories?: number;
 }
 
-interface AmericasmVehicleOptions {
+/** Options of SpawnServerVehicle. */
+interface AmericasmServerVehicleOptions {
+  /** Number plate text. */
   plate?: string;
-  /** RGB colour. */
+  /** Primary RGB colour, such as `0x5B8E1C`. */
   color_primary?: number;
-  /** RGB colour. */
+  /** Secondary RGB colour. */
   color_secondary?: number;
+  /** Body health. */
   body_health?: number;
+  /** Engine health. */
   engine_health?: number;
+  /** Doors locked. */
   locked?: boolean;
+  /** Identity that owns the car. */
   owner_identity?: string;
+  /** Routing bucket. */
   routing_bucket?: number;
-  /** Keeps the vehicle when the resource stops. */
+  /** Keep the car across restarts. */
   persist?: boolean;
 }
 
-interface AmericasmPropOptions {
+/** Options of SpawnWorldProp. */
+interface AmericasmWorldPropOptions {
+  /** Keep the prop in place. */
   frozen?: boolean;
+  /** Routing bucket. */
   routing_bucket?: number;
-  /** Keeps the prop when the resource stops. */
+  /** Keep the prop across restarts. */
   persist?: boolean;
+  /** Data of your own, as JSON. */
   meta_json?: string;
 }
 
-/** The health options need the `ped_damage` capability. */
-interface AmericasmPedOptions {
+/** Options of SpawnServerPed. The health options need the ped_damage capability. */
+interface AmericasmServerPedOptions {
+  /** Routing bucket. */
   routing_bucket?: number;
+  /** Keep the ped in place. */
   frozen?: boolean;
+  /** Takes no damage. */
   invincible?: boolean;
+  /** Scenario the ped plays. */
   scenario?: string;
+  /** Data of your own, as JSON. */
   meta_json?: string;
+  /** Maximum health. */
   max_health?: number;
+  /** Starting health. */
   health?: number;
-  /** Seconds until a dead ped's body is removed, 30 by default. 0 keeps it. */
+  /** Seconds a dead ped stays. */
   death_seconds?: number;
 }
 
-/** Holds a connecting player back while the server decides. */
+/**
+ * The `deferrals` of `playerConnecting`. Call `defer()` first to hold the player, `update(text)` to
+ * show progress and `done()` (or `done(reason)` to refuse).
+ */
 interface AmericasmDeferrals {
+  /** Holds the connection until done is called. */
   defer(this: void): void;
+  /** Shows a message on the player's loading screen. */
   update(this: void, message: string): void;
-  /** Lets the player in, or refuses them when there is a reason. */
+  /** Lets the player in, or refuses them with a reason. */
   done(this: void, reason?: string): void;
 }
 
-interface AmericasmShot {
+/**
+ * The `data` of `americasm:shotFired(source, data)`, coalesced to about 10 per second per player.
+ */
+interface AmericasmShotFiredData {
+  /** Server id of the shooter. */
   source: number;
+  /** Weapon hash. */
   weaponHash: number;
+  /** World X of the shot. */
   x: number;
+  /** World Y of the shot. */
   y: number;
+  /** World Z of the shot. */
   z: number;
+  /** True when the shot hit a player. */
   hit: boolean;
+  /** Server id of the player hit; nil on a miss. */
   victimId?: number;
-  /** How many shots this event stands for. */
+  /** Shots folded into this event. */
   count: number;
+}
+
+/** The `data` of `explosionEvent(sender, data)` (FiveM layout). */
+interface AmericasmExplosionEventData {
+  /** World X of the explosion. */
+  posX: number;
+  /** World Y of the explosion. */
+  posY: number;
+  /** World Z of the explosion. */
+  posZ: number;
+  /** The game's explosion type. */
+  explosionType: number;
+  /** Always 0.0 (damage is handled by the server). */
+  damageScale: number;
+  /** Always 1.0. */
+  cameraShake: number;
+  /** Always true. */
+  isAudible: boolean;
+  /** Always false. */
+  isInvisible: boolean;
+}
+
+/** The `data` of `weaponDamageEvent(sender, data)` (FiveM layout). The hit is on a player. */
+interface AmericasmWeaponDamageEventData {
+  /** Server id of the player who was hit. */
+  hitGlobalId: number;
+  /** The same id as a list. */
+  hitGlobalIds: number[];
+  /** Weapon hash. */
+  weaponType: number;
+  /** Damage the server applies. */
+  weaponDamage: number;
+  /** The bone that was hit. */
+  hitComponent: number;
+  /** Always 3 (bullet). */
+  damageType: number;
+  /** Always false; use playerDied for deaths. */
+  willKill: boolean;
+}
+
+/** The `data` of `OnWeaponDrop`, `weaponDropped`, `OnWeaponPickup` and `weaponPickedUp`. */
+interface AmericasmWeaponDropData {
+  /** Id of the weapon on the ground (not set in OnWeaponDrop, before it exists). */
+  dropId?: number;
+  /** Weapon hash. */
+  weaponHash: number;
+  /** Ammunition in the weapon. */
+  ammo: number;
+  /** Attachment hashes. */
+  attachments: number[];
+  /** World X. */
+  x: number;
+  /** World Y. */
+  y: number;
+  /** World Z. */
+  z: number;
+  /** Server id of the player who dropped it. */
+  ownerId: number;
+  /** Why it was dropped (drop events only). */
+  reason?: string;
+  /** When it disappears, in server milliseconds (not set in OnWeaponDrop). */
+  expiresAtMs?: number;
+}
+
+/** What MySqlExecute returns for a write. A SELECT returns a list of row tables instead. */
+interface AmericasmMySqlWriteResult {
+  /** Rows written. */
+  affectedRows: number;
+  /** Id of the inserted row (0 when nothing was inserted). */
+  insertId: number;
+  /** Rows changed (0 for an insert). */
+  changedRows: number;
 }
 
 // Built-in events
@@ -132,7 +248,7 @@ interface AmericasmBuiltinEvents {
     hitBone: number
   ) => void;
   /** `OnWeaponDamage` with its details in a table. Cancellable. */
-  weaponDamageEvent: (this: void, sender: number, data: Record<string, unknown>) => void;
+  weaponDamageEvent: (this: void, sender: number, data: AmericasmWeaponDamageEventData) => void;
   /** A client wants to create an entity. Cancel to refuse it. Cancellable. */
   OnEntityCreating: (
     this: void,
@@ -144,7 +260,7 @@ interface AmericasmBuiltinEvents {
     z: number
   ) => void;
   /** A client caused an explosion. Cancel to stop it. Cancellable. */
-  explosionEvent: (this: void, sender: number, data: Record<string, unknown>) => void;
+  explosionEvent: (this: void, sender: number, data: AmericasmExplosionEventData) => void;
   /** Anti-cheat flagged a player. */
   OnSuspiciousAction: (
     this: void,
@@ -154,18 +270,23 @@ interface AmericasmBuiltinEvents {
     strikes: number
   ) => void;
   /** A player is about to drop a weapon. Cancel to keep it in their hands. Cancellable. */
-  OnWeaponDrop: (this: void, source: number, data: Record<string, unknown>) => void;
+  OnWeaponDrop: (this: void, source: number, data: AmericasmWeaponDropData) => void;
   /** A weapon was dropped on the ground. */
-  weaponDropped: (this: void, source: number, data: Record<string, unknown>) => void;
+  weaponDropped: (this: void, source: number, data: AmericasmWeaponDropData) => void;
   /** A player is about to pick up a weapon. Cancel to refuse it. Cancellable. */
-  OnWeaponPickup: (this: void, source: number, data: Record<string, unknown>) => void;
+  OnWeaponPickup: (this: void, source: number, data: AmericasmWeaponDropData) => void;
   /** A weapon was picked up. */
-  weaponPickedUp: (this: void, source: number, data: Record<string, unknown>) => void;
+  weaponPickedUp: (this: void, source: number, data: AmericasmWeaponDropData) => void;
   /**
    * A player fired. `data` is { source, weaponHash, x, y, z, hit, victimId, count }, coalesced to
    * about 10 per second per player.
    */
-  'americasm:shotFired': (this: void, source: number, data: AmericasmShot) => void;
+  'americasm:shotFired': (this: void, source: number, data: AmericasmShotFiredData) => void;
+  /**
+   * A player went over a SetNetEventRateLimit limit; the extra events were dropped. Raised at most
+   * once per window (and once a second) for each player and event.
+   */
+  onNetEventRateLimited: (this: void, player: number, eventName: string) => void;
   /** A resource's settings were changed in the panel. */
   onResourceConfigChanged: (
     this: void,
@@ -245,7 +366,7 @@ declare function PlayPlayerSound(
   this: void,
   source: number,
   file: string,
-  opts?: AmericasmSoundOptions
+  opts?: AmericasmPlayerSoundOptions
 ): number | undefined;
 
 /**
@@ -370,13 +491,15 @@ declare function DbExecute(this: void, sql: string, params?: any[]): number;
  * TRUNCATE, CREATE TABLE or DROP TABLE; backtick names and MySQL table options are accepted.
  * @param params A list for `?`, or named values for `@name` / `:name` (keys with or without the
  * sigil).
+ * @returns Row tables for a SELECT, or the write result otherwise, then the column names in order
+ * (SELECT only).
  */
 declare function MySqlExecute(
   this: void,
   sql: string,
   params?: any[] | Record<string, unknown>
 ): LuaMultiReturn<
-  [result: Record<string, unknown>[] | Record<string, unknown>, columns: string[] | undefined]
+  [result: Record<string, unknown>[] | AmericasmMySqlWriteResult, columns: string[] | undefined]
 >;
 
 /**
@@ -632,7 +755,11 @@ declare function GetPlayerIdentifierByType(
  * @param src Player id.
  * @param patch Any of model, hair, hairColor, beard, eyebrows, top, pants, shoes, accessories.
  */
-declare function SetPlayerAppearance(this: void, src: number, patch: AmericasmAppearance): boolean;
+declare function SetPlayerAppearance(
+  this: void,
+  src: number,
+  patch: AmericasmAppearancePatch
+): boolean;
 
 /**
  * Server-authoritative teleport: moves the player to the given world coordinates (anticheat grace
@@ -740,7 +867,7 @@ declare function SpawnServerVehicle(
   y: number,
   z: number,
   heading: number,
-  opts?: AmericasmVehicleOptions
+  opts?: AmericasmServerVehicleOptions
 ): number;
 
 /**
@@ -773,21 +900,27 @@ declare function SetVehicleDirt(this: void, netId: number, level: number): boole
  * resource, 15 s timeout, no redirects.
  * @param url Target http:// or https:// URL (allowlisted host, or a listed private backend for the
  * callback form).
- * @param callbackOrMethod A function selects the callback form; a string is the method of the
- * queued form (default 'POST').
- * @param methodOrBody Callback form: HTTP method (default 'GET'). Queued form: request body.
- * @param bodyOrHeaders Callback form: request body (max 16 KiB; Content-Type defaults to
- * application/json). Queued form: header map.
- * @param headers Callback form: flat header map sent with the request (e.g. Authorization).
+ * @param callback Selects the callback form.
+ * @param method HTTP method, by default 'GET' in the callback form and 'POST' in the queued form.
+ * @param body Request body (max 16 KiB; in the callback form, Content-Type defaults to
+ * application/json).
+ * @param headers Flat header map sent with the request (e.g. Authorization).
  */
 declare function PerformHttpRequest(
   this: void,
   url: string,
-  callbackOrMethod?: AmericasmHttpCallback | string,
-  methodOrBody?: string,
-  bodyOrHeaders?: string | Record<string, string>,
+  callback: AmericasmHttpCallback,
+  method?: string,
+  body?: string,
   headers?: Record<string, string>
-): LuaMultiReturn<[result: any, error: string | undefined]>;
+): LuaMultiReturn<[requestId: number | undefined, error: string | undefined]>;
+declare function PerformHttpRequest(
+  this: void,
+  url: string,
+  method?: string,
+  body?: string,
+  headers?: Record<string, string>
+): LuaMultiReturn<[ok: boolean, message: string | undefined]>;
 
 /**
  * Opens a WebSocket client connection to a backend off the tick thread and returns its id at once
@@ -892,7 +1025,7 @@ declare function SpawnWorldProp(
   y: number,
   z: number,
   heading: number,
-  opts?: AmericasmPropOptions
+  opts?: AmericasmWorldPropOptions
 ): number;
 
 /**
@@ -922,7 +1055,7 @@ declare function SpawnServerPed(
   y: number,
   z: number,
   heading: number,
-  opts?: AmericasmPedOptions
+  opts?: AmericasmServerPedOptions
 ): number;
 
 /**
