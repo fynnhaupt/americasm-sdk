@@ -125,13 +125,15 @@ window.addEventListener('message', (event) => {
 window.parent.postMessage(message, 'https://americasm-nui.local');
 ```
 
+The payload must be an object or array. The handler has to call `cb` before it returns: AmericasM sends the reply right after, so a later call is lost and the page gets `{}`.
+
 ### Loading screens
 
 A loading screen gets the progress of the join as `AmericasmLoadingMessage`, and again as `AmericasmLoadProgressMessage`, the shape many existing loading screens read.
 
 ### FiveM-style pages
 
-Pages that load `https://americasm-nui.local/americasm-compat-fivem/nui/fivem-nui.js` as their first script can use `GetParentResourceName` and call callbacks with `fetch`. Add the entry for it:
+Pages that load `https://americasm-nui.local/americasm-compat-fivem/nui/fivem-nui.js` as their first script can use `GetParentResourceName` and call callbacks with `fetch`. The script takes every reply for itself, so use `fetch` there instead of the `message` listener above. Add the entry for it:
 
 ```json
 "types": ["@americasm-sdk/ts-types/web", "@americasm-sdk/ts-types/web/compat"]
