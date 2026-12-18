@@ -65,6 +65,16 @@ AmericasM runs scripts in a sandbox without parts of the Lua 5.4 standard librar
 
 The entries also include TypeScriptToLua's [language extensions](https://typescripttolua.github.io/docs/advanced/language-extensions), such as `LuaMultiReturn`. You don't need to add either to `types` yourself.
 
+### Globals
+
+Every entry also declares the globals that AmericasM gives each script without an import:
+
+- `source`: the server id of the player whose event or command is being handled, or 0
+- `GlobalState`: the state bag that the server and every client share
+- `Citizen`: `Citizen.CreateThread`, `Citizen.SetTimeout` and `Citizen.Wait`, for code written against FiveM
+
+There is no `console`, because Lua has none at runtime. Use `print`.
+
 ### Event types
 
 `AddEventHandler` knows the arguments of AmericasM's built-in events, such as `playerDropped`. Add your own events by extending `AmericasmBuiltinEvents` in a `.d.ts` file:
