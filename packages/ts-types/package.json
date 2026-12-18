@@ -27,6 +27,9 @@
     "./server/exports": {
       "types": "./server/exports.d.ts"
     },
+    "./server/mysql": {
+      "types": "./server/mysql.d.ts"
+    },
     "./ui": {
       "types": "./ui/index.d.ts"
     },
