@@ -1,5 +1,50 @@
 # @americasm-sdk/tstl-types
 
+## 1.0.0-rc.6
+
+### Major Changes
+
+- [#53](https://github.com/fynnhaupt/americasm-sdk/pull/53) [`4ba7bf6`](https://github.com/fynnhaupt/americasm-sdk/commit/4ba7bf6ba6cfea346ae5f0121afa4980971de040) Thanks [@fynnhaupt](https://github.com/fynnhaupt)! - Declare shared exports once in the new `AmericasmSharedExports`. `AmericasmClientExports` and `AmericasmServerExports` now hold only the exports of their own side, and each side's `exports` offers its own together with the shared ones, merged per resource. A shared script's `exports` offers exactly `AmericasmSharedExports`; `AmericasmCommonExports`, `AmericasmIsSameExport` and `AmericasmCommonExportFunctions` are removed.
+
+  To move an export that a shared script registers, delete it from both `AmericasmClientExports` and `AmericasmServerExports` and declare it once in `AmericasmSharedExports`. Until you do, shared scripts no longer see it:
+
+  ```ts
+  interface AmericasmSharedExports {
+    shop: {
+      price(this: void, item: string): number;
+    };
+  }
+  ```
+
+  The `shared/exports` entry now holds `SafeExport` and `SelfTest` of `americasm-compat-fivem`; `client/exports` and `server/exports` include it.
+
+### Minor Changes
+
+- [#61](https://github.com/fynnhaupt/americasm-sdk/pull/61) [`a5c1326`](https://github.com/fynnhaupt/americasm-sdk/commit/a5c13265793745172ad8a8a03adc9c30bcbe36c4) Thanks [@fynnhaupt](https://github.com/fynnhaupt)! - Declare the globals that AmericasM gives every Lua script without an import: the `client`, `server` and `shared` entries now declare `source`, `GlobalState` and `Citizen`. Type the keys of `GlobalState` by extending `AmericasmGlobalState`.
+
+- [#68](https://github.com/fynnhaupt/americasm-sdk/pull/68) [`fc12632`](https://github.com/fynnhaupt/americasm-sdk/commit/fc126328122f635c13b322d323350fdc07cd87d4) Thanks [@fynnhaupt](https://github.com/fynnhaupt)! - Update the types to AmericasM 3.6.3.
+
+  - New server function `IsPlayerReady`, and new descriptions for `SetPlayerSpawnHold`, `SetPlayerInvincible` and `SetPlayerAppearance`.
+  - `server/exports`: `TryCompat` of `americasm-compat-fivem`.
+  - `tstl-types` only: the client functions `IsLocalPlayerReady`, `DoScreenFadeOut`, `DoScreenFadeIn`, `IsScreenFadedOut`, `IsScreenFadedIn`, `IsScreenFadingOut` and `IsScreenFadingIn`, and in `client/exports` `CallCompat` of `americasm-compat-fivem` and the FiveM `spawnmanager` exports `setAutoSpawn`, `setAutoSpawnCallback`, `spawnPlayer`, `isAutoSpawnEnabled` and `forceRespawn`.
+
+- [#64](https://github.com/fynnhaupt/americasm-sdk/pull/64) [`44046c7`](https://github.com/fynnhaupt/americasm-sdk/commit/44046c74628fbc8a0d8a8db68ab6af3ab0490cba) Thanks [@fynnhaupt](https://github.com/fynnhaupt)! - Declare the globals of `americasm-compat-fivem` on every side. The new opt-in entries `shared/compat` and `server/compat` declare them for shared and server scripts, such as `Compat`, `json`, `vector3`, `promise`, `msgpack` and `CreateVehicle`. `client/compat` now includes `shared/compat` and adds the client globals it lacked, such as `LocalPlayer`, `PlayerId` and the `Mumble` functions. Add your side's entry to `types` if your resource imports `americasm-compat-fivem`:
+
+  ```json
+  "types": ["@americasm-sdk/tstl-types/server", "@americasm-sdk/tstl-types/server/compat"]
+  ```
+
+- [#62](https://github.com/fynnhaupt/americasm-sdk/pull/62) [`049ff2c`](https://github.com/fynnhaupt/americasm-sdk/commit/049ff2c2ea5370e9be00c9fc03fe08b4770d2f58) Thanks [@fynnhaupt](https://github.com/fynnhaupt)! - Add the opt-in entry `lib`, which declares the `lib` global of `@americasm-lib` for all sides. Add it to `types` next to your side's entry if your resource imports `@americasm-lib/init.lua`:
+
+  ```json
+  "types": ["@americasm-sdk/tstl-types/client", "@americasm-sdk/tstl-types/lib"]
+  ```
+
+- [#63](https://github.com/fynnhaupt/americasm-sdk/pull/63) [`d775a6b`](https://github.com/fynnhaupt/americasm-sdk/commit/d775a6b587babf9be8a94e7daea63d5ca2cccdb4) Thanks [@fynnhaupt](https://github.com/fynnhaupt)! - Add the opt-in entry `server/mysql` for server scripts whose resource imports `@americasm-mysql/lib/MySQL.lua`. It types the exports `oxmysql`, `mysql-async` and `ghmattimysql`, such as `exports.oxmysql.query(sql, params, callback)`.
+
+  - `tstl-types`: also declares the `MySQL` global, and every form of the exports, including `Sync` forms such as `exports.oxmysql.querySync`.
+  - `ts-types`: only the forms that answer with a callback, which AmericasM's modding guide tells Node scripts to use.
+
 ## 0.1.0-rc.5
 
 ### Minor Changes
