@@ -1,7 +1,7 @@
 {
   "name": "@americasm-sdk/tstl-types",
   "description": "A npm package containing type definitions for americasm with typescript to lua.",
-  "version": "1.0.0-rc.6",
+  "version": "1.0.0-rc.7",
   "license": "MIT",
   "author": {
     "name": "Fynn Haupt",
