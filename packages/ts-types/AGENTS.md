@@ -10,7 +10,7 @@
 ## Layout
 
 - `server/index.d.ts` — the entry for server scripts; references the files next to it
-- `server/functions.d.ts` — the server and shared functions from `sdk.json`, after the types they use and the built-in events
+- `server/functions.d.ts` — the server and shared functions from `sdk.json`, after the types they use and `AmericasmServerEvents`, which holds the server and shared built-in events: ts-types has no shared side, so there is no `AmericasmSharedEvents` (see [0008](../../docs/decisions/0008-declare-events-by-side.md))
 - `server/runtime.d.ts` — the globals AmericasM adds on Node, such as `onNet` and `setTick`, and the `exports` global with the empty `AmericasmServerExports`
 - `server/exports.d.ts` — the entry for the exports of the built-in resources, merged into `AmericasmServerExports`, because each needs its resource running. Never reference it from `server/index.d.ts`
 - `server/mysql.d.ts` — the entry for the alias exports `oxmysql`, `mysql-async` and `ghmattimysql`, merged into `AmericasmServerExports`, because they exist only in scripts whose resource imports `@americasm-mysql/lib/MySQL.lua`. Only the forms that answer with a callback, which the modding guide tells Node scripts to use. Not in `sdk.json`: they follow `MySQL.lua` (see [0007](../../docs/decisions/0007-follow-americasm-type-files-where-sdk-json-has-no-entry.md)). Never reference it from `server/index.d.ts`

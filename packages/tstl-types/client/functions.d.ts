@@ -154,9 +154,12 @@ type AmericasmSettingsRow = {
   | { type: 'button' }
 );
 
-// Built-in events
+// Events
 
-interface AmericasmBuiltinEvents {
+// eslint-disable-next-line @typescript-eslint/no-empty-object-type -- gives client scripts their side's events
+interface AmericasmSideEvents extends AmericasmClientEvents {}
+
+interface AmericasmClientEvents {
   /** A resource started on this client. */
   onClientResourceStart: (this: void, resourceName: string) => void;
   /**

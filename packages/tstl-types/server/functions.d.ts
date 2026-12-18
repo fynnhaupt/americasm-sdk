@@ -211,9 +211,12 @@ interface AmericasmMySqlWriteResult {
   changedRows: number;
 }
 
-// Built-in events
+// Events
 
-interface AmericasmBuiltinEvents {
+// eslint-disable-next-line @typescript-eslint/no-empty-object-type -- gives server scripts their side's events
+interface AmericasmSideEvents extends AmericasmServerEvents {}
+
+interface AmericasmServerEvents {
   /**
    * A player is connecting. Use deferrals (defer, update, done) to hold or refuse them; `source` is
    * their id. Cancellable.

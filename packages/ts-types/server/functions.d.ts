@@ -270,13 +270,13 @@ interface AmericasmMySqlWriteResult {
   changedRows: number;
 }
 
-// Built-in events
+// Events
 
 /**
- * The events AmericasM raises itself, with their handlers.
- * Extend it to type the events of your resource.
+ * The events that server scripts handle, by name, with their handlers: AmericasM's server and
+ * shared events. Extend it to type an event that your server scripts handle.
  */
-interface AmericasmBuiltinEvents {
+interface AmericasmServerEvents {
   /** A resource started (this one included). */
   onResourceStart: (resourceName: string) => void;
   /** A resource is stopping. Clean up here. */
@@ -372,9 +372,9 @@ interface AmericasmBuiltinEvents {
   onWebSocketClose: (id: number, code: number, reason: string) => void;
 }
 
-/** The handler of a built-in event, or any handler for another event name. */
-type AmericasmEventHandler<Name extends string> = Name extends keyof AmericasmBuiltinEvents
-  ? AmericasmBuiltinEvents[Name]
+/** The handler of a known event, or any handler for another event name. */
+type AmericasmEventHandler<Name extends string> = Name extends keyof AmericasmServerEvents
+  ? AmericasmServerEvents[Name]
   : (...args: any[]) => void;
 
 // Audio
@@ -707,7 +707,7 @@ declare function RegisterNetEvent(eventName: string, handler?: (...args: any[]) 
  * @param eventName Name of the event to listen for (e.g. `onResourceStart`, `americasm:shotFired`).
  * @param handler Callback receiving event arguments.
  */
-declare function AddEventHandler<Name extends keyof AmericasmBuiltinEvents | (string & {})>(
+declare function AddEventHandler<Name extends keyof AmericasmServerEvents | (string & {})>(
   eventName: Name,
   handler: AmericasmEventHandler<Name>
 ): void;

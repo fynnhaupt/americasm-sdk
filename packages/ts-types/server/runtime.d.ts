@@ -19,7 +19,7 @@ declare const source: number;
  * @param eventName Name of the event to listen for.
  * @param handler Callback receiving event arguments.
  */
-declare function on<Name extends keyof AmericasmBuiltinEvents | (string & {})>(
+declare function on<Name extends keyof AmericasmServerEvents | (string & {})>(
   eventName: Name,
   handler: AmericasmEventHandler<Name>
 ): void;

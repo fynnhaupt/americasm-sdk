@@ -75,22 +75,52 @@ interface AmericasmVehicleState {
   gear?: number;
 }
 
-// Built-in events
+// Events
 
 /**
- * The events AmericasM raises itself, with their handlers. Each side adds its own.
- * Extend it to type the events of your resource.
+ * The events that scripts on both sides handle, by name, with their handlers. Extend it to type an
+ * event that both sides handle, once: client, server and shared scripts all see it. Holds
+ * AmericasM's shared events.
  */
-interface AmericasmBuiltinEvents {
+interface AmericasmSharedEvents {
   /** A resource started (this one included). */
   onResourceStart: (this: void, resourceName: string) => void;
   /** A resource is stopping. Clean up here. */
   onResourceStop: (this: void, resourceName: string) => void;
 }
 
-/** The handler of a built-in event, or any handler for another event name. */
-type AmericasmEventHandler<Name extends string> = Name extends keyof AmericasmBuiltinEvents
-  ? AmericasmBuiltinEvents[Name]
+/**
+ * The events that only client scripts handle, by name, with their handlers. Extend it to type an
+ * event that client scripts handle; one that both sides handle goes in `AmericasmSharedEvents`.
+ * Client scripts see these together with the shared ones. The `client` entry adds AmericasM's
+ * client events.
+ */
+// eslint-disable-next-line @typescript-eslint/no-empty-object-type -- filled by declaration merging
+interface AmericasmClientEvents {}
+
+/**
+ * The events that only server scripts handle, by name, with their handlers. Extend it to type an
+ * event that server scripts handle; one that both sides handle goes in `AmericasmSharedEvents`.
+ * Server scripts see these together with the shared ones. The `server` entry adds AmericasM's
+ * server events.
+ */
+// eslint-disable-next-line @typescript-eslint/no-empty-object-type -- filled by declaration merging
+interface AmericasmServerEvents {}
+
+/**
+ * The events of the side a script runs on: the `client` entry extends it with
+ * `AmericasmClientEvents`, the `server` entry with `AmericasmServerEvents`. Empty in shared scripts.
+ * Don't extend it yourself; extend the interface of the side that handles the event.
+ */
+// eslint-disable-next-line @typescript-eslint/no-empty-object-type -- filled by declaration merging
+interface AmericasmSideEvents {}
+
+/** The events that a script knows the handlers of: the shared ones and its side's. */
+type AmericasmEvents = AmericasmSharedEvents & AmericasmSideEvents;
+
+/** The handler of a known event, or any handler for another event name. */
+type AmericasmEventHandler<Name extends string> = Name extends keyof AmericasmEvents
+  ? AmericasmEvents[Name]
   : (this: void, ...args: any[]) => void;
 
 // Exports
@@ -206,7 +236,7 @@ declare function RegisterNetEvent(
  * @param eventName Name of the event to listen for (e.g. `onResourceStart`, `americasm:shotFired`).
  * @param handler Callback receiving event arguments.
  */
-declare function AddEventHandler<Name extends keyof AmericasmBuiltinEvents | (string & {})>(
+declare function AddEventHandler<Name extends keyof AmericasmEvents | (string & {})>(
   this: void,
   eventName: Name,
   handler: AmericasmEventHandler<Name>
