@@ -2,7 +2,7 @@
 
 Type definitions for [AmericasM](https://github.com/Vonsek/AmericasM) scripts written in TypeScript and compiled to Lua with [TypeScriptToLua](https://typescripttolua.github.io). Types only: the package contains no runtime code.
 
-The types are made from AmericasM 3.6.3, as described in its [sdk.json](https://americasm.tech/api/v1/sdk.json).
+The types are made from AmericasM 3.7.0, as described in its [sdk.json](https://americasm.tech/api/v1/sdk.json).
 
 They also fit the `.ts` scripts that AmericasM compiles to Lua itself; for those you only need the types, not the compiler setup below.
 
@@ -214,7 +214,7 @@ Player(source!).state.set('job', 'police');
 - `server/compat` adds the server ones, such as `msgpack`, `TriggerLatentClientEvent` and `CreateVehicle`.
 - `client/compat` adds the client ones, such as `LocalPlayer`, `PlayerId` and the `Mumble` functions, and about 2,100 named game natives, such as `SetEntityVisible`.
 
-`server/compat` and `client/compat` include `shared/compat`. Vectors that compat creates support Lua's operators through methods: `a.add(b)` compiles to `a + b`. The globals and the game natives come from `sdk.json`. The types of tables they use, such as `AmericasmCompat`, follow AmericasM's own TypeScriptToLua types until `sdk.json` describes them ([Vonsek/AmericasM#322](https://github.com/Vonsek/AmericasM/issues/322)).
+`server/compat` and `client/compat` include `shared/compat`. Vectors that compat creates support Lua's operators through methods: `a.add(b)` compiles to `a + b`. The globals and the game natives come from `sdk.json`, except the server globals that `sdk.json` lists only as client natives, such as `GetPlayerPed` and `GetEntityCoords`: they follow AmericasM's code until [Vonsek/AmericasM#323](https://github.com/Vonsek/AmericasM/issues/323). The types of tables they use, such as `AmericasmCompat`, follow AmericasM's own TypeScriptToLua types until `sdk.json` describes them ([Vonsek/AmericasM#322](https://github.com/Vonsek/AmericasM/issues/322)).
 
 For the game natives:
 

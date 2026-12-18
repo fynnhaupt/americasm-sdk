@@ -2,7 +2,7 @@
 
 Type definitions for [AmericasM](https://github.com/Vonsek/AmericasM) TypeScript that runs as JavaScript: server scripts on Node.js, and the pages of NUI, DUI and loading screens. Types only: the package contains no runtime code.
 
-The types are made from AmericasM 3.6.3: the server functions from its [sdk.json](https://americasm.tech/api/v1/sdk.json), the rest from its guides and source code.
+The types are made from AmericasM 3.7.0, as described in its [sdk.json](https://americasm.tech/api/v1/sdk.json). The few helper types that `sdk.json` names but doesn't define yet follow AmericasM's own type files ([Vonsek/AmericasM#322](https://github.com/Vonsek/AmericasM/issues/322)).
 
 Server scripts run on Node only in resources that the server owner lists in `allow_node_resources`. AmericasM compiles all other TypeScript scripts to Lua, including every client and shared script. Use [`@americasm-sdk/tstl-types`](https://www.npmjs.com/package/@americasm-sdk/tstl-types) for those.
 
@@ -227,7 +227,7 @@ window.addEventListener('message', (event) => {
 window.parent.postMessage(message, 'https://americasm-nui.local');
 ```
 
-The payload must be an object or array. It is `{}` by default, so you can leave it out when the callback declares no `payload`, or one whose fields are all optional. The name doesn't come from `callback`: pass it to `AmericasmNuiCallback` yourself, or the payload isn't checked. A `reply` that isn't a table reaches the page wrapped: a string, number or boolean as `{ result: value }`, and `nil` as `{}`. Without a name, or with a name that `AmericasmNuiCallbacks` doesn't have, the payload is any object and the reply data any object. The handler may call `cb` later, for example after a server reply: the page gets its reply then, if `cb` is called within 60 seconds.
+The payload must be an object or array. It is `{}` by default, so you can leave it out when the callback declares no `payload`, or one whose fields are all optional. The name doesn't come from `callback`: pass it to `AmericasmNuiCallback` yourself, or the payload isn't checked. A `reply` that isn't a table reaches the page wrapped: a string, number or boolean as `{ result: value }`, and `nil` as `{}`. Without a name, or with a name that `AmericasmNuiCallbacks` doesn't have, the payload is any object and the reply data any object. The handler may call `cb` later, for example after a server reply: the page gets its reply then. If the handler never calls `cb`, the page gets `{}` once `cb` is collected.
 
 AmericasM refuses a call that can't reach a handler. The reply then has `ok: false`, `empty: true` and a `status`:
 
@@ -245,7 +245,7 @@ A loading screen gets the progress of the join as `AmericasmLoadingMessage`, and
 
 ### FiveM-style pages
 
-Pages that load `https://americasm-nui.local/americasm-compat-fivem/nui/fivem-nui.js` as their first script can use `GetParentResourceName` and call callbacks with `fetch`. The script takes every reply for itself, so use `fetch` there instead of the `message` listener above. `fetch` gives up after 10 seconds without a reply. Add the entry for it:
+Pages that load `https://americasm-nui.local/americasm-compat-fivem/nui/fivem-nui.js` as their first script can use `GetParentResourceName` and call callbacks with `fetch`. The script takes every reply for itself, so use `fetch` there instead of the `message` listener above. Add the entry for it:
 
 ```json
 "types": ["@americasm-sdk/ts-types/ui", "@americasm-sdk/ts-types/ui/compat"]
