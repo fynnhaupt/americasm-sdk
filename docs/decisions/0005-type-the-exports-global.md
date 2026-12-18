@@ -5,11 +5,10 @@ Both packages declare the `exports` global, which registers an export and calls 
 ## Considered options
 
 - Cast `exports` in ts-types instead of redeclaring it: keeps `@types/node`'s `any` without `skipLibCheck`, but every script needs a cast.
-- A third interface for shared exports: a shared script runs once on each side, so what it can call is what the client and server interfaces have in common.
 - The built-in resources' exports in each side's normal entry: they exist only when the server runs that resource, so they are opt-in through the `/exports` entries.
 
 ## Consequences
 
 - The global is frozen like the Node globals in 0004: it changes only to match `sdk.json`. AmericasM is asked to describe it there in [#308](https://github.com/Vonsek/AmericasM/issues/308).
 - ts-types `server` redeclares `exports`, which `@types/node` types as `any`. TypeScript merges `@types/node`'s declaration, a global augmentation in a module, after plain script globals, so the package's type wins whatever the load order. It reports the clash inside `@types/node`, so a project that loads `server` with `@types/node` needs `skipLibCheck: true`.
-- A project types its own exports by merging into `AmericasmClientExports` and `AmericasmServerExports`. The types can't check a registered function against that type, because they don't know which resource a script belongs to.
+- A project types its own exports by merging into `AmericasmClientExports` and `AmericasmServerExports`, and in `tstl-types` its shared exports into `AmericasmSharedExports` (see [0006](0006-declare-shared-exports-in-their-own-interface.md)). The types can't check a registered function against that type, because they don't know which resource a script belongs to.
