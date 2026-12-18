@@ -137,7 +137,7 @@ RegisterNUICallback('shop:buy', (data, cb) => {
 
 A callback without `payload` gets an empty `data`. When `reply` can be `undefined`, such as `reply: undefined` for a callback that answers nothing, call `cb()` without an argument; the page gets `{}`. For another name, `data` is `Record<string, unknown>` and `cb` takes any reply or none.
 
-### NUI messages
+### Messages
 
 `SendNUIMessage` knows the messages you declare in `AmericasmNuiMessages`, in a `.d.ts` file, by type: each entry is the `data` of its message, and the message is `{ type, data }`. Use `undefined` for a message without `data`. Include the same file in the `tsconfig.json` of your page, so the page gets the same types:
 
@@ -154,6 +154,33 @@ SendNUIMessage({ type: 'hud:hide' });
 ```
 
 Once you declare a message, `SendNUIMessage` takes only declared ones as a table. A JSON string isn't checked. While `AmericasmNuiMessages` is empty, it takes any table.
+
+`SendLoadingScreenMessage` works the same way with `AmericasmLoadingScreenMessages`. Any client resource can send to the loading screen, so declare the messages of every resource that does, in a file that their client scripts and the loading screen all include:
+
+```ts
+interface AmericasmLoadingScreenMessages {
+  'tips:show': { text: string };
+}
+```
+
+```ts
+SendLoadingScreenMessage({ type: 'tips:show', data: { text: 'Press F8 for the console.' } });
+```
+
+`SendDuiMessage` takes only a JSON string, so it checks nothing. Declare your DUI messages in `AmericasmDuiMessages`, and type the message as `AmericasmDuiMessage` before you encode it, so it matches what the DUI page expects:
+
+```ts
+interface AmericasmDuiMessages {
+  'screen:show': { url: string };
+}
+```
+
+```ts
+const message: AmericasmDuiMessage = { type: 'screen:show', data: { url: 'https://example.com' } };
+SendDuiMessage(dui, json.encode(message));
+```
+
+`json` comes from `@americasm-sdk/tstl-types/client/compat`.
 
 ### Exports
 

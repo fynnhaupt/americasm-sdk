@@ -166,7 +166,7 @@ Add the `ui` entry to `types` in the `tsconfig.json` of your page. It covers NUI
 
 Keep pages and scripts in separate projects, each with its own `tsconfig.json`. AmericasM doesn't compile pages, so build them to JavaScript files yourself.
 
-What a client script sends with `SendNUIMessage`, `SendDuiMessage` or `SendLoadingScreenMessage` arrives unchanged as a `message` event's `data`. You choose its shape, so you type it yourself, or declare it as below for `SendNUIMessage`.
+What a client script sends with `SendNUIMessage`, `SendDuiMessage` or `SendLoadingScreenMessage` arrives unchanged as a `message` event's `data`. You choose its shape, so you type it yourself, or declare it as below.
 
 ### Messages
 
@@ -192,6 +192,16 @@ window.addEventListener('message', (event: MessageEvent<AmericasmNuiMessage>) =>
 ```
 
 The same `message` events also carry the replies to your callbacks and, on a loading screen, the progress of the join, so check for those first if your page gets them. While `AmericasmNuiMessages` is empty, `AmericasmNuiMessage` is any object.
+
+A DUI page and a loading screen work the same way, each with its own interface:
+
+| Sent with                  | Declare in                       | The page gets                   |
+| -------------------------- | -------------------------------- | ------------------------------- |
+| `SendNUIMessage`           | `AmericasmNuiMessages`           | `AmericasmNuiMessage`           |
+| `SendDuiMessage`           | `AmericasmDuiMessages`           | `AmericasmDuiMessage`           |
+| `SendLoadingScreenMessage` | `AmericasmLoadingScreenMessages` | `AmericasmLoadingScreenMessage` |
+
+Any client resource can send to the loading screen, so declare the messages of every resource that does. `SendDuiMessage` takes only a JSON string, so on the Lua side the types are checked only where you type the message before you encode it.
 
 ### Callbacks
 
