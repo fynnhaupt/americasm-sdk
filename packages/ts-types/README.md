@@ -36,12 +36,15 @@ Add the `server` entry to `types` in the `tsconfig.json` of your server scripts:
     "strict": true,
     "noEmit": true,
     "erasableSyntaxOnly": true,
+    "skipLibCheck": true,
     "types": ["@americasm-sdk/ts-types/server"]
   }
 }
 ```
 
 AmericasM runs your `.ts` files directly, so there is nothing to build. `erasableSyntaxOnly` reports syntax that Node can't run, such as `enum`; it needs TypeScript 5.8 or newer.
+
+`skipLibCheck` is required. The package replaces the `exports` of `@types/node` with its own type (see [Exports](#exports)), and TypeScript reports that clash as an error inside `@types/node`.
 
 The declarations are global, so your scripts use them without an import:
 
@@ -58,6 +61,28 @@ onNet('shop:buy', (item: string) => {
 });
 ```
 
+### Exports
+
+Register an export with `exports('price', (item: string) => 100)`. Call another resource's export with `exports['shop'].price('apple')`.
+
+`exports` only knows the resources you tell it about. Add your own to `AmericasmServerExports` in a `.d.ts` file:
+
+```ts
+interface AmericasmServerExports {
+  shop: {
+    price(item: string): number;
+  };
+}
+```
+
+The exports of AmericasM's built-in resources, such as `americasm-admin` and `asx-core`, have their own entry. Each one only exists while the server runs that resource, so add the entry only if you use them:
+
+```json
+"types": ["@americasm-sdk/ts-types/server", "@americasm-sdk/ts-types/server/exports"]
+```
+
+They are typed as the values reach Node, like the functions below.
+
 ### Differences from Lua
 
 The descriptions of the functions come from AmericasM and are written for Lua. On Node:
@@ -72,7 +97,6 @@ The descriptions of the functions come from AmericasM and are written for Lua. O
 
 Some declarations use `any`, so TypeScript doesn't check these values. Annotate them yourself, for example `(item: string) => ...` in an event handler.
 
-- `exports`, which `@types/node` already declares
 - Arguments of custom events
 - State bag values in `GetStateBag`, `SetStateBag` and `AddStateBagChangeHandler`
 - Arguments and results in `RegisterServerCallback`
