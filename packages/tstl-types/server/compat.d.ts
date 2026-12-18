@@ -1,6 +1,6 @@
 /// <reference types="../shared/compat" />
 
-/* eslint-disable @typescript-eslint/no-explicit-any -- event and callback arguments are free-form */
+/* eslint-disable @typescript-eslint/no-explicit-any -- event and callback values are free-form */
 
 /*
  * The server globals that the americasm-compat-fivem resource installs, after the TypeScriptToLua

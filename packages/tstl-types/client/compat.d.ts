@@ -301,7 +301,10 @@ declare function EndTextCommandThefeedPostTicker(
 /** Another name for `EndTextCommandThefeedPostTicker`. */
 declare const DrawNotification: typeof EndTextCommandThefeedPostTicker;
 
-/** Shows the notification in progress, titled with `sender` and `subject` but without a picture. Returns 0. */
+/**
+ * Shows the notification in progress, titled with `sender` and `subject`, without a picture.
+ * Returns 0.
+ */
 declare function EndTextCommandThefeedPostMessagetext(
   this: void,
   textureDictionary: string,
@@ -352,7 +355,7 @@ declare function MumbleSetAudioInputIntent(this: void, intent: number | string):
 /** No-op. */
 declare function MumbleSetAudioOutputIntent(this: void, intent: number | string): void;
 
-/** Sets the voice range to whichever of whisper, normal or shout is closest to `distance` metres. */
+/** Sets the voice range to whisper, normal or shout, whichever is closest to `distance` metres. */
 declare function MumbleSetTalkerProximity(this: void, distance: number): void;
 
 /** Distance last given to `MumbleSetTalkerProximity`; 12 until then. */
@@ -423,7 +426,7 @@ declare function MumbleIsPlayerTalking(this: void, player: number): 1 | false;
 /** Whether the player is talking. */
 declare function NetworkIsPlayerTalking(this: void, player: number): boolean;
 
-/** Plays the voice of the player with `serverId` at `volume` from any distance; below 0 stops it. */
+/** Plays the voice of the player with `serverId` at `volume` at any distance; below 0 stops it. */
 declare function MumbleSetVolumeOverrideByServerId(
   this: void,
   serverId: number,

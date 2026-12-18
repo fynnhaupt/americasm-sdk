@@ -1,7 +1,7 @@
 /// <reference types="./functions" />
 /// <reference types="./runtime" />
 
-/* eslint-disable @typescript-eslint/no-explicit-any -- state bag values, JSON and promise reasons are free-form */
+/* eslint-disable @typescript-eslint/no-explicit-any -- state and JSON values are free-form */
 
 /*
  * The globals that the americasm-compat-fivem resource installs on both sides, after the
@@ -74,7 +74,10 @@ declare const Compat: AmericasmCompat;
 interface AmericasmCompatStateBag extends AmericasmStateBag {
   /** Name of the bag, such as `player:1` or `entity:40`. */
   readonly bagName: string;
-  /** Writes `key`. Pass `false` as `isReplicated` to keep it on this side. Returns whether it could. */
+  /**
+   * Writes `key`; pass `false` as `isReplicated` to keep it on this side. Returns whether it
+   * could.
+   */
   set(key: string, value: any, isReplicated?: boolean): boolean;
   /** Reads `key`. */
   get(key: string): any;
@@ -110,7 +113,10 @@ interface AmericasmCitizen {
 
 /** JSON encoding and decoding, as `json`. */
 interface AmericasmJson {
-  /** Turns `value` into JSON text; `indent` indents it by two spaces. Raises an error for functions. */
+  /**
+   * Turns `value` into JSON text, indented by two spaces with `indent`. Raises an error for
+   * functions.
+   */
   encode(this: void, value: any, options?: { indent?: boolean }): string;
   /** Turns JSON text into a value. Gives nil for invalid text, or raises an error if `isStrict`. */
   decode(this: void, text: string, isStrict?: boolean): any;
@@ -221,7 +227,7 @@ interface AmericasmPromise<Value = any> {
   resolve(value?: Value | AmericasmPromise<Value>): void;
   /** Rejects it with `reason`. */
   reject(reason?: any): void;
-  /** Calls `onFulfilled` or `onRejected` once it settles and returns a promise of what they return. */
+  /** Calls `onFulfilled` or `onRejected` once it settles; returns a promise of their result. */
   next<Fulfilled = Value, Rejected = never>(
     onFulfilled?: (this: void, value: Value) => Fulfilled | AmericasmPromise<Fulfilled>,
     onRejected?: (this: void, reason: any) => Rejected | AmericasmPromise<Rejected>
