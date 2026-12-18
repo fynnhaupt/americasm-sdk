@@ -13,6 +13,9 @@ Update the types to AmericasM 3.7.0.
 - `ts-types`: `Citizen` with `trace`, `wait`, `setTick` and `clearTick` on Node.
 - `tstl-types`: `source`, `GlobalState` and `Citizen` follow the Lua forms of `scriptGlobals` in `sdk.json`. `Citizen.InvokeNative` is new on the client.
 - `tstl-types`: the compat entries follow `compat.functions` in `sdk.json`; the types of the tables they use, such as `AmericasmCompat`, follow AmericasM's type files until `sdk.json` describes them.
+- `tstl-types`: `lib` follows the `lib` entry of `imports` in `sdk.json`, `MySQL` its `MySQL` entry, and the alias exports in `server/mysql` follow `importExports`. New: `lib.callback.awaitWithTimeout`, and `lib.zones.step`, `queryPoint`, `getActive` and `clear`.
+- `ts-types`: the alias exports in `server/mysql` follow `importExports` and gain the result forms, such as `querySync` and `single_async`, and `isReady`, `awaitConnection`, `getState` and `getLastError` of `oxmysql`, and `is_ready` of `mysql-async`.
+- Both: `getState` of `MySQL` and `oxmysql` gives the state as `'initializing' | 'available' | 'failed'`, and `mysql_fetch_all` of `mysql-async` passes rows.
 
 **Breaking changes**
 
@@ -22,3 +25,7 @@ Update the types to AmericasM 3.7.0.
 - `ts-types`: the `data` of an `AmericasmNuiReply` whose handler failed is `null` instead of `unknown`.
 - `tstl-types`: `source` is `number | undefined`, because it is nil before the first handler runs.
 - `tstl-types`: `client/compat` no longer declares its own `DoScreenFadeOut` and `DoScreenFadeIn`: `sdk.json` 3.7.0 doesn't list them as compat functions. The ones in `client/functions` stay.
+- `tstl-types`: `lib.callback.await` takes no timeout and returns the answer and `true`, or `undefined` and the error; use `awaitWithTimeout` for a timeout.
+- `tstl-types`: `lib.zones.remove` is gone: call `remove()` on the zone, which now returns whether it removed it. `lib.zones.tick` returns the zones that contain the point.
+- `tstl-types`: `lib` has only the members `sdk.json` lists; other keys are no longer typed as `any`.
+- `tstl-types`: `MySQL.single` and `single.await` give an `AmericasmDbRow`, whose values are strings, numbers or `undefined`.
