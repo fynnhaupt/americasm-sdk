@@ -24,7 +24,7 @@ type AmericasmMySqlStatement =
  * Runs a statement in the background and passes its result to `callback` on a later server tick.
  * The values may be left out, so the callback can come second.
  */
-interface AmericasmMySqlCallback<Query, Result> {
+interface AmericasmMySqlCallbackForm<Query, Result> {
   (query: Query, callback?: (result: Result) => void): void;
   (
     query: Query,
@@ -39,32 +39,32 @@ interface AmericasmServerExports {
   /** The exports of oxmysql, served by `MySQL.lua` in this resource. */
   oxmysql: {
     /** Runs a statement and gives the rows of a SELECT, or the write result otherwise. */
-    query: AmericasmMySqlCallback<string, any>;
+    query: AmericasmMySqlCallbackForm<string, any>;
     /** The same as `query`. */
-    execute: AmericasmMySqlCallback<string, any>;
+    execute: AmericasmMySqlCallbackForm<string, any>;
     /** The same as `query`. */
-    fetch: AmericasmMySqlCallback<string, any>;
+    fetch: AmericasmMySqlCallbackForm<string, any>;
     /** The same as `query`. */
-    rawExecute: AmericasmMySqlCallback<string, any>;
+    rawExecute: AmericasmMySqlCallbackForm<string, any>;
     /** Runs a SELECT and gives its first row, or `null` without one. */
-    single: AmericasmMySqlCallback<string, Record<string, unknown> | null>;
+    single: AmericasmMySqlCallbackForm<string, Record<string, unknown> | null>;
     /** Runs a SELECT and gives the first value of its first row. */
-    scalar: AmericasmMySqlCallback<string, any>;
+    scalar: AmericasmMySqlCallbackForm<string, any>;
     /** Runs an INSERT and gives the id of the new row. */
-    insert: AmericasmMySqlCallback<string, number>;
+    insert: AmericasmMySqlCallbackForm<string, number>;
     /** Runs a write and gives the number of rows it changed. */
-    update: AmericasmMySqlCallback<string, number>;
+    update: AmericasmMySqlCallbackForm<string, number>;
     /**
      * Runs a statement and gives a single value, a single row or the rows for a SELECT, and the new
      * row's id or the number of changed rows for a write. A list of value lists runs the statement
      * once for each.
      */
-    prepare: AmericasmMySqlCallback<string, any>;
+    prepare: AmericasmMySqlCallbackForm<string, any>;
     /**
      * Runs the statements as one transaction and gives `true`, or `false` when none took effect.
      * The values apply to each statement given as SQL alone.
      */
-    transaction: AmericasmMySqlCallback<AmericasmMySqlStatement[], boolean>;
+    transaction: AmericasmMySqlCallbackForm<AmericasmMySqlStatement[], boolean>;
     /** Calls `callback` once the resource's `.sql` files are imported; never if the import failed. */
     ready(callback: () => void): void;
     /** Calls `callback` with the message if importing the resource's `.sql` files fails. */
@@ -73,26 +73,26 @@ interface AmericasmServerExports {
   /** The exports of mysql-async, served by `MySQL.lua` in this resource. */
   'mysql-async': {
     /** Runs a write and gives the number of rows it changed. */
-    mysql_execute: AmericasmMySqlCallback<string, number>;
+    mysql_execute: AmericasmMySqlCallbackForm<string, number>;
     /** Runs a statement and gives the rows of a SELECT, or the write result otherwise. */
-    mysql_fetch_all: AmericasmMySqlCallback<string, any>;
+    mysql_fetch_all: AmericasmMySqlCallbackForm<string, any>;
     /** Runs a SELECT and gives the first value of its first row. */
-    mysql_fetch_scalar: AmericasmMySqlCallback<string, any>;
+    mysql_fetch_scalar: AmericasmMySqlCallbackForm<string, any>;
     /** Runs an INSERT and gives the id of the new row. */
-    mysql_insert: AmericasmMySqlCallback<string, number>;
+    mysql_insert: AmericasmMySqlCallbackForm<string, number>;
     /** Runs the statements as one transaction and gives `true`, or `false` when none took effect. */
-    mysql_transaction: AmericasmMySqlCallback<AmericasmMySqlStatement[], boolean>;
+    mysql_transaction: AmericasmMySqlCallbackForm<AmericasmMySqlStatement[], boolean>;
     /** Passes `query` straight to `callback`: statements are not prepared ahead. */
     mysql_store(query: string, callback?: (query: string) => void): void;
   };
   /** The exports of ghmattimysql, served by `MySQL.lua` in this resource. */
   ghmattimysql: {
     /** Runs a statement and gives the rows of a SELECT, or the write result otherwise. */
-    execute: AmericasmMySqlCallback<string, any>;
+    execute: AmericasmMySqlCallbackForm<string, any>;
     /** Runs a SELECT and gives the first value of its first row. */
-    scalar: AmericasmMySqlCallback<string, any>;
+    scalar: AmericasmMySqlCallbackForm<string, any>;
     /** Runs the statements as one transaction and gives `true`, or `false` when none took effect. */
-    transaction: AmericasmMySqlCallback<AmericasmMySqlStatement[], boolean>;
+    transaction: AmericasmMySqlCallbackForm<AmericasmMySqlStatement[], boolean>;
     /** Passes `query` straight to `callback`: statements are not prepared ahead. */
     store(query: string, callback?: (query: string) => void): void;
   };

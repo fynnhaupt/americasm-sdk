@@ -24,7 +24,7 @@ type AmericasmMySqlStatement =
  * Runs a statement in the background and passes its result to `callback` on a later tick. The
  * values may be left out, so the callback can come second.
  */
-interface AmericasmMySqlCallback<Query, Result> {
+interface AmericasmMySqlCallbackForm<Query, Result> {
   (this: void, query: Query, callback?: (this: void, result: Result) => void): void;
   (
     this: void,
@@ -38,16 +38,16 @@ interface AmericasmMySqlCallback<Query, Result> {
  * Runs a statement and returns its result. While this tick's database budget is used up it waits,
  * so call it inside `CreateThread` or an event handler.
  */
-type AmericasmMySqlSync<Query, Result> = (
+type AmericasmMySqlSyncForm<Query, Result> = (
   this: void,
   query: Query,
   params?: AmericasmMySqlParams
 ) => Result;
 
 /** A `MySQL` function: call it with a callback, or call its `await` for the result. */
-interface AmericasmMySqlCall<Query, Result> extends AmericasmMySqlCallback<Query, Result> {
+interface AmericasmMySqlCall<Query, Result> extends AmericasmMySqlCallbackForm<Query, Result> {
   /** Runs the statement and returns its result; call it inside `CreateThread` or an event handler. */
-  await: AmericasmMySqlSync<Query, Result>;
+  await: AmericasmMySqlSyncForm<Query, Result>;
 }
 
 /** The `MySQL` global. */
@@ -107,61 +107,61 @@ interface AmericasmServerExports {
   /** The exports of oxmysql, served by `MySQL.lua` in this resource. */
   oxmysql: {
     /** Runs a statement and gives the rows of a SELECT, or the write result otherwise. */
-    query: AmericasmMySqlCallback<string, any>;
+    query: AmericasmMySqlCallbackForm<string, any>;
     /** `query`, returning the result. */
-    querySync: AmericasmMySqlSync<string, any>;
+    querySync: AmericasmMySqlSyncForm<string, any>;
     /** `query`, returning the result. */
-    query_async: AmericasmMySqlSync<string, any>;
+    query_async: AmericasmMySqlSyncForm<string, any>;
     /** The same as `query`. */
-    execute: AmericasmMySqlCallback<string, any>;
+    execute: AmericasmMySqlCallbackForm<string, any>;
     /** `execute`, returning the result. */
-    executeSync: AmericasmMySqlSync<string, any>;
+    executeSync: AmericasmMySqlSyncForm<string, any>;
     /** The same as `query`. */
-    fetch: AmericasmMySqlCallback<string, any>;
+    fetch: AmericasmMySqlCallbackForm<string, any>;
     /** `fetch`, returning the result. */
-    fetchSync: AmericasmMySqlSync<string, any>;
+    fetchSync: AmericasmMySqlSyncForm<string, any>;
     /** The same as `query`. */
-    rawExecute: AmericasmMySqlCallback<string, any>;
+    rawExecute: AmericasmMySqlCallbackForm<string, any>;
     /** `rawExecute`, returning the result. */
-    rawExecuteSync: AmericasmMySqlSync<string, any>;
+    rawExecuteSync: AmericasmMySqlSyncForm<string, any>;
     /** `rawExecute`, returning the result. */
-    rawExecute_async: AmericasmMySqlSync<string, any>;
+    rawExecute_async: AmericasmMySqlSyncForm<string, any>;
     /** Runs a SELECT and gives its first row, or `undefined` without one. */
-    single: AmericasmMySqlCallback<string, Record<string, unknown> | undefined>;
+    single: AmericasmMySqlCallbackForm<string, Record<string, unknown> | undefined>;
     /** `single`, returning the result. */
-    singleSync: AmericasmMySqlSync<string, Record<string, unknown> | undefined>;
+    singleSync: AmericasmMySqlSyncForm<string, Record<string, unknown> | undefined>;
     /** `single`, returning the result. */
-    single_async: AmericasmMySqlSync<string, Record<string, unknown> | undefined>;
+    single_async: AmericasmMySqlSyncForm<string, Record<string, unknown> | undefined>;
     /** Runs a SELECT and gives the first value of its first row. */
-    scalar: AmericasmMySqlCallback<string, any>;
+    scalar: AmericasmMySqlCallbackForm<string, any>;
     /** `scalar`, returning the result. */
-    scalarSync: AmericasmMySqlSync<string, any>;
+    scalarSync: AmericasmMySqlSyncForm<string, any>;
     /** `scalar`, returning the result. */
-    scalar_async: AmericasmMySqlSync<string, any>;
+    scalar_async: AmericasmMySqlSyncForm<string, any>;
     /** Runs an INSERT and gives the id of the new row. */
-    insert: AmericasmMySqlCallback<string, number>;
+    insert: AmericasmMySqlCallbackForm<string, number>;
     /** `insert`, returning the result. */
-    insertSync: AmericasmMySqlSync<string, number>;
+    insertSync: AmericasmMySqlSyncForm<string, number>;
     /** `insert`, returning the result. */
-    insert_async: AmericasmMySqlSync<string, number>;
+    insert_async: AmericasmMySqlSyncForm<string, number>;
     /** Runs a write and gives the number of rows it changed. */
-    update: AmericasmMySqlCallback<string, number>;
+    update: AmericasmMySqlCallbackForm<string, number>;
     /** `update`, returning the result. */
-    updateSync: AmericasmMySqlSync<string, number>;
+    updateSync: AmericasmMySqlSyncForm<string, number>;
     /** `update`, returning the result. */
-    update_async: AmericasmMySqlSync<string, number>;
+    update_async: AmericasmMySqlSyncForm<string, number>;
     /** Runs a statement and gives its result in the shape of `MySQL.prepare`. */
-    prepare: AmericasmMySqlCallback<string, any>;
+    prepare: AmericasmMySqlCallbackForm<string, any>;
     /** `prepare`, returning the result. */
-    prepareSync: AmericasmMySqlSync<string, any>;
+    prepareSync: AmericasmMySqlSyncForm<string, any>;
     /** `prepare`, returning the result. */
-    prepare_async: AmericasmMySqlSync<string, any>;
+    prepare_async: AmericasmMySqlSyncForm<string, any>;
     /** Runs the statements as one transaction and gives `true`, or `false` when none took effect. */
-    transaction: AmericasmMySqlCallback<AmericasmMySqlStatement[], boolean>;
+    transaction: AmericasmMySqlCallbackForm<AmericasmMySqlStatement[], boolean>;
     /** `transaction`, returning the result. */
-    transactionSync: AmericasmMySqlSync<AmericasmMySqlStatement[], boolean>;
+    transactionSync: AmericasmMySqlSyncForm<AmericasmMySqlStatement[], boolean>;
     /** `transaction`, returning the result. */
-    transaction_async: AmericasmMySqlSync<AmericasmMySqlStatement[], boolean>;
+    transaction_async: AmericasmMySqlSyncForm<AmericasmMySqlStatement[], boolean>;
     /** The same as `MySQL.isReady`. */
     isReady: AmericasmMySqlLibrary['isReady'];
     /** The same as `MySQL.awaitConnection`. */
@@ -178,15 +178,15 @@ interface AmericasmServerExports {
   /** The exports of mysql-async, served by `MySQL.lua` in this resource. */
   'mysql-async': {
     /** Runs a write and gives the number of rows it changed. */
-    mysql_execute: AmericasmMySqlCallback<string, number>;
+    mysql_execute: AmericasmMySqlCallbackForm<string, number>;
     /** Runs a statement and gives the rows of a SELECT, or the write result otherwise. */
-    mysql_fetch_all: AmericasmMySqlCallback<string, any>;
+    mysql_fetch_all: AmericasmMySqlCallbackForm<string, any>;
     /** Runs a SELECT and gives the first value of its first row. */
-    mysql_fetch_scalar: AmericasmMySqlCallback<string, any>;
+    mysql_fetch_scalar: AmericasmMySqlCallbackForm<string, any>;
     /** Runs an INSERT and gives the id of the new row. */
-    mysql_insert: AmericasmMySqlCallback<string, number>;
+    mysql_insert: AmericasmMySqlCallbackForm<string, number>;
     /** Runs the statements as one transaction and gives `true`, or `false` when none took effect. */
-    mysql_transaction: AmericasmMySqlCallback<AmericasmMySqlStatement[], boolean>;
+    mysql_transaction: AmericasmMySqlCallbackForm<AmericasmMySqlStatement[], boolean>;
     /** Passes `query` straight to `callback`: statements are not prepared ahead. */
     mysql_store(this: void, query: string, callback?: (this: void, query: string) => void): void;
     /** The same as `MySQL.isReady`. */
@@ -195,17 +195,17 @@ interface AmericasmServerExports {
   /** The exports of ghmattimysql, served by `MySQL.lua` in this resource. */
   ghmattimysql: {
     /** Runs a statement and gives the rows of a SELECT, or the write result otherwise. */
-    execute: AmericasmMySqlCallback<string, any>;
+    execute: AmericasmMySqlCallbackForm<string, any>;
     /** `execute`, returning the result. */
-    executeSync: AmericasmMySqlSync<string, any>;
+    executeSync: AmericasmMySqlSyncForm<string, any>;
     /** Runs a SELECT and gives the first value of its first row. */
-    scalar: AmericasmMySqlCallback<string, any>;
+    scalar: AmericasmMySqlCallbackForm<string, any>;
     /** `scalar`, returning the result. */
-    scalarSync: AmericasmMySqlSync<string, any>;
+    scalarSync: AmericasmMySqlSyncForm<string, any>;
     /** Runs the statements as one transaction and gives `true`, or `false` when none took effect. */
-    transaction: AmericasmMySqlCallback<AmericasmMySqlStatement[], boolean>;
+    transaction: AmericasmMySqlCallbackForm<AmericasmMySqlStatement[], boolean>;
     /** `transaction`, returning the result. */
-    transactionSync: AmericasmMySqlSync<AmericasmMySqlStatement[], boolean>;
+    transactionSync: AmericasmMySqlSyncForm<AmericasmMySqlStatement[], boolean>;
     /** Passes `query` straight to `callback`: statements are not prepared ahead. */
     store(this: void, query: string, callback?: (this: void, query: string) => void): void;
   };

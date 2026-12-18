@@ -131,8 +131,12 @@ A server script whose resource imports `@americasm-mysql/lib/MySQL.lua` gets the
 
 ```ts
 MySQL.query('SELECT * FROM users WHERE id = ?', [id], (rows) => print(rows));
-const row = MySQL.single.await('SELECT * FROM users WHERE id = ?', [id]);
 exports.oxmysql.query('SELECT * FROM users', [], (rows) => print(rows));
+
+CreateThread(() => {
+  const row = MySQL.single.await('SELECT * FROM users WHERE id = ?', [id]);
+  print(row);
+});
 ```
 
 Each function answers with a callback on a later tick. Its `await`, or the export's `Sync` form, returns the result instead; call those inside `CreateThread` or an event handler. They are not in `sdk.json`: `MySQL` follows AmericasM's own types, and the exports follow `MySQL.lua`.
@@ -146,7 +150,7 @@ Some declarations still use `any` and will get more precise types later:
 - Arguments and results of server callbacks in `RegisterServerCallback`, `TriggerServerCallback` and `AwaitServerCallback`
 - The reply in `RegisterNUICallback`
 - Arguments and out-values of the `InvokeNative` functions
-- SQL parameters in `DbQuery`, `DbExecute`, `MySqlExecute` and `MySqlTransaction`, and SQL parameters and most query results in the `server/mysql` entry
+- SQL parameters in `DbQuery`, `DbExecute`, `MySqlExecute` and `MySqlTransaction`, and SQL parameters and most query results in the `server/mysql` entry, where `MySQL.Async` and `MySQL.Sync` are untyped functions by name
 
 Until then, TypeScript doesn't check these values, so annotate them yourself, for example `(playerId: number) => ...` in an event handler.
 
