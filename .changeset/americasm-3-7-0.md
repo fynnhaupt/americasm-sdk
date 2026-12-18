@@ -3,7 +3,7 @@
 '@americasm-sdk/tstl-types': minor
 ---
 
-Update the types to AmericasM 3.7.0. Every declaration now follows its `sdk.json`, including the globals, the page messages, the compat functions, `lib`, `MySQL` and the MySQL alias exports, which came from AmericasM's guides, code or type files before. Only the helper types that `sdk.json` names but doesn't define yet follow AmericasM's type files ([Vonsek/AmericasM#322](https://github.com/Vonsek/AmericasM/issues/322)).
+Update the types to AmericasM 3.7.0. The declarations now follow its `sdk.json`, including the globals, the page messages, the compat functions, `lib`, `MySQL` and the MySQL alias exports, which came from AmericasM's guides, code or type files before. Two exceptions remain: the helper types that `sdk.json` names but doesn't define yet follow AmericasM's type files ([Vonsek/AmericasM#322](https://github.com/Vonsek/AmericasM/issues/322)), and some server compat globals follow AmericasM's code ([Vonsek/AmericasM#323](https://github.com/Vonsek/AmericasM/issues/323)).
 
 - Both: add the 62 functions that AmericasM 3.7.0 adds. `tstl-types` gets all of them, `ts-types/server` the 17 that run on Node, such as `SetHttpHandler`, `GetResourceMetadata`, `GetStateBagKeys`, the external KVP readers and the profiler scopes. `tstl-types/client` also gets the raw key reads (`IsRawKeyDown` and the like), the new gearbox, wheel and population getters, `GetVehicleNativeHandle`, `GetPlayerPedNativeHandle` and `InvokeNativeHandle`.
 - Both: new descriptions for `TriggerServerEvent`, `TriggerClientEvent`, `GetPlayerIdentifiers`, `GetPlayerIdentifierByType` and `GetFrameTime`.
