@@ -6,6 +6,18 @@ The types are made from AmericasM 3.6.3: the server functions from its [sdk.json
 
 Server scripts run on Node only in resources that the server owner lists in `allow_node_resources`. AmericasM compiles all other TypeScript scripts to Lua, including every client and shared script. Use [`@americasm-sdk/tstl-types`](https://www.npmjs.com/package/@americasm-sdk/tstl-types) for those.
 
+## Entries
+
+Add the entries you need to `types` in your `tsconfig.json`. Start with `server` or `ui`, then add the others next to it as your resource needs them:
+
+| Entry                                    | Add it when                                                                                 | Details                                 |
+| ---------------------------------------- | ------------------------------------------------------------------------------------------- | --------------------------------------- |
+| `@americasm-sdk/ts-types/server`         | You write server scripts that run on Node.js                                                | [Server scripts](#server-scripts)       |
+| `@americasm-sdk/ts-types/server/exports` | Your server scripts call exports of built-in resources, such as `americasm-admin`           | [Exports](#exports)                     |
+| `@americasm-sdk/ts-types/server/mysql`   | Your resource imports `@americasm-mysql/lib/MySQL.lua`                                      | [MySQL](#mysql)                         |
+| `@americasm-sdk/ts-types/ui`             | You write NUI, DUI or loading screen pages                                                  | [Pages](#pages)                         |
+| `@americasm-sdk/ts-types/ui/compat`      | Your page loads `fivem-nui.js` of `americasm-compat-fivem` to use `fetch` for its callbacks | [FiveM-style pages](#fivem-style-pages) |
+
 ## Installation
 
 For server scripts:
