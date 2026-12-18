@@ -196,7 +196,7 @@ type AmericasmNuiCallbackName = keyof AmericasmNuiCallbacks | (string & {});
 type AmericasmNuiPayload<Name extends string> = Name extends keyof AmericasmNuiCallbacks
   ? AmericasmNuiCallbacks[Name] extends { payload: infer Payload }
     ? Payload
-    : Record<string, unknown>
+    : Record<string, never>
   : Record<string, unknown>;
 
 /** The `reply` of a known NUI callback, or any value for another name. */
@@ -205,6 +205,11 @@ type AmericasmNuiReplyValue<Name extends string> = Name extends keyof AmericasmN
     ? Reply
     : any
   : any;
+
+/** The `cb` of a NUI callback handler. It takes no argument when the reply may be `nil`. */
+type AmericasmNuiReplyCallback<Reply> = undefined extends Reply
+  ? (this: void, reply?: Reply) => void
+  : (this: void, reply: Reply) => void;
 
 // Audio
 
@@ -1418,7 +1423,7 @@ declare function RegisterNUICallback<Name extends AmericasmNuiCallbackName>(
   handler: (
     this: void,
     data: AmericasmNuiPayload<Name>,
-    cb: (this: void, reply: AmericasmNuiReplyValue<Name>) => void
+    cb: AmericasmNuiReplyCallback<AmericasmNuiReplyValue<Name>>
   ) => void
 ): boolean;
 

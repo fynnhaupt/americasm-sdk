@@ -196,7 +196,7 @@ window.addEventListener('message', (event) => {
 window.parent.postMessage(message, 'https://americasm-nui.local');
 ```
 
-The payload must be an object or array. A `reply` that isn't a table reaches the page wrapped: a string, number or boolean as `{ result: value }`, and `nil` as `{}`. Without a name, or with a name that `AmericasmNuiCallbacks` doesn't have, the payload is any object and the reply data any object. The handler may call `cb` later, for example after a server reply: the page gets its reply then, if `cb` is called within 60 seconds.
+The payload must be an object or array. It is `{}` by default, so you can leave it out when the callback declares no `payload`, or one whose fields are all optional. The name doesn't come from `callback`: pass it to `AmericasmNuiCallback` yourself, or the payload isn't checked. A `reply` that isn't a table reaches the page wrapped: a string, number or boolean as `{ result: value }`, and `nil` as `{}`. Without a name, or with a name that `AmericasmNuiCallbacks` doesn't have, the payload is any object and the reply data any object. The handler may call `cb` later, for example after a server reply: the page gets its reply then, if `cb` is called within 60 seconds.
 
 AmericasM refuses a call that can't reach a handler. The reply then has `ok: false`, `empty: true` and a `status`:
 

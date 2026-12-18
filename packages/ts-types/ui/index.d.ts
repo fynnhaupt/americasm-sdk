@@ -20,7 +20,7 @@ type AmericasmNuiCallbackName = keyof AmericasmNuiCallbacks | (string & {});
 type AmericasmNuiPayload<Name extends string> = Name extends keyof AmericasmNuiCallbacks
   ? AmericasmNuiCallbacks[Name] extends { payload: infer Payload }
     ? Payload
-    : object
+    : Record<string, never>
   : object;
 
 /**
@@ -56,17 +56,17 @@ type AmericasmNuiCallback<Name extends AmericasmNuiCallbackName = string> = Name
        * refused.
        */
       target?: string;
-    } & (Name extends keyof AmericasmNuiCallbacks
+    } & (Record<string, never> extends AmericasmNuiPayload<Name>
       ? {
-          /** JSON object or array for the handler. */
-          payload: AmericasmNuiPayload<Name>;
-        }
-      : {
           /**
            * JSON object or array for the handler, `{}` by default. Any other value reaches the
            * handler as `{}`.
            */
-          payload?: object;
+          payload?: AmericasmNuiPayload<Name>;
+        }
+      : {
+          /** JSON object or array for the handler. Required, because `{}` doesn't fit it. */
+          payload: AmericasmNuiPayload<Name>;
         })
   : never;
 

@@ -135,7 +135,7 @@ RegisterNUICallback('shop:buy', (data, cb) => {
 });
 ```
 
-For another name, `data` is `Record<string, unknown>` and `cb` takes any reply.
+A callback without `payload` gets an empty `data`. When `reply` can be `undefined`, such as `reply: undefined` for a callback that answers nothing, call `cb()` without an argument; the page gets `{}`. For another name, `data` is `Record<string, unknown>` and `cb` takes any reply or none.
 
 ### Exports
 
