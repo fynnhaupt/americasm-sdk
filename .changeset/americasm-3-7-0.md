@@ -11,6 +11,8 @@ Update the types to AmericasM 3.7.0.
 - `tstl-types`: `OxSelfTest` of `americasm-lib` and `Items` of `americasm-oxinventory` are shared exports, in `AmericasmSharedExports`.
 - `ts-types`: the Node globals follow `nodeGlobals` and the `node` forms of `scriptGlobals` in `sdk.json`, and the page messages and `GetParentResourceName` follow `pageMessages` and `pageGlobals`. Their doc comments no longer describe details that only AmericasM's code gives, such as the limits on callback names.
 - `ts-types`: `Citizen` with `trace`, `wait`, `setTick` and `clearTick` on Node.
+- `tstl-types`: `source`, `GlobalState` and `Citizen` follow the Lua forms of `scriptGlobals` in `sdk.json`. `Citizen.InvokeNative` is new on the client.
+- `tstl-types`: the compat entries follow `compat.functions` in `sdk.json`; the types of the tables they use, such as `AmericasmCompat`, follow AmericasM's type files until `sdk.json` describes them.
 
 **Breaking changes**
 
@@ -18,3 +20,5 @@ Update the types to AmericasM 3.7.0.
 - Export results whose description names their members are typed with those members instead of `Record<string, unknown>`, such as `{ ok, checks, failures }` of the self-tests and `GetCall` of `americasm-voice-ui`, whose `state` is `'idle' | 'ringing' | 'active'`. `GetGroup` of `asx-core` returns `'user' | 'mod' | 'admin' | 'superadmin'`.
 - `ts-types`: `source` is `number | null`, because it is `null` outside an event handler or command. Check it, for example with `if (source === null) return;`, before passing it on.
 - `ts-types`: the `data` of an `AmericasmNuiReply` whose handler failed is `null` instead of `unknown`.
+- `tstl-types`: `source` is `number | undefined`, because it is nil before the first handler runs.
+- `tstl-types`: `client/compat` no longer declares its own `DoScreenFadeOut` and `DoScreenFadeIn`: `sdk.json` 3.7.0 doesn't list them as compat functions. The ones in `client/functions` stay.

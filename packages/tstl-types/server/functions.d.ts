@@ -678,7 +678,8 @@ declare function TriggerClientEvent(
 
 /**
  * Registers an export with `exports('name', fn)`, or calls the export of another resource with
- * `exports['resource'].name(...)`. Not in sdk.json: it follows AmericasM's modding guide.
+ * `exports['resource'].name(...)`. A call raises a Lua error when the resource is not running,
+ * has no export of that name, or the export fails.
  */
 declare const exports: AmericasmExportsRegistrar & AmericasmSideExports<AmericasmServerExports>;
 

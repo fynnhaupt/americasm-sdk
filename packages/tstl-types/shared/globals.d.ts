@@ -6,6 +6,6 @@
 /**
  * Registers an export with `exports('name', fn)`, or calls the export of another resource with
  * `exports['resource'].name(...)`. A shared script runs on both sides, so it can only call the
- * exports in `AmericasmSharedExports`. Not in sdk.json: it follows AmericasM's modding guide.
+ * exports in `AmericasmSharedExports`.
  */
 declare const exports: AmericasmExportsRegistrar & AmericasmSharedExports;
