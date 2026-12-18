@@ -5,8 +5,8 @@
 
 /*
  * The globals that the americasm-compat-fivem resource installs on both sides: the `shared`
- * entries of `compat.functions` in https://americasm.tech/api/v1/3.7.0.json. The helper types they
- * name, such as `AmericasmCompat`, follow the type file that `compat.typesFiles` links for 3.7.0,
+ * entries of `compat.functions` in https://americasm.tech/api/v1/3.7.1.json. The helper types they
+ * name, such as `AmericasmCompat`, follow the type file that `compat.typesFiles` links for 3.7.1,
  * until sdk.json defines them (https://github.com/Vonsek/AmericasM/issues/322; see decision 0007).
  *
  * Without the resource, all of them are nil at runtime. `server/compat` and `client/compat` build

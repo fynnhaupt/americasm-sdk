@@ -13,7 +13,7 @@
 
 A collection of npm packages for building on [AmericasM](https://github.com/Vonsek/AmericasM).
 
-The packages are a work in progress. They contain the types of AmericasM 3.7.0, made from its [sdk.json](https://americasm.tech/api/v1/sdk.json) except where a package's README says otherwise.
+The packages are a work in progress. They contain the types of AmericasM 3.7.1, made from its [sdk.json](https://americasm.tech/api/v1/sdk.json) except where a package's README says otherwise.
 
 ## Packages
 

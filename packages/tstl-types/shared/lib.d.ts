@@ -3,10 +3,10 @@
 /* eslint-disable @typescript-eslint/no-explicit-any -- callback arguments and results are free-form */
 
 /*
- * The `lib` global of AmericasM 3.7.0, from the `lib` entry of `imports` in sdk.json, with its
+ * The `lib` global of AmericasM 3.7.1, from the `lib` entry of `imports` in sdk.json, with its
  * namespaces `lib.callback`, `lib.zones`, `lib.target` and `zone`. `AmericasmLibFunctions` is a
  * helper type that sdk.json names but doesn't define: it follows the entry's `typesFile`,
- * `sdk/typescript/lib.d.ts` at v3.7.0, until https://github.com/Vonsek/AmericasM/issues/322.
+ * `sdk/typescript/lib.d.ts` at v3.7.1, until https://github.com/Vonsek/AmericasM/issues/322.
  *
  * A resource gets `lib` by importing `@americasm-lib/init.lua`; without it, `lib` is nil at
  * runtime.

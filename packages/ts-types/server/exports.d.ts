@@ -3,7 +3,7 @@
 /* eslint-disable @typescript-eslint/no-explicit-any -- export arguments and results are free-form */
 
 /*
- * The server exports of AmericasM 3.7.0's built-in resources, from https://americasm.tech/api/v1/sdk.json.
+ * The server exports of AmericasM 3.7.1's built-in resources, from https://americasm.tech/api/v1/sdk.json.
  *
  * Each resource's exports exist only while the server runs that resource. Typed as the values reach
  * Node: nil as null, several results as a tuple, and no result as undefined.
