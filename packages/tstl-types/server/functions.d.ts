@@ -644,6 +644,14 @@ declare function TriggerClientEvent(
   ...args: any[]
 ): void;
 
+// Exports
+
+/**
+ * Registers an export with `exports('name', fn)`, or calls the export of another resource with
+ * `exports['resource'].name(...)`. Not in sdk.json: it follows AmericasM's modding guide.
+ */
+declare const exports: AmericasmExportsRegistrar & AmericasmServerExports;
+
 // HUD
 
 /**

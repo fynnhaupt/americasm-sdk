@@ -13,6 +13,8 @@
 - `client/index.d.ts`, `server/index.d.ts`, `shared/index.d.ts` — the package's entries, one per side, listed in `exports` in `package.json`; each references the files next to it
 - `functions.d.ts` in each side's folder — the functions of that side, after the types they use and the built-in events; `client/` and `server/` don't repeat shared ones
 - `client/compat.d.ts` — the named game natives, as their own entry `./client/compat`, because they need the `americasm-compat-fivem` resource. There is no server counterpart, because natives are client-only. Never reference `client/compat.d.ts` from `client/index.d.ts`
+- `shared/functions.d.ts` also holds `AmericasmClientExports`, `AmericasmServerExports` and the types that combine them. Each side declares the `exports` global itself: `client/` and `server/` in their `functions.d.ts`, `shared/` in `shared/globals.d.ts`. So `client/index.d.ts` and `server/index.d.ts` reference `../shared/functions`, never the `shared` entry
+- `exports.d.ts` in each side's folder — the exports of the built-in resources, as their own entries `./client/exports`, `./server/exports` and `./shared/exports`, because each needs its resource running. `client/exports.d.ts` and `server/exports.d.ts` reference only `../shared/functions`, so that `shared/exports.d.ts` can reference both. Never reference them from an `index.d.ts`
 - `tsconfig.json` in each side's folder — checks that side on its own, extending `tsconfig.base.json`: the sides declare some built-in events with different arguments, such as `americasm:playerReady`, so they can't be checked together
 
 Every `.d.ts` file in the package gets published. There is no build step and no `dist/`.

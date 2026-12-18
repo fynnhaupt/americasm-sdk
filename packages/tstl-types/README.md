@@ -75,6 +75,30 @@ interface AmericasmBuiltinEvents {
 }
 ```
 
+### Exports
+
+Register an export with `exports('price', (item: string) => 100)`. Call another resource's export with `exports['shop'].price('apple')`; it compiles to `exports["shop"].price("apple")`.
+
+`exports` only knows the resources you tell it about. Add your own in a `.d.ts` file: what client scripts can call goes in `AmericasmClientExports`, what server scripts can call in `AmericasmServerExports`. An export you register in a shared script exists on both sides, so add it to both:
+
+```ts
+interface AmericasmServerExports {
+  shop: {
+    price(this: void, item: string): number;
+  };
+}
+```
+
+In a shared script, `exports` only offers the functions that both interfaces have with the same arguments and result, because the script runs once on each side.
+
+The exports of AmericasM's built-in resources, such as `americasm-admin` and `asx-core`, have their own entries. Each one only exists while the server runs that resource, so add the entry for your side only if you use them:
+
+```json
+"types": ["@americasm-sdk/tstl-types/client", "@americasm-sdk/tstl-types/client/exports"]
+```
+
+The entries are `client/exports`, `server/exports` and `shared/exports`.
+
 ### Game natives
 
 About 2,100 named game natives, such as `SetEntityVisible`, have their own entry. They only exist at runtime when your resource imports `americasm-compat-fivem`; without it they are `nil`. If your resource imports it, add the entry to the `types` of your client scripts:

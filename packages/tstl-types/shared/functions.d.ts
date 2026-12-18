@@ -93,6 +93,72 @@ type AmericasmEventHandler<Name extends string> = Name extends keyof AmericasmBu
   ? AmericasmBuiltinEvents[Name]
   : (this: void, ...args: any[]) => void;
 
+// Exports
+
+/**
+ * The exports that resources offer to client scripts, by resource name. Extend it to type the
+ * exports of your resources; an export from a shared script goes here and in
+ * `AmericasmServerExports`. The `client/exports` entry adds the built-in resources.
+ */
+// eslint-disable-next-line @typescript-eslint/no-empty-object-type -- filled by declaration merging
+interface AmericasmClientExports {}
+
+/**
+ * The exports that resources offer to server scripts, by resource name. Extend it to type the
+ * exports of your resources; an export from a shared script goes here and in
+ * `AmericasmClientExports`. The `server/exports` entry adds the built-in resources.
+ */
+// eslint-disable-next-line @typescript-eslint/no-empty-object-type -- filled by declaration merging
+interface AmericasmServerExports {}
+
+/** The `exports` global, called as a function. */
+interface AmericasmExportsRegistrar {
+  /**
+   * Registers a function of this resource, so other resources can call it with
+   * `exports['<this resource>'].<exportName>(...)`.
+   * @param exportName Name other resources call it by.
+   * @param handler The function to export.
+   */
+  (this: void, exportName: string, handler: (this: void, ...args: any[]) => any): void;
+}
+
+/** `true` when the client's and the server's type of an export accept each other. */
+type AmericasmIsSameExport<Client, Server> = [Client] extends [Server]
+  ? [Server] extends [Client]
+    ? true
+    : false
+  : false;
+
+/** The functions of a resource that the client and the server both have, with the same type. */
+type AmericasmCommonExportFunctions<
+  Resource extends keyof AmericasmClientExports & keyof AmericasmServerExports
+> = {
+  [
+    Name in keyof AmericasmClientExports[Resource] &
+      keyof AmericasmServerExports[Resource] as AmericasmIsSameExport<
+      AmericasmClientExports[Resource][Name],
+      AmericasmServerExports[Resource][Name]
+    > extends true
+      ? Name
+      : never
+  ]: AmericasmClientExports[Resource][Name];
+};
+
+/**
+ * The exports that `AmericasmClientExports` and `AmericasmServerExports` both have, with the same
+ * type on both sides: all that a shared script can call wherever it runs. A function whose
+ * arguments or result differ between the sides is left out, and so is a resource without any
+ * function left.
+ */
+type AmericasmCommonExports = {
+  [
+    Resource in keyof AmericasmClientExports &
+      keyof AmericasmServerExports as keyof AmericasmCommonExportFunctions<Resource> extends never
+      ? never
+      : Resource
+  ]: AmericasmCommonExportFunctions<Resource>;
+};
+
 // Commands
 
 /**
