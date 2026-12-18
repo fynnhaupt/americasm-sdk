@@ -83,6 +83,20 @@ The exports of AmericasM's built-in resources, such as `americasm-admin` and `as
 
 They are typed as the values reach Node, like the functions below.
 
+### MySQL
+
+A server script whose resource imports `@americasm-mysql/lib/MySQL.lua` can call the exports `oxmysql`, `mysql-async` and `ghmattimysql`, which run on the server's database. Without the import they don't exist, so they have their own entry. If your resource imports it, add the entry:
+
+```json
+"types": ["@americasm-sdk/ts-types/server", "@americasm-sdk/ts-types/server/mysql"]
+```
+
+```ts
+exports.oxmysql.query('SELECT * FROM users WHERE id = ?', [id], (rows) => console.log(rows));
+```
+
+Only the forms that answer with a callback are typed, because AmericasM's modding guide tells Node scripts to use them. The `Sync` forms, such as `querySync`, are left out. They are not in `sdk.json`: they follow AmericasM's `MySQL.lua`.
+
 ### Differences from Lua
 
 The descriptions of the functions come from AmericasM and are written for Lua. On Node:
@@ -101,7 +115,7 @@ Some declarations use `any`, so TypeScript doesn't check these values. Annotate 
 - Arguments of custom events
 - State bag values in `GetStateBag`, `SetStateBag` and `AddStateBagChangeHandler`
 - Arguments and results in `RegisterServerCallback`
-- SQL parameters in `DbQuery`, `DbExecute`, `MySqlExecute` and `MySqlTransaction`
+- SQL parameters in `DbQuery`, `DbExecute`, `MySqlExecute` and `MySqlTransaction`, and SQL parameters and most query results in the `server/mysql` entry
 
 Tables whose fields AmericasM doesn't describe, such as database rows, are `Record<string, unknown>`.
 
