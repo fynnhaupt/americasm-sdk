@@ -1,5 +1,11 @@
 # @americasm-sdk/ts-types
 
+## 0.1.0-rc.2
+
+### Minor Changes
+
+- [#39](https://github.com/fynnhaupt/americasm-sdk/pull/39) [`33b5435`](https://github.com/fynnhaupt/americasm-sdk/commit/33b54352ac633fb1043ac7646db4b57a392bb9be) Thanks [@fynnhaupt](https://github.com/fynnhaupt)! - Match AmericasM 3.6.2.
+
 ## 0.1.0-rc.1
 
 ### Minor Changes
