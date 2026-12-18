@@ -82,6 +82,13 @@ Register an export with `exports('price', (item: string) => 100)`. Call another 
 `exports` only knows the resources you tell it about. Add your own in a `.d.ts` file: what client scripts can call goes in `AmericasmClientExports`, what server scripts can call in `AmericasmServerExports`. An export you register in a shared script exists on both sides, so add it to both:
 
 ```ts
+// The shop registers `price` in a shared script, so both sides can call it.
+interface AmericasmClientExports {
+  shop: {
+    price(this: void, item: string): number;
+  };
+}
+
 interface AmericasmServerExports {
   shop: {
     price(this: void, item: string): number;
@@ -89,7 +96,7 @@ interface AmericasmServerExports {
 }
 ```
 
-In a shared script, `exports` only offers the functions that both interfaces have with the same arguments and result, because the script runs once on each side.
+In a shared script, `exports` only offers the functions that both interfaces have with the same arguments and result, because the script runs once on each side. TypeScript only compares types, not what a value means: `americasm-compat-fivem`'s `GetVehicleNumberPlateText` takes a `number` on both sides, but that is a vehicle handle on the client and a network ID on the server.
 
 The exports of AmericasM's built-in resources, such as `americasm-admin` and `asx-core`, have their own entries. Each one only exists while the server runs that resource, so add the entry for your side only if you use them:
 

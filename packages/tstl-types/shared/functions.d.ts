@@ -148,7 +148,9 @@ type AmericasmCommonExportFunctions<
  * The exports that `AmericasmClientExports` and `AmericasmServerExports` both have, with the same
  * type on both sides: all that a shared script can call wherever it runs. A function whose
  * arguments or result differ between the sides is left out, and so is a resource without any
- * function left.
+ * function left. Only types are compared, not what a value means: a `number` can be a vehicle
+ * handle on one side and a network ID on the other, as in `GetVehicleNumberPlateText` of
+ * `americasm-compat-fivem`.
  */
 type AmericasmCommonExports = {
   [
