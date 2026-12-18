@@ -24,6 +24,9 @@
     "./server": {
       "types": "./server/index.d.ts"
     },
+    "./server/exports": {
+      "types": "./server/exports.d.ts"
+    },
     "./ui": {
       "types": "./ui/index.d.ts"
     },
@@ -35,7 +38,7 @@
     "**/*.d.ts"
   ],
   "scripts": {
-    "type-check": "tsc --noEmit",
+    "type-check": "node scripts/type-check.mjs",
     "lint": "eslint --cache --max-warnings 0 --no-warn-ignored .",
     "lint:fix": "eslint --cache --max-warnings 0 --no-warn-ignored --fix .",
     "format": "prettier --check --ignore-unknown .",

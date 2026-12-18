@@ -47,6 +47,35 @@ declare function emit(eventName: string, ...args: any[]): void;
  */
 declare function emitNet(eventName: string, target: number, ...args: any[]): void;
 
+// Exports
+
+/**
+ * The exports that resources offer to server scripts, by resource name. Extend it to type the
+ * exports of your resources. The `server/exports` entry adds the built-in resources.
+ */
+// eslint-disable-next-line @typescript-eslint/no-empty-object-type -- filled by declaration merging
+interface AmericasmServerExports {}
+
+/** The `exports` global, called as a function. */
+interface AmericasmExportsRegistrar {
+  /**
+   * Registers a function of this resource, so other resources can call it with
+   * `exports['<this resource>'].<exportName>(...)`.
+   * @param exportName Name other resources call it by.
+   * @param handler The function to export.
+   */
+  (exportName: string, handler: (...args: any[]) => any): void;
+}
+
+/**
+ * Registers an export with `exports('name', fn)`, or calls the export of another resource with
+ * `exports['resource'].name(...)`. Not in sdk.json: it follows AmericasM's modding guide.
+ *
+ * Replaces the `exports` of `@types/node`, so a project that loads both needs `skipLibCheck: true`.
+ */
+// eslint-disable-next-line no-var -- @types/node declares it with var, and the two must merge
+declare var exports: AmericasmExportsRegistrar & AmericasmServerExports;
+
 // Scheduling
 
 /**
