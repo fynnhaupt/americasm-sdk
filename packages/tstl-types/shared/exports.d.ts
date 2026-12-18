@@ -5,9 +5,7 @@
 /*
  * The shared exports of AmericasM 3.6.2's built-in resources, from https://americasm.tech/api/v1/sdk.json.
  *
- * sdk.json has no shared list, so an export counts as shared when a resource lists it under `client`
- * and `server` with the same name, the same parameter names and types, and the same results; it
- * takes the server's description (see decision 0006). Each resource's exports exist only while the
+ * Which exports count as shared follows decision 0006. Each resource's exports exist only while the
  * server runs that resource. References only the shared declarations, so that the `client/exports`
  * and `server/exports` entries can include it without the shared `exports` global.
  */

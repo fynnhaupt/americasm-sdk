@@ -104,7 +104,7 @@ The exports of AmericasM's built-in resources, such as `americasm-admin` and `as
 "types": ["@americasm-sdk/tstl-types/client", "@americasm-sdk/tstl-types/client/exports"]
 ```
 
-The entries are `client/exports`, `server/exports` and `shared/exports`. `shared/exports` has the exports that a resource offers on both sides with the same arguments and results, such as `SafeExport` of `americasm-compat-fivem`; `client/exports` and `server/exports` include them.
+The entries are `client/exports`, `server/exports` and `shared/exports`. `shared/exports` has the exports that a resource offers on both sides with the same parameter names and types and the same results, such as `SafeExport` of `americasm-compat-fivem`; `client/exports` and `server/exports` include them. `americasm-compat-fivem`'s `GetVehicleNumberPlateText` is not shared: it takes a vehicle handle on the client and a network ID on the server.
 
 ### Game natives
 
