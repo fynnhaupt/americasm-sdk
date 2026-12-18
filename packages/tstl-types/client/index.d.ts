@@ -1,2 +1,2 @@
-/// <reference types="../shared" />
+/// <reference types="../shared/functions" />
 /// <reference types="./functions" />

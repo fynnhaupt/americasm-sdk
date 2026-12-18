@@ -26,11 +26,20 @@
     "./client/compat": {
       "types": "./client/compat.d.ts"
     },
+    "./client/exports": {
+      "types": "./client/exports.d.ts"
+    },
     "./server": {
       "types": "./server/index.d.ts"
     },
+    "./server/exports": {
+      "types": "./server/exports.d.ts"
+    },
     "./shared": {
       "types": "./shared/index.d.ts"
+    },
+    "./shared/exports": {
+      "types": "./shared/exports.d.ts"
     }
   },
   "files": [
