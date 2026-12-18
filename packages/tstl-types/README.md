@@ -136,7 +136,7 @@ There is no such entry for server scripts: AmericasM only lists natives for the 
 Some declarations still use `any` and will get more precise types later:
 
 - Event arguments in `RegisterNetEvent`, `TriggerEvent`, `TriggerServerEvent` and `TriggerClientEvent`, and in `AddEventHandler` for events it doesn't know
-- State bag values in `GetStateBag`, `SetStateBag` and `AddStateBagChangeHandler`
+- State bag values in `GetStateBag`, `SetStateBag`, `AddStateBagChangeHandler` and `GlobalState`
 - Arguments and results of server callbacks in `RegisterServerCallback`, `TriggerServerCallback` and `AwaitServerCallback`
 - The reply in `RegisterNUICallback`
 - Arguments and out-values of the `InvokeNative` functions
