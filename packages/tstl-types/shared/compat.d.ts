@@ -5,7 +5,7 @@
 
 /*
  * The globals that the americasm-compat-fivem resource installs on both sides, after the
- * TypeScriptToLua types of AmericasM 3.6.2 that https://americasm.tech/api/v1/sdk.json links
+ * TypeScriptToLua types of AmericasM 3.6.3 that https://americasm.tech/api/v1/sdk.json links
  * under `sdk.typescriptToLua`. Not in sdk.json (see decision 0007).
  *
  * Without the resource, all of them are nil at runtime. `server/compat` and `client/compat` build

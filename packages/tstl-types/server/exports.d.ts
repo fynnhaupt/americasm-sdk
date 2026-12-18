@@ -3,7 +3,7 @@
 /* eslint-disable @typescript-eslint/no-explicit-any -- export arguments and results are free-form */
 
 /*
- * The server exports of AmericasM 3.6.2's built-in resources, from https://americasm.tech/api/v1/sdk.json.
+ * The server exports of AmericasM 3.6.3's built-in resources, from https://americasm.tech/api/v1/sdk.json.
  *
  * Only the server's own: the shared ones are in `shared/exports.d.ts`, which this entry references,
  * so a server script with it calls both. Each resource's exports exist only while the server runs
@@ -84,6 +84,8 @@ interface AmericasmServerExports {
     SetMapName(this: void, name: string): boolean;
     /** Registers a playerConnecting handler with normalized deferrals (defer/update/done). */
     OnPlayerConnecting(this: void, handler: (this: void, ...args: any[]) => any): boolean;
+    /** Calls the server compat function `name` with errors caught: { ok, value | err } (for tests). */
+    TryCompat(this: void, name: string, ...args: any[]): Record<string, unknown>;
     /** Plate text in the vehicle's veh:plate state bag, or an empty string. */
     GetVehicleNumberPlateText(this: void, netId: number): string;
     /** Stores a cleaned plate (8 of A-Z, 0-9, space, '-') in the vehicle's replicated veh:plate state bag. */

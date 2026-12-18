@@ -5,7 +5,7 @@
 /*
  * The `oxmysql`, `mysql-async` and `ghmattimysql` exports that a server script gets when its
  * resource imports `@americasm-mysql/lib/MySQL.lua`. Not in sdk.json: they follow
- * `resources/americasm-mysql/lib/MySQL.lua` at AmericasM 3.6.2's tag (see decision 0007).
+ * `resources/americasm-mysql/lib/MySQL.lua` at AmericasM 3.6.3's tag (see decision 0007).
  *
  * Only the forms that answer with a callback: AmericasM's modding guide tells Node scripts to use
  * those. Typed as the values reach Node: nil as null.

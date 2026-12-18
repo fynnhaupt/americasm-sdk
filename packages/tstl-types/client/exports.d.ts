@@ -3,7 +3,7 @@
 /* eslint-disable @typescript-eslint/no-explicit-any -- export arguments and results are free-form */
 
 /*
- * The client exports of AmericasM 3.6.2's built-in resources, from https://americasm.tech/api/v1/sdk.json.
+ * The client exports of AmericasM 3.6.3's built-in resources, from https://americasm.tech/api/v1/sdk.json.
  *
  * Only the client's own: the shared ones are in `shared/exports.d.ts`, which this entry references,
  * so a client script with it calls both. Each resource's exports exist only while the server runs
@@ -58,6 +58,8 @@ interface AmericasmClientExports {
     GetVehicleNumberPlateText(this: void, vehicle: number): string;
     /** Number of markers DrawMarker is currently showing for this resource. */
     DrawnMarkerCount(this: void): number;
+    /** Calls the client compat function `name` (for tests). */
+    CallCompat(this: void, name: string, ...args: any[]): any;
   };
   /** Opt-in ESX-style and QBCore-style bridge for converted FiveM resources: getSharedObject / GetCoreObject, xPlayer / Player money, accounts, jobs, items, metadata, server callbacks, usable items, commands, notifications, player events and locales. Uses americasm-economy and americasm-inventory when they run; works on its own otherwise. Converted resources that depend on es_extended or qb-core import it automatically. */
   'americasm-compat-framework': {
@@ -180,6 +182,20 @@ interface AmericasmClientExports {
   'americasm-spawnmanager': {
     /** Returns the most recent ServerRespawn directive received by the client. */
     getLastSpawn(this: void): Record<string, unknown> | undefined;
+    /** FiveM spawnmanager compatibility. Remembered only: the server (and americasm-death-respawn) always decides when a dead player respawns. */
+    setAutoSpawn(this: void, enabled: boolean): void;
+    /** FiveM spawnmanager compatibility. Accepted and ignored: the callback is never called, the server owns respawns. */
+    setAutoSpawnCallback(this: void, cb: (this: void, ...args: any[]) => any): void;
+    /** FiveM spawnmanager compatibility. A dead player is respawned by the server at a configured spawn point (a spawn id string or a table with an id picks one; coordinates from the client are never used). A living player stays where the server placed them. `cb(spawn)` runs and `playerSpawned` fires once the server answers. */
+    spawnPlayer(
+      this: void,
+      spawn?: number | string | Record<string, unknown>,
+      cb?: (this: void, ...args: any[]) => any
+    ): void;
+    /** The last value given to setAutoSpawn (true by default). */
+    isAutoSpawnEnabled(this: void): boolean;
+    /** FiveM spawnmanager compatibility. Asks the server to respawn the dead local player at a configured spawn point (same rules as cta:spawn:requestRespawn). */
+    forceRespawn(this: void): void;
   };
   /** Server-authoritative vehicle spawning, seat locking, headlights/engine state, and owner cleanup (/veh, /dv, /vlock, /seat) */
   'americasm-vehicles': {

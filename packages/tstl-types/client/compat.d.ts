@@ -7,12 +7,12 @@
  * The client globals that the americasm-compat-fivem resource installs; without it they are nil at
  * runtime. Builds on `shared/compat`.
  *
- * The functions before the named game natives follow the TypeScriptToLua types of AmericasM 3.6.2
+ * The functions before the named game natives follow the TypeScriptToLua types of AmericasM 3.6.3
  * that https://americasm.tech/api/v1/sdk.json links under `sdk.typescriptToLua`, not sdk.json
  * (see decision 0007). They know peds and vehicles only as numbers: a ped is its player's server
  * id, and a vehicle a number above all peds. Handles from natives don't work with them.
  *
- * Named game natives of AmericasM 3.6.2, from https://americasm.tech/api/v1/sdk.json.
+ * Named game natives of AmericasM 3.6.3, from https://americasm.tech/api/v1/sdk.json.
  * Data: NativeDB, CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), changed.
  */
 

@@ -3,7 +3,7 @@
 /* eslint-disable @typescript-eslint/no-explicit-any -- export arguments and results are free-form */
 
 /*
- * The server exports of AmericasM 3.6.2's built-in resources, from https://americasm.tech/api/v1/sdk.json.
+ * The server exports of AmericasM 3.6.3's built-in resources, from https://americasm.tech/api/v1/sdk.json.
  *
  * Each resource's exports exist only while the server runs that resource. Typed as the values reach
  * Node: nil as null and several results as a tuple.
@@ -85,6 +85,8 @@ interface AmericasmServerExports {
     SafeExport(resourceName: string, exportName: string, ...args: any[]): [boolean, any];
     /** Runs the json/vector/promise/helper self-checks and returns { ok, checks, failures }. */
     SelfTest(): Record<string, unknown>;
+    /** Calls the server compat function `name` with errors caught: { ok, value | err } (for tests). */
+    TryCompat(name: string, ...args: any[]): Record<string, unknown>;
     /** Plate text in the vehicle's veh:plate state bag, or an empty string. */
     GetVehicleNumberPlateText(netId: number): string;
     /** Stores a cleaned plate (8 of A-Z, 0-9, space, '-') in the vehicle's replicated veh:plate state bag. */
