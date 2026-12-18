@@ -54,9 +54,9 @@ interface AmericasmAppearancePatch {
 interface AmericasmServerVehicleOptions {
   /** Number plate text. */
   plate?: string;
-  /** Primary RGB colour, such as `0x5B8E1C`. */
+  /** Primary colour as RGB, 0 to 0xFFFFFF. */
   color_primary?: number;
-  /** Secondary RGB colour. */
+  /** Secondary colour as RGB, 0 to 0xFFFFFF. */
   color_secondary?: number;
   /** Body health. */
   body_health?: number;
@@ -226,6 +226,11 @@ interface AmericasmBuiltinEvents {
   ) => void;
   /** A player has fully joined. */
   playerJoining: (this: void, source: number, name: string) => void;
+  /**
+   * The player is in the world, on the server's spawn, as their saved character with no swap left.
+   * Once per connection; release a SetPlayerSpawnHold here.
+   */
+  'americasm:playerReady': (this: void, source: number) => void;
   /** A player left or was kicked. */
   playerDropped: (this: void, source: number, reason: string) => void;
   /** The server confirmed a player death. */
@@ -705,6 +710,26 @@ declare function AddPrincipal(this: void, child: string, parent: string): boolea
 declare function RemovePrincipal(this: void, child: string, parent: string): boolean;
 
 // Players
+
+/**
+ * Holds a player at the spawn until you release them: their character stays frozen, takes and deals
+ * no damage (also after a character model swap), and the server's loading page stays up. Use it
+ * from `playerJoining` to keep a player out of the world while your scripts load their character,
+ * then release them after `americasm:playerReady`. Writes the server-only player State Bag
+ * `player:spawnHold`; a reconnect starts unheld.
+ * @param playerId The player's server id.
+ * @param held true holds the player, false lets them go.
+ */
+declare function SetPlayerSpawnHold(this: void, playerId: number, held: boolean): void;
+
+/**
+ * Makes a player take no damage (from other players and from the game), or take damage again. It
+ * stays on the player's character after a model swap. Writes the server-only player State Bag
+ * `player:invincible`; a reconnect starts with it off.
+ * @param playerId The player's server id.
+ * @param invincible true for no damage.
+ */
+declare function SetPlayerInvincible(this: void, playerId: number, invincible: boolean): void;
 
 /**
  * Returns one identifier of a connected player, or nil. Without `index` it is the verified

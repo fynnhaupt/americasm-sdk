@@ -13,6 +13,7 @@
 - `client/index.d.ts`, `server/index.d.ts`, `shared/index.d.ts` — the package's entries, one per side, listed in `exports` in `package.json`; each references the files next to it
 - `functions.d.ts` in each side's folder — the functions of that side, after the types they use and the built-in events; `client/` and `server/` don't repeat shared ones
 - `client/compat.d.ts` — the named game natives, as their own entry `./client/compat`, because they need the `americasm-compat-fivem` resource. There is no server counterpart, because natives are client-only. Never reference `client/compat.d.ts` from `client/index.d.ts`
+- `tsconfig.json` in each side's folder — checks that side on its own, extending `tsconfig.base.json`: the sides declare some built-in events with different arguments, such as `americasm:playerReady`, so they can't be checked together
 
 Every `.d.ts` file in the package gets published. There is no build step and no `dist/`.
 
@@ -20,13 +21,13 @@ Every `.d.ts` file in the package gets published. There is no build step and no 
 
 Run from this directory:
 
-| Command           | Purpose                       |
-| ----------------- | ----------------------------- |
-| `pnpm type-check` | Check types with `tsc`        |
-| `pnpm lint`       | ESLint, zero warnings allowed |
-| `pnpm lint:fix`   | ESLint with fixes             |
-| `pnpm format`     | Prettier check                |
-| `pnpm format:fix` | Prettier                      |
+| Command           | Purpose                               |
+| ----------------- | ------------------------------------- |
+| `pnpm type-check` | Check types with `tsc`, once per side |
+| `pnpm lint`       | ESLint, zero warnings allowed         |
+| `pnpm lint:fix`   | ESLint with fixes                     |
+| `pnpm format`     | Prettier check                        |
+| `pnpm format:fix` | Prettier                              |
 
 `type-check` doesn't compile anything to Lua.
 

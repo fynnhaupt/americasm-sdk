@@ -1,7 +1,7 @@
 /// <reference types="./functions" />
 
 /*
- * Named game natives of AmericasM 3.6.0, from https://americasm.tech/api/v1/sdk.json.
+ * Named game natives of AmericasM 3.6.2, from https://americasm.tech/api/v1/sdk.json.
  * Data: NativeDB, CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), changed.
  *
  * The americasm-compat-fivem resource installs these globals; without it they are nil at runtime.

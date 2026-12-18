@@ -35,7 +35,7 @@ interface AmericasmOwnedWeapon {
 interface AmericasmScreenEffect {
   /** Effect name hash. */
   hash: number;
-  /** The part of the game that plays it. `StopScreenEffect` takes it too. */
+  /** Number of the part of the game that plays it (StopScreenEffect takes it). */
   group: number;
   /** 0 to 1. */
   strength: number;
@@ -79,9 +79,9 @@ interface AmericasmWorldMarkerOptions {
   y: number;
   /** World Z. */
   z: number;
-  /** Marker kind. */
+  /** Marker kind number, 0 to 255 (`type` works too). */
   kind?: number;
-  /** Size per axis, as `x`, `y` and `z` or as a list. */
+  /** Size `{ x = 2, y = 2, z = 1 }` or a list `{ 2, 2, 1 }`; y defaults to x, z to 1. */
   scale?: { x?: number; y?: number; z?: number } | number[];
   /** Colour. */
   color?: Record<string, unknown> | unknown[];
@@ -159,6 +159,11 @@ type AmericasmSettingsRow = {
 interface AmericasmBuiltinEvents {
   /** A resource started on this client. */
   onClientResourceStart: (this: void, resourceName: string) => void;
+  /**
+   * The local player is in the world, on the server's spawn, as their saved character with no swap
+   * left. Once per connection.
+   */
+  'americasm:playerReady': (this: void, x: number, y: number, z: number, heading: number) => void;
   /** A resource stopped on this client. */
   onClientResourceStop: (this: void, resourceName: string) => void;
   /** The player changed a row in one of this resource's settings tabs. */
@@ -1660,9 +1665,9 @@ declare function StopEmote(this: void): boolean;
  * shop zone.
  * @param shopId Registered ShopZone ID.
  * @param kind `'clothing'` (0) or `'barber'` (1).
- * @param patchTable Optional appearance fields `{ hair_style, hair_color, beard_style,
- * top_drawable, top_texture, pants_drawable, pants_texture, shoes_drawable, shoes_texture,
- * accessories_drawable, accessories_texture }`.
+ * @param patchTable The appearance fields to change, each optional: `{ hair_style, hair_color,
+ * beard_style, top_drawable, top_texture, pants_drawable, pants_texture, shoes_drawable,
+ * shoes_texture, accessories_drawable, accessories_texture }`. The table itself is required.
  */
 declare function SubmitShopAppearance(
   this: void,
