@@ -65,6 +65,26 @@ AmericasM runs scripts in a sandbox without parts of the Lua 5.4 standard librar
 
 The entries also include TypeScriptToLua's [language extensions](https://typescripttolua.github.io/docs/advanced/language-extensions), such as `LuaMultiReturn`. You don't need to add either to `types` yourself.
 
+### Globals
+
+Every entry also declares the globals that AmericasM gives each script without an import:
+
+- `source`: the server id of the player whose event or command is being handled, or 0
+- `GlobalState`: the state bag that the server and every client share
+- `Citizen`: `Citizen.CreateThread`, `Citizen.SetTimeout` and `Citizen.Wait`, for code written against FiveM
+
+There is no `console`, because Lua has none at runtime. Use `print`.
+
+`GlobalState` takes any key, typed `any`. Type the keys your resource uses by extending `AmericasmGlobalState` in a `.d.ts` file that every side's `tsconfig.json` includes, because both sides see the same values:
+
+```ts
+interface AmericasmGlobalState {
+  weather: string;
+}
+```
+
+Then `GlobalState.weather` is a `string` on every side. Every resource on the server shares `GlobalState`, so declare only the keys your resource reads or writes.
+
 ### Event types
 
 `AddEventHandler` knows the arguments of AmericasM's built-in events, such as `playerDropped`. Add your own events by extending `AmericasmBuiltinEvents` in a `.d.ts` file:
@@ -156,7 +176,7 @@ Each function answers with a callback on a later tick. Its `await`, or the expor
 Some declarations still use `any` and will get more precise types later:
 
 - Event arguments in `RegisterNetEvent`, `TriggerEvent`, `TriggerServerEvent` and `TriggerClientEvent`, and in `AddEventHandler` for events it doesn't know
-- State bag values in `GetStateBag`, `SetStateBag` and `AddStateBagChangeHandler`
+- State bag values in `GetStateBag`, `SetStateBag`, `AddStateBagChangeHandler` and `GlobalState`
 - Arguments and results of server callbacks in `RegisterServerCallback`, `TriggerServerCallback` and `AwaitServerCallback`
 - The reply in `RegisterNUICallback`
 - Arguments and out-values of the `InvokeNative` functions
