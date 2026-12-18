@@ -3,7 +3,7 @@
 /* eslint-disable @typescript-eslint/no-explicit-any -- export arguments and results are free-form */
 
 /*
- * The server exports of AmericasM 3.6.3's built-in resources, from https://americasm.tech/api/v1/sdk.json.
+ * The server exports of AmericasM 3.7.0's built-in resources, from https://americasm.tech/api/v1/sdk.json.
  *
  * Only the server's own: the shared ones are in `shared/exports.d.ts`, which this entry references,
  * so a server script with it calls both. Each resource's exports exist only while the server runs
@@ -69,13 +69,20 @@ interface AmericasmServerExports {
     /** Evaluates native AmericasM ACE permission for a player ID and permission object. */
     IsAceAllowed(this: void, src: number, object: string): boolean;
     /** Sets the server-authoritative orphan mode (0/1/2) for a replicated entity. */
-    SetEntityOrphanMode(this: void, netId: number, mode: number): boolean;
+    SetEntityOrphanMode(this: void, netId: number, mode: 0 | 1 | 2): boolean;
     /** Returns true if the player may change their own look from client scripts (convar amcompat_client_appearance, ACE americasm.appearance). */
     ClientAppearanceAllowed(this: void, src: number): boolean;
     /** Records the vehicles a converted resource's vehicles.meta declares (called by its generated americasm_data_files.lua). */
     RegisterDataVehicles(this: void, resource: string, vehicles: Record<string, unknown>[]): number;
     /** Vehicles converted resources declared in vehicles.meta: { model, name, make, type, class, resource }, sorted by model. */
-    GetDataVehicles(this: void): Record<string, unknown>[];
+    GetDataVehicles(this: void): {
+      model: unknown;
+      name: unknown;
+      make: unknown;
+      type: unknown;
+      class: unknown;
+      resource: unknown;
+    }[];
     /** The declared vehicle with this model name, or nil. */
     FindDataVehicle(this: void, model: string): Record<string, unknown> | undefined;
     /** Sets the server gametype ServerInfo ConVar. */
@@ -85,20 +92,51 @@ interface AmericasmServerExports {
     /** Registers a playerConnecting handler with normalized deferrals (defer/update/done). */
     OnPlayerConnecting(this: void, handler: (this: void, ...args: any[]) => any): boolean;
     /** Calls the server compat function `name` with errors caught: { ok, value | err } (for tests). */
-    TryCompat(this: void, name: string, ...args: any[]): Record<string, unknown>;
+    TryCompat(
+      this: void,
+      name: string,
+      ...args: any[]
+    ): { ok: unknown; value?: unknown; err?: unknown };
     /** Plate text in the vehicle's veh:plate state bag, or an empty string. */
     GetVehicleNumberPlateText(this: void, netId: number): string;
     /** Stores a cleaned plate (8 of A-Z, 0-9, space, '-') in the vehicle's replicated veh:plate state bag. */
     SetVehicleNumberPlateText(this: void, netId: number, text: string): boolean;
     /** Sets a server vehicle's dirt (0.0-15.0, clamped) and syncs it to all clients, including late joiners. */
     SetVehicleDirtLevel(this: void, netId: number, level: number): boolean;
+    /** FiveM GetGamePool: CVehicle, CPed or CObject entities the server knows; other pools are empty. */
+    GetGamePool(this: void, name: string): number[];
+    /** Calls one of the FiveM state getters the compat layer adds (GetVehicleLightsState, GetHeliBodyHealth, ...); nil for an unknown name. */
+    CallStateGetter(this: void, name: string, ...args: any[]): any;
+    /** Name -> real (answered from tracked state) or default (not tracked: logs once, answers FiveM's nothing-set value). */
+    StateGetterKinds(this: void): Record<string, 'real' | 'default'>;
+    /** True while the player is connected. */
+    DoesPlayerExist(this: void, src: number): boolean;
+    /** Seconds since the player joined (0 if this resource started after they joined). */
+    GetPlayerTimeOnline(this: void, src: number): number;
+    /** Puts a weapon into the player's loadout (GivePlayerWeapon). */
+    GiveWeaponToPed(this: void, ped: number, weaponHash: number | string, ammo: number): boolean;
+    /** Takes a weapon out of the player's loadout (RemovePlayerWeapon). */
+    RemoveWeaponFromPed(this: void, ped: number, weaponHash: number | string): boolean;
   };
-  /** Opt-in ESX-style and QBCore-style bridge for converted FiveM resources: getSharedObject / GetCoreObject, xPlayer / Player money, accounts, jobs, items, metadata, server callbacks, usable items, commands, notifications, player events and locales. Uses americasm-economy and americasm-inventory when they run; works on its own otherwise. Converted resources that depend on es_extended or qb-core import it automatically. */
+  /** Opt-in ESX-style and QBCore-style bridge for converted FiveM resources: getSharedObject / GetCoreObject, xPlayer / Player money, accounts, jobs, items, metadata, server callbacks, usable items, commands, notifications, player events and locales. Uses americasm-economy and americasm-inventory when they run; works on its own otherwise. Also answers exports.qbx_core (Qbox) with the qbx helpers. Converted resources that depend on es_extended, qb-core or qbx_core import it automatically. */
   'americasm-compat-framework': {
     /** True once the bridge holds data for the player. */
     IsPlayerLoaded(this: void, src: number): boolean;
     /** Plain player data: source, identifier, name, money {cash, bank, black_money}, job, items, metadata. */
-    GetPlayerData(this: void, src: number): Record<string, unknown> | undefined;
+    GetPlayerData(
+      this: void,
+      src: number
+    ):
+      | {
+          source: unknown;
+          identifier: unknown;
+          name: unknown;
+          money: { cash: unknown; bank: unknown; black_money: unknown };
+          job: unknown;
+          items: unknown;
+          metadata: unknown;
+        }
+      | undefined;
     /** Sorted ids of players the bridge has loaded. */
     GetPlayers(this: void): number[];
     /** Online player id for a persistent identifier. */
@@ -137,7 +175,7 @@ interface AmericasmServerExports {
     /** Shows a notification to the player. */
     Notify(this: void, src: number, message: string, kind?: string): boolean;
     /** Exercises the ESX-style and QBCore-style objects for a loaded player; returns { ok, checks, failures }. */
-    SelfTest(this: void, src: number): Record<string, unknown>;
+    SelfTest(this: void, src: number): { ok: unknown; checks: unknown; failures: unknown };
   };
   /** Server-authoritative death handling: hospital respawn for any game mode, plus an optional roleplay downed state (bleedout HUD, EMS pings, CPR revive) that follows the gameplay preset */
   'americasm-death-respawn': {
@@ -163,6 +201,33 @@ interface AmericasmServerExports {
     SetRpDownedEnabled(this: void, enabled: boolean): boolean;
     /** Enables or disables the death/respawn add-on. */
     SetEnabled(this: void, enabled: boolean): boolean;
+  };
+  /** Developer tools for script writers (ACE devtools): /coords prints vector3, vector4 and heading ready to paste, /devhud shows live position, heading, speed and the car you sit in (net id, model, plate, gear, engine, lights), /devtime and /devweather set the world clock and weather, /devbag reads a state bag, /devtools opens a menu with all of it. */
+  'americasm-devtools': {
+    /** True when the player has the ACE devtools (or is the server console). */
+    IsAllowed(this: void, src: number): boolean;
+    /** Sets the world clock if src has devtools; returns ok and a message. */
+    SetTime(
+      this: void,
+      src: number,
+      hour: number,
+      minute?: number
+    ): LuaMultiReturn<[boolean, string]>;
+    /** Sets the weather (CLEAR, EXTRASUNNY, CLOUDS, OVERCAST, RAIN, THUNDER, FOGGY, SMOG, CLEARING) if src has devtools; returns ok and a message. */
+    SetWeather(
+      this: void,
+      src: number,
+      weather:
+        | 'CLEAR'
+        | 'EXTRASUNNY'
+        | 'CLOUDS'
+        | 'OVERCAST'
+        | 'RAIN'
+        | 'THUNDER'
+        | 'FOGGY'
+        | 'SMOG'
+        | 'CLEARING'
+    ): LuaMultiReturn<[boolean, string]>;
   };
   /** Server-authoritative multi-account economy (SQLite WAL EconomyBridge, Bank/ATM lib.target zones, transfer logs) */
   'americasm-economy': {
@@ -245,6 +310,25 @@ interface AmericasmServerExports {
     ): Record<string, unknown>;
     /** Drops items from inventory and spawns a synced WorldProp pickup. */
     DropItem(this: void, src: number, itemId: string, qty: number): Record<string, unknown>;
+    /** Adds items at runtime: { [id] = { label, weight (grams), stack, maxStack, usable, description } }. Built-in items are kept; using a usable one raises cta:inventory:itemUsed. */
+    RegisterItems(
+      this: void,
+      defs: Record<
+        string,
+        {
+          label?: unknown;
+          weight?: number;
+          stack?: unknown;
+          maxStack?: unknown;
+          usable?: unknown;
+          description?: unknown;
+        }
+      >
+    ): Record<string, unknown>;
+    /** Every known item: label, weightGrams, stackable, maxStack, usable, description. */
+    GetItemDefs(this: void): Record<string, unknown>;
+    /** Food that goes bad: { [itemId] = { seconds left per unit, oldest first } }. Items get a shelf life with shelfLifeMinutes (or ox_inventory's degrade). */
+    GetFreshness(this: void, src: number): Record<string, number[]>;
     /** Picks up a nearby synced WorldProp drop and deletes its prop entity. */
     PickupDrop(this: void, src: number, dropId: number): Record<string, unknown>;
   };
@@ -298,18 +382,124 @@ interface AmericasmServerExports {
     /** Returns a copy of all active authoritative markers (config + runtime). */
     getMarkers(this: void): Record<string, unknown>[];
     /** Validates a config marker array and returns { valid = table[], errors = string[] }. */
-    validateConfigList(this: void, entries: Record<string, unknown>): Record<string, unknown>;
+    validateConfigList(
+      this: void,
+      entries: Record<string, unknown>
+    ): { valid: Record<string, unknown>[]; errors: string[] };
     /** Reloads authoritative markers from config and database and resyncs connected clients. */
     reloadFromStorage(this: void): number;
     /** Runs /marker subcommand logic for a connected player after enforcing ACE command.marker permission; returns { ok, value?, reason? }. */
-    runMarkerCommand(this: void, src: number, args: string[]): Record<string, unknown>;
+    runMarkerCommand(
+      this: void,
+      src: number,
+      args: string[]
+    ): { ok: unknown; value?: unknown; reason?: unknown };
   };
   /** MySQL-style database API for converted FiveM resources: MySQL.query / single / scalar / insert / update / prepare / transaction (oxmysql style), MySQL.Async / MySQL.Sync (mysql-async style) and the oxmysql, mysql-async and ghmattimysql exports. MySQL-dialect statements run on the server's SQLite database in shared res_mysql__* tables. Converted resources that use MySQL import lib/MySQL.lua automatically. */
   'americasm-mysql': {
     /** Starts a round trip through a scratch table with every call shape; false while one is running. The console command mysqltest does the same. */
     SelfTest(this: void): boolean;
     /** Result of the last self-test: { ok, checks, failures }. */
-    SelfTestResult(this: void): Record<string, unknown> | undefined;
+    SelfTestResult(this: void): { ok: unknown; checks: unknown; failures: unknown } | undefined;
+  };
+  /** Stand-in for ox_inventory: answers exports.ox_inventory on both sides over americasm-inventory (player inventories) plus its own stashes. Items, AddItem, RemoveItem, Search, GetItemCount, CanCarryItem, GetInventory, RegisterStash, usable items through server.export / client.event. Add your items to data/items.lua. No metadata, durability, shops or weapons. */
+  'americasm-oxinventory': {
+    /** Adds items to a player (id) or stash (name). */
+    AddItem(
+      this: void,
+      inv: number | string,
+      item: string,
+      count?: number,
+      metadata?: Record<string, unknown>,
+      slot?: number,
+      cb?: (this: void, ...args: any[]) => any
+    ): LuaMultiReturn<[boolean, any]>;
+    /** Removes items from a player or stash. */
+    RemoveItem(
+      this: void,
+      inv: number | string,
+      item: string,
+      count?: number
+    ): LuaMultiReturn<[boolean, any]>;
+    /** Whether the items fit (weight and slots). */
+    CanCarryItem(this: void, inv: number | string, item: string, count?: number): boolean;
+    /** Whether this much extra weight fits. */
+    CanCarryWeight(this: void, inv: number | string, weight: number): boolean;
+    /** How many of an item the inventory holds. */
+    GetItemCount(this: void, inv: number | string, item: string): number;
+    /** Item definition with count, or the count alone. */
+    GetItem(
+      this: void,
+      inv: number | string,
+      item: string,
+      metadata?: any,
+      returnsCount?: boolean
+    ): any;
+    /** 'count' or 'slots' search, like ox_inventory. */
+    Search(
+      this: void,
+      inv: number | string,
+      search: 'count' | 'slots',
+      items: string | string[]
+    ): any;
+    /** Inventory summary: id, label, type, slots, weight, maxWeight, items. */
+    GetInventory(this: void, inv: number | string): Record<string, unknown> | undefined;
+    /** Slot list of the inventory. */
+    GetInventoryItems(this: void, inv: number | string): Record<string, unknown> | undefined;
+    /** One slot. */
+    GetSlot(this: void, inv: number | string, slot: number): Record<string, unknown> | undefined;
+    /** Slots holding an item. */
+    GetSlotsWithItem(this: void, inv: number | string, item: string): Record<string, unknown>;
+    /** First slot holding an item. */
+    GetSlotWithItem(
+      this: void,
+      inv: number | string,
+      item: string
+    ): Record<string, unknown> | undefined;
+    /** First slot id holding an item. */
+    GetSlotIdWithItem(this: void, inv: number | string, item: string): number | undefined;
+    /** Slot ids holding an item. */
+    GetSlotIdsWithItem(this: void, inv: number | string, item: string): number[];
+    /** First free slot id. */
+    GetEmptySlot(this: void, inv: number | string): number | undefined;
+    /** Registers a stash; contents are kept in resource KVP. */
+    RegisterStash(
+      this: void,
+      id: string,
+      label: string,
+      slots?: number,
+      maxWeight?: number,
+      owner?: boolean | string,
+      groups?: Record<string, unknown>
+    ): void;
+    /** Empties an inventory, keeping the named items. */
+    ClearInventory(this: void, inv: number | string, keep?: string | string[]): void;
+    /** Adds ox-format item definitions at runtime. */
+    RegisterItems(this: void, items: Record<string, unknown>): Record<string, unknown>;
+    /** Accepted and ignored: item metadata is not stored. */
+    SetMetadata(
+      this: void,
+      inv: number | string,
+      slot: number,
+      metadata: Record<string, unknown>
+    ): void;
+    /** Accepted and ignored. */
+    SetDurability(this: void, inv: number | string, slot: number, durability: number): void;
+    /** Hooks 'usingItem' (return false to cancel); other events are accepted and never fire. */
+    registerHook(
+      this: void,
+      event: string,
+      fn: (this: void, ...args: any[]) => any,
+      options?: Record<string, unknown>
+    ): number;
+    /** Removes one hook or all of this caller's hooks. */
+    removeHooks(this: void, id?: number): void;
+    /** Opens the player's inventory or a stash on their screen. */
+    forceOpenInventory(this: void, src: number, type: string, data: any): void;
+    /** Always nil: weapons are not inventory items here. */
+    GetCurrentWeapon(this: void, src: number): void;
+    /** Checks the stand-in against a connected player; returns { ok, checks, failures }. */
+    SelfTest(this: void, src: number): { ok: unknown; checks: unknown; failures: unknown };
   };
   /** Permission groups (user, mod, admin, owner) with SQLite persistence and the native ACE engine bridge (/setgroup, /mygroup) */
   'americasm-permissions': {
@@ -327,6 +517,18 @@ interface AmericasmServerExports {
     GrantPermission(this: void, principal: string, perm: string): boolean;
     /** Explicitly denies an ACE permission for a principal (overrides allow). */
     DenyPermission(this: void, principal: string, perm: string): boolean;
+  };
+  /** vMenu-style player menu (M key or /menu): online players (go to, bring, message, kick), vehicle spawner, time and weather, heal and teleport. Every action is an ACE permission (menu.<section>.<action>); see shared/config.lua. */
+  'americasm-playermenu': {
+    /** The menu actions the player may use: { ["players.goto"] = true, ... }. */
+    GetAllowed(this: void, src: number): Record<string, boolean>;
+    /** Runs a menu action for the player after its permission check: { ok, message, data }. */
+    Act(
+      this: void,
+      src: number,
+      action: string,
+      args?: Record<string, unknown>
+    ): { ok: unknown; message: unknown; data: unknown };
   };
   /** Priority connection queue (owner/admin/vip/default tiers, reconnect grace, ACE-gated /setprio) */
   'americasm-queue': {
@@ -361,7 +563,7 @@ interface AmericasmServerExports {
     /** Returns bounded telemetry history ring buffer. */
     GetSampleHistory(this: void): Record<string, unknown>[];
     /** Returns each player's latest client Lua tick report (avgUs, peakUs, at). */
-    GetClientSamples(this: void): Record<string, unknown>[];
+    GetClientSamples(this: void): { avgUs: unknown; peakUs: unknown; at: unknown }[];
   };
   /** Clothing, Barber, Convenience & Weapon ShopZones with minimap blips, 3D markers, lib.target, SubmitShopAppearance & EconomyBridge */
   'americasm-shops': {
@@ -417,6 +619,14 @@ interface AmericasmServerExports {
   };
   /** Server-authoritative vehicle spawning, seat locking, headlights/engine state, and owner cleanup (/veh, /dv, /vlock, /seat) */
   'americasm-vehicles': {
+    /** Spawns the player's personal vehicle as /veh does: { ok, id, label } or { ok = false, error }. */
+    spawnPlayerVehicle(
+      this: void,
+      playerId: number,
+      model: string
+    ): { ok: true; id: unknown; label: unknown } | { ok: false; error: unknown };
+    /** The curated vehicle catalog: { model, label, class, seats } sorted by label. */
+    listModels(this: void): { model: unknown; label: unknown; class: unknown; seats: unknown }[];
     /** Returns the player's currently spawned personal vehicle record. */
     getPlayerVehicle(this: void, playerId: number): Record<string, unknown> | undefined;
     /** Returns true if the specified vehicle is currently locked. */
@@ -429,14 +639,18 @@ interface AmericasmServerExports {
       playerId: number,
       netId: number,
       seatIdx: number
-    ): Record<string, unknown>;
+    ): { ok: unknown; status: 'pending' | 'occupied' | 'denied' };
   };
   /** Proximity (Whisper/Normal/Shout) & Radio Frequency Voice HUD synchronized via State Bags and Flat Industrial NUI */
   'americasm-voice-ui': {
     /** Returns a player's server-authoritative voice range & radio frequency. */
     GetPlayerVoiceState(this: void, src: number): Record<string, unknown> | undefined;
     /** Sets a player's proximity voice range (whisper, normal, shout). */
-    SetPlayerRange(this: void, src: number, rangeId: string): Record<string, unknown>;
+    SetPlayerRange(
+      this: void,
+      src: number,
+      rangeId: 'whisper' | 'normal' | 'shout'
+    ): Record<string, unknown>;
     /** Locks or unlocks a player's proximity voice range by server policy. */
     SetPlayerRangeLocked(
       this: void,
@@ -454,7 +668,10 @@ interface AmericasmServerExports {
     /** Hangs up or rejects src's call for both parties. */
     EndCall(this: void, src: number): Record<string, unknown>;
     /** Returns src's call: { state = idle | ringing | active, peer, outgoing }. See [BUILTIN_VOICE.md](BUILTIN_VOICE.md). */
-    GetCall(this: void, src: number): Record<string, unknown>;
+    GetCall(
+      this: void,
+      src: number
+    ): { state: 'idle' | 'ringing' | 'active'; peer: unknown; outgoing: unknown };
   };
   /** First-join welcome card: server name, a short message, the keys that matter and optional rules. Shown once per player (again when amwelcome_version changes); /welcome reopens it. */
   'americasm-welcome': {
@@ -463,7 +680,13 @@ interface AmericasmServerExports {
     /** Forgets that the player saw the card, so it shows on their next join. */
     ResetSeen(this: void, src: number): boolean;
     /** The card content: title, message, rules, link, keys. */
-    GetContent(this: void): Record<string, unknown>;
+    GetContent(this: void): {
+      title: unknown;
+      message: unknown;
+      rules: unknown;
+      link: unknown;
+      keys: unknown;
+    };
   };
   /** ASX bills: players and on-duty workers send bills, the recipient pays or declines. Company bills pay into the company account in the same transaction that marks them paid. */
   'asx-billing': {
@@ -475,9 +698,9 @@ interface AmericasmServerExports {
       amount: number,
       label: string,
       company?: boolean
-    ): Record<string, unknown>;
+    ): { ok: unknown; value?: unknown; error?: unknown };
     /** A character's unpaid and recent bills, newest first: { toPay = {...}, sent = {...} }. */
-    GetBills(this: void, citizenid: string): Record<string, unknown>;
+    GetBills(this: void, citizenid: string): { toPay: unknown; sent: unknown };
   };
   /** es_extended API surface (getSharedObject, xPlayer, callbacks, commands, usable items, events) mapped onto asx-core, for community scripts written against it. */
   'asx-compat-esx': {
@@ -486,18 +709,24 @@ interface AmericasmServerExports {
     /** Forwards one ESX-surface item call to asx-inventory on behalf of the importing resource. */
     Inv(this: void, name: string, ...args: any[]): any;
     /** Exercises the ESX object for a loaded player: { ok, checks, failures }. */
-    SelfTest(this: void, src: number): Record<string, unknown>;
+    SelfTest(this: void, src: number): { ok: unknown; checks: unknown; failures: unknown };
     /** Exercises extended ESX parity and edge cases for a player: { ok, checks, failures }. */
-    ParityTest(this: void, src: number, mode: string): Record<string, unknown>;
+    ParityTest(
+      this: void,
+      src: number,
+      mode: string
+    ): { ok: unknown; checks: unknown; failures: unknown };
   };
   /** ASX roleplay framework core: players, characters, accounts, jobs, groups, metadata, callbacks, commands, usable items and transactional persistence. */
   'asx-core': {
     /** Migration status: { status, version, latest, error }. */
-    SchemaState(this: void): Record<string, unknown>;
+    SchemaState(this: void): { status: unknown; version: unknown; latest: unknown; error: unknown };
     /** Starts the schema constraint self-test once the schema is ready; false while one runs. */
     SchemaSelfTest(this: void): boolean;
     /** Result of the last schema self-test: { ok, checks, failures }. */
-    SchemaSelfTestResult(this: void): Record<string, unknown> | undefined;
+    SchemaSelfTestResult(
+      this: void
+    ): { ok: unknown; checks: unknown; failures: unknown } | undefined;
     /** True once the schema is migrated and jobs are seeded. */
     IsReady(this: void): boolean;
     /** The loaded character of a player as plain data. */
@@ -511,7 +740,7 @@ interface AmericasmServerExports {
     /** True while the player has a character loaded. */
     IsPlayerLoaded(this: void, src: number): boolean;
     /** Balance of cash, bank or black_money. */
-    GetMoney(this: void, src: number, account: string): number | undefined;
+    GetMoney(this: void, src: number, account: 'cash' | 'bank' | 'black_money'): number | undefined;
     /** Credits an account in one transaction with ledger and audit. */
     AddMoney(
       this: void,
@@ -629,7 +858,7 @@ interface AmericasmServerExports {
     /** Every job with its grades. */
     GetJobs(this: void): Record<string, unknown>;
     /** user, mod, admin or superadmin. */
-    GetGroup(this: void, src: number): string | undefined;
+    GetGroup(this: void, src: number): 'user' | 'mod' | 'admin' | 'superadmin' | undefined;
     /** True when the player's group ranks at or above group. */
     HasGroup(this: void, src: number, group: string): boolean;
     /** Platform permission check. */
@@ -650,7 +879,7 @@ interface AmericasmServerExports {
     /** Sends a use of the item to the resource that registered it. */
     UseItem(this: void, src: number, item: string, slotData?: Record<string, unknown>): boolean;
     /** Character cards of the player's identity: { maxSlots, characters }. */
-    ListCharacters(this: void, src: number): Record<string, unknown> | undefined;
+    ListCharacters(this: void, src: number): { maxSlots: unknown; characters: unknown } | undefined;
     /** Creates a character in a free slot; returns its citizenid. */
     CreateCharacter(
       this: void,
@@ -735,9 +964,14 @@ interface AmericasmServerExports {
       item: string,
       count: number,
       metadata?: Record<string, unknown>
-    ): Record<string, unknown>;
+    ): { ok: unknown; error: unknown };
     /** Result { ok, error }. asx-* and trusted resources only. */
-    RemoveItem(this: void, invId: string, item: string, count: number): Record<string, unknown>;
+    RemoveItem(
+      this: void,
+      invId: string,
+      item: string,
+      count: number
+    ): { ok: unknown; error: unknown };
     /** Charges the player and adds the items to their pockets in one transaction. */
     BuyItem(
       this: void,
@@ -762,7 +996,7 @@ interface AmericasmServerExports {
     RegisterContainer(
       this: void,
       invId: string,
-      kind: string,
+      kind: 'stash' | 'trunk' | 'glovebox' | 'society' | 'property',
       label: string,
       slots: number,
       weight: number,
@@ -773,7 +1007,7 @@ interface AmericasmServerExports {
       this: void,
       src: number,
       invId: string,
-      at?: Record<string, unknown>
+      at?: { x: unknown; y: unknown; z: unknown; reach: unknown }
     ): Record<string, unknown>;
     /** Game weapon hashes this player holds because the item is in their pockets. */
     ArmedWeapons(this: void, playerId: number): number[];
@@ -782,7 +1016,18 @@ interface AmericasmServerExports {
     /** The loaded character's pockets id. */
     PlayerInventoryId(this: void, src: number): string | undefined;
     /** Props set down from the pockets (all, or one character's): id, owner, item, position, heading, bucket and prop. */
-    GetPlaced(this: void, citizenid?: string): Record<string, unknown>;
+    GetPlaced(
+      this: void,
+      citizenid?: string
+    ): {
+      id: unknown;
+      owner: unknown;
+      item: unknown;
+      position: unknown;
+      heading: unknown;
+      bucket: unknown;
+      prop: unknown;
+    }[];
   };
   /** ASX jobs: on-duty permissions (EMS may /revive), paid route jobs, and the taxi meter. */
   'asx-jobs': {
@@ -800,7 +1045,7 @@ interface AmericasmServerExports {
   /** ASX mechanics: repair, clean and inspect the car next to you, and a repair kit anyone can use. Needs the engine's vehicle health and dirt natives; says so while a server lacks them. */
   'asx-mechanic': {
     /** Which vehicle natives this server has: { inspect, repair, clean }. */
-    Available(this: void): Record<string, unknown>;
+    Available(this: void): { inspect: unknown; repair: unknown; clean: unknown };
   };
   /** ASX character selection: slot cards, play, delete with typed confirmation, and /logout back to selection in a private routing bucket. */
   'asx-multichar': {
@@ -827,7 +1072,7 @@ interface AmericasmServerExports {
   /** The server's own 24/7 station on the radio wheel, with its name and picture. With car radio sync on, everyone in and around the car hears it. */
   'asx-radiostation': {
     /** The station: { name, url }. */
-    GetStation(this: void): Record<string, unknown>;
+    GetStation(this: void): { name: unknown; url: unknown };
     /** Whether a car's radio plays the station. */
     IsVehiclePlayingStation(this: void, netId: number): boolean;
   };
@@ -858,7 +1103,7 @@ interface AmericasmServerExports {
       model: string,
       garage: string,
       job?: string
-    ): Record<string, unknown>;
+    ): { ok: unknown; value?: unknown; error?: unknown };
     /** Spawns a stored owned vehicle and marks it out. Result { ok, value = net id, error }. asx-* only. */
     Spawn(
       this: void,
@@ -868,15 +1113,15 @@ interface AmericasmServerExports {
       y: number,
       z: number,
       heading: number
-    ): Record<string, unknown>;
+    ): { ok: unknown; value?: unknown; error?: unknown };
     /** Removes a spawned vehicle and sets it stored or impounded. Result { ok, error }. asx-* only. */
     Despawn(
       this: void,
       plate: string,
-      state: string,
+      state: 'stored' | 'impounded',
       garage?: string,
       fee?: number
-    ): Record<string, unknown>;
+    ): { ok: unknown; error: unknown };
     /** Net id and position of a spawned owned vehicle. */
     GetSpawned(this: void, plate: string): Record<string, unknown> | undefined;
     /** The closest spawned owned vehicle to a player within the radius: plate, net id, owner, distance. */
