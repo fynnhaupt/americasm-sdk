@@ -6,7 +6,7 @@
  * The server exports of AmericasM 3.6.2's built-in resources, from https://americasm.tech/api/v1/sdk.json.
  *
  * Each resource's exports exist only while the server runs that resource. Typed as the values reach
- * Node: nil as null and several results as an array.
+ * Node: nil as null and several results as a tuple.
  */
 
 interface AmericasmServerExports {

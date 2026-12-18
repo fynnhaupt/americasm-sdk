@@ -97,6 +97,7 @@ The descriptions of the functions come from AmericasM and are written for Lua. O
 
 Some declarations use `any`, so TypeScript doesn't check these values. Annotate them yourself, for example `(item: string) => ...` in an event handler.
 
+- Arguments and results of exports: in `exports('name', fn)`, and in some built-in exports, such as `SafeExport` of `americasm-compat-fivem`
 - Arguments of custom events
 - State bag values in `GetStateBag`, `SetStateBag` and `AddStateBagChangeHandler`
 - Arguments and results in `RegisterServerCallback`

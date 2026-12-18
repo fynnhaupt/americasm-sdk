@@ -4,7 +4,7 @@
 
 ## Stack
 
-- TypeScript 6, checked with `tsc --noEmit`
+- TypeScript 6, checked with `tsc` through `scripts/type-check.mjs`
 - `@types/node` (optional peer dependency): only `server/` references it; development uses the oldest major version that AmericasM supports
 
 ## Layout
