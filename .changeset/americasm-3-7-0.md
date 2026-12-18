@@ -21,4 +21,4 @@ Update the types to AmericasM 3.7.0.
 - `ts-types`: `source` is `number | null`, because it is `null` outside an event handler or command. Check it, for example with `if (source === null) return;`, before passing it on.
 - `ts-types`: the `data` of an `AmericasmNuiReply` whose handler failed is `null` instead of `unknown`.
 - `tstl-types`: `source` is `number | undefined`, because it is nil before the first handler runs.
-- `tstl-types`: `server/compat` no longer declares `SetPlayerModel`, `GetPlayerPed`, `GetEntityCoords`, `SetEntityCoords`, `GetEntityHeading`, `SetEntityHeading`, `GetEntityRotation`, `GetEntityHealth`, `SetEntityHealth`, `DeleteEntity`, `DoesEntityExist`, `GetEntityType`, `GetEntityModel`, `SetVehicleDirtLevel`, `GetPedInVehicleSeat` and `IsPedAPlayer`, and `client/compat` no longer declares its own `DoScreenFadeOut` and `DoScreenFadeIn`: `sdk.json` 3.7.0 doesn't list them as compat functions.
+- `tstl-types`: `client/compat` no longer declares its own `DoScreenFadeOut` and `DoScreenFadeIn`: `sdk.json` 3.7.0 doesn't list them as compat functions. The ones in `client/functions` stay.
