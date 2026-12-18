@@ -270,6 +270,44 @@ interface AmericasmMySqlWriteResult {
   changedRows: number;
 }
 
+/** A manifest key that GetResourceMetadata and GetNumResourceMetadata read. */
+type AmericasmResourceMetadataKey =
+  'name' | 'version' | 'author' | 'description' | 'dependency' | 'provide' | 'fx_version' | 'lua54';
+
+/** A command that a loaded resource registered (GetRegisteredCommands). */
+interface AmericasmRegisteredCommand {
+  /** The resource that registered it. */
+  resource: string;
+  /** Command name, without the slash. */
+  name: string;
+}
+
+/** A request that the handler of SetHttpHandler answers. */
+interface AmericasmHttpRequest {
+  /** HTTP method, such as GET. */
+  method: string;
+  /** The path after the resource name, with the query string. */
+  path: string;
+  /** Request headers. */
+  headers: Record<string, string>;
+  /** Address of the client that sent it. */
+  address: string;
+  /** Request body, at most 64 KiB. */
+  body: string;
+  /** Sets a callback that receives the request body. */
+  setDataHandler: (cb: (data: string) => void) => void;
+}
+
+/** The answer to a request that the handler of SetHttpHandler gets. */
+interface AmericasmHttpResponse {
+  /** Sets the status code and the headers of the answer. */
+  writeHead: (status: number, headers?: Record<string, string>) => void;
+  /** Adds data to the body of the answer. */
+  write: (data: string) => void;
+  /** Sends the answer, with data at the end of its body. It may come later, as from a timer. */
+  send: (data: string) => void;
+}
+
 // Events
 
 /**
@@ -686,6 +724,21 @@ declare function NetworkGetEntityOwner(entity: number): number;
  */
 declare function SetEntityOrphanMode(netId: number, mode: number): void;
 
+// Debugging
+
+/**
+ * Opens a named span in the trace that `profiler record` (console or F8) saves; close it with
+ * ProfilerExitScope. Free while nothing records.
+ * @param name What the span measures, as the saved trace shows it.
+ */
+declare function ProfilerEnterScope(name: string): void;
+
+/** Closes the span that the last ProfilerEnterScope opened. */
+declare function ProfilerExitScope(): void;
+
+/** True while `profiler record` runs, so a script can add detail only then. */
+declare function ProfilerIsRecording(): boolean;
+
 // Events
 
 /**
@@ -745,7 +798,8 @@ declare function SetNetEventRateLimit(eventName: string, count: number, windowMs
  * Sends a bounded reliable NetEvent from the server to one player ID or -1 (broadcast).
  * @param eventName Client event identifier.
  * @param target Target PlayerId (> 0) or -1 to broadcast to all connected clients.
- * @param args Bounded serializable arguments (<= 64 KiB).
+ * @param args Serializable arguments (<= 64 KiB encoded). An event over 900 bytes travels in
+ * pieces and arrives whole, on 4.0 clients.
  */
 declare function TriggerClientEvent(eventName: string, target: number, ...args: any[]): void;
 
@@ -826,6 +880,38 @@ declare function FindKvp(handle: number): string | null;
  * @param handle Iterator handle returned by StartFindKvp.
  */
 declare function EndFindKvp(handle: number): boolean;
+/**
+ * Reads a string KVP value of another resource, without writing. Only works when that resource
+ * sets `kvp_shared = true` under `[capabilities]` (`kvp_shared 'yes'` in its fxmanifest); otherwise
+ * the value reads as unset (nil).
+ * @param resource The resource that owns the value.
+ * @param key KVP key (1..=128 bytes, no NUL).
+ */
+declare function GetExternalKvpString(resource: string, key: string): string | null;
+
+/**
+ * Reads an integer KVP value of another resource, without writing. 0 when unset, or when that
+ * resource doesn't set `kvp_shared`.
+ * @param resource The resource that owns the value.
+ * @param key KVP key (1..=128 bytes, no NUL).
+ */
+declare function GetExternalKvpInt(resource: string, key: string): number;
+
+/**
+ * Reads a float KVP value of another resource, without writing. 0.0 when unset, or when that
+ * resource doesn't set `kvp_shared`.
+ * @param resource The resource that owns the value.
+ * @param key KVP key (1..=128 bytes, no NUL).
+ */
+declare function GetExternalKvpFloat(resource: string, key: string): number;
+
+/**
+ * Starts a search over the KVP keys of another resource, without writing; go on with FindKvp and
+ * EndFindKvp. Finds nothing unless that resource sets `kvp_shared`.
+ * @param resource The resource that owns the values.
+ * @param prefix Only keys that start with it.
+ */
+declare function StartFindExternalKvp(resource: string, prefix?: string): number;
 
 // Math
 
@@ -1038,11 +1124,14 @@ declare function GetPlayerSeatbelt(playerId?: number): boolean;
 declare function GetPlayerIdentifier(playerId: number, index?: number): string | null;
 
 /**
- * Returns an array of every identifier of a connected player, each `type:value`: the primary
- * `cta:<hex>` Ed25519 identity, then any verified federated tokens (`discord:...`, `steam:...`,
- * `github:...`, `sso:...`), then `ip:<address>` when the server sets `script_player_ips = true`.
- * Players have identifiers from `playerJoining` on; in `playerConnecting` the `cta:` identity is
- * the handler's second argument.
+ * Returns an array of every identifier of a connected player, each `type:value`, always in this
+ * order: the `cta:<hex>` Ed25519 identity; `steam:<hex SteamID64>`, when the server has a
+ * `steam_webApiKey` and checked the player's Steam login; `discord:<user id>`, the account signed
+ * in to the player's running Discord app; other verified types (`github:`, `sso:`); and
+ * `ip:<address>` last, when the server sets `script_player_ips = true`. Missing ones are left out,
+ * and none comes twice. `cta:` and `ip:` are there from `playerJoining` on; `steam:` and `discord:`
+ * follow a few seconds later, once checked, and go with the session. In `playerConnecting` the
+ * `cta:` identity is the handler's second argument. Lua and JavaScript get the same list.
  * @param playerId Connected player ID (`1..=65535`); a numeric string is accepted.
  */
 declare function GetPlayerIdentifiers(playerId: number): string[];
@@ -1055,9 +1144,10 @@ declare function GetPlayerIdentifiers(playerId: number): string[];
 declare function GetNumPlayerIdentifiers(playerId: number): number;
 
 /**
- * Returns a connected player's first identifier of one type, whole (`discord:123...`), or nil.
- * Types: `cta`, `discord`, `steam`, `github`, `sso`, `ip`; `license`/`license2` give the `cta:`
- * identity under that name.
+ * Returns a connected player's first identifier of one type, whole (`steam:1100001...`), or nil
+ * when the player has none of that type. Types: `cta`, `steam`, `discord`, `github`, `sso` and
+ * `ip`, with or without the colon. `license` and `license2` give the `cta:` identity under that
+ * name, so `GetPlayerIdentifierByType(source, 'license')` works in `playerJoining`.
  * @param playerId Connected player ID (`1..=65535`); a numeric string is accepted.
  * @param type Identifier type, without the colon (case ignored).
  */
@@ -1119,6 +1209,62 @@ declare function GetCurrentResourceName(): string;
  * resource invoked it (engine/host calls, events, ticks).
  */
 declare function GetInvokingResource(): string | null;
+/**
+ * Runs a `.lua` file of this resource (one its manifest lists in its scripts or files) and returns
+ * what the file returns. `lib.require` and `require` use it.
+ * @param path Path inside the resource, such as "modules/utils.lua".
+ * @param resource This resource's name, if given.
+ */
+declare function LoadResourceModule(path: string, resource?: string): any;
+
+/**
+ * Reads a value from a resource's manifest, as FiveM does: name, version, author, description,
+ * dependency, provide, fx_version and lua54. Nil when the resource or the value is unknown.
+ * @param resource Resource name (or a name that another resource provides).
+ * @param key Manifest key, such as "version".
+ * @param index Which value, from 0, for a key with several values (dependency). 0 by default.
+ */
+declare function GetResourceMetadata(
+  resource: string,
+  key: AmericasmResourceMetadataKey,
+  index?: number
+): string | null;
+
+/**
+ * How many values a resource's manifest has for a key (0 for none).
+ * @param resource Resource name.
+ * @param key Manifest key, such as "dependency".
+ */
+declare function GetNumResourceMetadata(
+  resource: string,
+  key: AmericasmResourceMetadataKey
+): number;
+
+/** Every command that loaded resources registered with `RegisterCommand`. */
+declare function GetRegisteredCommands(): AmericasmRegisteredCommand[];
+
+/**
+ * The names of the commands one resource registered with `RegisterCommand` (an empty list for
+ * none).
+ * @param resource Resource name.
+ */
+declare function GetResourceCommands(resource: string): string[];
+
+/** How many resources this side has loaded, the calling one included. */
+declare function GetNumResources(): number;
+
+/**
+ * The name of the loaded resource at `index` (from 0, by name), or nil past the last one.
+ * @param index From 0 to `GetNumResources() - 1`.
+ */
+declare function GetResourceByFindIndex(index: number): string | null;
+
+/**
+ * The value of a script limit by name (such as `event_payload`, `runaway_server` or `memory_hard`),
+ * or nil for an unknown name. AmericasM's docs/LIMITS.md lists them all.
+ * @param name Limit name, from docs/LIMITS.md.
+ */
+declare function GetLimit(name: string): number | null;
 
 // RoutingBuckets
 
@@ -1212,6 +1358,12 @@ declare function RemoveStateBagChangeHandler(cookie: number): boolean;
  * @param isPrivate Defaults to true; false sends the key to every client again.
  */
 declare function SetPlayerStatePrivate(playerId: number, key: string, isPrivate?: boolean): void;
+/**
+ * The keys that a state bag holds now, sorted. Takes the bag names that `GetStateBag` takes:
+ * `global`, `player:<id>` or `entity:<netId>`.
+ * @param bagName State bag name.
+ */
+declare function GetStateBagKeys(bagName: string): string[];
 
 // Vehicles
 
@@ -1359,6 +1511,16 @@ declare function WebSocketClose(
   code?: number,
   reason?: string
 ): [ok: boolean, error: string | null];
+/**
+ * Answers the HTTP requests to `http://<server>:<game port>/<resource>/...` (and to the asset port)
+ * with `handler(req, res)`. A request body may have 64 KiB and an answer 1 MiB. A request without
+ * an answer after 10 s gets 504, and one whose handler errors gets 500. Calling it again replaces
+ * the handler; the handler goes when the resource stops. Works in Lua and on Node.
+ * @param handler Called once for each request.
+ */
+declare function SetHttpHandler(
+  handler: (req: AmericasmHttpRequest, res: AmericasmHttpResponse) => void
+): void;
 
 // World
 

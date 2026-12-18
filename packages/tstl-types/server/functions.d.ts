@@ -211,6 +211,32 @@ interface AmericasmMySqlWriteResult {
   changedRows: number;
 }
 
+/** A request that the handler of SetHttpHandler answers. */
+interface AmericasmHttpRequest {
+  /** HTTP method, such as GET. */
+  method: string;
+  /** The path after the resource name, with the query string. */
+  path: string;
+  /** Request headers. */
+  headers: Record<string, string>;
+  /** Address of the client that sent it. */
+  address: string;
+  /** Request body, at most 64 KiB. */
+  body: string;
+  /** Sets a callback that receives the request body. */
+  setDataHandler: (this: void, cb: (this: void, data: string) => void) => void;
+}
+
+/** The answer to a request that the handler of SetHttpHandler gets. */
+interface AmericasmHttpResponse {
+  /** Sets the status code and the headers of the answer. */
+  writeHead: (this: void, status: number, headers?: Record<string, string>) => void;
+  /** Adds data to the body of the answer. */
+  write: (this: void, data: string) => void;
+  /** Sends the answer, with data at the end of its body. It may come later, as from a timer. */
+  send: (this: void, data: string) => void;
+}
+
 // Events
 
 // eslint-disable-next-line @typescript-eslint/no-empty-object-type -- gives server scripts their side's events
@@ -638,7 +664,8 @@ declare function SetNetEventRateLimit(
  * Sends a bounded reliable NetEvent from the server to one player ID or -1 (broadcast).
  * @param eventName Client event identifier.
  * @param target Target PlayerId (> 0) or -1 to broadcast to all connected clients.
- * @param args Bounded serializable arguments (<= 64 KiB).
+ * @param args Serializable arguments (<= 64 KiB encoded). An event over 900 bytes travels in
+ * pieces and arrives whole, on 4.0 clients.
  */
 declare function TriggerClientEvent(
   this: void,
@@ -766,11 +793,14 @@ declare function GetPlayerIdentifier(
 ): string | undefined;
 
 /**
- * Returns an array of every identifier of a connected player, each `type:value`: the primary
- * `cta:<hex>` Ed25519 identity, then any verified federated tokens (`discord:...`, `steam:...`,
- * `github:...`, `sso:...`), then `ip:<address>` when the server sets `script_player_ips = true`.
- * Players have identifiers from `playerJoining` on; in `playerConnecting` the `cta:` identity is
- * the handler's second argument.
+ * Returns an array of every identifier of a connected player, each `type:value`, always in this
+ * order: the `cta:<hex>` Ed25519 identity; `steam:<hex SteamID64>`, when the server has a
+ * `steam_webApiKey` and checked the player's Steam login; `discord:<user id>`, the account signed
+ * in to the player's running Discord app; other verified types (`github:`, `sso:`); and
+ * `ip:<address>` last, when the server sets `script_player_ips = true`. Missing ones are left out,
+ * and none comes twice. `cta:` and `ip:` are there from `playerJoining` on; `steam:` and `discord:`
+ * follow a few seconds later, once checked, and go with the session. In `playerConnecting` the
+ * `cta:` identity is the handler's second argument. Lua and JavaScript get the same list.
  * @param playerId Connected player ID (`1..=65535`); a numeric string is accepted.
  */
 declare function GetPlayerIdentifiers(this: void, playerId: number): string[];
@@ -783,9 +813,10 @@ declare function GetPlayerIdentifiers(this: void, playerId: number): string[];
 declare function GetNumPlayerIdentifiers(this: void, playerId: number): number;
 
 /**
- * Returns a connected player's first identifier of one type, whole (`discord:123...`), or nil.
- * Types: `cta`, `discord`, `steam`, `github`, `sso`, `ip`; `license`/`license2` give the `cta:`
- * identity under that name.
+ * Returns a connected player's first identifier of one type, whole (`steam:1100001...`), or nil
+ * when the player has none of that type. Types: `cta`, `steam`, `discord`, `github`, `sso` and
+ * `ip`, with or without the colon. `license` and `license2` give the `cta:` identity under that
+ * name, so `GetPlayerIdentifierByType(source, 'license')` works in `playerJoining`.
  * @param playerId Connected player ID (`1..=65535`); a numeric string is accepted.
  * @param type Identifier type, without the colon (case ignored).
  */
@@ -1019,6 +1050,17 @@ declare function WebSocketClose(
   code?: number,
   reason?: string
 ): LuaMultiReturn<[ok: boolean, error: string | undefined]>;
+/**
+ * Answers the HTTP requests to `http://<server>:<game port>/<resource>/...` (and to the asset port)
+ * with `handler(req, res)`. A request body may have 64 KiB and an answer 1 MiB. A request without
+ * an answer after 10 s gets 504, and one whose handler errors gets 500. Calling it again replaces
+ * the handler; the handler goes when the resource stops. Works in Lua and on Node.
+ * @param handler Called once for each request.
+ */
+declare function SetHttpHandler(
+  this: void,
+  handler: (this: void, req: AmericasmHttpRequest, res: AmericasmHttpResponse) => void
+): void;
 
 // World
 
