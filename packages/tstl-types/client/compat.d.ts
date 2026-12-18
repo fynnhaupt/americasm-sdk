@@ -12,7 +12,7 @@
  * (see decision 0007). They know peds and vehicles only as numbers: a ped is its player's server
  * id, and a vehicle a number above all peds. Handles from natives don't work with them.
  *
- * Named game natives of AmericasM 3.6.3, from https://americasm.tech/api/v1/sdk.json.
+ * Named game natives of AmericasM 3.7.0, from https://americasm.tech/api/v1/sdk.json.
  * Data: NativeDB, CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), changed.
  */
 
