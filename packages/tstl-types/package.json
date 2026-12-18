@@ -29,6 +29,9 @@
     "./client/exports": {
       "types": "./client/exports.d.ts"
     },
+    "./lib": {
+      "types": "./shared/lib.d.ts"
+    },
     "./server": {
       "types": "./server/index.d.ts"
     },
