@@ -13,4 +13,4 @@ Both packages declare an empty `AmericasmNuiMessages` interface that projects fi
 - The interface, its doc comment and `AmericasmNuiMessage` exist twice, once per package, and are kept the same by hand. Only the doc comment of `AmericasmNuiMessage` differs, in naming its fallback a table or an object.
 - Once a project declares a message, `SendNUIMessage` takes only declared ones as a table. A JSON string stays unchecked, as the way out for other shapes.
 - Like callback names, message types are global, not per resource: a project whose resources share one `.d.ts` file lets each send the others' messages.
-- The freeze on `ui` in [0004](0004-limit-ts-types-to-typescript-that-runs-as-javascript.md) doesn't cover them, by the same reasoning as in 0009.
+- The rule in [0002](0002-use-sdk-json-as-the-source-of-truth.md) that nothing is declared without an entry doesn't cover them, by the same reasoning as in 0009.
