@@ -3,7 +3,7 @@
 /* eslint-disable @typescript-eslint/no-explicit-any -- export arguments and results are free-form */
 
 /*
- * The shared exports of AmericasM 3.6.2's built-in resources, from https://americasm.tech/api/v1/sdk.json.
+ * The shared exports of AmericasM 3.6.3's built-in resources, from https://americasm.tech/api/v1/sdk.json.
  *
  * Which exports count as shared follows decision 0006. Each resource's exports exist only while the
  * server runs that resource. References only the shared declarations, so that the `client/exports`

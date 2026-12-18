@@ -2,7 +2,7 @@
 
 Type definitions for [AmericasM](https://github.com/Vonsek/AmericasM) TypeScript that runs as JavaScript: server scripts on Node.js, and the pages of NUI, DUI and loading screens. Types only: the package contains no runtime code.
 
-The types are made from AmericasM 3.6.2: the server functions from its [sdk.json](https://americasm.tech/api/v1/sdk.json), the rest from its guides and source code.
+The types are made from AmericasM 3.6.3: the server functions from its [sdk.json](https://americasm.tech/api/v1/sdk.json), the rest from its guides and source code.
 
 Server scripts run on Node only in resources that the server owner lists in `allow_node_resources`. AmericasM compiles all other TypeScript scripts to Lua, including every client and shared script. Use [`@americasm-sdk/tstl-types`](https://www.npmjs.com/package/@americasm-sdk/tstl-types) for those.
 

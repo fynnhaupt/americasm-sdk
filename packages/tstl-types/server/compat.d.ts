@@ -4,7 +4,7 @@
 
 /*
  * The server globals that the americasm-compat-fivem resource installs, after the TypeScriptToLua
- * types of AmericasM 3.6.2 that https://americasm.tech/api/v1/sdk.json links under
+ * types of AmericasM 3.6.3 that https://americasm.tech/api/v1/sdk.json links under
  * `sdk.typescriptToLua`. Not in sdk.json (see decision 0007). Builds on `shared/compat`.
  *
  * Without the resource, all of them are nil at runtime. On the server, a player's ped is the

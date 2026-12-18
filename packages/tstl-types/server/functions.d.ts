@@ -724,7 +724,8 @@ declare function RemovePrincipal(this: void, child: string, parent: string): boo
  * no damage (also after a character model swap), and the server's loading page stays up. Use it
  * from `playerJoining` to keep a player out of the world while your scripts load their character,
  * then release them after `americasm:playerReady`. Writes the server-only player State Bag
- * `player:spawnHold`; a reconnect starts unheld.
+ * `player:spawnHold`; a reconnect starts unheld, and the hold is released when the resource that set
+ * it stops or crashes.
  * @param playerId The player's server id.
  * @param held true holds the player, false lets them go.
  */
@@ -733,11 +734,20 @@ declare function SetPlayerSpawnHold(this: void, playerId: number, held: boolean)
 /**
  * Makes a player take no damage (from other players and from the game), or take damage again. It
  * stays on the player's character after a model swap. Writes the server-only player State Bag
- * `player:invincible`; a reconnect starts with it off.
+ * `player:invincible`; a reconnect starts with it off, and it is switched off when the resource that
+ * set it stops or crashes.
  * @param playerId The player's server id.
  * @param invincible true for no damage.
  */
 declare function SetPlayerInvincible(this: void, playerId: number, invincible: boolean): void;
+
+/**
+ * Returns true once the player is fully in the world on this connection (they sent
+ * `americasm:playerReady`). The `americasm:playerReady` event fires only once; use this to ask
+ * later, for example after a resource restart. False for an unknown id; a reconnect starts false.
+ * @param playerId The player's server id.
+ */
+declare function IsPlayerReady(this: void, playerId: number): boolean;
 
 /**
  * Returns one identifier of a connected player, or nil. Without `index` it is the verified
@@ -784,7 +794,8 @@ declare function GetPlayerIdentifierByType(
 
 /**
  * Changes a player's model and wardrobe slots, saves them to the character and syncs them to
- * everyone. Slot values count from 1 (0 removes the item).
+ * everyone. Slot values count from 1 (0 removes the item). Returns false, and changes nothing, for a
+ * model that is not one of the playable characters (a misspelt name).
  * @param src Player id.
  * @param patch Any of model, hair, hairColor, beard, eyebrows, top, pants, shoes, accessories.
  */

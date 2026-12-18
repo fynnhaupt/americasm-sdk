@@ -5,7 +5,7 @@
 /*
  * The `MySQL` global and the `oxmysql`, `mysql-async` and `ghmattimysql` exports that a server
  * script gets when its resource imports `@americasm-mysql/lib/MySQL.lua`. Not in sdk.json: `MySQL`
- * follows AmericasM 3.6.2's TypeScriptToLua types, the exports follow
+ * follows AmericasM 3.6.3's TypeScriptToLua types, the exports follow
  * `resources/americasm-mysql/lib/MySQL.lua` at that tag (see decision 0007).
  *
  * Without the import, all of them are `nil`.

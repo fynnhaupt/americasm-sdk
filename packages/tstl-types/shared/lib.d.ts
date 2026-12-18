@@ -3,7 +3,7 @@
 /* eslint-disable @typescript-eslint/no-explicit-any -- callback arguments and results are free-form */
 
 /*
- * The `lib` global of AmericasM 3.6.2, after the TypeScriptToLua types that
+ * The `lib` global of AmericasM 3.6.3, after the TypeScriptToLua types that
  * https://americasm.tech/api/v1/sdk.json links under `sdk.typescriptToLua`.
  *
  * A resource gets `lib` by importing `@americasm-lib/init.lua`; without it, `lib` is nil at
