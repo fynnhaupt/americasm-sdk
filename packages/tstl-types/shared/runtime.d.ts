@@ -2,15 +2,15 @@
 
 /* eslint-disable @typescript-eslint/no-explicit-any -- state bag values are free-form */
 
-// The globals that every side gets without an import. sdk.json has no entry for them: they
-// follow the TypeScriptToLua types that sdk.json links for its version (see
-// docs/decisions/0007-follow-americasm-type-files-where-sdk-json-has-no-entry.md).
+// The globals that every side gets without an import: the `lua` forms of `scriptGlobals` in
+// sdk.json. `client/runtime` adds the client's members.
 
 /**
- * Inside an event handler or command, the server id of the player who caused it; 0 if no player
- * did. Not in sdk.json: it follows AmericasM's TypeScriptToLua types.
+ * The player behind the event or command being handled: the sender's server id for a net event,
+ * 0 for a local one. AmericasM sets it before each handler runs, and it keeps its last value after
+ * the handler returns. Nil before the first handler.
  */
-declare const source: number;
+declare const source: number | undefined;
 
 /** Values by key, which AmericasM keeps in step between the server and the clients. */
 interface AmericasmStateBag {
@@ -25,20 +25,25 @@ interface AmericasmStateBag {
 interface AmericasmGlobalState extends AmericasmStateBag {}
 
 /**
- * Values that the server and all clients see alike: write a key and AmericasM sends the new value
- * to everyone. Not in sdk.json: it follows AmericasM's TypeScriptToLua types.
+ * The global state bag. Reading `GlobalState.key` gives the value of a key, as
+ * `GetStateBag('global', key)` does; writing it sets the key for the server and every client, as
+ * `SetStateBag('global', key, value, true)` does.
  */
 declare const GlobalState: AmericasmGlobalState;
 
-/** The scheduling functions, grouped as in FiveM. */
+/** The members of `Citizen`. */
 interface AmericasmCitizen {
+  /** The same as the global `CreateThread`. */
   CreateThread: typeof CreateThread;
-  SetTimeout: typeof SetTimeout;
+  /** The same as the global `Wait`. */
   Wait: typeof Wait;
+  /** The same as the global `SetTimeout`. */
+  SetTimeout: typeof SetTimeout;
 }
 
 /**
- * `CreateThread`, `SetTimeout` and `Wait` under one name, for code written against FiveM. Not in
- * sdk.json: it follows AmericasM's TypeScriptToLua types.
+ * The scheduling functions under one name, as FiveM scripts call them, such as
+ * `Citizen.CreateThread`. The client adds `InvokeNative`, and `shared/compat` adds `Await`,
+ * `Trace` and `CreateThreadNow`.
  */
 declare const Citizen: AmericasmCitizen;

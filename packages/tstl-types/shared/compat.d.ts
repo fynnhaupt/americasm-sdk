@@ -4,9 +4,10 @@
 /* eslint-disable @typescript-eslint/no-explicit-any -- state and JSON values are free-form */
 
 /*
- * The globals that the americasm-compat-fivem resource installs on both sides, after the
- * TypeScriptToLua types of AmericasM 3.6.3 that https://americasm.tech/api/v1/sdk.json links
- * under `sdk.typescriptToLua`. Not in sdk.json (see decision 0007).
+ * The globals that the americasm-compat-fivem resource installs on both sides: the `shared`
+ * entries of `compat.functions` in https://americasm.tech/api/v1/3.7.0.json. The helper types they
+ * name, such as `AmericasmCompat`, follow the type file that `compat.typesFiles` links for 3.7.0,
+ * until sdk.json defines them (https://github.com/Vonsek/AmericasM/issues/322; see decision 0007).
  *
  * Without the resource, all of them are nil at runtime. `server/compat` and `client/compat` build
  * on this file.
@@ -266,7 +267,10 @@ declare const promise: AmericasmPromiseLibrary;
 /** Returns true on the server and false on the client. */
 declare function IsDuplicityVersion(this: void): boolean;
 
-/** Hashes `name`, ignoring case, into a signed 32-bit number. */
+/**
+ * Hashes `name`, ignoring case, into a signed 32-bit number. sdk.json lists it only as a client
+ * native; it is declared here because its `joaat` entry is `typeof GetHashKey`.
+ */
 declare function GetHashKey(this: void, name: string): number;
 
 /** Short name for `GetHashKey`. */

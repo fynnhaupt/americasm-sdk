@@ -3,9 +3,10 @@
 /* eslint-disable @typescript-eslint/no-explicit-any -- event and callback values are free-form */
 
 /*
- * The server globals that the americasm-compat-fivem resource installs, after the TypeScriptToLua
- * types of AmericasM 3.6.3 that https://americasm.tech/api/v1/sdk.json links under
- * `sdk.typescriptToLua`. Not in sdk.json (see decision 0007). Builds on `shared/compat`.
+ * The server globals that the americasm-compat-fivem resource installs: the `server` entries of
+ * `compat.functions` in https://americasm.tech/api/v1/3.7.0.json. The helper types they name
+ * follow the type file that `compat.typesFiles` links for 3.7.0, until sdk.json defines them
+ * (https://github.com/Vonsek/AmericasM/issues/322; see decision 0007). Builds on `shared/compat`.
  *
  * Without the resource, all of them are nil at runtime. On the server, a player's ped is the
  * player's id, and any other entity is its network id.
@@ -76,13 +77,6 @@ declare function TriggerLatentClientEvent(
 /** No-op: voice channels don't have to be created. */
 declare function MumbleCreateChannel(this: void, channel: number): void;
 
-/** Sets the model of a player and stores it on the character. Returns whether it could. */
-declare function SetPlayerModel(
-  this: void,
-  playerId: number | string,
-  model: number | string
-): boolean;
-
 /** Sets a clothing component of a player's ped and stores it on the character. */
 declare function SetPedComponentVariation(
   this: void,
@@ -119,9 +113,6 @@ declare function GetPlayerFromIndex(this: void, index: number): string | undefin
 /** Name of the player: from their state bag, else their character's, else `Player <id>`. */
 declare function GetPlayerName(this: void, playerId: number | string): string | undefined;
 
-/** Ped of the player, which is the player's id, or 0 for an unknown player. */
-declare function GetPlayerPed(this: void, playerId: number | string): number;
-
 /** IP address of the player; nil unless the server sets `script_player_ips = true`. */
 declare function GetPlayerEndpoint(this: void, playerId: number | string): string | undefined;
 
@@ -142,44 +133,6 @@ declare function IsAceAllowed(this: void, playerId: number | string, object: str
  * `remove_principal`, `set`, `setr` and `sets`.
  */
 declare function ExecuteCommand(this: void, command: string): boolean;
-
-/**
- * Position of a player or a vehicle. Other entities give where they were spawned, unknown ones
- * the origin.
- */
-declare function GetEntityCoords(this: void, entity: number): AmericasmVector3;
-
-/** Moves a player to a position. Gives nil for any other entity. */
-declare function SetEntityCoords(
-  this: void,
-  entity: number,
-  x: number,
-  y: number,
-  z: number,
-  isAlive?: boolean,
-  isDead?: boolean,
-  hasRagdoll?: boolean,
-  isAreaCleared?: boolean
-): boolean | undefined;
-
-/** Heading of the entity in degrees, from 0 to 360. */
-declare function GetEntityHeading(this: void, entity: number): number;
-
-/** Turns a player to `heading` degrees. Gives nil for any other entity. */
-declare function SetEntityHeading(this: void, entity: number, heading: number): boolean | undefined;
-
-/** Rotation of the entity in degrees. Only `z` is filled in, from -180 to 180. */
-declare function GetEntityRotation(
-  this: void,
-  entity: number,
-  rotationOrder?: number
-): AmericasmVector3;
-
-/** Health of a player, or of a ped this resource spawned. */
-declare function GetEntityHealth(this: void, entity: number): number;
-
-/** Sets the health of a player, or of a ped this resource spawned. Gives nil for others. */
-declare function SetEntityHealth(this: void, entity: number, health: number): boolean | undefined;
 
 /**
  * Spawns a vehicle and returns it, or 0. Needs the `entity_spawn` capability.
@@ -241,18 +194,6 @@ declare function CreateObject(
 /** Another name for `CreateObject`. */
 declare const CreateObjectNoOffset: typeof CreateObject;
 
-/** Deletes an entity this resource spawned. */
-declare function DeleteEntity(this: void, entity: number): boolean;
-
-/** Whether the entity is a connected player or was spawned by this resource. */
-declare function DoesEntityExist(this: void, entity: number): boolean;
-
-/** Kind of the entity: 1 for a ped, 2 for a vehicle, 3 for an object, 0 if unknown. */
-declare function GetEntityType(this: void, entity: number): number;
-
-/** Model the entity was spawned with, or 0. */
-declare function GetEntityModel(this: void, entity: number): number | string;
-
 /** Entity of a network id, which is the same number. */
 declare function NetworkGetEntityFromNetworkId(this: void, netId: number): number;
 
@@ -271,9 +212,6 @@ declare function GetVehicleNumberPlateText(this: void, vehicle: number): string;
 /** Sets the plate text of the vehicle for all clients. */
 declare function SetVehicleNumberPlateText(this: void, vehicle: number, text: string): boolean;
 
-/** Sets how dirty the vehicle is for all clients, from 0 to 15. */
-declare function SetVehicleDirtLevel(this: void, vehicle: number, level: number): boolean;
-
 /** Vehicles the server knows of, together with those this resource spawned. */
 declare function GetAllVehicles(this: void): number[];
 
@@ -285,12 +223,6 @@ declare function GetAllObjects(this: void): number[];
 
 /** Vehicle the player sits in, or 0. The server doesn't know the last vehicle. */
 declare function GetVehiclePedIsIn(this: void, ped: number, isLastVehicle?: boolean): number;
-
-/** Player in `seat` of the vehicle, or 0. -1 is the driver's seat, 0 the front passenger's. */
-declare function GetPedInVehicleSeat(this: void, vehicle: number, seat: number): number;
-
-/** Whether the ped is a connected player's. */
-declare function IsPedAPlayer(this: void, ped: number): boolean;
 
 /** Unsupported: warns once. */
 declare function SetRoutingBucketPopulationEnabled(

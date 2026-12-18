@@ -7,10 +7,12 @@
  * The client globals that the americasm-compat-fivem resource installs; without it they are nil at
  * runtime. Builds on `shared/compat`.
  *
- * The functions before the named game natives follow the TypeScriptToLua types of AmericasM 3.6.3
- * that https://americasm.tech/api/v1/sdk.json links under `sdk.typescriptToLua`, not sdk.json
- * (see decision 0007). They know peds and vehicles only as numbers: a ped is its player's server
- * id, and a vehicle a number above all peds. Handles from natives don't work with them.
+ * The functions before the named game natives are the `client` entries of `compat.functions` in
+ * https://americasm.tech/api/v1/3.7.0.json. The helper types they name follow the type file that
+ * `compat.typesFiles` links for 3.7.0, until sdk.json defines them
+ * (https://github.com/Vonsek/AmericasM/issues/322; see decision 0007). They know peds and vehicles
+ * only as numbers: a ped is its player's server id, and a vehicle a number above all peds. Handles
+ * from natives don't work with them.
  *
  * Named game natives of AmericasM 3.7.0, from https://americasm.tech/api/v1/sdk.json.
  * Data: NativeDB, CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), changed.
@@ -226,12 +228,6 @@ declare function TriggerLatentEvent(
 ): boolean;
 
 // Screen
-
-/** Fades the screen out to black over `milliseconds`. */
-declare function DoScreenFadeOut(this: void, milliseconds: number): void;
-
-/** Fades the screen in from black over `milliseconds`. */
-declare function DoScreenFadeIn(this: void, milliseconds: number): void;
 
 /**
  * Draws a marker for as long as it is called each frame. Scale defaults to 1 and each color to

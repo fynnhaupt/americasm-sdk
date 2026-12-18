@@ -87,9 +87,9 @@ The entries also include TypeScriptToLua's [language extensions](https://typescr
 
 Every entry also declares the globals that AmericasM gives each script without an import:
 
-- `source`: the server id of the player whose event or command is being handled, or 0
+- `source`: the server id of the player whose event or command is being handled, or 0 for a local event; nil before the first handler runs
 - `GlobalState`: the state bag that the server and every client share
-- `Citizen`: `Citizen.CreateThread`, `Citizen.SetTimeout` and `Citizen.Wait`, for code written against FiveM
+- `Citizen`: `Citizen.CreateThread`, `Citizen.SetTimeout` and `Citizen.Wait`, and `Citizen.InvokeNative` on the client, for code written against FiveM
 
 There is no `console`, because Lua has none at runtime. Use `print`.
 
@@ -207,14 +207,14 @@ A resource that imports `americasm-compat-fivem` gets the globals that FiveM scr
 ```ts
 const position = vector3(1, 2, 3).add(vec3(0, 0, 1));
 print(json.encode({ x: position.x }));
-Player(source).state.set('job', 'police');
+Player(source!).state.set('job', 'police');
 ```
 
 - `shared/compat` has the globals of both sides, such as `Compat`, `json`, the vectors, `promise` and `joaat`.
 - `server/compat` adds the server ones, such as `msgpack`, `TriggerLatentClientEvent` and `CreateVehicle`.
 - `client/compat` adds the client ones, such as `LocalPlayer`, `PlayerId` and the `Mumble` functions, and about 2,100 named game natives, such as `SetEntityVisible`.
 
-`server/compat` and `client/compat` include `shared/compat`. Vectors that compat creates support Lua's operators through methods: `a.add(b)` compiles to `a + b`. These globals aren't in `sdk.json`, so the entries follow AmericasM's own TypeScriptToLua types; only the game natives come from `sdk.json`.
+`server/compat` and `client/compat` include `shared/compat`. Vectors that compat creates support Lua's operators through methods: `a.add(b)` compiles to `a + b`. The globals and the game natives come from `sdk.json`. The types of tables they use, such as `AmericasmCompat`, follow AmericasM's own TypeScriptToLua types until `sdk.json` describes them ([Vonsek/AmericasM#322](https://github.com/Vonsek/AmericasM/issues/322)).
 
 For the game natives:
 
