@@ -7,6 +7,12 @@ A resource that ships with AmericasM, listed under `resourceExports` in `sdk.jso
 A function that a resource registers with `exports('fn', fn)` so that other resources can call it.
 _Avoid_: resource export
 
+**Normal entry**:
+An entry of a package that a script loads for its side: `client`, `server` or `shared` in tstl-types, `server` or `ui` in ts-types.
+
+**Opt-in entry**:
+An entry of a package that no normal entry references, for declarations that exist only when a script imports a resource or the server runs one, such as `client/compat` or `server/exports`.
+
 **Shared export**:
 An export that a resource offers on both sides, so a shared script can call it.
 _Avoid_: common export
