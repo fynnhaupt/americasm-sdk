@@ -160,7 +160,32 @@ Add the `ui` entry to `types` in the `tsconfig.json` of your page. It covers NUI
 
 Keep pages and scripts in separate projects, each with its own `tsconfig.json`. AmericasM doesn't compile pages, so build them to JavaScript files yourself.
 
-What a client script sends with `SendNUIMessage`, `SendDuiMessage` or `SendLoadingScreenMessage` arrives as a `message` event. You choose its shape, so you type it yourself.
+What a client script sends with `SendNUIMessage`, `SendDuiMessage` or `SendLoadingScreenMessage` arrives unchanged as a `message` event's `data`. You choose its shape, so you type it yourself, or declare it as below for `SendNUIMessage`.
+
+### Messages
+
+Declare the messages your client scripts send with `SendNUIMessage` in `AmericasmNuiMessages`, in a `.d.ts` file, by type: each entry is the `data` of its message, and the message is `{ type, data }`. Use `undefined` for a message without `data`. Include the same file in the `tsconfig.json` of your client scripts, which use [`@americasm-sdk/tstl-types`](https://www.npmjs.com/package/@americasm-sdk/tstl-types), so both ends share the types:
+
+```ts
+interface AmericasmNuiMessages {
+  'hud:update': { speed: number };
+  'hud:hide': undefined;
+}
+```
+
+`AmericasmNuiMessage` is then the union of the declared messages, which you narrow by `type`:
+
+```ts
+window.addEventListener('message', (event: MessageEvent<AmericasmNuiMessage>) => {
+  if (event.source !== window.parent) return;
+
+  if (event.data.type === 'hud:update') {
+    console.log(event.data.data.speed);
+  }
+});
+```
+
+The same `message` events also carry the replies to your callbacks and, on a loading screen, the progress of the join, so check for those first if your page gets them. While `AmericasmNuiMessages` is empty, `AmericasmNuiMessage` is any object.
 
 ### Callbacks
 
