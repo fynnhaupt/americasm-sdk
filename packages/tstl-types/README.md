@@ -119,6 +119,24 @@ interface AmericasmClientEvents {
 
 A client script's handler for `bank:paid` gets an `amount: number`; in a shared or server script, `bank:paid` takes any handler.
 
+### NUI callbacks
+
+`RegisterNUICallback` knows the callbacks you declare in `AmericasmNuiCallbacks`, in a `.d.ts` file: `payload` is what the page sends and the handler gets as `data`, `reply` what the handler passes to `cb`. Include the same file in the `tsconfig.json` of your page, which uses [`@americasm-sdk/ts-types`](https://www.npmjs.com/package/@americasm-sdk/ts-types), so both ends of each callback share its types. Callbacks of other resources can have the same names, so prefix yours:
+
+```ts
+interface AmericasmNuiCallbacks {
+  'shop:buy': { payload: { item: string }; reply: { balance: number } };
+}
+```
+
+```ts
+RegisterNUICallback('shop:buy', (data, cb) => {
+  cb({ balance: 100 - data.item.length });
+});
+```
+
+A callback without `payload` gets an empty `data`. When `reply` can be `undefined`, such as `reply: undefined` for a callback that answers nothing, call `cb()` without an argument; the page gets `{}`. For another name, `data` is `Record<string, unknown>` and `cb` takes any reply or none.
+
 ### Exports
 
 Register an export with `exports('price', (item: string) => 100)`. Call another resource's export with `exports['shop'].price('apple')`; it compiles to `exports["shop"].price("apple")`.
@@ -214,7 +232,7 @@ Some declarations still use `any` and will get more precise types later:
 - Event arguments in `RegisterNetEvent`, `TriggerEvent`, `TriggerServerEvent` and `TriggerClientEvent`, and in `AddEventHandler` for events it doesn't know
 - State bag values in `GetStateBag`, `SetStateBag`, `AddStateBagChangeHandler` and `GlobalState`
 - Arguments and results of server callbacks in `RegisterServerCallback`, `TriggerServerCallback` and `AwaitServerCallback`
-- The reply in `RegisterNUICallback`
+- The data and reply in `RegisterNUICallback` for callbacks that `AmericasmNuiCallbacks` doesn't have
 - Arguments and out-values of the `InvokeNative` functions
 - SQL parameters in `DbQuery`, `DbExecute`, `MySqlExecute` and `MySqlTransaction`, and SQL parameters and most query results in the `server/mysql` entry, where `MySQL.Async` and `MySQL.Sync` are untyped functions by name
 

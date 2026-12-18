@@ -178,6 +178,39 @@ interface AmericasmClientEvents {
   ) => void;
 }
 
+// NUI callbacks
+
+/**
+ * The NUI callbacks that a project knows, by name: `payload` is what the page sends and the handler
+ * gets as `data`, `reply` is what the handler passes to `cb`. Add yours in a `.d.ts` file that the
+ * client scripts and the page both include, so the two sides agree. Callbacks of other resources
+ * share the names, so prefix yours (e.g. `shop:buy`).
+ */
+// eslint-disable-next-line @typescript-eslint/no-empty-object-type -- filled by declaration merging
+interface AmericasmNuiCallbacks {}
+
+/** The name of a known NUI callback, or any other name. */
+type AmericasmNuiCallbackName = keyof AmericasmNuiCallbacks | (string & {});
+
+/** The `payload` of a known NUI callback, or any table for another name. */
+type AmericasmNuiPayload<Name extends string> = Name extends keyof AmericasmNuiCallbacks
+  ? AmericasmNuiCallbacks[Name] extends { payload: infer Payload }
+    ? Payload
+    : Record<string, never>
+  : Record<string, unknown>;
+
+/** The `reply` of a known NUI callback, or any value for another name. */
+type AmericasmNuiReplyValue<Name extends string> = Name extends keyof AmericasmNuiCallbacks
+  ? AmericasmNuiCallbacks[Name] extends { reply: infer Reply }
+    ? Reply
+    : any
+  : any;
+
+/** The `cb` of a NUI callback handler. It takes no argument when the reply may be `nil`. */
+type AmericasmNuiReplyCallback<Reply> = undefined extends Reply
+  ? (this: void, reply?: Reply) => void
+  : (this: void, reply: Reply) => void;
+
 // Audio
 
 /**
@@ -1384,10 +1417,14 @@ declare function SetNuiFocusKeepInput(this: void, keepInput: boolean): void;
  * (the default, `[nui] callback_strict_mode`), only this resource's own page can call it; other
  * pages get HTTP 403 with an empty body.
  */
-declare function RegisterNUICallback(
+declare function RegisterNUICallback<Name extends AmericasmNuiCallbackName>(
   this: void,
-  name: string,
-  handler: (this: void, data: Record<string, unknown>, cb: (this: void, reply: any) => void) => void
+  name: Name,
+  handler: (
+    this: void,
+    data: AmericasmNuiPayload<Name>,
+    cb: AmericasmNuiReplyCallback<AmericasmNuiReplyValue<Name>>
+  ) => void
 ): boolean;
 
 // Players
