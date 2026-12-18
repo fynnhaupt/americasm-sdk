@@ -62,6 +62,8 @@ The declarations are global, so your scripts use them without an import:
 
 ```ts
 onNet('shop:buy', (item: string) => {
+  if (source === null) return;
+
   const [balance, error] = GetPlayerMoney(source, 'cash');
 
   if (balance === null) {
@@ -126,7 +128,9 @@ The descriptions of the functions come from AmericasM and are written for Lua. O
 - `nil` is `null`, but a table field that is `nil` is missing, so it reads as `undefined`. This includes `NULL` columns in database rows.
 - A function with several results returns an array. `GetPlayerCoords` returns `undefined` for an unknown player.
 - A `null` at the end of an array is dropped, so `[1, null]` passes only one SQL parameter.
+- `source` is `null` outside an event handler or command. Read it before the first `await`.
 - `Wait` returns a promise, so use `await Wait(1000)`.
+- `Citizen` has only `trace`, `wait`, `setTick` and `clearTick`.
 - `CreateThread` and `SetTimeout` don't exist. Use `setTick` and Node's `setTimeout`.
 
 ### Loose types

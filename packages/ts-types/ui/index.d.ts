@@ -1,6 +1,6 @@
 /// <reference lib="dom" />
 
-// The messages between a page and its resource. sdk.json only describes the Lua side of them.
+// The messages between a page and its resource: `pageMessages` in sdk.json.
 
 // Callbacks
 
@@ -39,72 +39,63 @@ type AmericasmNuiReplyData<Name extends string> = Name extends keyof AmericasmNu
   : Record<string, unknown>;
 
 /**
- * Calls the handler that a client script registered with `RegisterNUICallback`. Send it with
- * `parent.postMessage(message, 'https://americasm-nui.local')`. NUI pages, DUI pages and loading
- * screens can send it. A message over 64 KiB gets no reply. Pass the name of a callback in
- * `AmericasmNuiCallbacks` to type its `payload`.
+ * Calls the handler that a client script registered with `RegisterNUICallback`. Post it, or its
+ * JSON text, to the parent window. NUI pages, DUI pages and loading screens can send it. Pass the
+ * name of a callback in `AmericasmNuiCallbacks` to type its `payload`.
  */
 type AmericasmNuiCallback<Name extends AmericasmNuiCallbackName = string> = Name extends unknown
   ? {
-      /** Name of the callback: 1 to 64 letters, digits, `_`, `:` or `-`. */
+      /** Name of the callback. */
       callback: Name;
-      /** Number that comes back in the reply, so the page can tell replies apart. 0 by default. */
+      /** The page's own number for the call, which comes back in the reply. 0 by default. */
       reqId?: number;
       /**
-       * Name of another resource whose callback to call. By default, the call goes to the resource
-       * of the page. The other resource has to set `callback_strict_mode = false`, or the call is
-       * refused.
+       * Name of another resource whose callback to call, if that resource allows it. By default,
+       * the call goes to the resource of the page.
        */
       target?: string;
     } & (Record<string, never> extends AmericasmNuiPayload<Name>
       ? {
-          /**
-           * JSON object or array for the handler, `{}` by default. Any other value reaches the
-           * handler as `{}`.
-           */
+          /** What the handler gets as its `data`, `{}` by default. */
           payload?: AmericasmNuiPayload<Name>;
         }
       : {
-          /** JSON object or array for the handler. Required, because `{}` doesn't fit it. */
+          /** What the handler gets as its `data`. Required, because `{}` doesn't fit it. */
           payload: AmericasmNuiPayload<Name>;
         })
   : never;
 
 /**
  * The answer to an `AmericasmNuiCallback`, sent to the page as a `message` event. Check that
- * `event.source === window.parent` before using it. Pages that load the script of
- * `americasm-compat-fivem` never see it, because the script takes every reply for its `fetch`. Pass
- * the name of a callback in `AmericasmNuiCallbacks` to type its `data`.
+ * `event.source === window.parent` before using it. On pages that load the script of
+ * `americasm-compat-fivem`, the script takes it before any listener of the page and resolves its
+ * `fetch` with it. Pass the name of a callback in `AmericasmNuiCallbacks` to type its `data`.
  */
 type AmericasmNuiReply<Name extends AmericasmNuiCallbackName = string> = {
+  /** Always `true`. */
   __nuiReply: true;
   /** The `reqId` of the callback this answers. */
   reqId: number;
 } & (
   | {
       ok: true;
-      /**
-       * What the handler passed to `cb`, otherwise what it returned. A string, number or boolean
-       * arrives as `{ result: value }`, and `nil` as `{}`. The handler may call `cb` after it
-       * returns: the reply waits for it, up to 60 seconds. If `cb` is never called, `{}` arrives once
-       * Lua collects it.
-       */
+      /** What the handler passed to `cb`. */
       data: AmericasmNuiReplyData<Name>;
     }
   | {
-      /** The callback failed. */
+      /** The handler failed, or what it passed to `cb` isn't JSON. */
       ok: false;
       empty?: undefined;
-      /** Describes the error, when AmericasM gives one. */
-      data: unknown;
+      data: null;
     }
   | {
-      /** The call was refused, so no handler ran. */
+      /** The call never reached a handler. */
       ok: false;
+      /** Always `true`. */
       empty: true;
       /**
-       * 403 when the `target` only lets its own page call its callbacks, 404 when the callback doesn't
-       * exist or the `target` isn't running, 503 when too many calls wait for a reply.
+       * 403 when the other resource doesn't take callbacks from this page, 404 when the resource or
+       * the callback doesn't exist, 503 when too many callbacks are waiting.
        */
       status: 403 | 404 | 503;
       data: null;
@@ -140,12 +131,13 @@ type AmericasmNuiMessage = [keyof AmericasmNuiMessages] extends [never]
 interface AmericasmLoadingMessage {
   type: 'americasm:loading';
   stage: 'resources' | 'world' | 'spawn' | 'done';
-  /** Description of the stage. */
+  /** What the client is doing, to show to the player. */
   text: string;
-  /** Overall progress, 0 to 1. */
+  /** Progress, 0 to 1. */
   fraction: number;
   /** Seconds since the page opened. */
   elapsed: number;
+  /** `true` once the player is in the world. */
   done: boolean;
 }
 
@@ -155,6 +147,6 @@ interface AmericasmLoadingMessage {
  */
 interface AmericasmLoadProgressMessage {
   eventName: 'loadProgress';
-  /** Overall progress, 0 to 1. */
+  /** Progress, 0 to 1. */
   loadFraction: number;
 }

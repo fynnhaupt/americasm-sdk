@@ -3,21 +3,21 @@
 
 /* eslint-disable @typescript-eslint/no-explicit-any -- event arguments are free-form */
 
-// The globals AmericasM adds for scripts on Node. sdk.json has no entry that
-// describes them on Node.
+// The globals AmericasM adds for scripts on Node: `nodeGlobals` and the `node` forms of
+// `scriptGlobals` in sdk.json.
 
 /**
- * The player who triggered the event or command whose handler is running, or 0 when it was not a
- * player. Read it before the first `await`: outside a handler it is `null` at runtime.
+ * While an event handler or command runs, the player who sent the network event or ran the
+ * command; `null` otherwise. Read it before the first `await`.
  */
-declare const source: number;
+declare const source: number | null;
 
 // Events
 
 /**
- * Registers a handler for a local or built-in event. The same as `AddEventHandler`.
- * @param eventName Name of the event to listen for.
- * @param handler Callback receiving event arguments.
+ * Adds a handler for a local, built-in or registered network event. The same as `AddEventHandler`.
+ * @param eventName Event name.
+ * @param handler Gets the event's arguments. May be async.
  */
 declare function on<Name extends keyof AmericasmServerEvents | (string & {})>(
   eventName: Name,
@@ -25,25 +25,26 @@ declare function on<Name extends keyof AmericasmServerEvents | (string & {})>(
 ): void;
 
 /**
- * Marks an event name as network-callable and registers a handler for it. The same as
- * `RegisterNetEvent` with a handler.
- * @param eventName Name of the network event.
- * @param handler Callback receiving event arguments. The player who sent the event is in `source`.
+ * Marks an event as network-callable, as `RegisterNetEvent` does, and adds a handler for it. In
+ * the handler, `source` is the player who sent the event.
+ * @param eventName Event name.
+ * @param handler Gets the event's arguments. May be async.
  */
 declare function onNet(eventName: string, handler: (...args: any[]) => void): void;
 
 /**
- * Triggers a local event across all loaded resources on the server. The same as `TriggerEvent`.
- * @param eventName Event identifier.
- * @param args Serializable arguments.
+ * Triggers a local event in every resource on the server, in Lua and on Node. The same as
+ * `TriggerEvent`.
+ * @param eventName Event name.
+ * @param args Arguments for the handlers.
  */
 declare function emit(eventName: string, ...args: any[]): void;
 
 /**
  * Sends an event to one player, or to every player with -1. The same as `TriggerClientEvent`.
- * @param eventName Client event identifier.
- * @param target Target player id, or -1 to broadcast to all connected clients.
- * @param args Serializable arguments.
+ * @param eventName Event name.
+ * @param target Player id, or -1 for every player.
+ * @param args Arguments for the handlers.
  */
 declare function emitNet(eventName: string, target: number, ...args: any[]): void;
 
@@ -59,17 +60,21 @@ interface AmericasmServerExports {}
 /** The `exports` global, called as a function. */
 interface AmericasmExportsRegistrar {
   /**
-   * Registers a function of this resource, so other resources can call it with
-   * `exports['<this resource>'].<exportName>(...)`.
-   * @param exportName Name other resources call it by.
-   * @param handler The function to export.
+   * Makes `fn` an export of this resource, which other resources call with
+   * `exports['<this resource>'].<name>(...)`.
+   * @param name Export name.
+   * @param fn The function other resources call. May be async: the caller then gets what its
+   * promise settles to, or nothing if it is still pending after a short wait.
    */
-  (exportName: string, handler: (...args: any[]) => any): void;
+  (name: string, fn: (...args: any[]) => any): void;
 }
 
 /**
- * Registers an export with `exports('name', fn)`, or calls the export of another resource with
- * `exports['resource'].name(...)`. Not in sdk.json: it follows AmericasM's modding guide.
+ * Registers an export of this resource with `exports('name', fn)`, or calls an export of another
+ * resource, in Lua or on Node, with `exports.resource.name(...)`. An export belongs to one side, so
+ * server scripts call server exports. Looking up an export never fails: when the resource isn't
+ * running or has no such export, the call throws. A call gives `undefined` for no result, the value
+ * for one, and an array for several.
  *
  * Replaces the `exports` of `@types/node`, so a project that loads both needs `skipLibCheck: true`.
  */
@@ -79,27 +84,47 @@ declare var exports: AmericasmExportsRegistrar & AmericasmServerExports;
 // Scheduling
 
 /**
- * Runs a callback about every 16 ms until it is stopped with `clearTick`. An async callback is
- * awaited before it runs again.
- * @param handler Tick callback.
+ * Runs a function about every 16 ms until `clearTick` stops it. An async function runs again only
+ * after its previous run has finished.
+ * @param handler Runs each time. May be async.
  * @returns The id to pass to `clearTick`.
  */
 declare function setTick(handler: () => void | Promise<void>): number;
 
 /**
- * Stops a callback started with `setTick`.
- * @param tickId Id returned by `setTick`.
+ * Stops a function that `setTick` started.
+ * @param tick The id that `setTick` returned.
  */
-declare function clearTick(tickId: number): void;
+declare function clearTick(tick: number): void;
 
 /**
- * Resolves after `ms` milliseconds.
- * @param ms Delay in milliseconds, 0 by default.
+ * Returns a promise that resolves after at least `ms` milliseconds, to `await`. Unlike `Wait` in
+ * Lua, it pauses nothing else. Node has no `CreateThread` or `SetTimeout`: use async functions,
+ * `setTick` and Node's own timers.
+ * @param ms Milliseconds, 0 by default.
  */
 declare function Wait(ms?: number): Promise<void>;
 
 /**
- * Resolves after `ms` milliseconds. The same as `Wait`.
- * @param ms Delay in milliseconds, 0 by default.
+ * The same as `Wait`.
+ * @param ms Milliseconds, 0 by default.
  */
 declare function Delay(ms?: number): Promise<void>;
+
+/** The members of `Citizen` on Node. */
+interface AmericasmCitizen {
+  /**
+   * Prints a line.
+   * @param text The line to print.
+   */
+  trace(text: string): void;
+  /** The same as `Wait`. */
+  wait: typeof Wait;
+  /** The same as `setTick`. */
+  setTick: typeof setTick;
+  /** The same as `clearTick`. */
+  clearTick: typeof clearTick;
+}
+
+/** The FiveM-style helper object: on Node, `trace`, `wait`, `setTick` and `clearTick`. */
+declare const Citizen: AmericasmCitizen;
