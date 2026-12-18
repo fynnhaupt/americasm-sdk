@@ -75,6 +75,18 @@ interface AmericasmVehicleState {
   gear?: number;
 }
 
+/** A manifest key that GetResourceMetadata and GetNumResourceMetadata read. */
+type AmericasmResourceMetadataKey =
+  'name' | 'version' | 'author' | 'description' | 'dependency' | 'provide' | 'fx_version' | 'lua54';
+
+/** A command that a loaded resource registered (GetRegisteredCommands). */
+interface AmericasmRegisteredCommand {
+  /** The resource that registered it. */
+  resource: string;
+  /** Command name, without the slash. */
+  name: string;
+}
+
 // Events
 
 /**
@@ -211,6 +223,21 @@ declare function GetStorySwitch(this: void, name: string): boolean | undefined;
  */
 declare function GetConvarInt(this: void, name: string, defaultValue: number): number;
 
+// Debugging
+
+/**
+ * Opens a named span in the trace that `profiler record` (console or F8) saves; close it with
+ * ProfilerExitScope. Free while nothing records.
+ * @param name What the span measures, as the saved trace shows it.
+ */
+declare function ProfilerEnterScope(this: void, name: string): void;
+
+/** Closes the span that the last ProfilerEnterScope opened. */
+declare function ProfilerExitScope(this: void): void;
+
+/** True while `profiler record` runs, so a script can add detail only then. */
+declare function ProfilerIsRecording(this: void): boolean;
+
 // Events
 
 /**
@@ -325,6 +352,42 @@ declare function FindKvp(this: void, handle: number): string | undefined;
  * @param handle Iterator handle returned by StartFindKvp.
  */
 declare function EndFindKvp(this: void, handle: number): boolean;
+/**
+ * Reads a string KVP value of another resource, without writing. Only works when that resource
+ * sets `kvp_shared = true` under `[capabilities]` (`kvp_shared 'yes'` in its fxmanifest); otherwise
+ * the value reads as unset (nil).
+ * @param resource The resource that owns the value.
+ * @param key KVP key (1..=128 bytes, no NUL).
+ */
+declare function GetExternalKvpString(
+  this: void,
+  resource: string,
+  key: string
+): string | undefined;
+
+/**
+ * Reads an integer KVP value of another resource, without writing. 0 when unset, or when that
+ * resource doesn't set `kvp_shared`.
+ * @param resource The resource that owns the value.
+ * @param key KVP key (1..=128 bytes, no NUL).
+ */
+declare function GetExternalKvpInt(this: void, resource: string, key: string): number;
+
+/**
+ * Reads a float KVP value of another resource, without writing. 0.0 when unset, or when that
+ * resource doesn't set `kvp_shared`.
+ * @param resource The resource that owns the value.
+ * @param key KVP key (1..=128 bytes, no NUL).
+ */
+declare function GetExternalKvpFloat(this: void, resource: string, key: string): number;
+
+/**
+ * Starts a search over the KVP keys of another resource, without writing; go on with FindKvp and
+ * EndFindKvp. Finds nothing unless that resource sets `kvp_shared`.
+ * @param resource The resource that owns the values.
+ * @param prefix Only keys that start with it.
+ */
+declare function StartFindExternalKvp(this: void, resource: string, prefix?: string): number;
 
 // Math
 
@@ -467,6 +530,64 @@ declare function GetCurrentResourceName(this: void): string;
  * resource invoked it (engine/host calls, events, ticks).
  */
 declare function GetInvokingResource(this: void): string | undefined;
+/**
+ * Runs a `.lua` file of this resource (one its manifest lists in its scripts or files) and returns
+ * what the file returns. `lib.require` and `require` use it.
+ * @param path Path inside the resource, such as "modules/utils.lua".
+ * @param resource This resource's name, if given.
+ */
+declare function LoadResourceModule(this: void, path: string, resource?: string): any;
+
+/**
+ * Reads a value from a resource's manifest, as FiveM does: name, version, author, description,
+ * dependency, provide, fx_version and lua54. Nil when the resource or the value is unknown.
+ * @param resource Resource name (or a name that another resource provides).
+ * @param key Manifest key, such as "version".
+ * @param index Which value, from 0, for a key with several values (dependency). 0 by default.
+ */
+declare function GetResourceMetadata(
+  this: void,
+  resource: string,
+  key: AmericasmResourceMetadataKey,
+  index?: number
+): string | undefined;
+
+/**
+ * How many values a resource's manifest has for a key (0 for none).
+ * @param resource Resource name.
+ * @param key Manifest key, such as "dependency".
+ */
+declare function GetNumResourceMetadata(
+  this: void,
+  resource: string,
+  key: AmericasmResourceMetadataKey
+): number;
+
+/** Every command that loaded resources registered with `RegisterCommand`. */
+declare function GetRegisteredCommands(this: void): AmericasmRegisteredCommand[];
+
+/**
+ * The names of the commands one resource registered with `RegisterCommand` (an empty list for
+ * none).
+ * @param resource Resource name.
+ */
+declare function GetResourceCommands(this: void, resource: string): string[];
+
+/** How many resources this side has loaded, the calling one included. */
+declare function GetNumResources(this: void): number;
+
+/**
+ * The name of the loaded resource at `index` (from 0, by name), or nil past the last one.
+ * @param index From 0 to `GetNumResources() - 1`.
+ */
+declare function GetResourceByFindIndex(this: void, index: number): string | undefined;
+
+/**
+ * The value of a script limit by name (such as `event_payload`, `runaway_server` or `memory_hard`),
+ * or nil for an unknown name. AmericasM's docs/LIMITS.md lists them all.
+ * @param name Limit name, from docs/LIMITS.md.
+ */
+declare function GetLimit(this: void, name: string): number | undefined;
 
 // Scheduling
 
@@ -549,6 +670,12 @@ declare function AddStateBagChangeHandler(
  * @param cookie Numeric watcher cookie returned by AddStateBagChangeHandler.
  */
 declare function RemoveStateBagChangeHandler(this: void, cookie: number): boolean;
+/**
+ * The keys that a state bag holds now, sorted. Takes the bag names that `GetStateBag` takes:
+ * `global`, `player:<id>` or `entity:<netId>`.
+ * @param bagName State bag name.
+ */
+declare function GetStateBagKeys(this: void, bagName: string): string[];
 
 // Vehicles
 

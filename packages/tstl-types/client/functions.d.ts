@@ -563,6 +563,15 @@ declare function AddTextComponentSubstringKeyboardDisplay(this: void, text: stri
  */
 declare function EndTextCommandSetBlipName(this: void, blip: number): boolean;
 
+// Chat
+
+/**
+ * Turns the chat key on or off for this player: with false, the chat doesn't open. On again when
+ * the session ends.
+ * @param enabled False to keep the chat closed.
+ */
+declare function SetTextChatEnabled(this: void, enabled: boolean): boolean;
+
 // Combat
 
 /**
@@ -730,13 +739,78 @@ declare function IsUsingKeyboard(this: void, padIndex: number): boolean;
 declare function IsInputDisabled(this: void, padIndex: number): boolean;
 
 /**
- * Seconds between the last two script ticks (scripts run at 20 Hz, so about 0.05): scale
- * per-iteration movement by it.
+ * Seconds between the last two script ticks (client scripts run every frame, so about 0.016 at 60
+ * fps): scale per-iteration movement by it.
  */
 declare function GetFrameTime(this: void): number;
 
 /** Game frames since the client started reading input. */
 declare function GetFrameCount(this: void): number;
+/**
+ * Lists the key binds of every resource under one Server section of the Key Binds settings tab,
+ * instead of one section per resource name. Off again in the next session.
+ * @param hide True to hide the resource names.
+ */
+declare function SetKeyMappingHideResources(this: void, hide: boolean): void;
+
+/**
+ * Whether a keyboard key, by its Windows virtual key code, is down or went down since the last
+ * tick. False for a key that `DisableRawKeyThisFrame` hides; `IsDisabledRawKeyDown` reads it
+ * anyway. No key reads while chat, the console or a focused NUI page has the input.
+ * @param vk Windows virtual key code, 1 to 254 (0x41 is A, 0x70 is F1).
+ */
+declare function IsRawKeyDown(this: void, vk: number): boolean;
+
+/**
+ * Whether a keyboard key is not down: the opposite of `IsRawKeyDown`. A key that
+ * `DisableRawKeyThisFrame` hides reads as up.
+ * @param vk Windows virtual key code, 1 to 254 (0x41 is A, 0x70 is F1).
+ */
+declare function IsRawKeyUp(this: void, vk: number): boolean;
+
+/**
+ * Whether a keyboard key went down since the last script tick, once for each press.
+ * @param vk Windows virtual key code, 1 to 254 (0x41 is A, 0x70 is F1).
+ */
+declare function IsRawKeyPressed(this: void, vk: number): boolean;
+
+/**
+ * Whether a keyboard key was let go since the last script tick.
+ * @param vk Windows virtual key code, 1 to 254 (0x41 is A, 0x70 is F1).
+ */
+declare function IsRawKeyReleased(this: void, vk: number): boolean;
+
+/**
+ * As `IsRawKeyDown`, but it also reads keys that `DisableRawKeyThisFrame` hides.
+ * @param vk Windows virtual key code, 1 to 254 (0x41 is A, 0x70 is F1).
+ */
+declare function IsDisabledRawKeyDown(this: void, vk: number): boolean;
+
+/**
+ * As `IsRawKeyUp`, but it also reads keys that `DisableRawKeyThisFrame` hides.
+ * @param vk Windows virtual key code, 1 to 254 (0x41 is A, 0x70 is F1).
+ */
+declare function IsDisabledRawKeyUp(this: void, vk: number): boolean;
+
+/**
+ * As `IsRawKeyPressed`, but it also reads keys that `DisableRawKeyThisFrame` hides.
+ * @param vk Windows virtual key code, 1 to 254 (0x41 is A, 0x70 is F1).
+ */
+declare function IsDisabledRawKeyPressed(this: void, vk: number): boolean;
+
+/**
+ * As `IsRawKeyReleased`, but it also reads keys that `DisableRawKeyThisFrame` hides.
+ * @param vk Windows virtual key code, 1 to 254 (0x41 is A, 0x70 is F1).
+ */
+declare function IsDisabledRawKeyReleased(this: void, vk: number): boolean;
+
+/**
+ * Hides a key from the `IsRawKey*` reads of every script until the next tick, so call it every
+ * tick. The game still gets the key; `DisableControlAction` hides a control from the game. False
+ * for a number that is not a virtual key code.
+ * @param vk Windows virtual key code, 1 to 254 (0x41 is A, 0x70 is F1).
+ */
+declare function DisableRawKeyThisFrame(this: void, vk: number): boolean;
 
 // Discord
 
@@ -1238,7 +1312,8 @@ declare function DrawSpritePoly(
 /**
  * Sends a bounded reliable NetEvent from the client to the server.
  * @param eventName Server event identifier.
- * @param args Bounded serializable arguments (<= 64 KiB).
+ * @param args Serializable arguments (<= 64 KiB encoded). An event over 900 bytes travels in paced
+ * pieces, about 10 KiB a second, and needs a 4.0 server.
  */
 declare function TriggerServerEvent(this: void, eventName: string, ...args: any[]): void;
 
@@ -1281,6 +1356,19 @@ declare function Notify(this: void, notice: string | AmericasmNotice): void;
  * @param text Help prompt text (e.g. '[E] Open Shop').
  */
 declare function ShowHelpText(this: void, text: string): void;
+/**
+ * How far away the names over other players show, in metres: 0 to 250, 25 by default. Back to the
+ * default when the session ends.
+ * @param distance Metres.
+ */
+declare function SetMpGamerTagsVisibleDistance(this: void, distance: number): void;
+
+/**
+ * Shows or hides the minimap. Once hidden, it stays hidden until a script shows it or the session
+ * ends.
+ * @param show False to hide the minimap.
+ */
+declare function DisplayRadar(this: void, show: boolean): void;
 
 // Natives
 
@@ -1389,6 +1477,42 @@ declare function DoesNativeExist(this: void, hash: number | string): boolean;
  * How many game natives InvokeNative can call (0 until the table is built, a moment after start).
  */
 declare function GetNativeCount(this: void): number;
+/**
+ * InvokeNative, with the result read as a 16-byte entity handle. Pass the handle on to other
+ * natives as an argument, or to PointerValueHandle.
+ * @param hash Native hash.
+ * @param args The native's arguments, as for InvokeNative (at most 24).
+ */
+declare function InvokeNativeHandle(
+  this: void,
+  hash: number | string,
+  ...args: any[]
+): LuaMultiReturn<[result: AmericasmEntityHandle, ...outValues: any[]]>;
+
+/**
+ * The game's entity handle of a synced vehicle, by its network ID, to pass to InvokeNative*
+ * (such as the gear natives). nil when this client has no such vehicle.
+ * @param netId The vehicle's network ID.
+ */
+declare function GetVehicleNativeHandle(
+  this: void,
+  netId: number
+): AmericasmEntityHandle | undefined;
+
+/**
+ * The game's entity handle of a player's character, by the player's server ID, to pass to
+ * InvokeNative*. nil when that character isn't in this client's world.
+ * @param playerId The player's server ID.
+ */
+declare function GetPlayerPedNativeHandle(
+  this: void,
+  playerId: number
+): AmericasmEntityHandle | undefined;
+
+// Network
+
+/** The server this client is connected to, as `host:port`, or nil when it isn't connected. */
+declare function GetCurrentServerEndpoint(this: void): string | undefined;
 
 // NUI
 
@@ -1449,6 +1573,33 @@ declare function RegisterNUICallback<Name extends AmericasmNuiCallbackName>(
     cb: AmericasmNuiReplyCallback<AmericasmNuiReplyValue<Name>>
   ) => void
 ): boolean;
+/**
+ * Whether the loading page stays up until `ShutdownLoadingScreenNui` once the player is in the
+ * world, as `loadscreen_manual_shutdown` in the manifest does. It closes two minutes after that
+ * anyway.
+ * @param manual True to wait for ShutdownLoadingScreenNui.
+ */
+declare function SetManualShutdownLoadingScreenNui(this: void, manual: boolean): void;
+
+/**
+ * Whether the resource that holds NUI focus last called `SetNuiFocusKeepInput(true)`, so game
+ * controls still work.
+ */
+declare function IsNuiFocusKeepingInput(this: void): boolean;
+
+/**
+ * Moves this resource's page in the stacking order of resource pages, without reloading it. Higher
+ * is in front: the HUD layer is at 100, chat at 200 and menus at 300. 899 at most, so the loading
+ * screen stays on top.
+ * @param zIndex Stacking order, 0 to 899.
+ */
+declare function SetNuiZindex(this: void, zIndex: number): void;
+
+/**
+ * Where the mouse cursor is in the game window, in pixels from the top left; NUI pages cover the
+ * window. 0, 0 while the game window is not known yet.
+ */
+declare function GetNuiCursorPosition(this: void): LuaMultiReturn<[x: number, y: number]>;
 
 // Players
 
@@ -1505,6 +1656,38 @@ declare function GetPedStamina(this: void, ped: AmericasmEntity): number;
  */
 declare function GetPedMaxStamina(this: void, ped: AmericasmEntity): number;
 
+// Population
+
+/**
+ * The ped density multiplier of this frame, as SetPedDensityMultiplierThisFrame left it; 1.0 when
+ * no script lowered it.
+ */
+declare function GetPedDensityMultiplier(this: void): number;
+
+/**
+ * The scenario ped density multiplier of this frame: the lowest that a script set with
+ * SetScenarioPedDensityMultiplierThisFrame, or 1.0.
+ */
+declare function GetScenarioPedDensityMultiplier(this: void): number;
+
+/**
+ * The traffic density of this frame: the lower of the random and the parked vehicle multipliers,
+ * which SetVehicleDensityMultiplierThisFrame lowers together.
+ */
+declare function GetVehicleDensityMultiplier(this: void): number;
+
+/** The density multiplier of moving traffic this frame: the lowest that a script set, or 1.0. */
+declare function GetRandomVehicleDensityMultiplier(this: void): number;
+
+/** The density multiplier of parked vehicles this frame: the lowest that a script set, or 1.0. */
+declare function GetParkedVehicleDensityMultiplier(this: void): number;
+
+/**
+ * How far from the player ambient traffic spawns this frame, as a multiplier: what
+ * SetAmbientVehicleRangeMultiplierThisFrame set, or 1.0.
+ */
+declare function GetAmbientVehicleRangeMultiplier(this: void): number;
+
 // RPC
 
 /**
@@ -1535,6 +1718,20 @@ declare function AwaitServerCallback(
   ...args: any[]
 ): LuaMultiReturn<[ok: boolean, result: any]>;
 
+// Screen
+
+/**
+ * The camera position and the unit direction of the line through a point on the screen, for ray
+ * casts from the cursor. Two zero vectors while the game has no camera yet.
+ * @param screenX 0 to 1, from the left.
+ * @param screenY 0 to 1, from the top.
+ */
+declare function GetWorldCoordFromScreenCoord(
+  this: void,
+  screenX: number,
+  screenY: number
+): LuaMultiReturn<[worldVector: vector3, normalVector: vector3]>;
+
 // Screen Effects
 
 /**
@@ -1559,6 +1756,11 @@ declare function StopScreenEffect(this: void, hash: number | string, group?: num
  * @param enabled true to keep the game's death look.
  */
 declare function SetGameDeathScreenEnabled(this: void, enabled: boolean): void;
+/**
+ * The strength of the current timecycle modifier, as SetTimecycleModifierStrength left it, or 0.0
+ * when it can't be read.
+ */
+declare function GetTimecycleModifierStrength(this: void): number;
 
 // Settings
 
@@ -1676,6 +1878,133 @@ declare function SetVehicleGearRatio(
   gear: number,
   ratio: number
 ): boolean;
+/**
+ * The gear a car is shifting to, which is its gear when it isn't shifting. nil for anything that is
+ * not a car with an awake gearbox.
+ * @param vehicle Vehicle network ID, or a handle from GetVehicleNativeHandle or InvokeNativeHandle.
+ */
+declare function GetVehicleNextGear(this: void, vehicle: AmericasmEntity): number | undefined;
+
+/**
+ * The gear that the car's dashboard shows, which is the gear it is in (0 is reverse). nil as for
+ * GetVehicleGear.
+ * @param vehicle Vehicle network ID, or a handle from GetVehicleNativeHandle or InvokeNativeHandle.
+ */
+declare function GetVehicleDashboardCurrentGear(
+  this: void,
+  vehicle: AmericasmEntity
+): number | undefined;
+
+/**
+ * Sets only the gear a car is in and keeps the gear it is shifting to; SetVehicleGear sets both.
+ * false for a gear the car does not have. Works on the client's own copy of the car.
+ * @param vehicle Vehicle network ID, or a handle from GetVehicleNativeHandle or InvokeNativeHandle.
+ * @param gear Gear number: 0 is reverse, 1 the first forward gear.
+ */
+declare function SetVehicleCurrentGear(this: void, vehicle: AmericasmEntity, gear: number): boolean;
+
+/**
+ * Sets only the gear a car is shifting to, and the gearbox shifts there. false for a gear the car
+ * does not have. Works on the client's own copy of the car.
+ * @param vehicle Vehicle network ID, or a handle from GetVehicleNativeHandle or InvokeNativeHandle.
+ * @param gear Gear number: 0 is reverse, 1 the first forward gear.
+ */
+declare function SetVehicleNextGear(this: void, vehicle: AmericasmEntity, gear: number): boolean;
+
+/**
+ * The game's own number for the type of a vehicle, or 0 when it can't be read.
+ * @param vehicle Vehicle network ID, or a handle from GetVehicleNativeHandle or InvokeNativeHandle.
+ */
+declare function GetVehicleTypeRaw(this: void, vehicle: AmericasmEntity): number;
+
+/**
+ * How many wheels the game gives a vehicle, or 0 when it can't be read.
+ * @param vehicle Vehicle network ID, or a handle from GetVehicleNativeHandle or InvokeNativeHandle.
+ */
+declare function GetVehicleNumberOfWheels(this: void, vehicle: AmericasmEntity): number;
+
+/**
+ * The health of a tyre: 1000 when whole, below 1000 when burst, 0 when gone. 0.0 when the wheel
+ * can't be read.
+ * @param vehicle Vehicle network ID, or a handle from GetVehicleNativeHandle or InvokeNativeHandle.
+ * @param wheelIndex From 0, in the game's order of wheels.
+ */
+declare function GetVehicleWheelHealth(
+  this: void,
+  vehicle: AmericasmEntity,
+  wheelIndex: number
+): number;
+
+/**
+ * The steering angle of a wheel now, in radians; 0 for a wheel that doesn't steer.
+ * @param vehicle Vehicle network ID, or a handle from GetVehicleNativeHandle or InvokeNativeHandle.
+ * @param wheelIndex From 0, in the game's order of wheels.
+ */
+declare function GetVehicleWheelSteeringAngle(
+  this: void,
+  vehicle: AmericasmEntity,
+  wheelIndex: number
+): number;
+
+/**
+ * The radius of a tyre in metres, as the game's wheel uses it.
+ * @param vehicle Vehicle network ID, or a handle from GetVehicleNativeHandle or InvokeNativeHandle.
+ * @param wheelIndex From 0, in the game's order of wheels.
+ */
+declare function GetVehicleWheelTireColliderSize(
+  this: void,
+  vehicle: AmericasmEntity,
+  wheelIndex: number
+): number;
+
+/**
+ * The flags of a wheel, as the game keeps them: 8 when it steers, 2 when it is on the mirrored
+ * side.
+ * @param vehicle Vehicle network ID, or a handle from GetVehicleNativeHandle or InvokeNativeHandle.
+ * @param wheelIndex From 0, in the game's order of wheels.
+ */
+declare function GetVehicleWheelFlags(
+  this: void,
+  vehicle: AmericasmEntity,
+  wheelIndex: number
+): number;
+
+/**
+ * The top speed modifier that ModifyVehicleTopSpeed last set on a vehicle, or 0.0 when it can't be
+ * read.
+ * @param vehicle Vehicle network ID, or a handle from GetVehicleNativeHandle or InvokeNativeHandle.
+ */
+declare function GetVehicleTopSpeedModifier(this: void, vehicle: AmericasmEntity): number;
+
+/**
+ * The engine power boost that SetVehicleCheatPowerIncrease last set on a vehicle, or 0.0 when it
+ * can't be read.
+ * @param vehicle Vehicle network ID, or a handle from GetVehicleNativeHandle or InvokeNativeHandle.
+ */
+declare function GetVehicleCheatPowerIncrease(this: void, vehicle: AmericasmEntity): number;
+
+/**
+ * Whether a vehicle's alarm is armed, as SetVehicleAlarm(veh, true) arms it.
+ * IsVehicleAlarmActivated tells whether it is sounding.
+ * @param vehicle Vehicle network ID, or a handle from GetVehicleNativeHandle or InvokeNativeHandle.
+ */
+declare function IsVehicleAlarmSet(this: void, vehicle: AmericasmEntity): boolean;
+
+// Voice
+
+/**
+ * Whether voice chat is on for this player. It is off when the player turned voice off, or after
+ * `MumbleSetActive(false)`.
+ */
+declare function MumbleIsActive(this: void): boolean;
+
+/**
+ * With false, turns voice capture and playback off for this player; with true, gives back the
+ * player's own setting, so it never turns on voice that the player turned off. Back to the
+ * player's setting when the session ends.
+ * @param active False to turn voice off.
+ */
+declare function MumbleSetActive(this: void, active: boolean): void;
 
 // World
 
@@ -1707,6 +2036,12 @@ declare function GetStreetNameAtCoord(
   y: number,
   z: number
 ): LuaMultiReturn<[street: number, crossing: number]>;
+/**
+ * The game's own name for a street hash that GetStreetNameAtCoord gives, or an empty string when
+ * the game has no text for it.
+ * @param hash A street name hash.
+ */
+declare function GetStreetNameFromHashKey(this: void, hash: number): string;
 
 // World3D
 
