@@ -1,12 +1,13 @@
-/// <reference types="../shared/functions" />
+/// <reference types="../shared/exports" />
 
 /* eslint-disable @typescript-eslint/no-explicit-any -- export arguments and results are free-form */
 
 /*
  * The server exports of AmericasM 3.6.2's built-in resources, from https://americasm.tech/api/v1/sdk.json.
  *
- * Each resource's exports exist only while the server runs that resource. References only the shared
- * declarations, so that the `shared/exports` entry can include it.
+ * Only the server's own: the shared ones are in `shared/exports.d.ts`, which this entry references,
+ * so a server script with it calls both. Each resource's exports exist only while the server runs
+ * that resource.
  */
 
 interface AmericasmServerExports {
@@ -83,15 +84,6 @@ interface AmericasmServerExports {
     SetMapName(this: void, name: string): boolean;
     /** Registers a playerConnecting handler with normalized deferrals (defer/update/done). */
     OnPlayerConnecting(this: void, handler: (this: void, ...args: any[]) => any): boolean;
-    /** Invokes another resource's export inside pcall and returns (ok, resultOrError). */
-    SafeExport(
-      this: void,
-      resourceName: string,
-      exportName: string,
-      ...args: any[]
-    ): LuaMultiReturn<[boolean, any]>;
-    /** Runs the json/vector/promise/helper self-checks and returns { ok, checks, failures }. */
-    SelfTest(this: void): Record<string, unknown>;
     /** Plate text in the vehicle's veh:plate state bag, or an empty string. */
     GetVehicleNumberPlateText(this: void, netId: number): string;
     /** Stores a cleaned plate (8 of A-Z, 0-9, space, '-') in the vehicle's replicated veh:plate state bag. */
