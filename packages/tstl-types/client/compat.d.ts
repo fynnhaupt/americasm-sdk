@@ -8,13 +8,13 @@
  * runtime. Builds on `shared/compat`.
  *
  * The functions before the named game natives are the `client` entries of `compat.functions` in
- * https://americasm.tech/api/v1/3.7.0.json. The helper types they name follow the type file that
- * `compat.typesFiles` links for 3.7.0, until sdk.json defines them
+ * https://americasm.tech/api/v1/3.7.1.json. The helper types they name follow the type file that
+ * `compat.typesFiles` links for 3.7.1, until sdk.json defines them
  * (https://github.com/Vonsek/AmericasM/issues/322; see decision 0007). They know peds and vehicles
  * only as numbers: a ped is its player's server id, and a vehicle a number above all peds. Handles
  * from natives don't work with them.
  *
- * Named game natives of AmericasM 3.7.0, from https://americasm.tech/api/v1/sdk.json.
+ * Named game natives of AmericasM 3.7.1, from https://americasm.tech/api/v1/sdk.json.
  * Data: NativeDB, CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), changed.
  */
 

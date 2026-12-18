@@ -4,10 +4,10 @@
 
 /*
  * The `oxmysql`, `mysql-async` and `ghmattimysql` exports that a server script gets when its
- * resource imports `@americasm-mysql/lib/MySQL.lua`, from `importExports` in sdk.json 3.7.0.
+ * resource imports `@americasm-mysql/lib/MySQL.lua`, from `importExports` in sdk.json 3.7.1.
  * `AmericasmMySqlParams` and `AmericasmMySqlStatement` are helper types that sdk.json names but
  * doesn't define: they follow the `typesFile` of the `MySQL` import, `sdk/typescript/mysql.d.ts`
- * at v3.7.0, until https://github.com/Vonsek/AmericasM/issues/322.
+ * at v3.7.1, until https://github.com/Vonsek/AmericasM/issues/322.
  *
  * Typed as the values reach Node: nil as null, several results as an array. Call them in an event
  * handler, export or timer of the resource that imports `MySQL.lua`.

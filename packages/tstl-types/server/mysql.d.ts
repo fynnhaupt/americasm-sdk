@@ -5,10 +5,10 @@
 /*
  * The `MySQL` global and the `oxmysql`, `mysql-async` and `ghmattimysql` exports that a server
  * script gets when its resource imports `@americasm-mysql/lib/MySQL.lua`: `MySQL` from the `MySQL`
- * entry of `imports` in sdk.json 3.7.0, the exports from `importExports`. `AmericasmMySqlParams`,
+ * entry of `imports` in sdk.json 3.7.1, the exports from `importExports`. `AmericasmMySqlParams`,
  * `AmericasmMySqlCall`, `AmericasmMySqlStatement` and `AmericasmDbRow` are helper types that
  * sdk.json names but doesn't define: they follow the entry's `typesFile`,
- * `sdk/typescript/mysql.d.ts`, and `sdk/typescript/server.d.ts` at v3.7.0, until
+ * `sdk/typescript/mysql.d.ts`, and `sdk/typescript/server.d.ts` at v3.7.1, until
  * https://github.com/Vonsek/AmericasM/issues/322.
  *
  * Without the import, all of them are `nil`.

@@ -4,14 +4,14 @@
 
 /*
  * The server globals that the americasm-compat-fivem resource installs: the `server` entries of
- * `compat.functions` in https://americasm.tech/api/v1/3.7.0.json. The helper types they name
- * follow the type file that `compat.typesFiles` links for 3.7.0, until sdk.json defines them
+ * `compat.functions` in https://americasm.tech/api/v1/3.7.1.json. The helper types they name
+ * follow the type file that `compat.typesFiles` links for 3.7.1, until sdk.json defines them
  * (https://github.com/Vonsek/AmericasM/issues/322; see decision 0007). Builds on `shared/compat`.
  *
  * The resource also installs server globals that sdk.json lists only as client natives, such as
  * `GetPlayerPed` and `GetEntityCoords`. Until https://github.com/Vonsek/AmericasM/issues/323 adds
  * them to `compat.functions`, they follow `resources/americasm-compat-fivem/server/compat.lua` at
- * AmericasM 3.7.0's tag.
+ * AmericasM 3.7.1's tag.
  *
  * Without the resource, all of them are nil at runtime. On the server, a player's ped is the
  * player's id, and any other entity is its network id.

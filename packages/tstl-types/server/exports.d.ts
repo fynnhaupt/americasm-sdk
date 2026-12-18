@@ -3,7 +3,7 @@
 /* eslint-disable @typescript-eslint/no-explicit-any -- export arguments and results are free-form */
 
 /*
- * The server exports of AmericasM 3.7.0's built-in resources, from https://americasm.tech/api/v1/sdk.json.
+ * The server exports of AmericasM 3.7.1's built-in resources, from https://americasm.tech/api/v1/sdk.json.
  *
  * Only the server's own: the shared ones are in `shared/exports.d.ts`, which this entry references,
  * so a server script with it calls both. Each resource's exports exist only while the server runs
