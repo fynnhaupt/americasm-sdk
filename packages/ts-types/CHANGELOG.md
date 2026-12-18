@@ -1,5 +1,23 @@
 # @americasm-sdk/ts-types
 
+## 0.1.0-rc.5
+
+### Minor Changes
+
+- [#74](https://github.com/fynnhaupt/americasm-sdk/pull/74) [`a5f7226`](https://github.com/fynnhaupt/americasm-sdk/commit/a5f722611aa053b0262a727be72164a33561bbab) Thanks [@fynnhaupt](https://github.com/fynnhaupt)! - Rename `AmericasmBuiltinEvents` to `AmericasmServerEvents`, to match `AmericasmServerExports` and the event interfaces of `tstl-types`. It still holds every built-in event, and `AddEventHandler` and `on` know them as before.
+
+  To move an event that you added to `AmericasmBuiltinEvents`, rename the interface you extend. Until you do, its handlers take any arguments:
+
+  ```ts
+  interface AmericasmServerEvents {
+    'bank:paid': (playerId: number, amount: number) => void;
+  }
+  ```
+
+### Patch Changes
+
+- [#70](https://github.com/fynnhaupt/americasm-sdk/pull/70) [`04478a0`](https://github.com/fynnhaupt/americasm-sdk/commit/04478a0c196861c0cfe4edfa6075b261a5bb1d7b) Thanks [@fynnhaupt](https://github.com/fynnhaupt)! - Add a table of all entries to the README, with when to add each one.
+
 ## 0.1.0-rc.4
 
 ### Minor Changes

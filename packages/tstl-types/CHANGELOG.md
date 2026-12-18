@@ -1,5 +1,23 @@
 # @americasm-sdk/tstl-types
 
+## 1.0.0-rc.7
+
+### Major Changes
+
+- [#74](https://github.com/fynnhaupt/americasm-sdk/pull/74) [`a5f7226`](https://github.com/fynnhaupt/americasm-sdk/commit/a5f722611aa053b0262a727be72164a33561bbab) Thanks [@fynnhaupt](https://github.com/fynnhaupt)! - Declare events by the side that handles them, as for exports: `AmericasmSharedEvents`, `AmericasmClientEvents` and `AmericasmServerEvents`. `AddEventHandler` in a client script knows the shared and the client events, in a server script the shared and the server events, and in a shared script only the shared ones. AmericasM's built-in events moved to their side, so `onClientResourceStart` no longer shows up on the server. `AmericasmBuiltinEvents` is removed.
+
+  To move an event that you added to `AmericasmBuiltinEvents`, declare it once in the interface of the side whose scripts handle it: `AmericasmSharedEvents` if both sides do. Until you do, its handlers take any arguments:
+
+  ```ts
+  interface AmericasmClientEvents {
+    'bank:paid': (this: void, amount: number) => void;
+  }
+  ```
+
+### Patch Changes
+
+- [#70](https://github.com/fynnhaupt/americasm-sdk/pull/70) [`04478a0`](https://github.com/fynnhaupt/americasm-sdk/commit/04478a0c196861c0cfe4edfa6075b261a5bb1d7b) Thanks [@fynnhaupt](https://github.com/fynnhaupt)! - Add a table of all entries to the README, with when to add each one.
+
 ## 1.0.0-rc.6
 
 ### Major Changes
