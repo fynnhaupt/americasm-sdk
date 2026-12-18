@@ -105,13 +105,19 @@ Then `GlobalState.weather` is a `string` on every side. Every resource on the se
 
 ### Event types
 
-`AddEventHandler` knows the arguments of AmericasM's built-in events, such as `playerDropped`. Add your own events by extending `AmericasmBuiltinEvents` in a `.d.ts` file:
+`AddEventHandler` knows the arguments of AmericasM's built-in events, such as `playerDropped`. Add your own in a `.d.ts` file, by the side whose scripts handle the event: one that both sides handle in `AmericasmSharedEvents`, a client one in `AmericasmClientEvents`, a server one in `AmericasmServerEvents`. Client scripts know the shared and the client events, server scripts the shared and the server events, and shared scripts only the shared ones. Declare each event once:
 
 ```ts
-interface AmericasmBuiltinEvents {
-  'bank:paid': (this: void, playerId: number, amount: number) => void;
+interface AmericasmSharedEvents {
+  'bank:ready': (this: void) => void;
+}
+
+interface AmericasmClientEvents {
+  'bank:paid': (this: void, amount: number) => void;
 }
 ```
+
+A client script's handler for `bank:paid` gets an `amount: number`; in a shared or server script, `bank:paid` takes any handler.
 
 ### Exports
 

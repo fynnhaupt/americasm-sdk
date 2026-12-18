@@ -73,6 +73,16 @@ onNet('shop:buy', (item: string) => {
 });
 ```
 
+### Event types
+
+`AddEventHandler` and `on` know the arguments of AmericasM's built-in events, such as `playerDropped`. Add your own to `AmericasmServerEvents` in a `.d.ts` file:
+
+```ts
+interface AmericasmServerEvents {
+  'bank:paid': (playerId: number, amount: number) => void;
+}
+```
+
 ### Exports
 
 Register an export with `exports('price', (item: string) => 100)`. Call another resource's export with `exports['shop'].price('apple')`.
