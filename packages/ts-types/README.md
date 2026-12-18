@@ -117,9 +117,11 @@ A server script whose resource imports `@americasm-mysql/lib/MySQL.lua` can call
 
 ```ts
 exports.oxmysql.query('SELECT * FROM users WHERE id = ?', [id], (rows) => console.log(rows));
+const row = exports.oxmysql.singleSync('SELECT * FROM users WHERE id = ?', [id]);
+const [state, message] = exports.oxmysql.getState();
 ```
 
-Only the forms that answer with a callback are typed, because AmericasM's modding guide tells Node scripts to use them. The `Sync` forms, such as `querySync`, are left out. They are not in `sdk.json`: they follow AmericasM's `MySQL.lua`.
+Each export answers with a callback on a later tick. Its result form, such as `querySync`, returns the result at once instead; on Node, a statement that hits the tick's database budget then fails rather than waits. Call them in an event handler, export or timer of your resource: they are on its own `exports`, so other resources can't call them through its name.
 
 ### Differences from Lua
 

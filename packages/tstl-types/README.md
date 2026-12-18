@@ -194,7 +194,7 @@ The `lib` global of `@americasm-lib`, with helpers for zones, targets, server ca
 "types": ["@americasm-sdk/tstl-types/client", "@americasm-sdk/tstl-types/lib"]
 ```
 
-The entry is the same for every side. Some members only work on one side, such as `lib.callback.register` on the server and `lib.callback.await` on the client; their descriptions say so. `lib` isn't in `sdk.json`, so the entry follows AmericasM's own TypeScriptToLua types.
+The entry is the same for every side. Some members only work on one side, such as `lib.callback.register` on the server and `lib.callback.await` on the client; their descriptions say so.
 
 ### Compat
 
@@ -241,7 +241,7 @@ CreateThread(() => {
 });
 ```
 
-Each function answers with a callback on a later tick. Its `await`, or the export's `Sync` form, returns the result instead; call those inside `CreateThread` or an event handler. They are not in `sdk.json`: `MySQL` follows AmericasM's own types, and the exports follow `MySQL.lua`.
+Each function answers with a callback on a later tick. Its `await`, or the export's result form, such as `querySync`, returns the result instead; call those inside `CreateThread` or an event handler. The exports are on your resource's own `exports`: other resources can't call them through its name.
 
 ### Loose types
 
