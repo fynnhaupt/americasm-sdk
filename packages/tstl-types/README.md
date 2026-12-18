@@ -75,6 +75,16 @@ Every entry also declares the globals that AmericasM gives each script without a
 
 There is no `console`, because Lua has none at runtime. Use `print`.
 
+`GlobalState` takes any key, typed `any`. Type the keys your resource uses by extending `AmericasmGlobalState` in a `.d.ts` file that every side's `tsconfig.json` includes, because both sides see the same values:
+
+```ts
+interface AmericasmGlobalState {
+  weather: string;
+}
+```
+
+Then `GlobalState.weather` is a `string` on every side. Every resource on the server shares `GlobalState`, so declare only the keys your resource reads or writes.
+
 ### Event types
 
 `AddEventHandler` knows the arguments of AmericasM's built-in events, such as `playerDropped`. Add your own events by extending `AmericasmBuiltinEvents` in a `.d.ts` file:

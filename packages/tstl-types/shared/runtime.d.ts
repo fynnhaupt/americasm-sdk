@@ -18,10 +18,17 @@ interface AmericasmStateBag {
 }
 
 /**
+ * The keys of `GlobalState`. Extend it to type the keys your resource reads or writes; other keys
+ * stay `any`. Kept apart from `AmericasmStateBag`, so the keys don't reach other state bags.
+ */
+// eslint-disable-next-line @typescript-eslint/no-empty-object-type -- filled by declaration merging
+interface AmericasmGlobalState extends AmericasmStateBag {}
+
+/**
  * Values that the server and all clients see alike: write a key and AmericasM sends the new value
  * to everyone. Not in sdk.json: it follows AmericasM's TypeScriptToLua types.
  */
-declare const GlobalState: AmericasmStateBag;
+declare const GlobalState: AmericasmGlobalState;
 
 /** The scheduling functions, grouped as in FiveM. */
 interface AmericasmCitizen {
