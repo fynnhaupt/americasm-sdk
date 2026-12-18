@@ -1,12 +1,13 @@
-/// <reference types="../shared/functions" />
+/// <reference types="../shared/exports" />
 
 /* eslint-disable @typescript-eslint/no-explicit-any -- export arguments and results are free-form */
 
 /*
  * The client exports of AmericasM 3.6.2's built-in resources, from https://americasm.tech/api/v1/sdk.json.
  *
- * Each resource's exports exist only while the server runs that resource. References only the shared
- * declarations, so that the `shared/exports` entry can include it.
+ * Only the client's own: the shared ones are in `shared/exports.d.ts`, which this entry references,
+ * so a client script with it calls both. Each resource's exports exist only while the server runs
+ * that resource.
  */
 
 interface AmericasmClientExports {
@@ -57,15 +58,6 @@ interface AmericasmClientExports {
     GetVehicleNumberPlateText(this: void, vehicle: number): string;
     /** Number of markers DrawMarker is currently showing for this resource. */
     DrawnMarkerCount(this: void): number;
-    /** Invokes another resource's client export inside pcall and returns (ok, resultOrError). */
-    SafeExport(
-      this: void,
-      resourceName: string,
-      exportName: string,
-      ...args: any[]
-    ): LuaMultiReturn<[boolean, any]>;
-    /** Runs the json/vector/promise/helper self-checks and returns { ok, checks, failures }. */
-    SelfTest(this: void): Record<string, unknown>;
   };
   /** Opt-in ESX-style and QBCore-style bridge for converted FiveM resources: getSharedObject / GetCoreObject, xPlayer / Player money, accounts, jobs, items, metadata, server callbacks, usable items, commands, notifications, player events and locales. Uses americasm-economy and americasm-inventory when they run; works on its own otherwise. Converted resources that depend on es_extended or qb-core import it automatically. */
   'americasm-compat-framework': {

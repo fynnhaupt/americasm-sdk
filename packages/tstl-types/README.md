@@ -79,24 +79,24 @@ interface AmericasmBuiltinEvents {
 
 Register an export with `exports('price', (item: string) => 100)`. Call another resource's export with `exports['shop'].price('apple')`; it compiles to `exports["shop"].price("apple")`.
 
-`exports` only knows the resources you tell it about. Add your own in a `.d.ts` file: what client scripts can call goes in `AmericasmClientExports`, what server scripts can call in `AmericasmServerExports`. An export you register in a shared script exists on both sides, so add it to both:
+`exports` only knows the resources you tell it about. Add your own in a `.d.ts` file, by where the export is registered: a shared script's in `AmericasmSharedExports`, a client script's in `AmericasmClientExports`, a server script's in `AmericasmServerExports`. Client scripts can call the shared and the client exports, server scripts the shared and the server exports, and shared scripts only the shared ones, because they run once on each side. A resource can have exports in more than one interface:
 
 ```ts
-// The shop registers `price` in a shared script, so both sides can call it.
-interface AmericasmClientExports {
+// The shop registers `price` in a shared script and `open` in a client script.
+interface AmericasmSharedExports {
   shop: {
     price(this: void, item: string): number;
   };
 }
 
-interface AmericasmServerExports {
+interface AmericasmClientExports {
   shop: {
-    price(this: void, item: string): number;
+    open(this: void): void;
   };
 }
 ```
 
-In a shared script, `exports` only offers the functions that both interfaces have with the same arguments and result, because the script runs once on each side. TypeScript only compares types, not what a value means: `americasm-compat-fivem`'s `GetVehicleNumberPlateText` takes a `number` on both sides, but that is a vehicle handle on the client and a network ID on the server.
+A client script can call `exports['shop'].price` and `exports['shop'].open`; a shared or server script only `price`.
 
 The exports of AmericasM's built-in resources, such as `americasm-admin` and `asx-core`, have their own entries. Each one only exists while the server runs that resource, so add the entry for your side only if you use them:
 
@@ -104,7 +104,7 @@ The exports of AmericasM's built-in resources, such as `americasm-admin` and `as
 "types": ["@americasm-sdk/tstl-types/client", "@americasm-sdk/tstl-types/client/exports"]
 ```
 
-The entries are `client/exports`, `server/exports` and `shared/exports`.
+The entries are `client/exports`, `server/exports` and `shared/exports`. `shared/exports` has the exports that a resource offers on both sides with the same arguments and results, such as `SafeExport` of `americasm-compat-fivem`; `client/exports` and `server/exports` include them.
 
 ### Game natives
 

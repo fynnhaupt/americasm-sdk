@@ -96,17 +96,27 @@ type AmericasmEventHandler<Name extends string> = Name extends keyof AmericasmBu
 // Exports
 
 /**
- * The exports that resources offer to client scripts, by resource name. Extend it to type the
- * exports of your resources; an export from a shared script goes here and in
- * `AmericasmServerExports`. The `client/exports` entry adds the built-in resources.
+ * The exports that resources offer to both sides, by resource name. Extend it to type an export
+ * from a shared script, once: client, server and shared scripts all see it. The `shared/exports`
+ * entry adds the built-in resources.
+ */
+// eslint-disable-next-line @typescript-eslint/no-empty-object-type -- filled by declaration merging
+interface AmericasmSharedExports {}
+
+/**
+ * The exports that resources offer to client scripts only, by resource name. Extend it to type an
+ * export from a client script; one from a shared script goes in `AmericasmSharedExports`. Client
+ * scripts see these together with the shared ones. The `client/exports` entry adds the built-in
+ * resources.
  */
 // eslint-disable-next-line @typescript-eslint/no-empty-object-type -- filled by declaration merging
 interface AmericasmClientExports {}
 
 /**
- * The exports that resources offer to server scripts, by resource name. Extend it to type the
- * exports of your resources; an export from a shared script goes here and in
- * `AmericasmClientExports`. The `server/exports` entry adds the built-in resources.
+ * The exports that resources offer to server scripts only, by resource name. Extend it to type an
+ * export from a server script; one from a shared script goes in `AmericasmSharedExports`. Server
+ * scripts see these together with the shared ones. The `server/exports` entry adds the built-in
+ * resources.
  */
 // eslint-disable-next-line @typescript-eslint/no-empty-object-type -- filled by declaration merging
 interface AmericasmServerExports {}
@@ -122,43 +132,16 @@ interface AmericasmExportsRegistrar {
   (this: void, exportName: string, handler: (this: void, ...args: any[]) => any): void;
 }
 
-/** `true` when the client's and the server's type of an export accept each other. */
-type AmericasmIsSameExport<Client, Server> = [Client] extends [Server]
-  ? [Server] extends [Client]
-    ? true
-    : false
-  : false;
-
-/** The functions of a resource that the client and the server both have, with the same type. */
-type AmericasmCommonExportFunctions<
-  Resource extends keyof AmericasmClientExports & keyof AmericasmServerExports
-> = {
-  [
-    Name in keyof AmericasmClientExports[Resource] &
-      keyof AmericasmServerExports[Resource] as AmericasmIsSameExport<
-      AmericasmClientExports[Resource][Name],
-      AmericasmServerExports[Resource][Name]
-    > extends true
-      ? Name
-      : never
-  ]: AmericasmClientExports[Resource][Name];
-};
-
 /**
- * The exports that `AmericasmClientExports` and `AmericasmServerExports` both have, with the same
- * type on both sides: all that a shared script can call wherever it runs. A function whose
- * arguments or result differ between the sides is left out, and so is a resource without any
- * function left. Only types are compared, not what a value means: a `number` can be a vehicle
- * handle on one side and a network ID on the other, as in `GetVehicleNumberPlateText` of
- * `americasm-compat-fivem`.
+ * The exports that one side's scripts can call, from `AmericasmSharedExports` and `SideExports`
+ * (`AmericasmClientExports` or `AmericasmServerExports`): for each resource in either, its shared
+ * functions together with that side's.
  */
-type AmericasmCommonExports = {
+type AmericasmSideExports<SideExports> = {
   [
-    Resource in keyof AmericasmClientExports &
-      keyof AmericasmServerExports as keyof AmericasmCommonExportFunctions<Resource> extends never
-      ? never
-      : Resource
-  ]: AmericasmCommonExportFunctions<Resource>;
+    Resource in keyof AmericasmSharedExports | keyof SideExports
+  ]: (Resource extends keyof AmericasmSharedExports ? AmericasmSharedExports[Resource] : unknown) &
+    (Resource extends keyof SideExports ? SideExports[Resource] : unknown);
 };
 
 // Commands
