@@ -1,5 +1,11 @@
 # @americasm-sdk/tstl-types
 
+## 0.1.0-rc.5
+
+### Minor Changes
+
+- [#45](https://github.com/fynnhaupt/americasm-sdk/pull/45) [`955e95f`](https://github.com/fynnhaupt/americasm-sdk/commit/955e95f6424d2089128871f1213bdc69766439c2) Thanks [@fynnhaupt](https://github.com/fynnhaupt)! - Type the `exports` global: register an export with `exports('name', fn)` and call another resource's with `exports['resource'].name(...)`. Add your resources to `AmericasmClientExports` and `AmericasmServerExports`. The new entries `client/exports`, `server/exports` and `shared/exports` add the exports of AmericasM's built-in resources.
+
 ## 0.1.0-rc.4
 
 ### Minor Changes

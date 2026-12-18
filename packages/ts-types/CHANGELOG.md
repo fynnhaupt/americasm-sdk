@@ -1,5 +1,11 @@
 # @americasm-sdk/ts-types
 
+## 0.1.0-rc.3
+
+### Minor Changes
+
+- [#47](https://github.com/fynnhaupt/americasm-sdk/pull/47) [`20a69bc`](https://github.com/fynnhaupt/americasm-sdk/commit/20a69bcc47dd1a010a3d65ee47bd98456840af5f) Thanks [@fynnhaupt](https://github.com/fynnhaupt)! - Type the `exports` global in `server`: register an export with `exports('name', fn)` and call another resource's with `exports['resource'].name(...)`. Add your resources to `AmericasmServerExports`. The new entry `server/exports` adds the server exports of AmericasM's built-in resources. A project that loads `server` together with `@types/node` now needs `skipLibCheck: true`.
+
 ## 0.1.0-rc.2
 
 ### Minor Changes
