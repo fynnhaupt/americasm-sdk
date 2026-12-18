@@ -35,6 +35,9 @@
     "./server": {
       "types": "./server/index.d.ts"
     },
+    "./server/compat": {
+      "types": "./server/compat.d.ts"
+    },
     "./server/exports": {
       "types": "./server/exports.d.ts"
     },
@@ -43,6 +46,9 @@
     },
     "./shared": {
       "types": "./shared/index.d.ts"
+    },
+    "./shared/compat": {
+      "types": "./shared/compat.d.ts"
     },
     "./shared/exports": {
       "types": "./shared/exports.d.ts"

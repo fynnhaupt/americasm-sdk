@@ -1,11 +1,466 @@
 /// <reference types="./functions" />
+/// <reference types="../shared/compat" />
+
+/* eslint-disable @typescript-eslint/no-explicit-any -- event and native arguments are free-form */
 
 /*
+ * The client globals that the americasm-compat-fivem resource installs; without it they are nil at
+ * runtime. Builds on `shared/compat`.
+ *
+ * The functions before the named game natives follow the TypeScriptToLua types of AmericasM 3.6.2
+ * that https://americasm.tech/api/v1/sdk.json links under `sdk.typescriptToLua`, not sdk.json
+ * (see decision 0007). They know peds and vehicles only as numbers: a ped is its player's server
+ * id, and a vehicle a number above all peds. Handles from natives don't work with them.
+ *
  * Named game natives of AmericasM 3.6.2, from https://americasm.tech/api/v1/sdk.json.
  * Data: NativeDB, CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), changed.
- *
- * The americasm-compat-fivem resource installs these globals; without it they are nil at runtime.
  */
+
+interface AmericasmCompat {
+  /** Server callbacks of compat. */
+  readonly Callback: AmericasmCompatCallback;
+  /** State bag of the local player. */
+  readonly LocalPlayerState: AmericasmCompatStateBag;
+  /** The same as the global `GetPlayerPed`. */
+  GetPlayerPed: typeof GetPlayerPed;
+  /** The same as the global `TriggerLatentServerEvent`. */
+  TriggerLatentServerEvent: typeof TriggerLatentServerEvent;
+  /** The same as the global `TaskPlayAnim`. */
+  TaskPlayAnim: typeof TaskPlayAnim;
+  /** The same as the global `ClearPedTasks`. */
+  ClearPedTasks: typeof ClearPedTasks;
+}
+
+/** Server callbacks, as `Compat.Callback`. */
+interface AmericasmCompatCallback {
+  /** The same as `TriggerServerCallback`. */
+  trigger: typeof TriggerServerCallback;
+  /** The same as `AwaitServerCallback`; call it from a thread. */
+  await: typeof AwaitServerCallback;
+}
+
+/** The local player, with its state bag. */
+declare const LocalPlayer: AmericasmStateful;
+
+// Players
+
+/** The local player, which is its server id. */
+declare function PlayerId(this: void): number;
+
+/** Server id of `player`, which is the same number, or the local player's for -1. */
+declare function GetPlayerServerId(this: void, player: number): number;
+
+/** Player with server id `serverId`, or -1 if this client doesn't know them. */
+declare function GetPlayerFromServerId(this: void, serverId: number): number;
+
+/** Players this client knows of, starting with the local player. */
+declare function GetActivePlayers(this: void): number[];
+
+/** Name of the player from their state bag, else `Player <id>`. */
+declare function GetPlayerName(this: void, player: number): string;
+
+/** Returns true, because client scripts start only once the player has joined the session. */
+declare function NetworkIsSessionStarted(this: void): boolean;
+
+/** Returns false. */
+declare function NetworkIsInSpectatorMode(this: void): boolean;
+
+// Entities
+
+/** Velocity of a ped in metres per second, from its movement since the last call. */
+declare function GetEntityVelocity(this: void, entity: number): AmericasmVector3;
+
+/**
+ * Height of the highest surface at a position, which is the roof for a position indoors.
+ * `isFound` is false where the world hasn't loaded.
+ */
+declare function GetGroundZFor_3dCoord(
+  this: void,
+  x: number,
+  y: number,
+  z: number,
+  isWaterIgnored?: boolean
+): LuaMultiReturn<[isFound: boolean, groundZ: number]>;
+
+/** Known vehicles for `CVehicle`, peds of known players for `CPed`, an empty list for others. */
+declare function GetGamePool(this: void, pool: string): number[];
+
+// Peds
+
+/**
+ * Plays an animation clip on the local player, which nearby players see through the ped.anim
+ * facet. Uses the blend-in speed, the duration in milliseconds (-1 plays until stopped), and the
+ * loop, blend-out and upper-body flags. Dictionary and clip names are 1 to 63 printable ASCII
+ * characters.
+ */
+declare function TaskPlayAnim(
+  this: void,
+  ped: number,
+  dictionary: string,
+  clip: string,
+  blendInSpeed?: number,
+  blendOutSpeed?: number,
+  duration?: number,
+  flag?: number,
+  playbackRate?: number,
+  isXLocked?: boolean,
+  isYLocked?: boolean,
+  isZLocked?: boolean
+): boolean;
+
+/** Sets a clothing component of the local player and stores it, unless the server refuses. */
+declare function SetPedComponentVariation(
+  this: void,
+  ped: number,
+  componentId: number,
+  drawableId: number,
+  textureId?: number,
+  paletteId?: number
+): boolean;
+
+/** Sets a head overlay of the local player and stores it, unless the server refuses. */
+declare function SetPedHeadOverlay(
+  this: void,
+  ped: number,
+  overlayId: number,
+  index: number,
+  opacity?: number
+): boolean;
+
+/** Sets the hair colors of the local player and stores them, unless the server refuses. */
+declare function SetPedHairColor(
+  this: void,
+  ped: number,
+  colorId: number,
+  highlightColorId?: number
+): boolean;
+
+// Weapons
+
+/** Weapon the local player holds. Gives `WEAPON_UNARMED` for every other player. */
+declare function GetSelectedPedWeapon(this: void, ped: number): number;
+
+// Vehicles
+
+/**
+ * Vehicle the ped sits in, or 0.
+ * @param isLastVehicle - When on foot, gives the vehicle the local player last left.
+ */
+declare function GetVehiclePedIsIn(this: void, ped: number, isLastVehicle?: boolean): number;
+
+/** Whether any known vehicle is within `radius` metres of a position. */
+declare function IsAnyVehicleNearPoint(
+  this: void,
+  x: number,
+  y: number,
+  z: number,
+  radius: number
+): boolean;
+/** Whether any known vehicle is within `radius` metres of a position. */
+declare function IsAnyVehicleNearPoint(this: void, position: vector3, radius: number): boolean;
+
+/** Plate text the server set for the vehicle, or an empty string. */
+declare function GetVehicleNumberPlateText(this: void, vehicle: number): string;
+
+/** Unsupported: warns once. Set plate texts from the server instead. */
+declare function SetVehicleNumberPlateText(this: void, vehicle: number, text: string): void;
+
+/** Display name of a vehicle model. */
+declare function GetDisplayNameFromVehicleModel(this: void, model: number | string): string;
+
+/** Fuel of the vehicle in percent, from 0 to 100. */
+declare function GetVehicleFuelLevel(this: void, vehicle: AmericasmEntity): number;
+
+/** Sets the fuel of the vehicle in percent; all clients see it while the local player drives. */
+declare function SetVehicleFuelLevel(this: void, vehicle: AmericasmEntity, level: number): void;
+
+/** Keeps the fuel at or above `level` percent: 100 never runs out, 0 switches it off. */
+declare function SetVehicleMinFuelLevel(this: void, vehicle: AmericasmEntity, level: number): void;
+
+// Network
+
+/** Network id of the entity, or 0. */
+declare function NetworkGetNetworkIdFromEntity(this: void, entity: number): number;
+
+/** Entity of the network id, or 0. */
+declare function NetworkGetEntityFromNetworkId(this: void, netId: number): number;
+
+/** Whether this client knows an entity with the network id. */
+declare function NetworkDoesNetworkIdExist(this: void, netId: number): boolean;
+
+/** Another name for `NetworkDoesNetworkIdExist`. */
+declare const NetworkDoesEntityExistWithNetworkId: typeof NetworkDoesNetworkIdExist;
+
+/** Network id of the vehicle, or 0. */
+declare function VehToNet(this: void, vehicle: number): number;
+
+/** Vehicle of the network id, or 0. */
+declare function NetToVeh(this: void, netId: number): number;
+
+/** Network id of the ped, or 0. */
+declare function PedToNet(this: void, ped: number): number;
+
+/** Ped of the network id, or 0. */
+declare function NetToPed(this: void, netId: number): number;
+
+/** Whether the entity is the local player's ped, or a vehicle the local player drives. */
+declare function NetworkHasControlOfEntity(this: void, entity: number): boolean;
+
+/** Another name for `NetworkHasControlOfEntity`, because control can't be requested. */
+declare const NetworkRequestControlOfEntity: typeof NetworkHasControlOfEntity;
+
+/** Triggers the server event `eventName` right away, ignoring `bytesPerSecond`. */
+declare function TriggerLatentServerEvent(
+  this: void,
+  eventName: string,
+  bytesPerSecond: number,
+  ...args: any[]
+): boolean;
+
+/** Triggers the local event `eventName` right away, ignoring `bytesPerSecond`. */
+declare function TriggerLatentEvent(
+  this: void,
+  eventName: string,
+  bytesPerSecond: number,
+  ...args: any[]
+): boolean;
+
+// Screen
+
+/** Fades the screen out to black over `milliseconds`. */
+declare function DoScreenFadeOut(this: void, milliseconds: number): void;
+
+/** Fades the screen in from black over `milliseconds`. */
+declare function DoScreenFadeIn(this: void, milliseconds: number): void;
+
+/**
+ * Draws a marker for as long as it is called each frame. Scale defaults to 1 and each color to
+ * 255. Ignores the direction, the rotation and all arguments after `alpha`.
+ */
+declare function DrawMarker(
+  this: void,
+  type: number,
+  x: number,
+  y: number,
+  z: number,
+  directionX: number,
+  directionY: number,
+  directionZ: number,
+  rotationX: number,
+  rotationY: number,
+  rotationZ: number,
+  scaleX?: number,
+  scaleY?: number,
+  scaleZ?: number,
+  red?: number,
+  green?: number,
+  blue?: number,
+  alpha?: number,
+  ...args: any[]
+): void;
+
+/** Returns -1. */
+declare function GetRenderingCam(this: void): number;
+
+/** Turns the camera to `heading` degrees relative to the player. */
+declare function SetGameplayCamRelativeHeading(this: void, heading: number): void;
+
+/** Tilts the camera to `pitch` degrees relative to the player. Ignores `scale`. */
+declare function SetGameplayCamRelativePitch(this: void, pitch: number, scale?: number): void;
+
+/** Sends JSON text to this resource's NUI page. */
+declare function SendNuiMessage(this: void, message: string): boolean;
+
+// Text commands: begin one, add components to it, then end it.
+
+/** Stores `text` under `label`, for `GetLabelText` and the text commands. */
+declare function AddTextEntry(this: void, label: string, text: string): void;
+
+/** Text stored under `label`. */
+declare function GetLabelText(this: void, label: string): string;
+
+/** Begins a notification from `label`; pass `STRING` to show only the added components. */
+declare function BeginTextCommandThefeedPost(this: void, label: string): void;
+
+/** Another name for `BeginTextCommandThefeedPost`. */
+declare const SetNotificationTextEntry: typeof BeginTextCommandThefeedPost;
+
+/** Begins a help text from `label`; pass `STRING` to show only the added components. */
+declare function BeginTextCommandDisplayHelp(this: void, label: string): void;
+
+/** Adds the text stored under `label` to the text command in progress. */
+declare function AddTextComponentSubstringTextLabel(this: void, label: string): void;
+
+/** Shows the notification in progress and returns 0. */
+declare function EndTextCommandThefeedPostTicker(
+  this: void,
+  isImportant?: boolean,
+  isSavedToBrief?: boolean
+): number;
+
+/** Another name for `EndTextCommandThefeedPostTicker`. */
+declare const DrawNotification: typeof EndTextCommandThefeedPostTicker;
+
+/**
+ * Shows the notification in progress, titled with `sender` and `subject`, without a picture.
+ * Returns 0.
+ */
+declare function EndTextCommandThefeedPostMessagetext(
+  this: void,
+  textureDictionary: string,
+  textureName: string,
+  isFlashing: boolean,
+  iconType: number,
+  sender: string,
+  subject?: string
+): number;
+
+/** Shows the help text in progress. */
+declare function EndTextCommandDisplayHelp(
+  this: void,
+  shape?: number,
+  isLooped?: boolean,
+  hasSound?: boolean,
+  duration?: number
+): void;
+
+/** No-op. */
+declare function ThefeedSetNextPostBackgroundColor(this: void, color: number): void;
+
+/** No-op. */
+declare function ThefeedRemoveItem(this: void, notificationId: number): void;
+
+// Unsupported
+
+/** Unsupported: warns once and returns false with `command`. */
+declare function ExecuteCommand(
+  this: void,
+  command: string
+): LuaMultiReturn<[isExecuted: false, command: string]>;
+
+/** Unsupported: warns once and returns nil. */
+declare function LoadResourceFile(this: void, resourceName: string, fileName: string): undefined;
+
+// Voice. AmericasM manages voice range and channels itself, so many of these have no effect.
+
+/** Returns true. */
+declare function MumbleIsConnected(this: void): boolean;
+
+/** No-op. */
+declare function MumbleSetServerAddress(this: void, address: string, port: number): void;
+
+/** No-op. */
+declare function MumbleSetAudioInputIntent(this: void, intent: number | string): void;
+
+/** No-op. */
+declare function MumbleSetAudioOutputIntent(this: void, intent: number | string): void;
+
+/** Sets the voice range to whisper, normal or shout, whichever is closest to `distance` metres. */
+declare function MumbleSetTalkerProximity(this: void, distance: number): void;
+
+/** Distance last given to `MumbleSetTalkerProximity`; 12 until then. */
+declare function MumbleGetTalkerProximity(this: void): number;
+
+/** Another name for `MumbleSetTalkerProximity`. */
+declare const MumbleSetAudioInputDistance: typeof MumbleSetTalkerProximity;
+
+/** No-op. */
+declare function MumbleSetAudioOutputDistance(this: void, distance: number): void;
+
+/** Remembers `channel` for `MumbleGetVoiceChannelFromServerId`. */
+declare function MumbleSetVoiceChannel(this: void, channel: number): void;
+
+/** Channel of the local player, the server id of any other known player, or -1. */
+declare function MumbleGetVoiceChannelFromServerId(this: void, serverId: number): number;
+
+/** No-op. */
+declare function MumbleAddVoiceChannelListen(this: void, channel: number): void;
+
+/** No-op. */
+declare function MumbleRemoveVoiceChannelListen(this: void, channel: number): void;
+
+/** No-op. */
+declare function MumbleAddVoiceTargetChannel(this: void, target: number, channel: number): void;
+
+/** No-op. */
+declare function MumbleRemoveVoiceTargetChannel(this: void, target: number, channel: number): void;
+
+/** No-op. */
+declare function MumbleClearVoiceTargetChannels(this: void, target: number): void;
+
+/** Selects the voice target, whose players hear the local player from any distance. */
+declare function MumbleSetVoiceTarget(this: void, target: number): void;
+
+/** The selected voice target; 0 until one is set. */
+declare function MumbleGetVoiceTarget(this: void): number;
+
+/** Removes all players from the voice target. */
+declare function MumbleClearVoiceTargetPlayers(this: void, target: number): void;
+
+/** Another name for `MumbleClearVoiceTargetPlayers`. */
+declare const MumbleClearVoiceTarget: typeof MumbleClearVoiceTargetPlayers;
+
+/** Adds the player with `serverId` to the voice target. */
+declare function MumbleAddVoiceTargetPlayerByServerId(
+  this: void,
+  target: number,
+  serverId: number
+): void;
+
+/** Another name for `MumbleAddVoiceTargetPlayerByServerId`. */
+declare const MumbleAddVoiceTargetPlayer: typeof MumbleAddVoiceTargetPlayerByServerId;
+
+/** Removes the player with `serverId` from the voice target. */
+declare function MumbleRemoveVoiceTargetPlayerByServerId(
+  this: void,
+  target: number,
+  serverId: number
+): void;
+
+/** Another name for `MumbleRemoveVoiceTargetPlayerByServerId`. */
+declare const MumbleRemoveVoiceTargetPlayer: typeof MumbleRemoveVoiceTargetPlayerByServerId;
+
+/** 1 while the player is talking, false otherwise. */
+declare function MumbleIsPlayerTalking(this: void, player: number): 1 | false;
+
+/** Whether the player is talking. */
+declare function NetworkIsPlayerTalking(this: void, player: number): boolean;
+
+/** Plays the voice of the player with `serverId` at `volume` at any distance; below 0 stops it. */
+declare function MumbleSetVolumeOverrideByServerId(
+  this: void,
+  serverId: number,
+  volume: number
+): void;
+
+/** Another name for `MumbleSetVolumeOverrideByServerId`. */
+declare const MumbleSetVolumeOverride: typeof MumbleSetVolumeOverrideByServerId;
+
+/**
+ * Routes the voice of the player with `serverId` through a submix, or through none for -1. Only
+ * works while that player has a volume override.
+ */
+declare function MumbleSetSubmixForServerId(this: void, serverId: number, submixId: number): void;
+
+/** Creates a submix called `name` and returns its id. */
+declare function CreateAudioSubmix(this: void, name: string): number;
+
+/** Applies the radio effect to the submix. */
+declare function SetAudioSubmixEffectRadioFx(this: void, submixId: number, slot: number): void;
+
+/** No-op. */
+declare function SetAudioSubmixEffectParamInt(this: void, submixId: number, ...args: any[]): void;
+
+/** No-op. */
+declare function SetAudioSubmixEffectParamFloat(this: void, submixId: number, ...args: any[]): void;
+
+/** No-op. */
+declare function SetAudioSubmixOutputVolumes(this: void, submixId: number, ...args: any[]): void;
+
+/** No-op. */
+declare function AddAudioSubmixOutput(this: void, submixId: number, outputId: number): void;
+
+// Named game natives
 
 /** Native `0x18C604751D80CE34`. */
 declare function AbsolvePedFromWitnesses(
