@@ -166,9 +166,19 @@ What a client script sends with `SendNUIMessage`, `SendDuiMessage` or `SendLoadi
 
 NUI pages, DUI pages and loading screens can call a handler that a client script registered with `RegisterNUICallback`.
 
+Declare your callbacks in `AmericasmNuiCallbacks`, in a `.d.ts` file: `payload` is what the page sends, `reply` what the handler passes to `cb`. Include the same file in the `tsconfig.json` of your client scripts, which use [`@americasm-sdk/tstl-types`](https://www.npmjs.com/package/@americasm-sdk/tstl-types), so both ends of each callback share its types. Callbacks of other resources can have the same names, so prefix yours:
+
 ```ts
-const message: AmericasmNuiCallback<{ item: string }> = {
-  callback: 'buy',
+interface AmericasmNuiCallbacks {
+  'shop:buy': { payload: { item: string }; reply: { balance: number } };
+}
+```
+
+Then pass the name to `AmericasmNuiCallback` and `AmericasmNuiReply`:
+
+```ts
+const message: AmericasmNuiCallback<'shop:buy'> = {
+  callback: 'shop:buy',
   reqId: 1,
   payload: { item: 'water' }
 };
@@ -176,7 +186,7 @@ const message: AmericasmNuiCallback<{ item: string }> = {
 window.addEventListener('message', (event) => {
   if (event.source !== window.parent || !event.data.__nuiReply) return;
 
-  const reply: AmericasmNuiReply<{ balance: number }> = event.data;
+  const reply: AmericasmNuiReply<'shop:buy'> = event.data;
 
   if (reply.reqId === 1 && reply.ok) {
     console.log(reply.data.balance);
@@ -186,7 +196,7 @@ window.addEventListener('message', (event) => {
 window.parent.postMessage(message, 'https://americasm-nui.local');
 ```
 
-The payload must be an object or array. The handler may call `cb` later, for example after a server reply: the page gets its reply then, if `cb` is called within 60 seconds.
+The payload must be an object or array. A `reply` that isn't a table reaches the page wrapped: a string, number or boolean as `{ result: value }`, and `nil` as `{}`. Without a name, or with a name that `AmericasmNuiCallbacks` doesn't have, the payload is any object and the reply data any object. The handler may call `cb` later, for example after a server reply: the page gets its reply then, if `cb` is called within 60 seconds.
 
 AmericasM refuses a call that can't reach a handler. The reply then has `ok: false`, `empty: true` and a `status`:
 

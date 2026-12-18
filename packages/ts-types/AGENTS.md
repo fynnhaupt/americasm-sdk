@@ -14,7 +14,7 @@
 - `server/runtime.d.ts` — the globals AmericasM adds on Node, such as `onNet` and `setTick`, and the `exports` global with the empty `AmericasmServerExports`
 - `server/exports.d.ts` — the entry for the exports of the built-in resources, merged into `AmericasmServerExports`, because each needs its resource running. Never reference it from `server/index.d.ts`
 - `server/mysql.d.ts` — the entry for the alias exports `oxmysql`, `mysql-async` and `ghmattimysql`, merged into `AmericasmServerExports`, because they exist only in scripts whose resource imports `@americasm-mysql/lib/MySQL.lua`. Only the forms that answer with a callback, which the modding guide tells Node scripts to use. Not in `sdk.json`: they follow `MySQL.lua` (see [0007](../../docs/decisions/0007-follow-americasm-type-files-where-sdk-json-has-no-entry.md)). Never reference it from `server/index.d.ts`
-- `ui/index.d.ts` — the entry for pages: the messages between a page and its resource
+- `ui/index.d.ts` — the entry for pages: the messages between a page and its resource, and the empty `AmericasmNuiCallbacks` that `AmericasmNuiCallback` and `AmericasmNuiReply` read. `tstl-types/client` declares the same interface for `RegisterNUICallback`; keep the two doc comments the same (see [0009](../../docs/decisions/0009-type-nui-callbacks-by-name.md))
 - `ui/compat.d.ts` — the entry for pages that load the script of the `americasm-compat-fivem` resource. Never reference it from `ui/index.d.ts`
 
 The entries are listed in `exports` in `package.json`.
