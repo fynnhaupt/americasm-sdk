@@ -15,9 +15,6 @@
 ## Consequences
 
 - `@types/node` is an optional peer dependency, because pages don't need it. Package managers no longer warn server authors when it is missing.
-- The `server` entry repeats the server and shared functions of `tstl-types`, with other types: `nil` is `null`, and several results are an array.
-- Some declarations have no entry in `sdk.json` that describes them, an exception to [0002](0002-use-sdk-json-as-the-source-of-truth.md). They are frozen: they change only to match `sdk.json` or where [0002](0002-use-sdk-json-as-the-source-of-truth.md) allows AmericasM's code, and no new ones are added, except as [0007](0007-follow-americasm-type-files-where-sdk-json-has-no-entry.md) allows. [0009](0009-type-nui-callbacks-by-name.md) and [0010](0010-type-nui-messages-by-type.md) say which declarations this doesn't cover. The sources below are where they came from, not where to update them from. AmericasM is asked to describe them in `sdk.json` in [#255](https://github.com/Vonsek/AmericasM/issues/255) (Node) and [#254](https://github.com/Vonsek/AmericasM/issues/254) (pages).
-  - `on`, `onNet`, `emit`, `emitNet`, `setTick`, `clearTick`, `Wait`, `Delay` and `source` in `server` follow AmericasM's [modding guide](https://github.com/Vonsek/AmericasM/blob/main/docs/MODDING_SDK.md).
-  - The messages in `ui` follow the same guide. It doesn't give the shape of a callback's payload and reply or say that DUI pages can send callbacks, so those follow AmericasM's [source](https://github.com/Vonsek/AmericasM/tree/v3.6.0/crates).
-  - `GetParentResourceName` in `ui/compat` follows the [migration guide](https://github.com/Vonsek/AmericasM/blob/main/docs/MIGRATING_FROM_FIVEM.md).
-- `CreateThread` and `SetTimeout` have entries in `sdk.json` but are not declared, because AmericasM doesn't offer them on Node.
+- The `server` entry repeats the server and shared functions of `tstl-types` whose `runtimes` in `sdk.json` include `node`, with other types: `nil` is `null`, and several results are an array.
+- The globals that AmericasM adds on Node follow `nodeGlobals` and the `node` forms of `scriptGlobals`; the pages follow `pageGlobals` and `pageMessages`. Until 3.7.0, `sdk.json` didn't describe them, so they followed AmericasM's guides and code and were frozen.
+- `CreateThread` and `SetTimeout` are not declared, because their `runtimes` lack `node`. `Wait` is declared as its `nodeGlobals` entry, which returns a promise.
