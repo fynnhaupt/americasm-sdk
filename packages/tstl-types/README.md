@@ -126,6 +126,16 @@ The exports of AmericasM's built-in resources, such as `americasm-admin` and `as
 
 The entries are `client/exports`, `server/exports` and `shared/exports`. `shared/exports` has the exports that a resource offers on both sides with the same parameter names and types and the same results, such as `SafeExport` of `americasm-compat-fivem`; `client/exports` and `server/exports` include them. `americasm-compat-fivem`'s `GetVehicleNumberPlateText` is not shared: it takes a vehicle handle on the client and a network ID on the server.
 
+### lib
+
+The `lib` global of `@americasm-lib`, with helpers for zones, targets, server callbacks and on-screen UI, has its own entry. It only exists at runtime when your resource imports `@americasm-lib/init.lua`; without it, `lib` is `nil`. If your resource imports it, add the entry next to your side's:
+
+```json
+"types": ["@americasm-sdk/tstl-types/client", "@americasm-sdk/tstl-types/lib"]
+```
+
+The entry is the same for every side. Some members only work on one side, such as `lib.callback.register` on the server and `lib.callback.await` on the client; their descriptions say so. `lib` isn't in `sdk.json`, so the entry follows AmericasM's own TypeScriptToLua types.
+
 ### Game natives
 
 About 2,100 named game natives, such as `SetEntityVisible`, have their own entry. They only exist at runtime when your resource imports `americasm-compat-fivem`; without it they are `nil`. If your resource imports it, add the entry to the `types` of your client scripts:
