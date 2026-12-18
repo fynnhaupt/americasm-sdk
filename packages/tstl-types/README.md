@@ -8,6 +8,24 @@ They also fit the `.ts` scripts that AmericasM compiles to Lua itself; for those
 
 For server scripts that run on Node.js, and for NUI, DUI and loading screen pages, use [`@americasm-sdk/ts-types`](https://www.npmjs.com/package/@americasm-sdk/ts-types) instead.
 
+## Entries
+
+Add the entries you need to `types` in your `tsconfig.json`. Start with the entry for your script's side, `client`, `server` or `shared`, then add the others next to it as your resource needs them:
+
+| Entry                                      | Add it when                                                                       | Details             |
+| ------------------------------------------ | --------------------------------------------------------------------------------- | ------------------- |
+| `@americasm-sdk/tstl-types/client`         | You write client scripts                                                          | [Usage](#usage)     |
+| `@americasm-sdk/tstl-types/server`         | You write server scripts                                                          | [Usage](#usage)     |
+| `@americasm-sdk/tstl-types/shared`         | You write shared scripts, which run on both sides                                 | [Usage](#usage)     |
+| `@americasm-sdk/tstl-types/client/exports` | Your client scripts call exports of built-in resources, such as `americasm-admin` | [Exports](#exports) |
+| `@americasm-sdk/tstl-types/server/exports` | Your server scripts call exports of built-in resources                            | [Exports](#exports) |
+| `@americasm-sdk/tstl-types/shared/exports` | Your shared scripts call exports that built-in resources offer on both sides      | [Exports](#exports) |
+| `@americasm-sdk/tstl-types/lib`            | Your resource imports `@americasm-lib/init.lua`, on any side                      | [lib](#lib)         |
+| `@americasm-sdk/tstl-types/client/compat`  | Your resource imports `americasm-compat-fivem`, for client scripts                | [Compat](#compat)   |
+| `@americasm-sdk/tstl-types/server/compat`  | Your resource imports `americasm-compat-fivem`, for server scripts                | [Compat](#compat)   |
+| `@americasm-sdk/tstl-types/shared/compat`  | Your resource imports `americasm-compat-fivem`, for shared scripts                | [Compat](#compat)   |
+| `@americasm-sdk/tstl-types/server/mysql`   | Your resource imports `@americasm-mysql/lib/MySQL.lua`, for server scripts        | [MySQL](#mysql)     |
+
 ## Installation
 
 If AmericasM compiles your scripts, install only the types and the two packages they reference:
