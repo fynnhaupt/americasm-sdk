@@ -136,15 +136,27 @@ The `lib` global of `@americasm-lib`, with helpers for zones, targets, server ca
 
 The entry is the same for every side. Some members only work on one side, such as `lib.callback.register` on the server and `lib.callback.await` on the client; their descriptions say so. `lib` isn't in `sdk.json`, so the entry follows AmericasM's own TypeScriptToLua types.
 
-### Game natives
+### Compat
 
-About 2,100 named game natives, such as `SetEntityVisible`, have their own entry. They only exist at runtime when your resource imports `americasm-compat-fivem`; without it they are `nil`. If your resource imports it, add the entry to the `types` of your client scripts:
+A resource that imports `americasm-compat-fivem` gets the globals that FiveM scripts expect, such as `Compat`, `json`, `vector3`, `promise` and `Player`. Without the import they are `nil`, so they have their own entries, one per side. If your resource imports it, add the compat entry of your side to `types`. This example is for server scripts:
 
 ```json
-"types": ["@americasm-sdk/tstl-types/client", "@americasm-sdk/tstl-types/client/compat"]
+"types": ["@americasm-sdk/tstl-types/server", "@americasm-sdk/tstl-types/server/compat"]
 ```
 
-There is no such entry for server scripts: AmericasM only lists natives for the client.
+```ts
+const position = vector3(1, 2, 3).add(vec3(0, 0, 1));
+print(json.encode({ x: position.x }));
+Player(source).state.set('job', 'police');
+```
+
+- `shared/compat` has the globals of both sides, such as `Compat`, `json`, the vectors, `promise` and `joaat`.
+- `server/compat` adds the server ones, such as `msgpack`, `TriggerLatentClientEvent` and `CreateVehicle`.
+- `client/compat` adds the client ones, such as `LocalPlayer`, `PlayerId` and the `Mumble` functions, and about 2,100 named game natives, such as `SetEntityVisible`.
+
+`server/compat` and `client/compat` include `shared/compat`. Vectors that compat creates support Lua's operators through methods: `a.add(b)` compiles to `a + b`. These globals aren't in `sdk.json`, so the entries follow AmericasM's own TypeScriptToLua types; only the game natives come from `sdk.json`.
+
+For the game natives:
 
 - The doc comment holds the native's hash. Parameters whose purpose isn't known have names such as `p0`.
 - Parameters whose type isn't known are typed as `unknown`.
