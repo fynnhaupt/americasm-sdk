@@ -111,6 +111,29 @@ type AmericasmNuiReply<Name extends AmericasmNuiCallbackName = string> = {
     }
 );
 
+// Messages
+
+/**
+ * The NUI messages that a project knows, by type: each entry is the `data` of its message, which
+ * `SendNUIMessage` sends as `{ type, data }` and the page gets unchanged as a `message` event's
+ * `data`. Use `undefined` for a message without `data`. Add yours in a `.d.ts` file that the client
+ * scripts and the page both include, so the two sides agree.
+ */
+// eslint-disable-next-line @typescript-eslint/no-empty-object-type -- filled by declaration merging
+interface AmericasmNuiMessages {}
+
+/**
+ * A known NUI message as `{ type, data }`, or any object while `AmericasmNuiMessages` is empty. `data`
+ * may be left out when its entry can be `undefined`.
+ */
+type AmericasmNuiMessage = [keyof AmericasmNuiMessages] extends [never]
+  ? Record<string, unknown>
+  : {
+      [Type in keyof AmericasmNuiMessages]: undefined extends AmericasmNuiMessages[Type]
+        ? { type: Type; data?: AmericasmNuiMessages[Type] }
+        : { type: Type; data: AmericasmNuiMessages[Type] };
+    }[keyof AmericasmNuiMessages];
+
 // Loading screen
 
 /** The progress of the join, sent to a loading screen when it changes and once a second. */

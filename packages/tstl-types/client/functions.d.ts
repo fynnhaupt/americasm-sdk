@@ -211,6 +211,29 @@ type AmericasmNuiReplyCallback<Reply> = undefined extends Reply
   ? (this: void, reply?: Reply) => void
   : (this: void, reply: Reply) => void;
 
+// NUI messages
+
+/**
+ * The NUI messages that a project knows, by type: each entry is the `data` of its message, which
+ * `SendNUIMessage` sends as `{ type, data }` and the page gets unchanged as a `message` event's
+ * `data`. Use `undefined` for a message without `data`. Add yours in a `.d.ts` file that the client
+ * scripts and the page both include, so the two sides agree.
+ */
+// eslint-disable-next-line @typescript-eslint/no-empty-object-type -- filled by declaration merging
+interface AmericasmNuiMessages {}
+
+/**
+ * A known NUI message as `{ type, data }`, or any table while `AmericasmNuiMessages` is empty. `data`
+ * may be left out when its entry can be `undefined`.
+ */
+type AmericasmNuiMessage = [keyof AmericasmNuiMessages] extends [never]
+  ? Record<string, unknown>
+  : {
+      [Type in keyof AmericasmNuiMessages]: undefined extends AmericasmNuiMessages[Type]
+        ? { type: Type; data?: AmericasmNuiMessages[Type] }
+        : { type: Type; data: AmericasmNuiMessages[Type] };
+    }[keyof AmericasmNuiMessages];
+
 // Audio
 
 /**
@@ -1374,7 +1397,7 @@ declare function GetNativeCount(this: void): number;
  * WebView2 NUI iframe (requires `capabilities.nui = true` for `api_version >= 2`).
  * @param message Lua table serialized to JSON or pre-encoded JSON object/array string.
  */
-declare function SendNUIMessage(this: void, message: Record<string, unknown> | string): boolean;
+declare function SendNUIMessage(this: void, message: AmericasmNuiMessage | string): boolean;
 
 /**
  * Sends a JSON message (table or JSON object/array string, <= 64 KiB) to the server's loading

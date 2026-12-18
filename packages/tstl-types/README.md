@@ -137,6 +137,24 @@ RegisterNUICallback('shop:buy', (data, cb) => {
 
 A callback without `payload` gets an empty `data`. When `reply` can be `undefined`, such as `reply: undefined` for a callback that answers nothing, call `cb()` without an argument; the page gets `{}`. For another name, `data` is `Record<string, unknown>` and `cb` takes any reply or none.
 
+### NUI messages
+
+`SendNUIMessage` knows the messages you declare in `AmericasmNuiMessages`, in a `.d.ts` file, by type: each entry is the `data` of its message, and the message is `{ type, data }`. Use `undefined` for a message without `data`. Include the same file in the `tsconfig.json` of your page, so the page gets the same types:
+
+```ts
+interface AmericasmNuiMessages {
+  'hud:update': { speed: number };
+  'hud:hide': undefined;
+}
+```
+
+```ts
+SendNUIMessage({ type: 'hud:update', data: { speed: 64 } });
+SendNUIMessage({ type: 'hud:hide' });
+```
+
+Once you declare a message, `SendNUIMessage` takes only declared ones as a table. A JSON string isn't checked. While `AmericasmNuiMessages` is empty, it takes any table.
+
 ### Exports
 
 Register an export with `exports('price', (item: string) => 100)`. Call another resource's export with `exports['shop'].price('apple')`; it compiles to `exports["shop"].price("apple")`.
