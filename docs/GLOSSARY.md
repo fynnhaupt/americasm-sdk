@@ -13,6 +13,10 @@ An entry of a package that a script loads for its side: `client`, `server` or `s
 **Opt-in entry**:
 An entry of a package that no normal entry references, for declarations that exist only when a script imports a resource or the server runs one, such as `client/compat` or `server/exports`.
 
+**Shared event**:
+An event that AmericasM or a resource raises on both sides, so a shared script can handle it, such as `onResourceStart`.
+_Avoid_: common event
+
 **Shared export**:
 An export that a resource offers on both sides, so a shared script can call it.
 _Avoid_: common export
