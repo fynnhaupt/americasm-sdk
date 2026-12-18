@@ -36,4 +36,4 @@ Run from this directory:
 - Don't reference Lua types or TypeScriptToLua extensions here.
 - Don't reference `server/` or `@types/node` in `ui/`: pages run in a browser.
 - Don't declare `CreateThread` or `SetTimeout`: AmericasM doesn't offer them on Node.
-- Don't declare `exports`: `@types/node` already does, as `any`.
+- Declare `exports` with `var`, as `@types/node` does: its type then replaces `@types/node`'s `any`. Keep `skipLibCheck: true` in `tsconfig.json`, because TypeScript reports the clash inside `@types/node` (see [0005](../../docs/decisions/0005-type-the-exports-global.md)).
