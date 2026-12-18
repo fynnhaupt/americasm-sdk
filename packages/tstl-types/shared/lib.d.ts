@@ -1,6 +1,6 @@
 /// <reference types="./functions" />
 
-/* eslint-disable @typescript-eslint/no-explicit-any -- callback arguments and option tables are free-form */
+/* eslint-disable @typescript-eslint/no-explicit-any -- callback arguments and results are free-form */
 
 /*
  * The `lib` global of AmericasM 3.6.2, after the TypeScriptToLua types that
@@ -20,7 +20,9 @@ interface AmericasmLibCallback {
   ): void;
   /**
    * Client only. Triggers the server callback `name` and waits for its result, so call it from a
-   * thread.
+   * thread. At runtime it takes no `timeoutMs`: it waits up to 10 seconds, sends every argument
+   * after `name` to the server, and returns two values, the result and `true`, or `undefined` and
+   * an error (https://github.com/Vonsek/AmericasM/issues/313).
    */
   await(this: void, name: string, timeoutMs?: number, ...args: any[]): any;
   /** Client only. Triggers the server callback `name` and hands its result to `callback`. */
@@ -40,23 +42,30 @@ interface AmericasmZoneHandle {
   readonly kind: 'sphere' | 'box' | 'poly';
   /** Whether the point lies inside the zone. */
   contains(x: number, y: number, z: number): boolean;
-  /** Removes the zone. */
+  /**
+   * Removes the zone. At runtime it returns `false` if the zone was already removed, and `true`
+   * otherwise (https://github.com/Vonsek/AmericasM/issues/313).
+   */
   remove(): void;
 }
 
 /** Areas that run callbacks when the player enters, stays in or leaves them, as `lib.zones`. */
 interface AmericasmLibZones {
   /** Creates a zone around a point. */
-  sphere(this: void, opts: Record<string, any>): AmericasmZoneHandle;
+  sphere(this: void, opts: Record<string, unknown>): AmericasmZoneHandle;
   /** Creates a box-shaped zone. */
-  box(this: void, opts: Record<string, any>): AmericasmZoneHandle;
+  box(this: void, opts: Record<string, unknown>): AmericasmZoneHandle;
   /** Creates a zone from a polygon of points. */
-  poly(this: void, opts: Record<string, any>): AmericasmZoneHandle;
-  /** Removes a zone, given by its id or its handle. */
+  poly(this: void, opts: Record<string, unknown>): AmericasmZoneHandle;
+  /**
+   * Removes a zone, given by its id or its handle. Missing at runtime, so it is nil: call
+   * `remove()` on the zone instead (https://github.com/Vonsek/AmericasM/issues/313).
+   */
   remove(this: void, idOrZone: number | AmericasmZoneHandle): void;
   /**
    * Checks the zones against a position, the player's when left out, and runs their callbacks. On
-   * the client, `lib` does this on its own every tick.
+   * the client, `lib` does this on its own every tick. At runtime it returns the zones that hold
+   * the position, not a number (https://github.com/Vonsek/AmericasM/issues/313).
    */
   tick(this: void, x?: number, y?: number, z?: number): number;
   /** Number of zones. */
@@ -66,11 +75,11 @@ interface AmericasmLibZones {
 /** Spots in the world that offer the player options to pick, as `lib.target`. */
 interface AmericasmLibTarget {
   /** Adds a target around a point and returns its id. */
-  addSphereZone(this: void, opts: Record<string, any>): number;
+  addSphereZone(this: void, opts: Record<string, unknown>): number;
   /** Adds a box-shaped target and returns its id. */
-  addBoxZone(this: void, opts: Record<string, any>): number;
+  addBoxZone(this: void, opts: Record<string, unknown>): number;
   /** Adds a target at a single point and returns its id. */
-  addLocalPoint(this: void, opts: Record<string, any>): number;
+  addLocalPoint(this: void, opts: Record<string, unknown>): number;
   /** Removes a target. Returns `false` if there is none with that id. */
   removeZone(this: void, id: number): boolean;
   /**
@@ -83,10 +92,10 @@ interface AmericasmLibTarget {
     py?: number,
     pz?: number
   ): LuaMultiReturn<
-    [Record<string, any> | undefined, number | undefined, Record<string, any> | undefined]
+    [Record<string, unknown> | undefined, number | undefined, Record<string, unknown> | undefined]
   >;
   /** All targets, by id. */
-  getZones(this: void): LuaTable<number, Record<string, any>>;
+  getZones(this: void): LuaTable<number, Record<string, unknown>>;
   /** Removes every target. */
   clear(this: void): void;
 }
@@ -109,7 +118,7 @@ interface AmericasmLib {
   /** Table helpers. */
   readonly table: AmericasmLibFunctions;
   /** A cache of values by key. */
-  readonly cache: Record<string, any>;
+  readonly cache: Record<string, unknown>;
   /** Client only. Map blips. */
   readonly blips: AmericasmLibFunctions;
   /** Client only. Markers drawn in the world. */
@@ -119,15 +128,15 @@ interface AmericasmLib {
    * `type` and `duration`. On the server, sends it to the player `target`, or to every player when
    * left out. Returns `false` if there is no text.
    */
-  notify(this: void, optsOrText: string | Record<string, any>, target?: number): boolean;
+  notify(this: void, optsOrText: string | Record<string, unknown>, target?: number): boolean;
   /** Client only. Shows a hint on screen until `hideTextUI`. Returns `false` if `text` is empty. */
-  showTextUI(this: void, text: string, opts?: Record<string, any>): boolean;
+  showTextUI(this: void, text: string, opts?: Record<string, unknown>): boolean;
   /** Client only. Hides the hint of `showTextUI`. */
   hideTextUI(this: void): boolean;
   /** Whether a hint of `showTextUI` is shown, and its text. */
   isTextUIOpen(this: void): LuaMultiReturn<[boolean, string | undefined]>;
   /** Registers a context menu under the string field `id` of `context`, for `showContext`. */
-  registerContext(this: void, context: Record<string, any>): boolean;
+  registerContext(this: void, context: Record<string, unknown>): boolean;
   /** Client only. Opens a registered context menu. Returns `false` if there is none with that id. */
   showContext(this: void, id: string): boolean;
   /** Client only. Closes the open context menu, and calls its `onExit` if `invokeExit` is `true`. */
@@ -135,7 +144,7 @@ interface AmericasmLib {
   /** Id of the open context menu. */
   getOpenContextMenu(this: void): string | undefined;
   /** Client only. Shows a progress bar and returns its id. */
-  progressBar(this: void, opts: Record<string, any>): number;
+  progressBar(this: void, opts: Record<string, unknown>): number;
   /** Whether a progress bar is shown. */
   progressActive(this: void): boolean;
   /** Client only. Cancels the progress bar. Returns `false` if none is shown. */
@@ -146,8 +155,8 @@ interface AmericasmLib {
    */
   skillCheck(
     this: void,
-    difficulty: string | Record<string, any>,
-    inputs?: Record<string, any> | ((this: void, passed: boolean) => void),
+    difficulty: string | Record<string, unknown>,
+    inputs?: Record<string, unknown> | ((this: void, passed: boolean) => void),
     cb?: (this: void, passed: boolean) => void
   ): number;
   /** Whether a skill check runs. */
@@ -161,8 +170,8 @@ interface AmericasmLib {
   inputDialog(
     this: void,
     heading: string,
-    rows: Record<string, any>[],
-    optsOrCb?: Record<string, any> | ((this: void, values: any[] | undefined) => void)
+    rows: Record<string, unknown>[],
+    optsOrCb?: Record<string, unknown> | ((this: void, values: any[] | undefined) => void)
   ): number;
   /** Client only. Closes the input dialog. Returns `false` if none is open. */
   closeInputDialog(this: void): boolean;
