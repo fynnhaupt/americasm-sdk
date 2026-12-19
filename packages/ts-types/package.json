@@ -1,7 +1,7 @@
 {
   "name": "@americasm-sdk/ts-types",
   "description": "A npm package containing type definitions for americasm server scripts that run on node, and for nui, dui and loading screen pages.",
-  "version": "0.1.0-rc.8",
+  "version": "0.1.0-rc.9",
   "license": "MIT",
   "author": {
     "name": "Fynn Haupt",
