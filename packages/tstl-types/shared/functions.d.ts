@@ -1,5 +1,5 @@
 /// <reference types="@typescript-to-lua/language-extensions" />
-/// <reference types="lua-types/5.4" />
+/// <reference types="../core" />
 
 /* eslint-disable @typescript-eslint/no-explicit-any -- event arguments and state bag values are free-form */
 

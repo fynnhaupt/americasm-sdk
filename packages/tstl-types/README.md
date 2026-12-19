@@ -28,17 +28,19 @@ Add the entries you need to `types` in your `tsconfig.json`. Start with the entr
 
 ## Installation
 
-If AmericasM compiles your scripts, install only the types and the two packages they reference:
+If AmericasM compiles your scripts, install only the types and the package they reference:
 
 ```sh
-pnpm add -D @americasm-sdk/tstl-types lua-types @typescript-to-lua/language-extensions
+pnpm add -D @americasm-sdk/tstl-types @typescript-to-lua/language-extensions
 ```
 
 To compile them yourself, install the compiler next to these packages:
 
 ```sh
-pnpm add -D @americasm-sdk/tstl-types lua-types @typescript-to-lua/language-extensions typescript-to-lua typescript@6.0.2
+pnpm add -D @americasm-sdk/tstl-types @typescript-to-lua/language-extensions typescript-to-lua typescript@6.0.2
 ```
+
+Don't install [lua-types](https://github.com/TypeScriptToLua/lua-types) as well, and remove it from your project and from `types` if you have it: the entries declare the Lua standard library themselves (see [Sandbox](#sandbox)), and `lua-types` would clash with them and declare the missing functions again.
 
 TypeScriptToLua only works with the exact TypeScript version it asks for as a peer dependency. `6.0.2` is the one for `typescript-to-lua` 1.37.5; newer releases may need another.
 
@@ -73,15 +75,15 @@ Client and server scripts run separately: give each side its own `tsconfig.json`
 
 ### Sandbox
 
-AmericasM runs scripts in a sandbox without parts of the Lua 5.4 standard library. The entries include all of [lua-types](https://github.com/TypeScriptToLua/lua-types) for Lua 5.4, so TypeScript doesn't report the functions that are missing at runtime:
+AmericasM runs scripts in a sandbox without parts of the Lua 5.4 standard library. Every entry declares the standard library itself, with only what the sandbox has, so TypeScript reports a function that is missing at runtime:
 
-- There is no `require`. Scripts that import other files need `luaBundle`, as above.
+- There is no `require`. Scripts that import other files need `luaBundle`, as above. The [`lib`](#lib) entry declares the `require` that `@americasm-lib/init.lua` installs.
 - `io`, `package`, `debug`, `load`, `loadfile`, `dofile`, `collectgarbage` and `string.dump` are gone.
-- `os` only has `os.time`, `os.clock`, `os.date` and `os.difftime`.
+- `os` only has `os.time`, `os.clock`, `os.date` and `os.difftime`. `os.clock` counts the seconds since the resource's Lua VM started.
+- Metatables can't have `__gc` or `__close`.
+- The pattern functions of `string` and `string.rep` raise an error past the sandbox's limits, such as a subject over 64 KiB. Their doc comments list them.
 
-`utf8.offset` compiles to a wrong call, `utf8:offset(...)`, because of how `lua-types` declares it. Give it its `this` type first: `(utf8 as unknown as { offset(this: void, s: string, n: number, i?: number): number }).offset('abc', 2)`.
-
-The entries also include TypeScriptToLua's [language extensions](https://typescripttolua.github.io/docs/advanced/language-extensions), such as `LuaMultiReturn`. You don't need to add either to `types` yourself.
+The entries also include TypeScriptToLua's [language extensions](https://typescripttolua.github.io/docs/advanced/language-extensions), such as `LuaMultiReturn`. You don't need to add them to `types` yourself.
 
 ### Globals
 
@@ -216,6 +218,8 @@ The `lib` global of `@americasm-lib`, with helpers for zones, targets, server ca
 ```
 
 The entry is the same for every side. Some members only work on one side, such as `lib.callback.register` on the server and `lib.callback.await` on the client; their descriptions say so.
+
+The import also installs a global `require`, which the entry declares: `require('modules.utils')` runs `modules/utils.lua` of your resource once and returns what it returns.
 
 ### Compat
 
