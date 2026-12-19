@@ -19,10 +19,30 @@ interface AmericasmStateBag {
 
 /**
  * The keys of `GlobalState`. Extend it to type the keys your resource reads or writes; other keys
- * stay `any`. Kept apart from `AmericasmStateBag`, so the keys don't reach other state bags.
+ * stay `any`. Kept apart from `AmericasmStateBag`, so the keys don't reach other state bags. Pass
+ * your keys through `AmericasmDefineGlobalState`, so each key is checked.
  */
 // eslint-disable-next-line @typescript-eslint/no-empty-object-type -- filled by declaration merging
 interface AmericasmGlobalState extends AmericasmStateBag {}
+
+/**
+ * Checks the keys you add to `AmericasmGlobalState`, and gives them back: every key must be
+ * optional, as it is `nil` until something sets it, and no value can be a function, as functions
+ * can't cross the state bag. Otherwise TypeScript reports the key. Extend the interface with it:
+ *
+ * ```ts
+ * interface AmericasmGlobalState extends AmericasmDefineGlobalState<{
+ *   weather?: string;
+ * }> {}
+ * ```
+ */
+type AmericasmDefineGlobalState<
+  Keys extends {
+    [Key in keyof Keys]: Partial<Pick<Keys, Key>> extends Pick<Keys, Key>
+      ? AmericasmNotFunction<Keys[Key], "A GlobalState value can't be a function">
+      : 'Declare the key as optional: it is nil until something sets it';
+  }
+> = Keys;
 
 /**
  * The global state bag. Reading `GlobalState.key` gives the value of a key, as

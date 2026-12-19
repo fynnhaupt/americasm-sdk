@@ -52,10 +52,30 @@ declare function emitNet(eventName: string, target: number, ...args: any[]): voi
 
 /**
  * The exports that resources offer to server scripts, by resource name. Extend it to type the
- * exports of your resources. The `server/exports` entry adds the built-in resources.
+ * exports of your resources. The `server/exports` entry adds the built-in resources. Pass your
+ * exports through `AmericasmDefineExports`, so each function is checked.
  */
 // eslint-disable-next-line @typescript-eslint/no-empty-object-type -- filled by declaration merging
 interface AmericasmServerExports {}
+
+/**
+ * Checks the exports you add to `AmericasmServerExports`, by resource name, and gives them back:
+ * every export must be a function, which may be async, or TypeScript reports the export. Extend the
+ * interface with it:
+ *
+ * ```ts
+ * interface AmericasmServerExports extends AmericasmDefineExports<{
+ *   shop: { price(item: string): number };
+ * }> {}
+ * ```
+ */
+type AmericasmDefineExports<
+  Exports extends {
+    [Resource in keyof Exports]: {
+      [Name in keyof Exports[Resource]]: (...args: never[]) => unknown;
+    };
+  }
+> = Exports;
 
 /** The `exports` global, called as a function. */
 interface AmericasmExportsRegistrar {

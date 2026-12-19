@@ -87,12 +87,35 @@ interface AmericasmRegisteredCommand {
   name: string;
 }
 
+// Define types
+
+/** Forbids every key of `T` but `Keys`: each other key must be `never`. */
+type AmericasmExact<T, Keys extends PropertyKey> = Record<Exclude<keyof T, Keys>, never>;
+
+/** `Value`, or `Message` when `Value` is or includes a function, so the check names the rule. */
+type AmericasmNotFunction<Value, Message extends string> = [
+  Extract<Value, (...args: never[]) => unknown>
+] extends [never]
+  ? Value
+  : Message;
+
+/**
+ * `Fn` when it is a function that declares `this: void`, or a message saying so. Without it,
+ * TypeScriptToLua passes an extra `self` argument, and every argument shifts by one.
+ */
+type AmericasmVoidThis<Fn> = Fn extends (...args: never[]) => unknown
+  ? unknown extends ThisParameterType<Fn>
+    ? 'Declare `this: void` as the first parameter'
+    : Fn
+  : (this: void, ...args: any[]) => any;
+
 // Events
 
 /**
  * The events that scripts on both sides handle, by name, with their handlers. Extend it to type an
  * event that both sides handle, once: client, server and shared scripts all see it. Holds
- * AmericasM's shared events.
+ * AmericasM's shared events. Pass your events through `AmericasmDefineEvents`, so each handler is
+ * checked.
  */
 interface AmericasmSharedEvents {
   /** A resource started (this one included). */
@@ -105,7 +128,7 @@ interface AmericasmSharedEvents {
  * The events that only client scripts handle, by name, with their handlers. Extend it to type an
  * event that client scripts handle; one that both sides handle goes in `AmericasmSharedEvents`.
  * Client scripts see these together with the shared ones. The `client` entry adds AmericasM's
- * client events.
+ * client events. Pass your events through `AmericasmDefineEvents`, so each handler is checked.
  */
 // eslint-disable-next-line @typescript-eslint/no-empty-object-type -- filled by declaration merging
 interface AmericasmClientEvents {}
@@ -114,7 +137,7 @@ interface AmericasmClientEvents {}
  * The events that only server scripts handle, by name, with their handlers. Extend it to type an
  * event that server scripts handle; one that both sides handle goes in `AmericasmSharedEvents`.
  * Server scripts see these together with the shared ones. The `server` entry adds AmericasM's
- * server events.
+ * server events. Pass your events through `AmericasmDefineEvents`, so each handler is checked.
  */
 // eslint-disable-next-line @typescript-eslint/no-empty-object-type -- filled by declaration merging
 interface AmericasmServerEvents {}
@@ -135,12 +158,28 @@ type AmericasmEventHandler<Name extends string> = Name extends keyof AmericasmEv
   ? AmericasmEvents[Name]
   : (this: void, ...args: any[]) => void;
 
+/**
+ * Checks the events you add to `AmericasmSharedEvents`, `AmericasmClientEvents` or
+ * `AmericasmServerEvents`, and gives them back: every handler must declare `this: void`, or
+ * TypeScript reports the event. Extend the interface with it:
+ *
+ * ```ts
+ * interface AmericasmClientEvents extends AmericasmDefineEvents<{
+ *   'bank:paid': (this: void, amount: number) => void;
+ * }> {}
+ * ```
+ */
+type AmericasmDefineEvents<
+  Events extends { [Name in keyof Events]: AmericasmVoidThis<Events[Name]> }
+> = Events;
+
 // Exports
 
 /**
  * The exports that resources offer to both sides, by resource name. Extend it to type an export
  * from a shared script, once: client, server and shared scripts all see it. The `shared/exports`
- * entry adds the built-in resources.
+ * entry adds the built-in resources. Pass your exports through `AmericasmDefineExports`, so each
+ * function is checked.
  */
 // eslint-disable-next-line @typescript-eslint/no-empty-object-type -- filled by declaration merging
 interface AmericasmSharedExports {}
@@ -149,7 +188,7 @@ interface AmericasmSharedExports {}
  * The exports that resources offer to client scripts only, by resource name. Extend it to type an
  * export from a client script; one from a shared script goes in `AmericasmSharedExports`. Client
  * scripts see these together with the shared ones. The `client/exports` entry adds the built-in
- * resources.
+ * resources. Pass your exports through `AmericasmDefineExports`, so each function is checked.
  */
 // eslint-disable-next-line @typescript-eslint/no-empty-object-type -- filled by declaration merging
 interface AmericasmClientExports {}
@@ -158,7 +197,7 @@ interface AmericasmClientExports {}
  * The exports that resources offer to server scripts only, by resource name. Extend it to type an
  * export from a server script; one from a shared script goes in `AmericasmSharedExports`. Server
  * scripts see these together with the shared ones. The `server/exports` entry adds the built-in
- * resources.
+ * resources. Pass your exports through `AmericasmDefineExports`, so each function is checked.
  */
 // eslint-disable-next-line @typescript-eslint/no-empty-object-type -- filled by declaration merging
 interface AmericasmServerExports {}
@@ -185,6 +224,25 @@ type AmericasmSideExports<SideExports> = {
   ]: (Resource extends keyof AmericasmSharedExports ? AmericasmSharedExports[Resource] : unknown) &
     (Resource extends keyof SideExports ? SideExports[Resource] : unknown);
 };
+
+/**
+ * Checks the exports you add to `AmericasmSharedExports`, `AmericasmClientExports` or
+ * `AmericasmServerExports`, by resource name, and gives them back: every function must declare
+ * `this: void`, or TypeScript reports the export. Extend the interface with it:
+ *
+ * ```ts
+ * interface AmericasmSharedExports extends AmericasmDefineExports<{
+ *   shop: { price(this: void, item: string): number };
+ * }> {}
+ * ```
+ */
+type AmericasmDefineExports<
+  Exports extends {
+    [Resource in keyof Exports]: {
+      [Name in keyof Exports[Resource]]: AmericasmVoidThis<Exports[Resource][Name]>;
+    };
+  }
+> = Exports;
 
 // Commands
 

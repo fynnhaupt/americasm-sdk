@@ -95,41 +95,52 @@ Every entry also declares the globals that AmericasM gives each script without a
 
 There is no `console`, because Lua has none at runtime. Use `print`.
 
-`GlobalState` takes any key, typed `any`. Type the keys your resource uses by extending `AmericasmGlobalState` in a `.d.ts` file that every side's `tsconfig.json` includes, because both sides see the same values:
+`GlobalState` takes any key, typed `any`. Type the keys your resource uses by extending `AmericasmGlobalState` with `AmericasmDefineGlobalState` in a `.d.ts` file that every side's `tsconfig.json` includes, because both sides see the same values:
 
 ```ts
-interface AmericasmGlobalState {
-  weather: string;
-}
+interface AmericasmGlobalState extends AmericasmDefineGlobalState<{
+  weather?: string;
+}> {}
 ```
 
-Then `GlobalState.weather` is a `string` on every side. Every resource on the server shares `GlobalState`, so declare only the keys your resource reads or writes.
+Then `GlobalState.weather` is a `string | undefined` on every side. A key is `nil` until something sets it, so `AmericasmDefineGlobalState` reports a key that isn't optional, and a value that is a function, which can't cross the state bag. Every resource on the server shares `GlobalState`, so declare only the keys your resource reads or writes.
+
+### Checked declarations
+
+You declare your own events, exports, NUI callbacks, messages and `GlobalState` keys by extending interfaces of this package in a `.d.ts` file. Pass your entries through the define type of each interface, as the examples below do: `AmericasmDefineEvents`, `AmericasmDefineExports`, `AmericasmDefineNuiCallbacks`, `AmericasmDefineNuiMessages` and `AmericasmDefineGlobalState`. It reports an entry that has the wrong shape, such as a handler without `this: void` or a misspelled `payload`, at your declaration. Without it, such an entry compiles and only gives wrong types.
+
+Extending the interfaces directly, as in `interface AmericasmClientEvents { … }`, still works, but nothing checks the entries. The check has two limits:
+
+- `skipLibCheck` skips your own `.d.ts` files too, so leave it off. This package doesn't need it.
+- TypeScript reports only the first bad entry of each declaration. Fix it, and the next one shows.
 
 ### Event types
 
 `AddEventHandler` knows the arguments of AmericasM's built-in events, such as `playerDropped`. Add your own in a `.d.ts` file, by the side whose scripts handle the event: one that both sides handle in `AmericasmSharedEvents`, a client one in `AmericasmClientEvents`, a server one in `AmericasmServerEvents`. Client scripts know the shared and the client events, server scripts the shared and the server events, and shared scripts only the shared ones. Declare each event once:
 
 ```ts
-interface AmericasmSharedEvents {
+interface AmericasmSharedEvents extends AmericasmDefineEvents<{
   'bank:ready': (this: void) => void;
-}
+}> {}
 
-interface AmericasmClientEvents {
+interface AmericasmClientEvents extends AmericasmDefineEvents<{
   'bank:paid': (this: void, amount: number) => void;
-}
+}> {}
 ```
 
-A client script's handler for `bank:paid` gets an `amount: number`; in a shared or server script, `bank:paid` takes any handler.
+A client script's handler for `bank:paid` gets an `amount: number`; in a shared or server script, `bank:paid` takes any handler. Every handler needs `this: void`, or TypeScriptToLua passes it an extra argument; `AmericasmDefineEvents` reports one without it.
 
 ### NUI callbacks
 
 `RegisterNUICallback` knows the callbacks you declare in `AmericasmNuiCallbacks`, in a `.d.ts` file: `payload` is what the page sends and the handler gets as `data`, `reply` what the handler passes to `cb`. Include the same file in the `tsconfig.json` of your page, which uses [`@americasm-sdk/ts-types`](https://www.npmjs.com/package/@americasm-sdk/ts-types), so both ends of each callback share its types. Callbacks of other resources can have the same names, so prefix yours:
 
 ```ts
-interface AmericasmNuiCallbacks {
+interface AmericasmNuiCallbacks extends AmericasmDefineNuiCallbacks<{
   'shop:buy': { payload: { item: string }; reply: { balance: number } };
-}
+}> {}
 ```
+
+`AmericasmDefineNuiCallbacks` reports a callback with a key other than `payload` and `reply`, such as `paylod`, and a `payload` that isn't a table.
 
 ```ts
 RegisterNUICallback('shop:buy', (data, cb) => {
@@ -144,11 +155,13 @@ A callback without `payload` gets an empty `data`. When `reply` can be `undefine
 `SendNUIMessage` knows the messages you declare in `AmericasmNuiMessages`, in a `.d.ts` file, by type: each entry is the `data` of its message, and the message is `{ type, data }`. Use `undefined` for a message without `data`. The same messages cover DUI pages and the loading screen. Include the same file in the `tsconfig.json` of your pages, so they get the same types:
 
 ```ts
-interface AmericasmNuiMessages {
+interface AmericasmNuiMessages extends AmericasmDefineNuiMessages<{
   'hud:update': { speed: number };
   'hud:hide': undefined;
-}
+}> {}
 ```
+
+`AmericasmDefineNuiMessages` reports a message whose `data` is a function.
 
 ```ts
 SendNUIMessage({ type: 'hud:update', data: { speed: 64 } });
@@ -160,9 +173,9 @@ Once you declare a message, `SendNUIMessage` takes only declared ones as a table
 `SendLoadingScreenMessage` takes the same messages. Any client resource can send to the loading screen, so declare the messages of every resource that does, in a file that their client scripts and the loading screen all include:
 
 ```ts
-interface AmericasmNuiMessages {
+interface AmericasmNuiMessages extends AmericasmDefineNuiMessages<{
   'tips:show': { text: string };
-}
+}> {}
 ```
 
 ```ts
@@ -186,20 +199,20 @@ Register an export with `exports('price', (item: string) => 100)`. Call another 
 
 ```ts
 // The shop registers `price` in a shared script and `open` in a client script.
-interface AmericasmSharedExports {
+interface AmericasmSharedExports extends AmericasmDefineExports<{
   shop: {
     price(this: void, item: string): number;
   };
-}
+}> {}
 
-interface AmericasmClientExports {
+interface AmericasmClientExports extends AmericasmDefineExports<{
   shop: {
     open(this: void): void;
   };
-}
+}> {}
 ```
 
-A client script can call `exports['shop'].price` and `exports['shop'].open`; a shared or server script only `price`.
+A client script can call `exports['shop'].price` and `exports['shop'].open`; a shared or server script only `price`. Every function needs `this: void`; `AmericasmDefineExports` reports one without it.
 
 The exports of AmericasM's built-in resources, such as `americasm-admin` and `asx-core`, have their own entries. Each one only exists while the server runs that resource, so add the entry for your side only if you use them:
 

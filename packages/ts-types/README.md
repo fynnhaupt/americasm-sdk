@@ -71,10 +71,12 @@ onNet('shop:buy', (item: string) => {
 `AddEventHandler` and `on` know the arguments of AmericasM's built-in events, such as `playerDropped`. Add your own to `AmericasmServerEvents` in a `.d.ts` file:
 
 ```ts
-interface AmericasmServerEvents {
+interface AmericasmServerEvents extends AmericasmDefineEvents<{
   'bank:paid': (playerId: number, amount: number) => void;
-}
+}> {}
 ```
+
+`AmericasmDefineEvents` reports an event whose handler isn't a function (see [Checked declarations](#checked-declarations)).
 
 ### Exports
 
@@ -83,12 +85,14 @@ Register an export with `exports('price', (item: string) => 100)`. Call another 
 `exports` only knows the resources you tell it about. Add your own to `AmericasmServerExports` in a `.d.ts` file:
 
 ```ts
-interface AmericasmServerExports {
+interface AmericasmServerExports extends AmericasmDefineExports<{
   shop: {
     price(item: string): number;
   };
-}
+}> {}
 ```
+
+`AmericasmDefineExports` reports an export that isn't a function.
 
 The exports of AmericasM's built-in resources, such as `americasm-admin` and `asx-core`, have their own entry. Each one only exists while the server runs that resource, so add the entry only if you use them:
 
@@ -97,6 +101,15 @@ The exports of AmericasM's built-in resources, such as `americasm-admin` and `as
 ```
 
 They are typed as the values reach Node, like the functions below.
+
+### Checked declarations
+
+Pass your entries through the define type of each interface you extend, as the examples above do: `AmericasmDefineEvents` and `AmericasmDefineExports` on the server, `AmericasmDefineNuiCallbacks` and `AmericasmDefineNuiMessages` on [pages](#pages). It reports an entry that has the wrong shape at your declaration. Without it, such an entry compiles and only gives wrong types.
+
+Extending the interfaces directly, as in `interface AmericasmServerEvents { … }`, still works, but nothing checks the entries. The check has two limits:
+
+- `skipLibCheck` skips your own `.d.ts` files too, so leave it off. This package doesn't need it.
+- TypeScript reports only the first bad entry of each declaration. Fix it, and the next one shows.
 
 ### MySQL
 
@@ -173,13 +186,13 @@ What a client script sends with `SendNUIMessage`, `SendDuiMessage` or `SendLoadi
 Declare the messages your client scripts send to your pages in `AmericasmNuiMessages`, in a `.d.ts` file, by type: each entry is the `data` of its message, and the message is `{ type, data }`. Use `undefined` for a message without `data`. Include the same file in the `tsconfig.json` of your client scripts, which use [`@americasm-sdk/tstl-types`](https://www.npmjs.com/package/@americasm-sdk/tstl-types), so both ends share the types:
 
 ```ts
-interface AmericasmNuiMessages {
+interface AmericasmNuiMessages extends AmericasmDefineNuiMessages<{
   'hud:update': { speed: number };
   'hud:hide': undefined;
-}
+}> {}
 ```
 
-`AmericasmNuiMessage` is then the union of the declared messages, which you narrow by `type`:
+`AmericasmDefineNuiMessages` reports a message whose `data` is a function (see [Checked declarations](#checked-declarations)). `AmericasmNuiMessage` is then the union of the declared messages, which you narrow by `type`:
 
 ```ts
 window.addEventListener('message', (event: MessageEvent<AmericasmNuiMessage>) => {
@@ -202,12 +215,12 @@ NUI pages, DUI pages and loading screens can call a handler that a client script
 Declare your callbacks in `AmericasmNuiCallbacks`, in a `.d.ts` file: `payload` is what the page sends, `reply` what the handler passes to `cb`. Include the same file in the `tsconfig.json` of your client scripts, which use [`@americasm-sdk/tstl-types`](https://www.npmjs.com/package/@americasm-sdk/tstl-types), so both ends of each callback share its types. Callbacks of other resources can have the same names, so prefix yours:
 
 ```ts
-interface AmericasmNuiCallbacks {
+interface AmericasmNuiCallbacks extends AmericasmDefineNuiCallbacks<{
   'shop:buy': { payload: { item: string }; reply: { balance: number } };
-}
+}> {}
 ```
 
-Then pass the name to `AmericasmNuiCallback` and `AmericasmNuiReply`:
+`AmericasmDefineNuiCallbacks` reports a callback with a key other than `payload` and `reply`, such as `paylod`, and a `payload` that isn't an object. Then pass the name to `AmericasmNuiCallback` and `AmericasmNuiReply`:
 
 ```ts
 const message: AmericasmNuiCallback<'shop:buy'> = {
