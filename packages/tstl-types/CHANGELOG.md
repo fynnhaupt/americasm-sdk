@@ -1,5 +1,19 @@
 # @americasm-sdk/tstl-types
 
+## 1.0.0-rc.12
+
+### Minor Changes
+
+- [#107](https://github.com/fynnhaupt/americasm-sdk/pull/107) [`d381b68`](https://github.com/fynnhaupt/americasm-sdk/commit/d381b68924def0d28bd1ab1b44a998fcb9d6b5ea) Thanks [@fynnhaupt](https://github.com/fynnhaupt)! - Add define types that check the entries you declare: `AmericasmDefineNuiCallbacks` and `AmericasmDefineNuiMessages` in both packages, `AmericasmDefineEvents` and `AmericasmDefineExports` for events and exports, and `AmericasmDefineGlobalState` in `tstl-types`. Extend an interface with one, as in `interface AmericasmNuiCallbacks extends AmericasmDefineNuiCallbacks<{ … }> {}`, and TypeScript reports a wrong entry at your declaration instead of giving wrong types: a NUI callback key other than `payload` and `reply`, a `payload` that isn't an object, a message `data` or `GlobalState` value that is a function, a `GlobalState` key that isn't optional, and in `tstl-types` a handler or export without `this: void`. Extending the interfaces directly still works, unchecked.
+
+- [#101](https://github.com/fynnhaupt/americasm-sdk/pull/101) [`e5ebe12`](https://github.com/fynnhaupt/americasm-sdk/commit/e5ebe126ab4f3b8fc3eb8fa6c278b7cfc27cdf3c) Thanks [@fynnhaupt](https://github.com/fynnhaupt)! - Declare the Lua standard library as AmericasM's sandbox offers it, instead of referencing `lua-types`. `io`, `package`, `debug`, `require`, `load`, `loadfile`, `dofile`, `collectgarbage`, `string.dump`, every `os` function but `time`, `clock`, `date` and `difftime`, and the metatable fields `__gc` and `__close` are now type errors, as they fail at runtime. `warn`, `coroutine.close` and the `lax` arguments of `utf8` are new, `utf8.offset` compiles to a plain call, and the `lib` entry declares the global `require` that `@americasm-lib/init.lua` installs.
+
+  `lua-types` is no longer a peer dependency. Remove it from your project and from `types`: it clashes with the new declarations.
+
+### Patch Changes
+
+- [#105](https://github.com/fynnhaupt/americasm-sdk/pull/105) [`518b4cc`](https://github.com/fynnhaupt/americasm-sdk/commit/518b4cc88307c3b51a114a75486c57dfa714cd4b) Thanks [@fynnhaupt](https://github.com/fynnhaupt)! - `os.date('!*t')` now returns the date table, `LuaDateInfoResult`, as `os.date('*t')` does, instead of `string`.
+
 ## 1.0.0-rc.11
 
 ### Minor Changes
