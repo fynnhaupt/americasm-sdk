@@ -9,7 +9,8 @@
  * `sdk/typescript/lib.d.ts` at v3.7.1, until https://github.com/Vonsek/AmericasM/issues/322.
  *
  * A resource gets `lib` by importing `@americasm-lib/init.lua`; without it, `lib` is nil at
- * runtime.
+ * runtime. The import also installs the global `require`, declared at the end after
+ * `resources/americasm-lib/init.lua` at v3.7.1, which sdk.json doesn't describe (see 0011).
  */
 
 /** Callbacks between the client and the server, as `lib.callback`. */
@@ -194,3 +195,11 @@ interface AmericasmLib {
  * `@americasm-lib/init.lua`, on any side.
  */
 declare const lib: AmericasmLib;
+
+/**
+ * Runs a Lua module of this resource once and returns what it returns; later calls with the same
+ * name return the same value. Dots in the name become folders, so `require('modules.utils')` runs
+ * `modules/utils.lua`. The sandbox has no `require` of its own: `@americasm-lib/init.lua`
+ * installs this one, the same as `lib.require`.
+ */
+declare function require(this: void, modname: string): any;
