@@ -3,12 +3,19 @@
 **Built-in resource**:
 A resource that ships with AmericasM, listed under `resourceExports` in `sdk.json`, such as `americasm-admin`.
 
+**Define type**:
+A generic type that a project passes its entries for a mergeable interface to, so a wrong entry fails to compile, such as `AmericasmDefineNuiCallbacks`.
+_Avoid_: helper, helper type
+
 **Export**:
 A function that a resource registers with `exports('fn', fn)` so that other resources can call it.
 _Avoid_: resource export
 
 **Helper type**:
 A type that a signature in `sdk.json` names but that `sdk.json` doesn't define, such as `AmericasmCompat` or `AmericasmMySqlCall`.
+
+**Mergeable interface**:
+An interface that a package declares for projects to fill in with their own entries by declaration merging, such as `AmericasmNuiCallbacks` or `AmericasmGlobalState`.
 
 **Node core**:
 The copy of `@types/node` and its `undici-types` in ts-types that declares Node's API as AmericasM's Node host offers it, for the `server` entry.

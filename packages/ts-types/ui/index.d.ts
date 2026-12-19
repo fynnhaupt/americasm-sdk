@@ -1,6 +1,19 @@
 /// <reference lib="dom" />
 
-// The messages between a page and its resource: `pageMessages` in sdk.json.
+// The messages between a page and its resource: `pageMessages` in sdk.json, and the define types
+// that check the callbacks and messages a project declares.
+
+// Define types
+
+/** Forbids every key of `Entry` but `Keys`: each other key must be `never`. */
+type AmericasmExact<Entry, Keys extends PropertyKey> = Record<Exclude<keyof Entry, Keys>, never>;
+
+/** `Value`, or `Message` when `Value` is or includes a function, so the check names the rule. */
+type AmericasmNotFunction<Value, Message extends string> = [
+  Extract<Value, (...args: never[]) => unknown>
+] extends [never]
+  ? Value
+  : Message;
 
 // Callbacks
 
@@ -8,10 +21,31 @@
  * The NUI callbacks that a project knows, by name: `payload` is what the page sends and the handler
  * gets as `data`, `reply` is what the handler passes to `cb`. Add yours in a `.d.ts` file that the
  * client scripts and the page both include, so the two sides agree. Callbacks of other resources
- * share the names, so prefix yours (e.g. `shop:buy`).
+ * share the names, so prefix yours (e.g. `shop:buy`). Pass your callbacks through
+ * `AmericasmDefineNuiCallbacks`, so each entry is checked.
  */
 // eslint-disable-next-line @typescript-eslint/no-empty-object-type -- filled by declaration merging
 interface AmericasmNuiCallbacks {}
+
+/**
+ * Checks the callbacks you add to `AmericasmNuiCallbacks`, and gives them back: an entry has only
+ * `payload` and `reply`, and `payload` is an object, or TypeScript reports the callback. Extend the
+ * interface with it:
+ *
+ * ```ts
+ * interface AmericasmNuiCallbacks extends AmericasmDefineNuiCallbacks<{
+ *   'shop:buy': { payload: { item: string }; reply: { ok: boolean } };
+ * }> {}
+ * ```
+ */
+type AmericasmDefineNuiCallbacks<
+  Callbacks extends {
+    [Name in keyof Callbacks]: { payload?: object; reply?: unknown } & AmericasmExact<
+      Callbacks[Name],
+      'payload' | 'reply'
+    >;
+  }
+> = Callbacks;
 
 /** The name of a known NUI callback, or any other name. */
 type AmericasmNuiCallbackName = keyof AmericasmNuiCallbacks | (string & {});
@@ -110,9 +144,30 @@ type AmericasmNuiReply<Name extends AmericasmNuiCallbackName = string> = {
  * client script encodes as JSON for `SendDuiMessage`, and the NUI page, DUI page or loading screen
  * gets unchanged as a `message` event's `data`. Use `undefined` for a message without `data`. Add
  * yours in a `.d.ts` file that the client scripts and the pages all include, so the sides agree.
+ * Pass your messages through `AmericasmDefineNuiMessages`, so each entry is checked.
  */
 // eslint-disable-next-line @typescript-eslint/no-empty-object-type -- filled by declaration merging
 interface AmericasmNuiMessages {}
+
+/**
+ * Checks the messages you add to `AmericasmNuiMessages`, and gives them back: no message's `data`
+ * can be a function, or TypeScript reports the message. Extend the interface with it:
+ *
+ * ```ts
+ * interface AmericasmNuiMessages extends AmericasmDefineNuiMessages<{
+ *   'hud:update': { speed: number };
+ *   'hud:hide': undefined;
+ * }> {}
+ * ```
+ */
+type AmericasmDefineNuiMessages<
+  Messages extends {
+    [Type in keyof Messages]: AmericasmNotFunction<
+      Messages[Type],
+      "A message's `data` can't be a function"
+    >;
+  }
+> = Messages;
 
 /**
  * A known message as `{ type, data }`, or any object while `AmericasmNuiMessages` is empty. `data`

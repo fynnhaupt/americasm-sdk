@@ -312,7 +312,8 @@ interface AmericasmHttpResponse {
 
 /**
  * The events that server scripts handle, by name, with their handlers: AmericasM's server and
- * shared events. Extend it to type an event that your server scripts handle.
+ * shared events. Extend it to type an event that your server scripts handle. Pass your events
+ * through `AmericasmDefineEvents`, so each handler is checked.
  */
 interface AmericasmServerEvents {
   /** A resource started (this one included). */
@@ -414,6 +415,20 @@ interface AmericasmServerEvents {
 type AmericasmEventHandler<Name extends string> = Name extends keyof AmericasmServerEvents
   ? AmericasmServerEvents[Name]
   : (...args: any[]) => void;
+
+/**
+ * Checks the events you add to `AmericasmServerEvents`, and gives them back: every handler must be
+ * a function, which may be async, or TypeScript reports the event. Extend the interface with it:
+ *
+ * ```ts
+ * interface AmericasmServerEvents extends AmericasmDefineEvents<{
+ *   'bank:paid': (playerId: number, amount: number) => void;
+ * }> {}
+ * ```
+ */
+type AmericasmDefineEvents<
+  Events extends { [Name in keyof Events]: (...args: never[]) => unknown }
+> = Events;
 
 // Audio
 
