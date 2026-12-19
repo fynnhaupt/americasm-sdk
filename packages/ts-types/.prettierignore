@@ -33,3 +33,5 @@ yarn-error.log*
 
 # eslint
 .eslintcache
+# the Node core: @types/node and undici-types, kept close to upstream (see docs/decisions/0012 of americasm-sdk)
+/core

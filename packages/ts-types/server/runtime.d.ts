@@ -1,4 +1,4 @@
-/// <reference types="node" />
+/// <reference types="../core" />
 /// <reference types="./functions" />
 
 /* eslint-disable @typescript-eslint/no-explicit-any -- event arguments are free-form */
@@ -75,10 +75,8 @@ interface AmericasmExportsRegistrar {
  * server scripts call server exports. Looking up an export never fails: when the resource isn't
  * running or has no such export, the call throws. A call gives `undefined` for no result, the value
  * for one, and an array for several.
- *
- * Replaces the `exports` of `@types/node`, so a project that loads both needs `skipLibCheck: true`.
  */
-// eslint-disable-next-line no-var -- @types/node declares it with var, and the two must merge
+// eslint-disable-next-line no-var -- AmericasM sets it on globalThis, so it is a property of it
 declare var exports: AmericasmExportsRegistrar & AmericasmServerExports;
 
 // Scheduling

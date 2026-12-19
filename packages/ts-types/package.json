@@ -38,26 +38,19 @@
     }
   },
   "files": [
-    "**/*.d.ts"
+    "**/*.d.ts",
+    "core/LICENSE",
+    "core/undici-types/LICENSE"
   ],
   "scripts": {
-    "type-check": "node scripts/type-check.mjs",
+    "type-check": "tsc --noEmit",
     "lint": "eslint --cache --max-warnings 0 --no-warn-ignored .",
     "lint:fix": "eslint --cache --max-warnings 0 --no-warn-ignored --fix .",
     "format": "prettier --check --ignore-unknown .",
     "format:fix": "prettier --write --ignore-unknown ."
   },
-  "peerDependencies": {
-    "@types/node": ">=22"
-  },
-  "peerDependenciesMeta": {
-    "@types/node": {
-      "optional": true
-    }
-  },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
-    "@types/node": "^26.6.12",
     "eslint": "^10.17.0",
     "globals": "^17.15.0",
     "lint-staged": "^17.7.0",

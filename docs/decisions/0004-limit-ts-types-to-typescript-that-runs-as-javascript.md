@@ -14,7 +14,7 @@
 
 ## Consequences
 
-- `@types/node` is an optional peer dependency, because pages don't need it. Package managers no longer warn server authors when it is missing.
+- Only the `server` entry reaches Node's API, the Node core, so pages get no Node globals (see [0012](0012-declare-node-after-the-americasm-host.md)).
 - The `server` entry repeats the server and shared functions of `tstl-types` whose `runtimes` in `sdk.json` include `node`, with other types: `nil` is `null`, and several results are an array.
 - The globals that AmericasM adds on Node follow `nodeGlobals` and the `node` forms of `scriptGlobals`; the pages follow `pageGlobals` and `pageMessages`. Until 3.7.0, `sdk.json` didn't describe them, so they followed AmericasM's guides and code and were frozen.
 - `CreateThread` and `SetTimeout` are not declared, because their `runtimes` lack `node`. `Wait` is declared as its `nodeGlobals` entry, which returns a promise.

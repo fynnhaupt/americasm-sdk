@@ -23,16 +23,10 @@ Add the entries you need to `types` in your `tsconfig.json`. Start with `server`
 For server scripts:
 
 ```sh
-pnpm add -D @americasm-sdk/ts-types @types/node typescript
-```
-
-Pick the version of `@types/node` that matches the server's Node.js version. `.ts` scripts need Node.js 22.13 or newer, and 22.18 or newer when they use `import` or `export`.
-
-Pages don't need `@types/node`:
-
-```sh
 pnpm add -D @americasm-sdk/ts-types typescript
 ```
+
+The package declares Node.js itself, so don't install `@types/node`. If your project has it, remove it from your dependencies and from `types`: loading both declares Node twice. The `server` types describe Node.js 26, so run your server's Node resources on Node.js 26 or newer. They need TypeScript 5.8 or newer.
 
 ## Server scripts
 
@@ -48,15 +42,12 @@ Add the `server` entry to `types` in the `tsconfig.json` of your server scripts:
     "strict": true,
     "noEmit": true,
     "erasableSyntaxOnly": true,
-    "skipLibCheck": true,
     "types": ["@americasm-sdk/ts-types/server"]
   }
 }
 ```
 
 AmericasM runs your `.ts` files directly, so there is nothing to build. `erasableSyntaxOnly` reports syntax that Node can't run, such as `enum`; it needs TypeScript 5.8 or newer.
-
-`skipLibCheck` is required. The package replaces the `exports` of `@types/node` with its own type (see [Exports](#exports)), and TypeScript reports that clash as an error inside `@types/node`.
 
 The declarations are global, so your scripts use them without an import:
 
@@ -134,6 +125,15 @@ The descriptions of the functions come from AmericasM and are written for Lua. O
 - `Wait` returns a promise, so use `await Wait(1000)`.
 - `Citizen` has only `trace`, `wait`, `setTick` and `clearTick`.
 - `CreateThread` and `SetTimeout` don't exist. Use `setTick` and Node's `setTimeout`.
+
+### Differences from Node
+
+Every module and global of Node.js is there, except:
+
+- `module`, `__filename` and `__dirname` don't exist: AmericasM runs your scripts without Node's CommonJS wrapper.
+- `require` resolves from the resource's folder.
+- `exports` is AmericasM's (see [Exports](#exports)).
+- `console` writes to the server log. `process.stdout` writes to stderr, which the server shows only when the Node process stops.
 
 ### Loose types
 
