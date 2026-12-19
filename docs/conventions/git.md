@@ -29,13 +29,14 @@ Specs and tasks are issues; workflow labels carry a prefix so they sort together
 | ----------------------- | ---------- | --------------------------------------- |
 | `kind: spec`            | issue      | The issue is a spec.                    |
 | `kind: task`            | sub-issue  | The issue is a task of its parent spec. |
+| `status: ready`         | task issue | The task is ready to start.             |
 | `status: in-progress`   | task issue | The task has started and is not merged. |
 | `status: in-review`     | PR         | The PR waits for review.                |
 | `status: rework-needed` | PR         | Review asked for changes.               |
 
 - The task issue says the task has started; review status lives on the PR only.
-- An open `kind: task` issue with no status label and no linked PR is ready to start.
-- Starting a task: add `status: in-progress` to the issue.
+- An open `kind: task` issue labelled `status: ready`, with no linked PR and no open blocker, is ready to start. A spec with no tasks is its own task.
+- Starting a task: swap the issue's `status: ready` for `status: in-progress`. The Agent workflow starts every ready task this way on its own.
 - Its PR stays a draft while the task is built. Marking it ready for review: add `status: in-review` to the PR; the issue keeps `status: in-progress` until the merge closes it.
 - Asking for changes: swap the PR's `status: in-review` for `status: rework-needed`; after the rework, swap it back.
 - Merging the PR closes the task issue; no status label is needed for done.
