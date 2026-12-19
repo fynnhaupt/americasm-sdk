@@ -1,5 +1,13 @@
 # @americasm-sdk/ts-types
 
+## 0.1.0-rc.10
+
+### Minor Changes
+
+- [#107](https://github.com/fynnhaupt/americasm-sdk/pull/107) [`d381b68`](https://github.com/fynnhaupt/americasm-sdk/commit/d381b68924def0d28bd1ab1b44a998fcb9d6b5ea) Thanks [@fynnhaupt](https://github.com/fynnhaupt)! - Add define types that check the entries you declare: `AmericasmDefineNuiCallbacks` and `AmericasmDefineNuiMessages` in both packages, `AmericasmDefineEvents` and `AmericasmDefineExports` for events and exports, and `AmericasmDefineGlobalState` in `tstl-types`. Extend an interface with one, as in `interface AmericasmNuiCallbacks extends AmericasmDefineNuiCallbacks<{ … }> {}`, and TypeScript reports a wrong entry at your declaration instead of giving wrong types: a NUI callback key other than `payload` and `reply`, a `payload` that isn't an object, a message `data` or `GlobalState` value that is a function, a `GlobalState` key that isn't optional, and in `tstl-types` a handler or export without `this: void`. Extending the interfaces directly still works, unchecked.
+
+- [#103](https://github.com/fynnhaupt/americasm-sdk/pull/103) [`fcc780f`](https://github.com/fynnhaupt/americasm-sdk/commit/fcc780f44ee39d8da5e78dca5633cf974e8994bb) Thanks [@fynnhaupt](https://github.com/fynnhaupt)! - Declare Node.js in the package, after `@types/node` 26.6.12 and AmericasM's Node host, so the `server` entry needs no `skipLibCheck`. `module`, `__filename` and `__dirname` are gone, because AmericasM's scripts don't have them. Remove `@types/node` from your project and from `types`, run your Node resources on Node.js 26 or newer, and drop `skipLibCheck` if you only needed it for this package.
+
 ## 0.1.0-rc.9
 
 ### Minor Changes
