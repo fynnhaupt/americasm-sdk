@@ -33,3 +33,5 @@ yarn-error.log*
 
 # eslint
 .eslintcache
+# @types/node, copied as it is (see docs/decisions/0012 of americasm-sdk)
+/core

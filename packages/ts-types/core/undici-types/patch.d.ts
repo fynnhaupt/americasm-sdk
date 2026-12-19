@@ -1,4 +1,3 @@
-/// <reference types="node" />
 
 // See https://github.com/nodejs/undici/issues/1740
 

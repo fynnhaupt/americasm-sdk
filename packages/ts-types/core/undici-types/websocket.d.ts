@@ -1,4 +1,3 @@
-/// <reference types="node" />
 
 import type { Blob } from 'node:buffer'
 import type { ReadableStream, WritableStream } from 'node:stream/web'

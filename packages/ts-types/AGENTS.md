@@ -4,11 +4,12 @@
 
 ## Stack
 
-- TypeScript 6, checked with `tsc` through `scripts/type-check.mjs`
-- `@types/node` (optional peer dependency): only `server/` references it; development uses the oldest major version that AmericasM supports
+- TypeScript 6, checked with `tsc`
+- No dependencies: the package declares Node 26 itself, in the Node core (see [0012](../../docs/decisions/0012-declare-node-after-the-americasm-host.md))
 
 ## Layout
 
+- `core/` — the Node core: `@types/node` 26.6.12 in its own file layout, with `undici-types` 8.9.0 in `core/undici-types/`, each with its MIT `LICENSE`. Only `server/runtime.d.ts` references it, and it is not an entry. Keep it as upstream ships it, except these edits: `module.d.ts` declares no `__dirname`, `__filename`, `exports` or `module`; the imports of `undici-types` point to `core/undici-types/`; `core/undici-types/` has no `/// <reference types="node" />` and no `webidl.d.ts`, which nothing references and which doesn't type-check against `@types/node` 26.6.12. ESLint and Prettier skip it
 - `server/index.d.ts` — the entry for server scripts; references the files next to it
 - `server/functions.d.ts` — the server and shared functions from `sdk.json`, after the types they use and `AmericasmServerEvents`, which holds the server and shared built-in events: ts-types has no shared side, so there is no `AmericasmSharedEvents` (see [0008](../../docs/decisions/0008-declare-events-by-side.md))
 - `server/runtime.d.ts` — the globals AmericasM adds on Node, after `nodeGlobals` and the `node` forms of `scriptGlobals` in `sdk.json`, such as `onNet`, `setTick`, `source` and `Citizen`, and the `exports` global with the empty `AmericasmServerExports`
@@ -20,8 +21,6 @@
 The entries are listed in `exports` in `package.json`.
 
 Every `.d.ts` file in the package gets published. There is no build step and no `dist/`.
-
-`scripts/type-check.mjs` runs `tsc` for `pnpm type-check`. It is not published.
 
 ## Commands
 
@@ -38,6 +37,7 @@ Run from this directory:
 ## Rules
 
 - Don't reference Lua types or TypeScriptToLua extensions here.
-- Don't reference `server/` or `@types/node` in `ui/`: pages run in a browser.
+- Don't reference `server/` or `core/` in `ui/`: pages run in a browser.
 - Don't declare `CreateThread` or `SetTimeout`: AmericasM doesn't offer them on Node.
-- Declare `exports` with `var`, as `@types/node` does: its type then replaces `@types/node`'s `any`. TypeScript reports the clash inside `@types/node`, so a project that loads `server` with `@types/node` needs `skipLibCheck: true` (see [0005](../../docs/decisions/0005-type-the-exports-global.md)). Don't turn it on in this package's `tsconfig.json`: every file here is a declaration file, so it would check nothing. `scripts/type-check.mjs` ignores that one error instead.
+- Declare `exports` with `var`: AmericasM sets it on `globalThis`. The Node core declares no `exports`, so nothing clashes with it and projects need no `skipLibCheck` (see [0005](../../docs/decisions/0005-type-the-exports-global.md)).
+- Don't reference `@types/node` or `undici-types`: the Node core replaces both.

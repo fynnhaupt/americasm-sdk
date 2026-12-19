@@ -679,32 +679,9 @@ declare module "node:module" {
                 paths(request: string): string[] | null;
             }
         }
-        /**
-         * The directory name of the current module. This is the same as the
-         * `path.dirname()` of the `__filename`.
-         * @since v0.1.27
-         */
-        var __dirname: string;
-        /**
-         * The file name of the current module. This is the current module file's absolute
-         * path with symlinks resolved.
-         *
-         * For a main program this is not necessarily the same as the file name used in the
-         * command line.
-         * @since v0.0.1
-         */
-        var __filename: string;
-        /**
-         * The `exports` variable is available within a module's file-level scope, and is
-         * assigned the value of `module.exports` before the module is evaluated.
-         * @since v0.1.16
-         */
-        var exports: NodeJS.Module["exports"];
-        /**
-         * A reference to the current module.
-         * @since v0.1.16
-         */
-        var module: NodeJS.Module;
+        // AmericasM: `__dirname`, `__filename`, `exports` and `module` are left out. AmericasM's
+        // Node host runs listed scripts with `vm.Script` or as ES modules, where they don't
+        // exist, and declares its own `exports` (see docs/decisions/0012 of americasm-sdk).
         /**
          * @since v0.1.13
          */

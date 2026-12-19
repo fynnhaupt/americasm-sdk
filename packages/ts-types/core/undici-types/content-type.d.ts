@@ -1,4 +1,3 @@
-/// <reference types="node" />
 
 interface MIMEType {
   type: string

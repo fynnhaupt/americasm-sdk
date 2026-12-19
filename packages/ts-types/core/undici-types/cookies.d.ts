@@ -1,4 +1,3 @@
-/// <reference types="node" />
 
 import type { Headers } from './fetch'
 

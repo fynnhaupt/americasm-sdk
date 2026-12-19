@@ -13,7 +13,6 @@ declare module "node:worker_threads" {
     import { URL } from "node:url";
     import { CPUProfileHandle, CPUProfileOptions, HeapInfo, HeapProfileHandle, HeapProfileOptions } from "node:v8";
     import { Context } from "node:vm";
-    import { MessageEvent } from "undici-types";
     const isInternalThread: boolean;
     const isMainThread: boolean;
     const parentPort: null | MessagePort;
@@ -540,8 +539,8 @@ declare module "node:worker_threads" {
         transfer?: Transferable[];
     }
     interface BroadcastChannelEventMap {
-        "message": MessageEvent;
-        "messageerror": MessageEvent;
+        "message": import("./undici-types/index.js").MessageEvent;
+        "messageerror": import("./undici-types/index.js").MessageEvent;
     }
     interface BroadcastChannel
         extends EventTarget, InternalEventTargetEventProperties<BroadcastChannelEventMap>, NodeJS.RefCounted
@@ -601,8 +600,8 @@ declare module "node:worker_threads" {
     };
     interface MessagePortEventMap {
         "close": Event;
-        "message": MessageEvent;
-        "messageerror": MessageEvent;
+        "message": import("./undici-types/index.js").MessageEvent;
+        "messageerror": import("./undici-types/index.js").MessageEvent;
     }
     interface MessagePort extends NodeEventTarget, InternalEventTargetEventProperties<MessagePortEventMap> {
         close(): void;

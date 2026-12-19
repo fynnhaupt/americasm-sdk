@@ -13,7 +13,7 @@ const eslintConfig = defineConfig([
     },
     rules: { '@typescript-eslint/no-unused-vars': 'warn' }
   },
-  globalIgnores(['node_modules/**'])
+  globalIgnores(['node_modules/**', 'core/**'])
 ]);
 
 export default eslintConfig;
