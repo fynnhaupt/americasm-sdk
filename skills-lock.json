@@ -1,8 +1,8 @@
 {
   "skills": {
     "cleanup": {
-      "commit": "bbdcf483315724e4e0e9b58cc9349fa3401442a6",
-      "computedHash": "240aaec72b5f5870ea22b7312127e96b71dd308ef7f796dbe3b0fd9104e9e69b",
+      "commit": "89a5abefdfa6cf6c74742b6b0002fb14581a93d5",
+      "computedHash": "0374e5b53f06700fdc1e501316f341ec6ed3411f171df66c345902f96d5e4fae",
       "skillPath": "skills/cleanup/SKILL.md",
       "source": "fynnhaupt/skills",
       "sourceType": "github"
@@ -36,8 +36,8 @@
       "sourceType": "github"
     },
     "rework-pr": {
-      "commit": "bbdcf483315724e4e0e9b58cc9349fa3401442a6",
-      "computedHash": "881953f8e2dfdaf2641527f95a91027f1cd6a006790049276dace5f5a69e167b",
+      "commit": "89a5abefdfa6cf6c74742b6b0002fb14581a93d5",
+      "computedHash": "9f13ea2f6b385acf1197f1897c9695fb1923904dd17a035f8322ddfc8dc51501",
       "skillPath": "skills/rework-pr/SKILL.md",
       "source": "fynnhaupt/skills",
       "sourceType": "github"
@@ -57,15 +57,15 @@
       "sourceType": "github"
     },
     "to-pr": {
-      "commit": "bbdcf483315724e4e0e9b58cc9349fa3401442a6",
-      "computedHash": "e2ea7a7ea48ebd56139e4b73cb519c66797beb25302be893adb94d5bc252ddba",
+      "commit": "89a5abefdfa6cf6c74742b6b0002fb14581a93d5",
+      "computedHash": "ba76682549c7105405dd28bd2894629bb60a511f9c2577b1f135cd8fb199bb98",
       "skillPath": "skills/to-pr/SKILL.md",
       "source": "fynnhaupt/skills",
       "sourceType": "github"
     },
     "to-spec": {
-      "commit": "bbdcf483315724e4e0e9b58cc9349fa3401442a6",
-      "computedHash": "14fb5aeb8f3bfa80b8f9159252290626bf0d607cdda1d23d5238d48769a17170",
+      "commit": "89a5abefdfa6cf6c74742b6b0002fb14581a93d5",
+      "computedHash": "2b7a88b51ed3ec83a267acbf89e7e85da81497474f257bfd5f123903577d10cc",
       "skillPath": "skills/to-spec/SKILL.md",
       "source": "fynnhaupt/skills",
       "sourceType": "github"
