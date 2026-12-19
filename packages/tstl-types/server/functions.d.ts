@@ -1,5 +1,5 @@
 /// <reference types="@typescript-to-lua/language-extensions" />
-/// <reference types="lua-types/5.4" />
+/// <reference types="../core" />
 /// <reference types="../shared/functions" />
 
 /* eslint-disable @typescript-eslint/no-explicit-any -- event, callback and SQL values are free-form */
