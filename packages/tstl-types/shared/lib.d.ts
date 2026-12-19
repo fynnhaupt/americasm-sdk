@@ -1,6 +1,6 @@
 /// <reference types="./functions" />
 
-/* eslint-disable @typescript-eslint/no-explicit-any -- callback arguments and results are free-form */
+/* eslint-disable @typescript-eslint/no-explicit-any -- callback and module values are free-form */
 
 /*
  * The `lib` global of AmericasM 3.7.1, from the `lib` entry of `imports` in sdk.json, with its
@@ -10,7 +10,8 @@
  *
  * A resource gets `lib` by importing `@americasm-lib/init.lua`; without it, `lib` is nil at
  * runtime. The import also installs the global `require`, declared at the end after
- * `resources/americasm-lib/init.lua` at v3.7.1, which sdk.json doesn't describe (see docs/decisions/0011).
+ * `resources/americasm-lib/init.lua` at v3.7.1, which sdk.json doesn't describe (see
+ * docs/decisions/0011).
  */
 
 /** Callbacks between the client and the server, as `lib.callback`. */

@@ -10,7 +10,7 @@
 
 ## Consequences
 
-- Names follow the sandbox. Signatures and doc comments come from `lua-types` 2.15.0, which is MIT, so they are copied with its license notice; doc comments are rewritten only where the sandbox behaves differently, such as `os.clock` or the limits on string patterns.
+- Names follow the sandbox. Signatures and doc comments come from `lua-types` 2.15.0, which is MIT, so they are copied with its license notice; doc comments are rewritten only where the sandbox behaves differently, such as `os.clock` or the limits on string patterns, or where `lua-types` describes an older Lua, such as the `__lt` fallback of `__le`. What `lua-types` lacks, such as `warn`, `coroutine.close` and the `lax` arguments of `utf8`, follows the Lua 5.4 reference manual, with doc comments written here.
 - `lua-types` is no longer a dependency. A project that still loads it gets duplicate globals and the missing functions back.
 - The `lib` opt-in entry declares the global `require` that `@americasm-lib/init.lua` installs, after the same code at the same tag.
 - With every `sdk.json` update, the declarations follow `sandbox.rs` and `init.lua` at its new tag.

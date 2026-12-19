@@ -1,15 +1,6 @@
-/// <reference types="@typescript-to-lua/language-extensions" />
-/// <reference types="./global" />
-/// <reference types="./metatable" />
-/// <reference types="./coroutine" />
-/// <reference types="./math" />
-/// <reference types="./os" />
-/// <reference types="./string" />
-/// <reference types="./table" />
-/// <reference types="./utf8" />
-
 /*
- * Signatures and doc comments from lua-types 2.15.0 (https://github.com/TypeScriptToLua/lua-types):
+ * Signatures and doc comments from lua-types 2.15.0 (https://github.com/TypeScriptToLua/lua-types),
+ * except where noted below:
  *
  * MIT License
  *
@@ -31,6 +22,16 @@
  * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
  */
 
+/// <reference types="@typescript-to-lua/language-extensions" />
+/// <reference types="./global" />
+/// <reference types="./metatable" />
+/// <reference types="./coroutine" />
+/// <reference types="./math" />
+/// <reference types="./os" />
+/// <reference types="./string" />
+/// <reference types="./table" />
+/// <reference types="./utf8" />
+
 /*
  * The Lua 5.4 standard library as AmericasM's sandbox offers it to every script, on the client and
  * the server: `crates/americasm-script-lua/src/sandbox.rs` at v3.7.1, the tag that sdk.json names
@@ -38,4 +39,9 @@
  * `utf8`, `math` and `os`, then removes `io`, `package`, `debug`, `dofile`, `loadfile`, `load`,
  * `require`, `collectgarbage` and `string.dump`, and keeps only `time`, `clock`, `date` and
  * `difftime` of `os`. `setmetatable` and `rawset` refuse `__gc` and `__close`.
+ *
+ * What lua-types 2.15.0 lacks, `warn`, `coroutine.close` and the `lax` arguments of `utf8`,
+ * follows the Lua 5.4 reference manual, with doc comments written here. A doc comment also
+ * differs where the sandbox behaves differently, or where lua-types describes an older Lua, such
+ * as the `__lt` fallback of `__le`.
  */

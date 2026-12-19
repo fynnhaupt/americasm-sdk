@@ -1,4 +1,4 @@
-// Signatures and doc comments from lua-types 2.15.0, under the MIT notice in ./index.d.ts.
+// Based on lua-types 2.15.0, under the MIT notice in ./index.d.ts, which names what differs.
 
 /**
  * This library provides basic mathematical functions. It provides all its functions and constants
