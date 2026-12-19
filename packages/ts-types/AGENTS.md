@@ -5,11 +5,11 @@
 ## Stack
 
 - TypeScript 6, checked with `tsc`
-- No dependencies: the package declares Node 26 itself, in the Node core (see [0012](../../docs/decisions/0012-declare-node-after-the-americasm-host.md))
+- No dependencies: the package declares Node 26 itself, in the Node core (see [0012](../../docs/decisions/0012-declare-node-after-the-americasm-host.md)). So the `server` types need Node resources on Node 26 or newer and TypeScript 5.8 or newer, although AmericasM accepts Node 22
 
 ## Layout
 
-- `core/` — the Node core: `@types/node` 26.6.12 in its own file layout, with `undici-types` 8.9.0 in `core/undici-types/`, each with its MIT `LICENSE`. Only `server/runtime.d.ts` references it, and it is not an entry. Keep it as upstream ships it, except these edits: `module.d.ts` declares no `__dirname`, `__filename`, `exports` or `module`; the imports of `undici-types` point to `core/undici-types/`; `core/undici-types/` has no `/// <reference types="node" />` and no `webidl.d.ts`, which nothing references and which doesn't type-check against `@types/node` 26.6.12. ESLint and Prettier skip it
+- `core/` — the Node core: `@types/node` 26.6.12 in its own file layout, with `undici-types` 8.9.0 in `core/undici-types/`, each with its MIT `LICENSE`. Only `server/runtime.d.ts` references it, and it is not an entry. Keep it as upstream ships it, except these edits: `module.d.ts` declares no `__dirname`, `__filename`, `exports` or `module`; the imports of `undici-types` point to `core/undici-types/`; `core/undici-types/` has no `/// <reference types="node" />` and no `webidl.d.ts`, which nothing references and which doesn't type-check against `@types/node` 26.6.12. Each edit of an upstream line has an `// AmericasM:` comment where it isn't obvious. ESLint and Prettier skip it
 - `server/index.d.ts` — the entry for server scripts; references the files next to it
 - `server/functions.d.ts` — the server and shared functions from `sdk.json`, after the types they use and `AmericasmServerEvents`, which holds the server and shared built-in events: ts-types has no shared side, so there is no `AmericasmSharedEvents` (see [0008](../../docs/decisions/0008-declare-events-by-side.md))
 - `server/runtime.d.ts` — the globals AmericasM adds on Node, after `nodeGlobals` and the `node` forms of `scriptGlobals` in `sdk.json`, such as `onNet`, `setTick`, `source` and `Citizen`, and the `exports` global with the empty `AmericasmServerExports`
@@ -20,7 +20,7 @@
 
 The entries are listed in `exports` in `package.json`.
 
-Every `.d.ts` file in the package gets published. There is no build step and no `dist/`.
+Every `.d.ts` file in the package gets published, and the two `LICENSE` files of `core/`. There is no build step and no `dist/`.
 
 ## Commands
 

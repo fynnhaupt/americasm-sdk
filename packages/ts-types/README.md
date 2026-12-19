@@ -133,7 +133,7 @@ Every module and global of Node.js is there, except:
 - `module`, `__filename` and `__dirname` don't exist: AmericasM runs your scripts without Node's CommonJS wrapper.
 - `require` resolves from the resource's folder.
 - `exports` is AmericasM's (see [Exports](#exports)).
-- `console` and `process.stdout` write to the server log.
+- `console` writes to the server log. `process.stdout` writes to stderr, which the server shows only when the Node process stops.
 
 ### Loose types
 

@@ -7,8 +7,8 @@
 
 ## Types
 
-- Write types by hand in `.d.ts` files, and add no runtime code to a package.
-- Keep `.d.ts` files free of top-level `import` and `export`, so their declarations stay global. Pull in other types with `/// <reference types="..." />`.
+- Write types by hand in `.d.ts` files, and add no runtime code to a package. The Node core is copied, not written (see [0012](../decisions/0012-declare-node-after-the-americasm-host.md)).
+- Keep `.d.ts` files free of top-level `import` and `export`, so their declarations stay global. Pull in other types with `/// <reference types="..." />`. The Node core keeps upstream's imports and exports.
 - Take names, signatures, sides and descriptions from [sdk.json](https://americasm.tech/api/v1/sdk.json), not from memory or another source, and declare nothing without an entry there. Every section counts, the globals, page messages, `imports`, `importExports` and `compat` included (see [0002](../decisions/0002-use-sdk-json-as-the-source-of-truth.md)). [0009](../decisions/0009-type-nui-callbacks-by-name.md), [0010](../decisions/0010-type-nui-messages-by-type.md) and [0012](../decisions/0012-declare-node-after-the-americasm-host.md) say which declarations this doesn't cover.
 - Where a description in `sdk.json` names the only values of a field or the members of a table, type them as literals or members (e.g. `status: 403 | 404 | 503`), not as the wider type its signature gives (see [0002](../decisions/0002-use-sdk-json-as-the-source-of-truth.md)).
 - Declare a helper type after the type file that its entry links for that version: `compat.typesFiles` for the compat globals, `imports[].typesFile` for `lib` and `MySQL`. Update them with every new `sdk.json` (see [0007](../decisions/0007-follow-americasm-type-files-where-sdk-json-has-no-entry.md)).

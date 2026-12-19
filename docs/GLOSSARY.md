@@ -11,7 +11,7 @@ _Avoid_: resource export
 A type that a signature in `sdk.json` names but that `sdk.json` doesn't define, such as `AmericasmCompat` or `AmericasmMySqlCall`.
 
 **Node core**:
-The copy of `@types/node` in ts-types that declares Node's API as AmericasM's Node host offers it, for the `server` entry.
+The copy of `@types/node` and its `undici-types` in ts-types that declares Node's API as AmericasM's Node host offers it, for the `server` entry.
 _Avoid_: Node module, Node types
 
 **Normal entry**:

@@ -13,6 +13,8 @@ declare module "node:worker_threads" {
     import { URL } from "node:url";
     import { CPUProfileHandle, CPUProfileOptions, HeapInfo, HeapProfileHandle, HeapProfileOptions } from "node:v8";
     import { Context } from "node:vm";
+    // AmericasM: `MessageEvent` of `undici-types` is named inline below, because an ambient module
+    // can't import the copy in core/undici-types through a relative path.
     const isInternalThread: boolean;
     const isMainThread: boolean;
     const parentPort: null | MessagePort;
