@@ -79,7 +79,7 @@ AmericasM runs scripts in a sandbox without parts of the Lua 5.4 standard librar
 
 - There is no `require`. Scripts that import other files need `luaBundle`, as above. The [`lib`](#lib) entry declares the `require` that `@americasm-lib/init.lua` installs.
 - `io`, `package`, `debug`, `load`, `loadfile`, `dofile`, `collectgarbage` and `string.dump` are gone.
-- `os` only has `os.time`, `os.clock`, `os.date` and `os.difftime`. `os.clock` counts the seconds since the resource started.
+- `os` only has `os.time`, `os.clock`, `os.date` and `os.difftime`. `os.clock` counts the seconds since the resource's Lua VM started.
 - Metatables can't have `__gc` or `__close`.
 - The pattern functions of `string` and `string.rep` raise an error past the sandbox's limits, such as a subject over 64 KiB. Their doc comments list them.
 

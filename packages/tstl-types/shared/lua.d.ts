@@ -1,5 +1,4 @@
 /// <reference types="@typescript-to-lua/language-extensions" />
-/// <reference lib="es2015.iterable" />
 
 /*
  * Signatures and doc comments from lua-types 2.15.0 (https://github.com/TypeScriptToLua/lua-types):
@@ -850,8 +849,10 @@ declare namespace string {
    * it is used as the replacement string; otherwise, if it is false or nil, then there is no
    * replacement (that is, the original match is kept in the string).
    *
-   * The sandbox limits the subject and the pattern (see `string`), a replacement string to 4096
-   * bytes and the result to 1 MiB.
+   * The sandbox limits the subject and the pattern (see `string`) and a replacement string to 4096
+   * bytes. It raises an error when the result could pass 1 MiB: for a replacement string, as soon
+   * as (#s + 1) * #repl is over 1 MiB, even if fewer matches would fit; for a table or a
+   * function, once the replacements so far pass it.
    */
   function gsub(
     this: void,

@@ -19,7 +19,7 @@
 - Look up the latest AmericasM version in [versions.json](https://americasm.tech/api/v1/versions.json), under `latest`. Read the `sdk.json` of that version at `https://americasm.tech/api/v1/<version>.json` (e.g. [3.6.0.json](https://americasm.tech/api/v1/3.6.0.json)): `sdk.json` itself always describes the latest version.
 - When the types move to a new version of `sdk.json`, update the version in `README.md` and in the package's `README.md`.
 - When the types move to a new version of `sdk.json`, compare its names with the declared ones using a throwaway script that you don't commit, and report the gaps it finds in the PR.
-- In `tstl-types`, when the types move to a new version of `sdk.json`, compare the standard library and the `require` of `lib` with `sandbox.rs` and `@americasm-lib/init.lua` at its tag (see [0011](../decisions/0011-declare-the-lua-standard-library-after-the-sandbox.md)).
+- In `tstl-types`, when the types move to a new version of `sdk.json`, compare the standard library and the `require` of `lib` with `sandbox.rs` and `resources/americasm-lib/init.lua` at its tag (see [0011](../decisions/0011-declare-the-lua-standard-library-after-the-sandbox.md)).
 - Names that describe AmericasM's API match the API exactly. The naming rules below apply only to names a package invents.
 - Start boolean names with `is` or `has` (e.g. `isPopular`, `isSamePathname`).
 - Spell names out and pair related ones (e.g. `newUrl` / `currentUrl`).
