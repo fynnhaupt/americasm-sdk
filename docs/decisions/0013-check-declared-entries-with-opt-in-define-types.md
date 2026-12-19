@@ -10,7 +10,7 @@ Each mergeable interface gets a define type, such as `AmericasmDefineNuiCallback
 
 ## Consequences
 
-- The NUI define types exist twice, in `tstl-types/client` and `ts-types/ui`, with the same names and constraints, kept the same by hand like the interfaces they fill (see [0009](0009-type-nui-callbacks-by-name.md) and [0010](0010-type-nui-messages-by-type.md)). Each copy has its own building blocks, as the two never meet in one program.
+- The NUI define types exist twice, in `tstl-types/client` and `ts-types/ui`, with the same names and constraints, kept the same by hand like the interfaces they fill (see [0009](0009-type-nui-callbacks-by-name.md) and [0010](0010-type-nui-messages-by-type.md)). Each package has its own `AmericasmExact` and `AmericasmNotFunction`, which they are built from, as the two never meet in one program.
 - In `tstl-types` the define types for events and exports require `this: void`; in `ts-types` they only require functions, as nothing passes `self` on Node.
 - The check runs only where `skipLibCheck` is off, as it also skips a project's own `.d.ts` files, and TypeScript reports only the first bad entry of each declaration. The READMEs say so.
 - The packages' own built-in events and exports stay plain declarations.

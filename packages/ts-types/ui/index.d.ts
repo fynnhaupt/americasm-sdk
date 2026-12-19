@@ -1,11 +1,12 @@
 /// <reference lib="dom" />
 
-// The messages between a page and its resource: `pageMessages` in sdk.json.
+// The messages between a page and its resource: `pageMessages` in sdk.json, and the define types
+// that check the callbacks and messages a project declares.
 
 // Define types
 
-/** Forbids every key of `T` but `Keys`: each other key must be `never`. */
-type AmericasmExact<T, Keys extends PropertyKey> = Record<Exclude<keyof T, Keys>, never>;
+/** Forbids every key of `Entry` but `Keys`: each other key must be `never`. */
+type AmericasmExact<Entry, Keys extends PropertyKey> = Record<Exclude<keyof Entry, Keys>, never>;
 
 /** `Value`, or `Message` when `Value` is or includes a function, so the check names the rule. */
 type AmericasmNotFunction<Value, Message extends string> = [

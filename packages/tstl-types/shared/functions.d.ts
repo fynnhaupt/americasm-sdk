@@ -89,8 +89,8 @@ interface AmericasmRegisteredCommand {
 
 // Define types
 
-/** Forbids every key of `T` but `Keys`: each other key must be `never`. */
-type AmericasmExact<T, Keys extends PropertyKey> = Record<Exclude<keyof T, Keys>, never>;
+/** Forbids every key of `Entry` but `Keys`: each other key must be `never`. */
+type AmericasmExact<Entry, Keys extends PropertyKey> = Record<Exclude<keyof Entry, Keys>, never>;
 
 /** `Value`, or `Message` when `Value` is or includes a function, so the check names the rule. */
 type AmericasmNotFunction<Value, Message extends string> = [
@@ -100,14 +100,14 @@ type AmericasmNotFunction<Value, Message extends string> = [
   : Message;
 
 /**
- * `Fn` when it is a function that declares `this: void`, or a message saying so. Without it,
+ * `Value` when it is a function that declares `this: void`, or a message saying so. Without it,
  * TypeScriptToLua passes an extra `self` argument, and every argument shifts by one.
  */
-type AmericasmVoidThis<Fn> = Fn extends (...args: never[]) => unknown
-  ? unknown extends ThisParameterType<Fn>
+type AmericasmVoidThis<Value> = Value extends (...args: never[]) => unknown
+  ? unknown extends ThisParameterType<Value>
     ? 'Declare `this: void` as the first parameter'
-    : Fn
-  : (this: void, ...args: any[]) => any;
+    : Value
+  : (this: void, ...args: never[]) => unknown;
 
 // Events
 

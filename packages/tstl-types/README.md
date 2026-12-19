@@ -107,7 +107,7 @@ Then `GlobalState.weather` is a `string | undefined` on every side. A key is `ni
 
 ### Checked declarations
 
-You declare your own events, exports, NUI callbacks, messages and `GlobalState` keys by extending interfaces of this package in a `.d.ts` file. Pass your entries through the define type of each interface, as the examples below do: `AmericasmDefineEvents`, `AmericasmDefineExports`, `AmericasmDefineNuiCallbacks`, `AmericasmDefineNuiMessages` and `AmericasmDefineGlobalState`. It reports an entry that has the wrong shape, such as a handler without `this: void` or a misspelled `payload`, at your declaration. Without it, such an entry compiles and only gives wrong types.
+You declare your own events, exports, NUI callbacks, messages and `GlobalState` keys by extending interfaces of this package in a `.d.ts` file. Pass your entries through the define type of each interface, as the examples in this README do: `AmericasmDefineEvents`, `AmericasmDefineExports`, `AmericasmDefineNuiCallbacks`, `AmericasmDefineNuiMessages` and `AmericasmDefineGlobalState`. It reports an entry that has the wrong shape, such as a handler without `this: void` or a misspelled `payload`, at your declaration. Without it, such an entry compiles and only gives wrong types.
 
 Extending the interfaces directly, as in `interface AmericasmClientEvents { … }`, still works, but nothing checks the entries. The check has two limits:
 
