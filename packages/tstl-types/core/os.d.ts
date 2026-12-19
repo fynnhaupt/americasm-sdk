@@ -52,8 +52,8 @@ declare namespace os {
    * depends on the host system and on the current locale. (More specifically, os.date() is
    * equivalent to os.date("%c").)
    */
+  function date(this: void, format: '*t' | '!*t', time?: number): LuaDateInfoResult;
   function date(this: void, format?: string, time?: number): string;
-  function date(this: void, format: '*t', time?: number): LuaDateInfoResult;
 
   /**
    * Returns the difference, in seconds, from time t1 to time t2 (where the times are values
