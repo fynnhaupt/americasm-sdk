@@ -139,7 +139,7 @@ A callback without `payload` gets an empty `data`. When `reply` can be `undefine
 
 ### Messages
 
-`SendNUIMessage` knows the messages you declare in `AmericasmNuiMessages`, in a `.d.ts` file, by type: each entry is the `data` of its message, and the message is `{ type, data }`. Use `undefined` for a message without `data`. Include the same file in the `tsconfig.json` of your page, so the page gets the same types:
+`SendNUIMessage` knows the messages you declare in `AmericasmNuiMessages`, in a `.d.ts` file, by type: each entry is the `data` of its message, and the message is `{ type, data }`. Use `undefined` for a message without `data`. The same messages cover DUI pages and the loading screen. Include the same file in the `tsconfig.json` of your pages, so they get the same types:
 
 ```ts
 interface AmericasmNuiMessages {
@@ -155,10 +155,10 @@ SendNUIMessage({ type: 'hud:hide' });
 
 Once you declare a message, `SendNUIMessage` takes only declared ones as a table. A JSON string isn't checked. While `AmericasmNuiMessages` is empty, it takes any table.
 
-`SendLoadingScreenMessage` works the same way with `AmericasmLoadingScreenMessages`. Any client resource can send to the loading screen, so declare the messages of every resource that does, in a file that their client scripts and the loading screen all include:
+`SendLoadingScreenMessage` takes the same messages. Any client resource can send to the loading screen, so declare the messages of every resource that does, in a file that their client scripts and the loading screen all include:
 
 ```ts
-interface AmericasmLoadingScreenMessages {
+interface AmericasmNuiMessages {
   'tips:show': { text: string };
 }
 ```
@@ -167,16 +167,10 @@ interface AmericasmLoadingScreenMessages {
 SendLoadingScreenMessage({ type: 'tips:show', data: { text: 'Press F8 for the console.' } });
 ```
 
-`SendDuiMessage` takes only a JSON string, so it checks nothing. Declare your DUI messages in `AmericasmDuiMessages`, and type the message as `AmericasmDuiMessage` before you encode it, so it matches what the DUI page expects:
+`SendDuiMessage` takes only a JSON string, so it checks nothing. Type the message as `AmericasmNuiMessage` before you encode it, so it matches what the DUI page expects:
 
 ```ts
-interface AmericasmDuiMessages {
-  'screen:show': { url: string };
-}
-```
-
-```ts
-const message: AmericasmDuiMessage = { type: 'screen:show', data: { url: 'https://example.com' } };
+const message: AmericasmNuiMessage = { type: 'hud:update', data: { speed: 64 } };
 SendDuiMessage(dui, json.encode(message));
 ```
 
