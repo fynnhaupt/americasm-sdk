@@ -9,5 +9,5 @@ Both packages declare the `exports` global, which registers an export and calls 
 
 ## Consequences
 
-- ts-types `server` redeclares `exports`, which `@types/node` types as `any`. TypeScript merges `@types/node`'s declaration, a global augmentation in a module, after plain script globals, so the package's type wins whatever the load order. It reports the clash inside `@types/node`, so a project that loads `server` with `@types/node` needs `skipLibCheck: true`.
+- ts-types `server` declares the only `exports`: the Node core leaves out the one `@types/node` declares, so projects need no `skipLibCheck` (see [0012](0012-declare-node-after-the-americasm-host.md)). Until then, TypeScript reported the clash inside `@types/node`, and a project that loaded `server` needed `skipLibCheck: true`.
 - A project types its own exports by merging into `AmericasmClientExports` and `AmericasmServerExports`, and in `tstl-types` its shared exports into `AmericasmSharedExports` (see [0006](0006-declare-shared-exports-in-their-own-interface.md)). The types can't check a registered function against that type, because they don't know which resource a script belongs to.

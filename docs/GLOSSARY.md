@@ -10,6 +10,10 @@ _Avoid_: resource export
 **Helper type**:
 A type that a signature in `sdk.json` names but that `sdk.json` doesn't define, such as `AmericasmCompat` or `AmericasmMySqlCall`.
 
+**Node core**:
+The copy of `@types/node` in ts-types that declares Node's API as AmericasM's Node host offers it, for the `server` entry.
+_Avoid_: Node module, Node types
+
 **Normal entry**:
 An entry of a package that a script loads for its side: `client`, `server` or `shared` in tstl-types, `server` or `ui` in ts-types.
 
