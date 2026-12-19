@@ -170,7 +170,7 @@ What a client script sends with `SendNUIMessage`, `SendDuiMessage` or `SendLoadi
 
 ### Messages
 
-Declare the messages your client scripts send with `SendNUIMessage` in `AmericasmNuiMessages`, in a `.d.ts` file, by type: each entry is the `data` of its message, and the message is `{ type, data }`. Use `undefined` for a message without `data`. Include the same file in the `tsconfig.json` of your client scripts, which use [`@americasm-sdk/tstl-types`](https://www.npmjs.com/package/@americasm-sdk/tstl-types), so both ends share the types:
+Declare the messages your client scripts send to your pages in `AmericasmNuiMessages`, in a `.d.ts` file, by type: each entry is the `data` of its message, and the message is `{ type, data }`. Use `undefined` for a message without `data`. Include the same file in the `tsconfig.json` of your client scripts, which use [`@americasm-sdk/tstl-types`](https://www.npmjs.com/package/@americasm-sdk/tstl-types), so both ends share the types:
 
 ```ts
 interface AmericasmNuiMessages {
@@ -193,15 +193,7 @@ window.addEventListener('message', (event: MessageEvent<AmericasmNuiMessage>) =>
 
 The same `message` events also carry the replies to your callbacks and, on a loading screen, the progress of the join, so check for those first if your page gets them. While `AmericasmNuiMessages` is empty, `AmericasmNuiMessage` is any object.
 
-A DUI page and a loading screen work the same way, each with its own interface:
-
-| Sent with                  | Declare in                       | The page gets                   |
-| -------------------------- | -------------------------------- | ------------------------------- |
-| `SendNUIMessage`           | `AmericasmNuiMessages`           | `AmericasmNuiMessage`           |
-| `SendDuiMessage`           | `AmericasmDuiMessages`           | `AmericasmDuiMessage`           |
-| `SendLoadingScreenMessage` | `AmericasmLoadingScreenMessages` | `AmericasmLoadingScreenMessage` |
-
-Any client resource can send to the loading screen, so declare the messages of every resource that does. `SendDuiMessage` takes only a JSON string, so on the Lua side the types are checked only where you type the message before you encode it.
+The same interface covers DUI pages and the loading screen: declare every message that `SendNUIMessage`, `SendDuiMessage` or `SendLoadingScreenMessage` sends. Any client resource can send to the loading screen, so include the messages of every resource that does. `SendDuiMessage` takes only a JSON string, so on the Lua side the types are checked only where you type the message before you encode it.
 
 ### Callbacks
 
