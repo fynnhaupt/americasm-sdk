@@ -15,7 +15,7 @@
     "husky": "^9.1.7",
     "lint-staged": "^17.7.0",
     "prettier": "^3.10.3",
-    "turbo": "^2.11.16"
+    "turbo": "^2.11.17"
   },
   "lint-staged": {
     "*.{html,css,json,md,yml,yaml}": "prettier --write --ignore-unknown",
