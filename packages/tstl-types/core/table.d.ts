@@ -34,7 +34,7 @@ declare namespace table {
    * Returns an empty table with room for narr list elements and nrec other keys, so filling it
    * needs no more memory. Each can be up to 65536. Added by AmericasM; Lua 5.4 has no such function.
    */
-  function create<T extends object = Record<string, any>>(
+  function create<T extends object = Record<string, unknown>>(
     this: void,
     narr?: number,
     nrec?: number

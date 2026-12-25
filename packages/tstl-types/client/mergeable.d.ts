@@ -77,8 +77,9 @@ type AmericasmNuiReplyCallback<Reply> = undefined extends Reply
   : (this: void, reply: Reply) => void;
 
 /**
- * Registers a client Lua handler invoked when this resource's sandboxed NUI page posts a callback
- * (drained <= 8/tick inside the client tick watchdog budget; auto-disposed on stop/restart).
+ * Registers a client Lua handler invoked when this resource's sandboxed NUI page or one of its DUI
+ * pages posts a callback. `RegisterUiCallback` is the same function (drained <= 8/tick inside the
+ * client tick watchdog budget; auto-disposed on stop/restart).
  * @param name Callback identifier (`[a-zA-Z0-9_:-]`, 1..=64 bytes).
  * @param handler Lua handler receiving the parsed JSON payload and the reply callback `cb(table)`.
  * Call `cb` once, now or later (for example after a server reply); the page's `fetch` waits for it.
@@ -142,14 +143,14 @@ type AmericasmNuiMessage = [keyof AmericasmNuiMessages] extends [never]
     }[keyof AmericasmNuiMessages];
 
 /**
- * Sends a bounded JSON message (table or JSON object string, <= 64 KiB) to this resource's mounted
+ * Sends a bounded JSON message (table or JSON object string, <= 1 MiB) to this resource's mounted
  * WebView2 NUI iframe (requires `capabilities.nui = true` for `api_version >= 2`).
  * @param message Lua table serialized to JSON or pre-encoded JSON object/array string.
  */
 declare function SendNUIMessage(this: void, message: AmericasmNuiMessage | string): boolean;
 
 /**
- * Sends a JSON message (table or JSON object/array string, <= 64 KiB) to the server's loading
+ * Sends a JSON message (table or JSON object/array string, <= 1 MiB) to the server's loading
  * screen page (a resource's `[nui].loadscreen`) while it is up. Any client resource may call it.
  * @param message Lua table serialized to JSON or pre-encoded JSON object/array string.
  */
