@@ -40,3 +40,7 @@ yarn-error.log*
 
 # changesets
 !/packages/*/CHANGELOG.md
+
+# kept byte for byte as AmericasM publishes them
+/sdk.json
+/sdk.schema.json
