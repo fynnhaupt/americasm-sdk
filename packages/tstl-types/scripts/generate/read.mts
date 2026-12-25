@@ -32,6 +32,33 @@ function locate(sdk: unknown, pointer: string): { value: unknown; owner?: string
   return { value, owner };
 }
 
+/** The number of characters of a value that a message shows. */
+const shownCharacters = 200;
+
+function shorten(value: unknown): string {
+  const text = JSON.stringify(value) ?? 'undefined';
+  return text.length > shownCharacters ? `${text.slice(0, shownCharacters)}…` : text;
+}
+
+/**
+ * What keeps the value at `path` from the form that is closest to it. Undefined when the schema
+ * knows no form of its kind.
+ */
+function findClosestForm(errors: ErrorObject[], path: string): ErrorObject[] | undefined {
+  const byForm = Map.groupBy(
+    errors.filter(
+      ({ keyword, instancePath }) => keyword !== 'oneOf' && isAtOrIn(instancePath, path)
+    ),
+    ({ schemaPath }) => /^.*\/oneOf\/\d+/.exec(schemaPath)?.[0]
+  );
+  byForm.delete(undefined);
+  const countOwn = (form: ErrorObject[]) =>
+    form.filter(({ instancePath }) => instancePath === path).length;
+  return [...byForm.values()]
+    .filter((form) => !form.some(({ instancePath }) => instancePath === `${path}/kind`))
+    .sort((a, b) => countOwn(a) - countOwn(b))[0];
+}
+
 /**
  * One line for each cause. For a value that has none of several forms, the validator lists what each
  * form lacks, for every value around it as well; only the innermost value says what is wrong.
@@ -44,22 +71,27 @@ function describeErrors(sdk: unknown, errors: ErrorObject[]): string[] {
     (path) => !formless.some((other) => other !== path && isAtOrIn(other, path))
   );
   const within = (owner: string | undefined) => (owner === undefined ? '' : ` in ${owner}`);
+  const describeError = ({ instancePath, message, params }: ErrorObject) => {
+    const property = params.additionalProperty as string | undefined;
+    const named = property === undefined ? '' : ` such as "${property}"`;
+    return `${instancePath || '/'}${within(locate(sdk, instancePath).owner)} ${message}${named}`;
+  };
   return [
-    ...innermost.map((path) => {
+    ...innermost.flatMap((path) => {
       const { value, owner } = locate(sdk, path);
-      const { kind, name } = (value ?? {}) as { kind?: unknown; name?: unknown };
-      const shown = kind === undefined ? value : { kind, ...(name === undefined ? {} : { name }) };
-      return `${path}${within(owner)} has no form that the schema knows: ${JSON.stringify(shown)}`;
+      const { kind } = (value ?? {}) as { kind?: unknown };
+      const closest = kind === undefined ? undefined : findClosestForm(errors, path);
+      return (
+        closest?.map(describeError) ??
+        `${path}${within(owner)} has no form that the schema knows: ${shorten(value)}`
+      );
     }),
     ...errors
       .filter(
         ({ instancePath }) =>
           !innermost.some((path) => isAtOrIn(instancePath, path) || isAtOrIn(path, instancePath))
       )
-      .map(
-        ({ instancePath, message }) =>
-          `${instancePath || '/'}${within(locate(sdk, instancePath).owner)} ${message}`
-      )
+      .map(describeError)
   ];
 }
 
@@ -75,7 +107,9 @@ export function readSdk(sdkText: string, schemaText: string): Sdk {
   }
 
   // `strict` rejects schemas for their style, which is AmericasM's business.
-  const validate = new Ajv2020({ strict: false, validateFormats: false }).compile(schema);
+  const validate = new Ajv2020({ strict: false, validateFormats: false, allErrors: true }).compile(
+    schema
+  );
   if (!validate(sdk)) {
     const lines = describeErrors(sdk, validate.errors ?? []).slice(0, shownErrors);
     throw new Error(

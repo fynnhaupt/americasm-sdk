@@ -30,7 +30,7 @@ import type {
 } from './sdk.mts';
 import { sides } from './sdk.mts';
 import type { Listing, Node, Table } from './tables.mts';
-import { resolveTables, Tree } from './tables.mts';
+import { isMemberOf, resolveTables, Tree } from './tables.mts';
 import type { Names } from './typescript.mts';
 import {
   forEachExpression,
@@ -572,7 +572,9 @@ export class Collector {
     return parts;
   }
 
-  private addMembers(parts: Map<Entry, InterfacePart>, { node }: Table) {
+  private addMembers(parts: Map<Entry, InterfacePart>, { node, type, interfaceName }: Table) {
+    // An interface made for the members extends the type, which brings its own.
+    const base = interfaceName !== undefined && type?.kind === 'ref' ? type.name : undefined;
     for (const child of [...node.children.values()].sort(byName)) {
       const table = this.tables.get(child);
       if (table) {
@@ -581,6 +583,7 @@ export class Collector {
         );
         continue;
       }
+      if (base !== undefined && isMemberOf(this.sdk, child, base)) continue;
       for (const listing of child.listings) {
         this.partOf(parts, listing.entry).members.push(
           describe(child.path, () => this.printMember(child, listing))

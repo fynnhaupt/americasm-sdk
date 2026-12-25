@@ -119,7 +119,10 @@ test('a signature that only sums up the overloads leaves them its descriptions',
           params: [parameter('url', string), parameter('cb', callback)],
           returnValues: []
         },
-        { params: [parameter('url', string)], returnValues: [] }
+        {
+          params: [parameter('url', string), parameter('method', string, { optional: true })],
+          returnValues: []
+        }
       ]
     })
   ];
@@ -131,8 +134,11 @@ test('a signature that only sums up the overloads leaves them its descriptions',
  * @param cb Selects the form.
  */
 declare function Send(this: void, url: string, cb: (this: void) => void): void;
-/** @param url Where to. */
-declare function Send(this: void, url: string): void;`
+/**
+ * @param url Where to.
+ * @param method Selects the form.
+ */
+declare function Send(this: void, url: string, method?: string): void;`
   );
 });
 
@@ -154,7 +160,8 @@ test('a general signature that takes more calls than the others comes after them
     `declare function Get(this: void, key: 'all'): number;
 declare function Get(this: void, key: string | number | boolean): void;
 
-declare function Set(this: void, value: string, time: number): void;`
+declare function Set(this: void, value: string, time: number): void;
+declare function Set(this: void, value: unknown, time: number): void;`
   );
 });
 
@@ -404,5 +411,45 @@ test('a second name of a member that its type does not have is declared next to 
   assert.match(
     file,
     /interface AmericasmZones \{\n {2}count: number;\n {2}\/\*\* The same as `lib\.zones\.list`\. \*\/\n {2}all: typeof lib\.zones\.list;\n {2}list\(this: void\): number;\n\}/
+  );
+});
+
+test('a second name of a member of a generic type is declared in an interface that extends it', async () => {
+  const query = ref('Query');
+  const call = type('Call', {
+    kind: 'interface',
+    typeParameters: [{ name: 'Query' }],
+    fields: [],
+    methods: [
+      {
+        name: 'await',
+        description: '',
+        sides: ['server'],
+        overloads: [{ params: [parameter('query', query)], returnValues: [] }]
+      }
+    ]
+  });
+  const run: TypeExpr = { kind: 'ref', name: 'Call', args: [string] };
+  const member = (name: string, rest = {}) => ({
+    name,
+    kind: 'function' as const,
+    origin: 'mysql',
+    definition: '/types/0/methods/0',
+    ...rest
+  });
+  const api = {
+    shared: [],
+    client: [],
+    server: [
+      { name: 'Db', kind: 'value' as const, origin: 'mysql', definition: '/luaValues/0' },
+      member('Db.await'),
+      member('Db.awaitAll', { aliasOf: 'Db.await' })
+    ]
+  };
+  const luaValues = [{ name: 'Db', description: '', type: 'Call', typeExpr: run }];
+  const file = await generateFile('server/mysql.d.ts', { types: [call], luaValues, api } as Parts);
+  assert.match(
+    file,
+    /interface AmericasmDb extends AmericasmCall<string> \{\n {2}\/\*\* The same as `Db\.await`\. \*\/\n {2}awaitAll: typeof Db\.await;\n\}/
   );
 });

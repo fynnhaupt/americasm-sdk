@@ -120,6 +120,18 @@ function findSameTable(tree: Tree, node: Node): Node | undefined {
     .find((other) => other !== undefined && isSameTable(node, other));
 }
 
+/** Whether every listing of the name points to the member of that type that has the same name. */
+export function isMemberOf(sdk: Sdk, { name, listings }: Node, typeName: string): boolean {
+  return (
+    listings.length > 0 &&
+    listings.every(({ pointer }) => {
+      // An alias points to the member that it is another name of.
+      const member = resolvePointer(sdk, pointer) as { name?: string } | undefined;
+      return typeOfPointer(sdk, pointer) === typeName && member?.name === name;
+    })
+  );
+}
+
 const pascalCase = (path: string) =>
   path
     .split('.')
@@ -160,17 +172,7 @@ export function resolveTables(
     }
 
     const type = table.type?.kind === 'ref' ? types.get(table.type.name) : undefined;
-    const isCovered = children.every(
-      (child) =>
-        child.listings.length > 0 &&
-        child.listings.every(({ pointer }) => {
-          // An alias points to the member that it is another name of.
-          const member = resolvePointer(sdk, pointer) as { name?: string } | undefined;
-          const name = typeOfPointer(sdk, pointer);
-          return name !== undefined && name === type?.name && member?.name === child.name;
-        })
-    );
-    if (type && isCovered) return table;
+    if (type && children.every((child) => isMemberOf(sdk, child, type.name))) return table;
 
     const isExtendable =
       type !== undefined &&

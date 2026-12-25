@@ -134,6 +134,32 @@ test('an unknown type form that the schema refuses is named, with what has it', 
   );
 });
 
+test('a known type form with an extra property names the property', async (context) => {
+  const change = (sdk: Sdk) => {
+    const type = { kind: 'ref', name: 'Notice', nullable: true } as TypeExpr;
+    functionNamed(sdk, 'GetPlayerName').returnValues[0].typeExpr = type;
+  };
+  await assertStops(
+    await prepare(context, { change }),
+    /schema\.json:\n {2}\S+\/typeExpr in GetPlayerName must NOT have additional properties such as "nullable"$/
+  );
+});
+
+test('a known type form that lacks something inside says what and where', async (context) => {
+  const change = (sdk: Sdk) => {
+    const type = {
+      kind: 'function',
+      params: [{ name: 'value', optional: false, variadic: false }],
+      returns: []
+    } as unknown as TypeExpr;
+    functionNamed(sdk, 'GetPlayerName').returnValues[0].typeExpr = type;
+  };
+  await assertStops(
+    await prepare(context, { change }),
+    /schema\.json:\n {2}\S+\/typeExpr\/params\/0 in GetPlayerName must have required property 'type'$/
+  );
+});
+
 test('an unknown kind of a type stops the run', async (context) => {
   const change = (sdk: Sdk) => {
     const notice = sdk.types.find(({ name }) => name === 'Notice')!;

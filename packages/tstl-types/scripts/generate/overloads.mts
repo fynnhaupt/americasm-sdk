@@ -59,6 +59,10 @@ export function orderSignatures(signatures: Signature[]): Signature[] {
   return ordered;
 }
 
+/** Whether two of the types have nothing to do with each other, so only `any` sums them up. */
+const areUnlike = (types: TypeExpr[]) =>
+  types.some((one) => types.some((other) => !covers(one, other) && !covers(other, one)));
+
 /**
  * Whether a signature only sums up the others: it fits all their calls, and says nothing of its own
  * but `any` where they differ.
@@ -70,11 +74,12 @@ function isSummary(general: Signature, precise: Signature[]): boolean {
     general.params.every((param, index) => {
       const members = param.typeExpr.kind === 'union' ? param.typeExpr.of : [param.typeExpr];
       const others = precise.flatMap(({ params }) => parameterAt(params, index) ?? []);
+      const types = others.map(({ typeExpr }) => typeExpr);
       return (
         others.length > 0 &&
         (!isVariadic(param) || others.some(isVariadic)) &&
-        members.every(
-          (member) => isAny(member) || others.some(({ typeExpr }) => covers(typeExpr, member))
+        members.every((member) =>
+          isAny(member) ? areUnlike(types) : types.some((other) => covers(other, member))
         )
       );
     })
