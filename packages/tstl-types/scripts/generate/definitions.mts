@@ -14,8 +14,9 @@ import type {
   Signature,
   TypeExpr
 } from './sdk.mts';
-import { resolvePointer } from './sdk.mts';
+import { any, resolvePointer } from './sdk.mts';
 import { describeValue, sentences } from './docs.mts';
+import { combineSignatures, orderSignatures } from './overloads.mts';
 
 export interface FunctionDefinition {
   kind: 'function';
@@ -35,9 +36,7 @@ export interface ValueDefinition {
 
 export type Definition = FunctionDefinition | ValueDefinition;
 
-export const any: TypeExpr = { kind: 'primitive', name: 'any' };
-
-/** The entries of the index that scripts may use and that a file of this package declares. */
+/** Whether sdk.json marks the entry as internal, so no file declares it. */
 export const isInternal = (sdk: Sdk, entry: ApiEntry) =>
   (resolvePointer(sdk, entry.definition) as { internal?: boolean } | undefined)?.internal === true;
 
@@ -57,7 +56,7 @@ export const defineNative = (native: Native): FunctionDefinition => ({
 export const defineEngineFunction = (definition: EngineFunction): FunctionDefinition => ({
   kind: 'function',
   description: definition.summary,
-  signatures: [definition, ...definition.overloads],
+  signatures: combineSignatures(definition, definition.overloads),
   notes: definition
 });
 
@@ -72,7 +71,7 @@ export const defineField = (field: Field): ValueDefinition => ({
 export const defineMethod = (method: Method): FunctionDefinition => ({
   kind: 'function',
   description: method.description,
-  signatures: method.overloads,
+  signatures: orderSignatures(method.overloads),
   notes: {}
 });
 
@@ -126,8 +125,12 @@ interface PlainEntry extends Notes, Facts {
 function definePlain(entry: PlainEntry): Definition {
   const value = entry.typeExpr ?? entry.overloads?.find((form) => 'typeExpr' in form)?.typeExpr;
   if (value) return { ...defineValue(value, entry), isReadonly: entry.readonly === true };
-  const own = entry.params && entry.returnValues ? [entry as Signature] : [];
-  const signatures = [...own, ...((entry.overloads ?? []) as Signature[])];
+  const overloads = (entry.overloads ?? []) as Signature[];
+  const signatures =
+    entry.params && entry.returnValues
+      ? // The description is the one of the whole function.
+        combineSignatures({ ...(entry as Signature), description: undefined }, overloads)
+      : orderSignatures(overloads);
   if (signatures.length === 0) return defineUndescribed(entry.description ?? '');
   return { kind: 'function', description: entry.description, signatures, notes: entry };
 }

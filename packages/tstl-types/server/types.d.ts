@@ -118,11 +118,11 @@ interface AmericasmHttpRequest {
 /** The `res` of a `SetHttpHandler` handler. */
 interface AmericasmHttpResponse {
   /** Sets the status and headers. */
-  writeHead: (this: void, status: number, headers: Record<string, string> | undefined) => void;
+  writeHead: (this: void, status: number, headers?: Record<string, string>) => void;
   /** Adds to the body. */
   write: (this: void, data: string) => void;
   /** Finishes the response; it may come later, for example from a timer. */
-  send: (this: void, data: string | undefined) => void;
+  send: (this: void, data?: string) => void;
 }
 
 /** One synchronized interior entity set entry in a routing bucket. */

@@ -4,6 +4,7 @@
 
 import type { Entry } from './entries.mts';
 import type { TypeExpr } from './sdk.mts';
+import { any } from './sdk.mts';
 
 export interface RecordedValue {
   name?: string;
@@ -39,7 +40,6 @@ export interface TypeException {
   members: string[];
 }
 
-const any: TypeExpr = { kind: 'primitive', name: 'any' };
 const boolean: TypeExpr = { kind: 'primitive', name: 'boolean' };
 const string: TypeExpr = { kind: 'primitive', name: 'string' };
 const table: TypeExpr = { kind: 'map', key: string, value: any };

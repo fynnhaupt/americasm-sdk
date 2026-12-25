@@ -124,7 +124,7 @@ interface AmericasmSharedExports {
     SetFeature(this: void, name: string, enabled: boolean): boolean;
   };
   /**
-   * Reference AmericasM V2 freeroam template demonstrating @americasm-lib/init.lua callbacks,
+   * Reference AmericasM V2 freeroam template demonstrating `@americasm-lib/init.lua` callbacks,
    * menus, and notifications
    */
   'americasm-freeroam-template': {

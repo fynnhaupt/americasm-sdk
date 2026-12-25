@@ -8,6 +8,7 @@ import type { Handwritten } from './declarations.mts';
 import { exceptions, typeExceptions } from './exceptions.mts';
 import type { Difference } from './files.mts';
 import { compareFiles, createFiles, writeFiles } from './files.mts';
+import { readTypeNames } from './handwritten.mts';
 import { readSdk } from './read.mts';
 
 export interface RunOptions {
@@ -34,14 +35,28 @@ export async function run({
   isCheck = false,
   handwritten = { exceptions, typeExceptions }
 }: RunOptions): Promise<Difference[]> {
+  let files: Map<string, string>;
+  try {
+    files = await generate(sdkFolder, packageFolder, handwritten);
+  } catch (error) {
+    throw new Error(`Nothing was generated: ${(error as Error).message}`, { cause: error });
+  }
+  const differences = await compareFiles(packageFolder, files);
+  if (!isCheck) await writeFiles(packageFolder, files, differences);
+  return differences;
+}
+
+async function generate(
+  sdkFolder: string,
+  packageFolder: string,
+  handwritten: Handwritten
+): Promise<Map<string, string>> {
   const sdk = readSdk(
     await readFile(join(sdkFolder, 'sdk.json'), 'utf8'),
     await readFile(join(sdkFolder, 'sdk.schema.json'), 'utf8')
   );
   checkCore(sdk, await readCore(packageFolder));
   const prettierOptions = (await resolveConfig(join(packageFolder, 'client/index.d.ts'))) ?? {};
-  const files = await createFiles(sdk, handwritten, prettierOptions);
-  const differences = await compareFiles(packageFolder, files);
-  if (!isCheck) await writeFiles(packageFolder, files, differences);
-  return differences;
+  const typeNames = await readTypeNames(packageFolder);
+  return createFiles(sdk, { ...handwritten, typeNames }, prettierOptions);
 }

@@ -75,7 +75,7 @@ export function smallSdk(parts: Partial<Sdk> = {}): Sdk {
     importExports: [],
     imports: [],
     scriptGlobals: [],
-    luaRuntime: { libraries: [], removedGlobals: [] },
+    luaRuntime: { libraries: [] },
     ...parts,
     functions,
     api: parts.api ?? {

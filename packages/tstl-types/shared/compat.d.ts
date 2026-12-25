@@ -62,7 +62,10 @@ interface AmericasmCompat {
    * startup; converted resources do so by themselves.
    */
   InstallGlobals(this: void): string[];
-  /** Calls a game native by hash. Raises an error where natives are not available. */
+  /**
+   * Calls a game native by hash. Raises an error where natives are not available. The same as
+   * `Citizen.InvokeNative`.
+   */
   InvokeNative(this: void, hash: number | string, ...args: unknown[]): any;
   /** The same as `IsDuplicityVersion`. */
   IsDuplicityVersion: typeof IsDuplicityVersion;
@@ -173,29 +176,29 @@ interface AmericasmCompatStateGetters {
   DoesTrainStopAtStations: typeof DoesTrainStopAtStations;
   /** The same as `GetAirDragMultiplierForPlayersVehicle`. */
   GetAirDragMultiplierForPlayersVehicle(this: void, player: number | string): number;
-  /** Up to 1000. */
+  /** Up to 1000. The same as `GetHeliBodyHealth`. */
   GetHeliBodyHealth(this: void, vehicle: number): number;
   /** The same as `GetHeliDisableExplodeFromBodyDamage`. */
   GetHeliDisableExplodeFromBodyDamage(this: void, vehicle: number): boolean;
-  /** Up to 1000. */
+  /** Up to 1000. The same as `GetHeliEngineHealth`. */
   GetHeliEngineHealth(this: void, vehicle: number): number;
-  /** Up to 1000. */
+  /** Up to 1000. The same as `GetHeliGasTankHealth`. */
   GetHeliGasTankHealth(this: void, vehicle: number): number;
   /** The same as `GetHeliMainRotorDamageScale`. */
   GetHeliMainRotorDamageScale(this: void, vehicle: number): number;
-  /** Up to 1000. */
+  /** Up to 1000. The same as `GetHeliMainRotorHealth`. */
   GetHeliMainRotorHealth(this: void, vehicle: number): number;
   /** The same as `GetHeliPitchControl`. */
   GetHeliPitchControl(this: void, vehicle: number): number;
   /** The same as `GetHeliRearRotorDamageScale`. */
   GetHeliRearRotorDamageScale(this: void, vehicle: number): number;
-  /** Up to 1000. */
+  /** Up to 1000. The same as `GetHeliRearRotorHealth`. */
   GetHeliRearRotorHealth(this: void, vehicle: number): number;
   /** The same as `GetHeliRollControl`. */
   GetHeliRollControl(this: void, vehicle: number): number;
   /** The same as `GetHeliTailRotorDamageScale`. */
   GetHeliTailRotorDamageScale(this: void, vehicle: number): number;
-  /** Up to 1000. */
+  /** Up to 1000. The same as `GetHeliTailRotorHealth`. */
   GetHeliTailRotorHealth(this: void, vehicle: number): number;
   /** The same as `GetHeliThrottleControl`. */
   GetHeliThrottleControl(this: void, vehicle: number): number;
@@ -207,7 +210,7 @@ interface AmericasmCompatStateGetters {
   GetIsVehiclePrimaryColourCustom: typeof GetIsVehiclePrimaryColourCustom;
   /** The same as `GetIsVehicleSecondaryColourCustom`. */
   GetIsVehicleSecondaryColourCustom: typeof GetIsVehicleSecondaryColourCustom;
-  /** Degrees. */
+  /** Degrees. The same as `GetPedDesiredHeading`. */
   GetPedDesiredHeading(this: void, ped: number | string): number;
   /** The same as `GetPedScriptTaskStage`. */
   GetPedScriptTaskStage(this: void, ped: number | string): number;
@@ -221,19 +224,22 @@ interface AmericasmCompatStateGetters {
   GetPlayerCameraRotation(this: void, player: number | string): AmericasmVector3;
   /** The same as `GetPlayerFakeWantedLevel`. */
   GetPlayerFakeWantedLevel(this: void, player: number | string): number;
-  /** Where the player looks at the world from; the player's own place when nothing else is set. */
+  /**
+   * Where the player looks at the world from; the player's own place when nothing else is set. The
+   * same as `GetPlayerFocusPos`.
+   */
   GetPlayerFocusPos(this: void, player: number | string): AmericasmVector3;
   /** The same as `GetPlayerInvincible`. */
   GetPlayerInvincible(this: void, player: number | string): boolean;
-  /** Default 100. */
+  /** Default 100. The same as `GetPlayerMaxArmour`. */
   GetPlayerMaxArmour(this: void, player: number | string): number;
-  /** Default 200. */
+  /** Default 200. The same as `GetPlayerMaxHealth`. */
   GetPlayerMaxHealth(this: void, player: number | string): number;
   /** The same as `GetPlayerMeleeWeaponDamageModifier`. */
   GetPlayerMeleeWeaponDamageModifier: typeof GetPlayerMeleeWeaponDamageModifier;
   /** The same as `GetPlayerTeam`. */
   GetPlayerTeam(this: void, player: number | string): number;
-  /** -1 when the player is not chased. */
+  /** -1 when the player is not chased. The same as `GetPlayerTimeInPursuit`. */
   GetPlayerTimeInPursuit(this: void, player: number | string, lastPursuit?: boolean): number;
   /** The same as `GetPlayerWantedCentrePosition`. */
   GetPlayerWantedCentrePosition(this: void, player: number | string): AmericasmVector3;
@@ -247,17 +253,17 @@ interface AmericasmCompatStateGetters {
   GetThrusterSideRcsThrottle(this: void, vehicle: number): number;
   /** The same as `GetThrusterThrottle`. */
   GetThrusterThrottle(this: void, vehicle: number): number;
-  /** 0 for none. */
+  /** 0 for none. The same as `GetTrainBackwardCarriage`. */
   GetTrainBackwardCarriage(this: void, train: number): number;
-  /** 0 for none. */
+  /** 0 for none. The same as `GetTrainCarriageEngine`. */
   GetTrainCarriageEngine(this: void, train: number): number;
-  /** -1 when it is not part of a train. */
+  /** -1 when it is not part of a train. The same as `GetTrainCarriageIndex`. */
   GetTrainCarriageIndex(this: void, train: number): number;
   /** The same as `GetTrainCruiseSpeed`. */
   GetTrainCruiseSpeed: typeof GetTrainCruiseSpeed;
   /** The same as `GetTrainDirection`. */
   GetTrainDirection: typeof GetTrainDirection;
-  /** 0 for none. */
+  /** 0 for none. The same as `GetTrainForwardCarriage`. */
   GetTrainForwardCarriage(this: void, train: number): number;
   /** The same as `GetTrainState`. */
   GetTrainState: typeof GetTrainState;
@@ -271,7 +277,7 @@ interface AmericasmCompatStateGetters {
   GetVehicleDashboardColour: typeof GetVehicleDashboardColour;
   /** The same as `GetVehicleDirtLevel`. */
   GetVehicleDirtLevel: typeof GetVehicleDirtLevel;
-  /** 0 for none, 2 for locked. */
+  /** 0 for none, 2 for locked. The same as `GetVehicleDoorStatus`. */
   GetVehicleDoorStatus(this: void, vehicle: number): number;
   /** The same as `GetVehicleFlightNozzlePosition`. */
   GetVehicleFlightNozzlePosition(this: void, vehicle: number): number;
@@ -292,14 +298,14 @@ interface AmericasmCompatStateGetters {
   ): LuaMultiReturn<[lightsOn: boolean, highBeamsOn: boolean]>;
   /** The same as `GetVehicleLivery`. */
   GetVehicleLivery: typeof GetVehicleLivery;
-  /** 0 for none. */
+  /** 0 for none. The same as `GetVehicleLockOnTarget`. */
   GetVehicleLockOnTarget(this: void, vehicle: number): number;
   /** The same as `GetVehicleNeonColour`. */
   GetVehicleNeonColour(
     this: void,
     vehicle: number
   ): LuaMultiReturn<[r: number, g: number, b: number]>;
-  /** 0 left, 1 right, 2 front, 3 back. */
+  /** 0 left, 1 right, 2 front, 3 back. The same as `GetVehicleNeonEnabled`. */
   GetVehicleNeonEnabled(this: void, vehicle: number, index: number): boolean;
   /** The same as `GetVehicleNumberPlateTextIndex`. */
   GetVehicleNumberPlateTextIndex: typeof GetVehicleNumberPlateTextIndex;
@@ -606,7 +612,7 @@ declare function Acos(this: void, v: number): number;
 declare function AddConvarChangeListener(
   this: void,
   filter: string,
-  handler: (this: void, name: string, reserved: undefined) => void
+  handler: (this: void, name: string, reserved?: undefined) => void
 ): number;
 
 /** Angle in degrees. */
@@ -914,7 +920,7 @@ declare function mat2(
 
 /**
  * Without arguments the identity; one number for the diagonal, 2 columns, 4 numbers column by
- * column, or another matrix.
+ * column, or another matrix. The same as `mat2`.
  */
 declare function mat2x2(
   this: void,
@@ -932,7 +938,7 @@ declare function mat3(
 
 /**
  * Without arguments the identity; one number for the diagonal, 3 columns, 9 numbers column by
- * column, or another matrix.
+ * column, or another matrix. The same as `mat3`.
  */
 declare function mat3x3(
   this: void,
@@ -950,7 +956,7 @@ declare function mat4(
 
 /**
  * Without arguments the identity; one number for the diagonal, 4 columns, 16 numbers column by
- * column, or another matrix.
+ * column, or another matrix. The same as `mat4`.
  */
 declare function mat4x4(
   this: void,
@@ -978,7 +984,7 @@ declare function qua(this: void, xyz: AmericasmVector3, w?: number): AmericasmQu
 /** A copy. */
 declare function qua(this: void, other: AmericasmQuat): AmericasmQuat;
 
-/** A rotation; without arguments the one that turns nothing. */
+/** A rotation; without arguments the one that turns nothing. The same as `qua`. */
 declare function quat(this: void): AmericasmQuat;
 declare function quat(this: void, w: number, x: number, y: number, z: number): AmericasmQuat;
 /** Turns around an axis. */

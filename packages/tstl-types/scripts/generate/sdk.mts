@@ -25,6 +25,21 @@ export type TypeExpr =
     }
   | { kind: 'typeof'; name: string };
 
+/** What sdk.json leaves open. */
+export const any: TypeExpr = { kind: 'primitive', name: 'any' };
+
+/** Whether a type says nothing about the value. */
+export const isAny = (type: TypeExpr) =>
+  type.kind === 'primitive' && (type.name === 'any' || type.name === 'unknown');
+
+export const isNil = (type: TypeExpr) => type.kind === 'primitive' && type.name === 'nil';
+
+export const acceptsNil = (type: TypeExpr) =>
+  isNil(type) || (type.kind === 'union' && type.of.some(isNil));
+
+export const isVariadic = (value: { name?: string; variadic?: boolean }) =>
+  value.variadic || value.name === '...';
+
 export interface FunctionParameter {
   name: string;
   type: TypeExpr;
@@ -232,7 +247,7 @@ export interface Sdk {
   importExports: ImportExports[];
   imports: { name: string; global: string; summary: string }[];
   scriptGlobals: ScriptGlobal[];
-  luaRuntime: { libraries: RuntimeLibrary[]; removedGlobals: string[] };
+  luaRuntime: { libraries: RuntimeLibrary[] };
 }
 
 export const sides: readonly Side[] = ['shared', 'server', 'client'];

@@ -143,7 +143,7 @@ declare function DbExecuteAsync(
   this: void,
   sql: string,
   params: unknown[] | undefined,
-  callback: (this: void, affected: number | undefined, err: string | undefined) => void
+  callback: (this: void, affected?: number, err?: string) => void
 ): number;
 
 /**
@@ -168,11 +168,7 @@ declare function DbQueryAsync(
   this: void,
   sql: string,
   params: unknown[] | undefined,
-  callback: (
-    this: void,
-    rows: Record<string, unknown>[] | undefined,
-    err: string | undefined
-  ) => void
+  callback: (this: void, rows?: Record<string, unknown>[], err?: string) => void
 ): number;
 
 /**
@@ -198,7 +194,7 @@ declare function DbTransaction(
 declare function DbTransactionAsync(
   this: void,
   statements: { sql: string; params?: unknown[] }[],
-  callback: (this: void, counts: number[] | undefined, err: string | undefined) => void
+  callback: (this: void, counts?: number[], err?: string) => void
 ): number;
 
 /**
@@ -294,7 +290,7 @@ declare function GetPasswordHash(this: void, password: string): string | undefin
 declare function GetPasswordHashAsync(
   this: void,
   password: string,
-  callback: (this: void, hash: string | undefined, message: string | undefined) => void
+  callback: (this: void, hash?: string, message?: string) => void
 ): number | undefined;
 
 /**
@@ -637,27 +633,19 @@ declare function PausePresentationEvent(this: void, eventId: number): boolean;
  * link-local addresses stay blocked. Max 16 KiB request body, 16 headers, 8 requests in flight per
  * resource and 32 per server, 15 s timeout, no redirects; the owner can change the last three with
  * `http_max_inflight_per_resource` (1-256), `http_max_inflight_total` (1-1024) and
- * `http_timeout_ms` (1000-120000), or `sv_http_*` in `server.cfg`.
+ * `http_timeout_ms` (1000-120000), or `sv_http_*` in `server.cfg`. Callback form: sends one request
+ * and later calls cb(status, body, headers, errorData).
  * @param url Target http:// or https:// URL (allowlisted host, or a listed private backend for the
  * callback form).
- * @param callbackOrMethod A function selects the callback form; a string is the method of the
- * queued form (default 'POST').
- * @param methodOrBody Callback form: HTTP method (default 'GET'). Queued form: request body.
- * @param bodyOrHeaders Callback form: request body (max 16 KiB; Content-Type defaults to
- * application/json). Queued form: header map.
+ * @param cb A function selects the callback form; a string is the method of the queued form
+ * (default 'POST').
+ * @param method Callback form: HTTP method (default 'GET'). Queued form: request body.
+ * @param data Callback form: request body (max 16 KiB; Content-Type defaults to application/json).
+ * Queued form: header map.
  * @param headers Callback form: flat header map sent with the request (e.g. Authorization).
  * @returns `result`: Callback form: the request id (nil on error). Webhook form: true when queued.
  * `message`: The error, or the webhook form's message.
  */
-declare function PerformHttpRequest(
-  this: void,
-  url: string,
-  callbackOrMethod?: unknown,
-  methodOrBody?: string,
-  bodyOrHeaders?: unknown,
-  headers?: Record<string, string>
-): LuaMultiReturn<[result: any, message: string | undefined]>;
-/** Callback form: sends one request and later calls cb(status, body, headers, errorData). */
 declare function PerformHttpRequest(
   this: void,
   url: string,
@@ -666,20 +654,31 @@ declare function PerformHttpRequest(
     status: number,
     body: string,
     headers: Record<string, string>,
-    errorData: string | undefined
+    errorData?: string
   ) => void,
   method?: string,
   data?: string,
   headers?: Record<string, string>
-): LuaMultiReturn<[number | undefined, string | undefined]>;
-/** Webhook form: queues a reliable webhook with retries. */
+): LuaMultiReturn<[result: number | undefined, message: string | undefined]>;
+/**
+ * Webhook form: queues a reliable webhook with retries.
+ * @param url Target http:// or https:// URL (allowlisted host, or a listed private backend for the
+ * callback form).
+ * @param method A function selects the callback form; a string is the method of the queued form
+ * (default 'POST').
+ * @param body Callback form: HTTP method (default 'GET'). Queued form: request body.
+ * @param headers Callback form: request body (max 16 KiB; Content-Type defaults to
+ * application/json). Queued form: header map.
+ * @returns `result`: Callback form: the request id (nil on error). Webhook form: true when queued.
+ * `message`: The error, or the webhook form's message.
+ */
 declare function PerformHttpRequest(
   this: void,
   url: string,
   method?: string,
   body?: string,
   headers?: Record<string, string>
-): LuaMultiReturn<[boolean, string | undefined]>;
+): LuaMultiReturn<[result: boolean, message: string | undefined]>;
 
 /**
  * Plays a sound file to one player only and returns its sound id, or nil when refused (`audio`

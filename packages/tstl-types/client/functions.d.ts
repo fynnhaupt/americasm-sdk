@@ -1590,7 +1590,10 @@ declare function GetPlayerRadioState(this: void): AmericasmRadioState;
 /** The moving traffic density multiplier this frame (the lowest any script set, 1.0 otherwise). */
 declare function GetRandomVehicleDensityMultiplier(this: void): number;
 
-/** Height of a line of text of this scale, as a part of the screen height. */
+/**
+ * Height of a line of text of this scale, as a part of the screen height. The same as
+ * `GetTextScaleHeight`.
+ */
 declare function GetRenderedCharacterHeight(this: void, size: number, font?: number): number;
 
 /**
@@ -2613,7 +2616,10 @@ declare function PointerValueInt(this: void): AmericasmNativePointer;
  */
 declare function PointerValueVector(this: void): AmericasmNativePointer;
 
-/** Ends a scaleform call and gives the number to read its result with. */
+/**
+ * Ends a scaleform call and gives the number to read its result with. The same as
+ * `EndScaleformMovieMethodReturn`.
+ */
 declare function PopScaleformMovieFunction(this: void): number;
 
 /** Legacy alias for EndScaleformMovieMethod. */

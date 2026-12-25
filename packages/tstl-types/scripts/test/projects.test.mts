@@ -188,10 +188,87 @@ print(moved.x, -moved)`
 });
 
 test('methods of an object are called with a colon', () => {
+  const lua = compileToLua(['client', 'lib'], 'lib.zones.sphere({ radius: 2 }).remove();');
+  assert.equal(lua, 'lib.zones.sphere({radius = 2}):remove()');
+});
+
+test('an export of another resource is called with a dot', () => {
+  const lua = compileToLua(
+    ['client'],
+    `
+interface AmericasmSharedExports extends AmericasmDefineExports<{
+  shop: { price(this: void, item: string): number };
+}> {}
+exports['shop'].price('apple');
+`
+  );
+  assert.equal(lua, 'exports.shop.price("apple")');
+});
+
+test('the callback of a function with several forms gets its arguments in their places', () => {
+  const lua = compileToLua(
+    ['server'],
+    `
+const [id, message] = PerformHttpRequest('u', (status, body, headers, err) => {
+  print(status + 1, body, err);
+}, 'POST', '{}', { a: 'b' });
+const [ok] = PerformHttpRequest('u', 'POST', '{}');
+print(id, message, ok);
+`
+  );
+  assert.equal(
+    lua,
+    `id, message = PerformHttpRequest(
+    "u",
+    function(status, body, headers, err)
+        print(status + 1, body, err)
+    end,
+    "POST",
+    "{}",
+    {a = "b"}
+)
+ok = PerformHttpRequest("u", "POST", "{}")
+print(id, message, ok)`
+  );
+});
+
+test('a function that may return anything takes ones with no, one and several results', () => {
+  const lua = compileToLua(
+    ['server', 'server/mysql'],
+    `
+MySQLProtectedRun(() => { print(1); });
+MySQLProtectedRun(() => 5);
+MySQLProtectedRun(() => $multi(1, 2));
+`
+  );
+  assert.equal(
+    lua,
+    `MySQLProtectedRun(function()
+    print(1)
+end)
+MySQLProtectedRun(function() return 5 end)
+MySQLProtectedRun(function() return 1, 2 end)`
+  );
+});
+
+test('trailing arguments and values that may be nil can be left out', () => {
+  const errors = findErrors(['server', 'server/mysql'], {
+    'main.ts': `
+SetHttpHandler((request, response) => {
+  response.writeHead(200);
+  response.send();
+});
+MySQL.transaction.await([['DELETE FROM a'], ['UPDATE b SET x = ?', [1]]]);
+`
+  });
+  assert.deepEqual(errors, []);
+});
+
+test('a function in a free-form table gets its arguments in their places without self', () => {
   const lua = compileToLua(
     ['client', 'lib'],
-    `lib.zones.sphere({ radius: 2 }).remove();
-exports['shop'].price('apple');`.replace("exports['shop'].price('apple');", '')
+    `/** @noSelfInFile */
+lib.progressBar({ onComplete: (result: unknown) => print(result) });`
   );
-  assert.equal(lua, 'lib.zones.sphere({radius = 2}):remove()');
+  assert.equal(lua, `lib.progressBar({onComplete = function(result) return print(result) end})`);
 });

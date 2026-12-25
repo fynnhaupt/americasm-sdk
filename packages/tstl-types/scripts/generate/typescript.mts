@@ -1,6 +1,7 @@
 // Turns the type expressions of sdk.json into TypeScript.
 
 import type { Parameter, Result, TypeExpr, TypeParameter } from './sdk.mts';
+import { acceptsNil, any, isAny, isNil, isVariadic } from './sdk.mts';
 
 /**
  * Where a type stands, which decides what `any` becomes. What a script passes in is `unknown`, so
@@ -26,6 +27,8 @@ export interface FunctionShape {
   typeParameters?: TypeParameter[];
   /** Called with a colon, so TypeScriptToLua has to pass the object along; or that object's type. */
   self?: boolean | TypeExpr;
+  /** Takes the place of the printed results. */
+  result?: string;
 }
 
 // The words that can't name a parameter in a declaration file.
@@ -56,8 +59,6 @@ const propertyKey: TypeExpr = {
   ]
 };
 
-const isNil = (type: TypeExpr) => type.kind === 'primitive' && type.name === 'nil';
-
 export const isIdentifier = (name: string) => /^[A-Za-z_$][\w$]*$/.test(name);
 
 export function quote(text: string): string {
@@ -79,9 +80,6 @@ export function parameterNames(params: { name: string }[]): string[] {
     return valid;
   });
 }
-
-const isVariadic = (value: { name?: string; variadic?: boolean }) =>
-  value.variadic || value.name === '...';
 
 /** Puts a type in parentheses where a union, `[]` or a union member would tear it apart. */
 const group = (type: string) => (/^(?:[\w.]+|'(?:[^'\\]|\\.)*')$/.test(type) ? type : `(${type})`);
@@ -129,7 +127,10 @@ const printRest = (type: TypeExpr, position: Position, names: Names) =>
 export function printParameters(shape: FunctionShape, position: Position, names: Names): string {
   const { params, self } = shape;
   const printedNames = parameterNames(params);
-  const lastRequired = params.findLastIndex((param) => !param.optional && !isVariadic(param));
+  // In Lua, leaving out the last arguments is the same as passing nil.
+  const lastRequired = params.findLastIndex(
+    (param) => !param.optional && !isVariadic(param) && !acceptsNil(param.typeExpr)
+  );
 
   const printed = params.map((param, index) => {
     if (isVariadic(param)) {
@@ -138,7 +139,7 @@ export function printParameters(shape: FunctionShape, position: Position, names:
       }
       return `...${printedNames[index]}: ${printRest(param.typeExpr, position, names)}`;
     }
-    if (!param.optional)
+    if (!param.optional && !(acceptsNil(param.typeExpr) && index > lastRequired))
       return `${printedNames[index]}: ${printType(param.typeExpr, position, names)}`;
     // TypeScript allows `?` only behind the last required parameter.
     return index < lastRequired
@@ -211,7 +212,7 @@ export function printSignature(
     shape,
     opposite[position],
     inner
-  )})${separator}${printResults(shape.returnValues, position, inner)}`;
+  )})${separator}${shape.result ?? printResults(shape.returnValues, position, inner)}`;
 }
 
 /** The names, with type parameters that hide entries of `types`. */
@@ -231,7 +232,6 @@ function printFunction(
   names: Names
 ): string {
   if (!type.params && !type.returns) {
-    const any: TypeExpr = { kind: 'primitive', name: 'any' };
     return printSignature(
       {
         params: [{ name: '...', typeExpr: any, variadic: true }],
@@ -251,10 +251,23 @@ function printFunction(
     type: '',
     typeExpr: result.type
   }));
+  // A script may pass a function with any number of results here. `LuaMultiReturn` would refuse none
+  // and a single one, and for `unknown` TypeScriptToLua refuses `$multi`.
+  const hasFreeResults =
+    position === 'in' &&
+    returnValues.length === 1 &&
+    isVariadic(returnValues[0]) &&
+    isAny(returnValues[0].typeExpr);
   // A function that names its object `self` is called with a colon.
   const self = params[0]?.name === 'self' ? params.shift()?.typeExpr : undefined;
   return printSignature(
-    { params, returnValues, typeParameters: type.typeParameters, self },
+    {
+      params,
+      returnValues,
+      typeParameters: type.typeParameters,
+      self,
+      ...(hasFreeResults ? { result: 'any' } : {})
+    },
     ' => ',
     names,
     position
@@ -288,7 +301,7 @@ export function printType(type: TypeExpr, position: Position, names: Names): str
     case 'intersection':
       return type.of.map((member) => group(printType(member, position, names))).join(' & ');
     case 'tuple':
-      return `[${type.of.map((member) => printType(member, position, names)).join(', ')}]`;
+      return printTuple(type.of, position, names);
     case 'pack':
       return type.name;
     case 'literal':
@@ -302,10 +315,20 @@ export function printType(type: TypeExpr, position: Position, names: Names): str
   }
 }
 
+function printTuple(members: TypeExpr[], position: Position, names: Names): string {
+  const lastRequired = members.findLastIndex((member) => !acceptsNil(member));
+  const printed = members.map((member, index) =>
+    index > lastRequired
+      ? `${group(printWithoutNil(member, position, names))}?`
+      : printType(member, position, names)
+  );
+  return `[${printed.join(', ')}]`;
+}
+
 function printMap(key: TypeExpr, value: TypeExpr, position: Position, names: Names): string {
   // The values of a table are never described when they are `any`.
-  const isAny = value.kind === 'primitive' && value.name === 'any';
-  const printedValue = isAny ? 'unknown' : printType(value, position, names);
+  const hasAnyValue = value.kind === 'primitive' && value.name === 'any';
+  const printedValue = hasAnyValue ? 'unknown' : printType(value, position, names);
   const keys = key.kind === 'union' ? key.of : [key];
   const isPropertyKey = keys.every(
     (member) =>
@@ -314,9 +337,9 @@ function printMap(key: TypeExpr, value: TypeExpr, position: Position, names: Nam
       member.kind === 'literal'
   );
   if (!isPropertyKey) {
-    const isAnyKey = key.kind === 'primitive' && ['any', 'unknown'].includes(key.name);
+    const isAnyKey = isAny(key);
     // A script may pass lists and objects alike.
-    if (isAnyKey && isAny && position === 'in') return 'object';
+    if (isAnyKey && hasAnyValue && position === 'in') return 'object';
     // Only `LuaTable` can have keys that no JavaScript object has.
     return `LuaTable<${isAnyKey ? 'AnyNotNil' : printType(key, 'both', names)}, ${printedValue}>`;
   }

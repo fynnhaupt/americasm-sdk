@@ -51,8 +51,8 @@ const expression = (name: string) => name.replace(/^(exports\["[^"]+"\]):(.+)$/,
 for (const entry of packageEntries) {
   test(`${entry} declares every name that the index lists for it`, () => {
     const names = [...listed.get(entry)!].map(expression);
-    // The index has every export by its side, also the ones that both sides share.
-    assert.equal(names.length > 0, entry !== 'shared/exports');
+    // The index can have every export by its side, also the ones that both sides share.
+    assert.ok(names.length > 0 || entry === 'shared/exports');
     const code = names.map((name) => `void ${name};\n`).join('');
     assert.deepEqual(findErrors([baseOf(entry), entry], { 'main.ts': code }), []);
   });

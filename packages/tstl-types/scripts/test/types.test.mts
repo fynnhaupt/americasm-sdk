@@ -156,3 +156,39 @@ test('a type form that the generator does not know is an error that names it', (
   const type = { kind: 'conditional' } as unknown as TypeExpr;
   assert.throws(() => printType(type, 'out', names), /Unknown type form "conditional"/);
 });
+
+test('trailing parameters that may be nil can be left out', () => {
+  const nil = primitive('nil');
+  const callback: TypeExpr = {
+    kind: 'function',
+    params: [
+      { name: 'first', type: union(string, nil), optional: false, variadic: false },
+      { name: 'status', type: number, optional: false, variadic: false },
+      { name: 'headers', type: union(string, nil), optional: false, variadic: false }
+    ],
+    returns: []
+  };
+  assert.equal(
+    printType(callback, 'out', names),
+    '(this: void, first: string | undefined, status: number, headers?: string) => void'
+  );
+});
+
+test('trailing members of a tuple that may be nil can be left out', () => {
+  const nil = primitive('nil');
+  const tuple: TypeExpr = {
+    kind: 'tuple',
+    of: [union(string, nil), string, union(string, number, nil)]
+  };
+  assert.equal(printType(tuple, 'in', names), '[string | undefined, string, (string | number)?]');
+});
+
+test('a function that a script passes may return any number of results', () => {
+  const type: TypeExpr = {
+    kind: 'function',
+    params: [],
+    returns: [{ type: any, variadic: true }]
+  };
+  assert.equal(printType(type, 'in', names), '(this: void) => any');
+  assert.equal(printType(type, 'out', names), '(this: void) => LuaMultiReturn<any[]>');
+});

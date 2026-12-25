@@ -71,13 +71,9 @@ interface AmericasmMySQLAsync extends Record<string, (this: void, ...args: any[]
     this: void,
     sql: string,
     params?: AmericasmMySqlParams,
-    cb?: (this: void, row: AmericasmDbRow | undefined) => void
+    cb?: (this: void, row?: AmericasmDbRow) => void
   ): void;
-  fetchSingle(
-    this: void,
-    sql: string,
-    cb: (this: void, row: AmericasmDbRow | undefined) => void
-  ): void;
+  fetchSingle(this: void, sql: string, cb: (this: void, row?: AmericasmDbRow) => void): void;
   /** `cb` gets the id of the new row. */
   insert(
     this: void,
@@ -144,9 +140,7 @@ interface AmericasmMySqlCall<Query, Result> {
 type AmericasmMySqlParams = any[] | Record<string, unknown>;
 
 type AmericasmMySqlStatement =
-  | string
-  | { query: string; values?: AmericasmMySqlParams }
-  | [string, AmericasmMySqlParams | undefined];
+  string | { query: string; values?: AmericasmMySqlParams } | [string, AmericasmMySqlParams?];
 
 /**
  * MySQL-style database API (oxmysql, mysql-async and ghmattimysql shapes) on the server's SQLite
@@ -158,7 +152,7 @@ declare const MySQL: AmericasmMySQL;
 /** Like `pcall`, but `fn` may wait. Returns true and its results, or false and the error. */
 declare function MySQLProtectedRun(
   this: void,
-  fn: (this: void, ...args: any[]) => LuaMultiReturn<unknown[]>,
+  fn: (this: void, ...args: any[]) => any,
   ...args: unknown[]
 ): LuaMultiReturn<[ok: boolean, ...any[]]>;
 

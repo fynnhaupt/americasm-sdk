@@ -2530,7 +2530,7 @@ declare function DoorSystemGetOpenRatio(this: void, doorHash: number | string): 
 /** Number of registered doors. */
 declare function DoorSystemGetSize(this: void): number;
 
-/** Number of registered doors. */
+/** Number of registered doors. The same as `DoorSystemGetSize`. */
 declare function DoorSystemGetSystemSize(this: void): number;
 
 declare function DoorSystemSetAutomaticDistance(
@@ -4378,7 +4378,7 @@ declare function GetShapeTestResultEx(
   ]
 >;
 
-/** The material is always 0. */
+/** The material is always 0. The same as `GetShapeTestResultEx`. */
 declare function GetShapeTestResultIncludingMaterial(
   this: void,
   handle: number

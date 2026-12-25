@@ -178,7 +178,7 @@ interface AmericasmLib {
     this: void,
     heading: string,
     rows: Record<string, unknown>[],
-    optsOrCb?: Record<string, unknown> | ((this: void, values: any[] | undefined) => void)
+    optsOrCb?: Record<string, unknown> | ((this: void, values?: any[]) => void)
   ): number | any[] | undefined;
   /**
    * Asks americasm-permissions whether a player has a permission, or the server's own list when

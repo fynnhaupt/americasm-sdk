@@ -29,12 +29,27 @@ function wrap(text: string, width: number): string[] {
   return lines;
 }
 
+/** Puts words such as `@americasm-lib/init.lua` in backticks, or they would start a tag. */
+function escapeTags(text: string): string {
+  const tag = /^@(?:param \S+|returns|throws|deprecated)(?=\s|$)/.exec(text)?.[0] ?? '';
+  return (
+    tag +
+    text
+      .slice(tag.length)
+      .split(/(`[^`]*`)/)
+      .map((part, index) =>
+        index % 2 === 1 ? part : part.replace(/(?<=^|[\s(])@[^\s,;)`]*[^\s,;)`.:]/g, '`$&`')
+      )
+      .join('')
+  );
+}
+
 /** A doc comment of these paragraphs and tags, ending in a line break, or nothing without any. */
 export function docComment(blocks: (string | undefined)[], indent = 0): string {
   const width = columns - indent - ' * '.length;
   const lines = blocks
     .filter((block) => block !== undefined)
-    .flatMap((block) => block.split(/\r?\n/))
+    .flatMap((block) => escapeTags(block).split(/\r?\n/))
     .flatMap((line) => wrap(line.replaceAll('*/', '*\\/'), width));
   if (lines.length === 0) return '';
   if (lines.length === 1 && lines[0].length <= columns - indent - '/**  */'.length) {
@@ -69,7 +84,7 @@ export function describeValue(value: Facts): string | undefined {
   const mentions = (...parts: (string | number | undefined)[]) =>
     parts.every((part) => part === undefined || text.includes(String(part)));
   const unit = units[value.unit ?? ''] ?? value.unit;
-  const mentionsUnit =
+  const hasUnitInText =
     unit !== undefined &&
     [unit, unit.replace('metres', 'meters')].some((one) =>
       text.toLowerCase().includes(one.toLowerCase())
@@ -77,7 +92,7 @@ export function describeValue(value: Facts): string | undefined {
 
   return sentences(
     text,
-    unit !== undefined && !mentionsUnit ? `In ${unit}.` : undefined,
+    unit !== undefined && !hasUnitInText ? `In ${unit}.` : undefined,
     mentions(value.min, value.max) ? undefined : range(value.min, value.max, ''),
     mentions(value.minLength, value.maxLength)
       ? undefined

@@ -6,6 +6,7 @@ import { typeOfPointer } from './definitions.mts';
 import type { Entry } from './entries.mts';
 import { commonEntry, sees } from './entries.mts';
 import type { Sdk, Side, Type, TypeExpr } from './sdk.mts';
+import { resolvePointer } from './sdk.mts';
 
 /** One place where the index lists a name. */
 export interface Listing {
@@ -126,10 +127,15 @@ const pascalCase = (path: string) =>
     .join('');
 
 /** Decides the type of every name in the tree that has members. */
-export function resolveTables(sdk: Sdk, tree: Tree, typeName: (name: string) => string) {
+export function resolveTables(
+  sdk: Sdk,
+  tree: Tree,
+  typeName: (name: string) => string,
+  takenNames: Iterable<string>
+) {
   const types = new Map(sdk.types.map((type) => [type.name, type]));
   const tables = new Map<Node, Table>();
-  const usedNames = new Set(sdk.types.map((type) => typeName(type.name)));
+  const usedNames = new Set([...takenNames, ...sdk.types.map((type) => typeName(type.name))]);
   const ownedTypes = new Set<string>();
 
   const visit = (node: Node) => {
@@ -154,18 +160,24 @@ export function resolveTables(sdk: Sdk, tree: Tree, typeName: (name: string) => 
     }
 
     const type = table.type?.kind === 'ref' ? types.get(table.type.name) : undefined;
-    const isCovered = children.every((child) => {
-      const owners = owner(child);
-      return owners.length > 0 && owners.every((name) => name !== undefined && name === type?.name);
-    });
+    const isCovered = children.every(
+      (child) =>
+        child.listings.length > 0 &&
+        child.listings.every(({ pointer }) => {
+          // An alias points to the member that it is another name of.
+          const member = resolvePointer(sdk, pointer) as { name?: string } | undefined;
+          const name = typeOfPointer(sdk, pointer);
+          return name !== undefined && name === type?.name && member?.name === child.name;
+        })
+    );
     if (type && isCovered) return table;
 
-    const canTakeMembers =
+    const isExtendable =
       type !== undefined &&
       (type.kind === 'interface' || type.kind === 'table') &&
       !type.typeParameters?.length &&
       !type.variants;
-    if (canTakeMembers && !ownedTypes.has(type.name)) {
+    if (isExtendable && !ownedTypes.has(type.name)) {
       ownedTypes.add(type.name);
       table.own = type;
       return table;

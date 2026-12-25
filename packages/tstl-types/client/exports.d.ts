@@ -203,28 +203,26 @@ interface AmericasmClientExports {
       this: void,
       cb: (
         this: void,
-        appearance:
-          | {
-              model?: string;
-              top?: number;
-              undershirt?: number;
-              pants?: number;
-              shoes?: number;
-              hat?: number;
-              glasses?: number;
-              accessories?: number;
-              hair?: number;
-              hairColor?: number;
-              beard?: number;
-              eyebrows?: number;
-              outfit?: string;
-              settings?: Record<number, number>;
-              firstName?: string;
-              lastName?: string;
-              gender?: string;
-              body?: string;
-            }
-          | undefined
+        appearance?: {
+          model?: string;
+          top?: number;
+          undershirt?: number;
+          pants?: number;
+          shoes?: number;
+          hat?: number;
+          glasses?: number;
+          accessories?: number;
+          hair?: number;
+          hairColor?: number;
+          beard?: number;
+          eyebrows?: number;
+          outfit?: string;
+          settings?: Record<number, number>;
+          firstName?: string;
+          lastName?: string;
+          gender?: string;
+          body?: string;
+        }
       ) => void,
       config?: {
         mode?: string;

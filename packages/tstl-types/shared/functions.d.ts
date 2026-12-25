@@ -596,7 +596,7 @@ declare function RegisterNetEvent(
 declare function RegisterTypedNetEvent(
   this: void,
   name: string,
-  handler: (this: void, payload: any, src: number | undefined) => void
+  handler: (this: void, payload: any, src?: number) => void
 ): void;
 
 /** Removes the event handler that `AddEventHandler` returned `data` for. */

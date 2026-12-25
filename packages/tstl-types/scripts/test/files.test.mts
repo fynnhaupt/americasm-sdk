@@ -20,10 +20,13 @@ const number = primitive('number');
 const none = { exceptions: [], typeExceptions: [] };
 const style = { singleQuote: true, trailingComma: 'none', printWidth: 100 } as const;
 
-const generate = (parts: Partial<Sdk>) => createFiles(smallSdk(parts), none, style);
+/** Some sections are only reached through the pointers of the index. */
+type Parts = Partial<Sdk> & { luaFunctions?: unknown[] };
+
+const generate = (parts: Parts) => createFiles(smallSdk(parts), none, style);
 
 /** The generated file without its header, comments of the header included. */
-async function generateFile(path: string, parts: Partial<Sdk>): Promise<string> {
+async function generateFile(path: string, parts: Parts): Promise<string> {
   const files = await generate(parts);
   return files
     .get(path)!
@@ -100,6 +103,61 @@ declare function Move(this: void, place: string): void;`
   );
 });
 
+test('a signature that only sums up the overloads leaves them its descriptions', async () => {
+  const any = primitive('any');
+  const callback: TypeExpr = { kind: 'function', params: [], returns: [] };
+  const functions = [
+    engineFunction('Send', {
+      summary: 'Sends it.',
+      params: [
+        parameter('url', string, { description: 'Where to.' }),
+        parameter('callbackOrMethod', any, { optional: true, description: 'Selects the form.' })
+      ],
+      overloads: [
+        {
+          description: 'Callback form.',
+          params: [parameter('url', string), parameter('cb', callback)],
+          returnValues: []
+        },
+        { params: [parameter('url', string)], returnValues: [] }
+      ]
+    })
+  ];
+  assert.equal(
+    await generateFile('shared/functions.d.ts', { functions }),
+    `/**
+ * Sends it. Callback form.
+ * @param url Where to.
+ * @param cb Selects the form.
+ */
+declare function Send(this: void, url: string, cb: (this: void) => void): void;
+/** @param url Where to. */
+declare function Send(this: void, url: string): void;`
+  );
+});
+
+test('a general signature that takes more calls than the others comes after them', async () => {
+  const functions = [
+    engineFunction('Set', {
+      params: [parameter('value', primitive('any')), parameter('time', number)],
+      overloads: [
+        { params: [parameter('value', string), parameter('time', number)], returnValues: [] }
+      ]
+    }),
+    engineFunction('Get', {
+      params: [parameter('key', union(string, number, primitive('boolean')))],
+      overloads: [{ params: [parameter('key', literal('all'))], returnValues: [result(number)] }]
+    })
+  ];
+  assert.equal(
+    await generateFile('shared/functions.d.ts', { functions }),
+    `declare function Get(this: void, key: 'all'): number;
+declare function Get(this: void, key: string | number | boolean): void;
+
+declare function Set(this: void, value: string, time: number): void;`
+  );
+});
+
 test('a function that Lua does not have is left out', async () => {
   const functions = [engineFunction('OnlyInNode', { runtimes: ['node'] })];
   assert.equal(await generateFile('shared/functions.d.ts', { functions }), '');
@@ -116,8 +174,7 @@ test('a union of literals reaches the declarations, in fields, parameters and al
     types: [
       type('WeatherOptions', {
         fields: [field('strength', union(literal(1), literal(2)), { optional: true })]
-      }),
-      type('Unused', { fields: [] })
+      })
     ]
   };
   assert.equal(
@@ -228,4 +285,124 @@ test('an export that sdk.json lists as shared is declared once, for both sides',
   const files = await generate({ resourceExports });
   assert.match(files.get('shared/exports.d.ts')!, /Price\(this: void\): number;/);
   assert.doesNotMatch(files.get('client/exports.d.ts')!, /Price/);
+});
+
+test('a type that nothing uses is declared, unless only JavaScript meets it', async () => {
+  const types = [type('Unused', { fields: [] }), type('NodeOnly', { fields: [] })];
+  const scriptGlobals = [
+    {
+      name: 'Tools',
+      summary: '',
+      forms: [
+        {
+          runtime: 'node',
+          sides: ['server' as const],
+          role: 'read',
+          returnValues: [result(ref('NodeOnly'))]
+        }
+      ]
+    }
+  ];
+  const file = await generateFile('shared/types.d.ts', { types, scriptGlobals });
+  assert.match(file, /interface AmericasmUnused/);
+  assert.doesNotMatch(file, /NodeOnly/);
+});
+
+test('the key of variants can be left out where its field is optional', async () => {
+  const notice = type('Notice', {
+    fields: [field('type', string, { optional: true })],
+    variantKey: 'type',
+    variants: [{ value: 'info', description: '', fields: [] }]
+  });
+  assert.equal(
+    await generateFile('shared/types.d.ts', { functions: [using('Notice')], types: [notice] }),
+    `type AmericasmNotice = {
+  type?: 'info';
+};`
+  );
+});
+
+test('a word that starts with an at sign does not start a tag', async () => {
+  const functions = [
+    engineFunction('Load', {
+      summary: 'Loads @shop/init.lua. Not `a @b` (@c).',
+      params: [parameter('name', string, { description: 'Such as @shop/x.' })]
+    })
+  ];
+  assert.match(
+    await generateFile('shared/functions.d.ts', { functions }),
+    /Loads `@shop\/init\.lua`\. Not `a @b` \(`@c`\)\.\n \* @param name Such as `@shop\/x`\./
+  );
+});
+
+const luaFunction = (name: string) => ({
+  name,
+  description: '',
+  params: [],
+  returnValues: [result(string)]
+});
+
+test('what a resource adds to a library of Lua is merged into its namespace', async () => {
+  const listed = (name: string, index: number) => ({
+    name,
+    kind: 'function' as const,
+    origin: 'compat',
+    definition: `/luaFunctions/${index}`
+  });
+  const parts = {
+    luaFunctions: [luaFunction('string.join'), luaFunction('io.open')],
+    luaRuntime: {
+      libraries: [
+        { library: 'string', members: [] },
+        { library: 'io', members: [] }
+      ]
+    },
+    api: { shared: [listed('string.join', 0)], server: [listed('io.open', 1)], client: [] }
+  };
+  assert.equal(
+    await generateFile('shared/compat.d.ts', parts),
+    `declare namespace string {
+  function join(this: void): string;
+}`
+  );
+  assert.equal(
+    await generateFile('server/compat.d.ts', parts),
+    `declare namespace io {
+  function open(this: void): string;
+}`
+  );
+});
+
+test('a second name of a member that its type does not have is declared next to the others', async () => {
+  const zones = type('Zones', {
+    fields: [field('count', number)],
+    methods: [
+      {
+        name: 'list',
+        description: '',
+        sides: ['client', 'server'],
+        overloads: [{ params: [], returnValues: [result(number)] }]
+      }
+    ]
+  });
+  const member = (name: string, definition: string, rest = {}) => ({
+    name,
+    kind: 'function' as const,
+    origin: 'lib',
+    definition,
+    ...rest
+  });
+  const api = {
+    shared: [
+      member('lib.zones.list', '/types/0/methods/0'),
+      member('lib.zones.all', '/types/0/methods/0', { aliasOf: 'lib.zones.list' })
+    ],
+    server: [],
+    client: []
+  };
+  const file = await generateFile('shared/lib.d.ts', { types: [zones], api });
+  assert.match(
+    file,
+    /interface AmericasmZones \{\n {2}count: number;\n {2}\/\*\* The same as `lib\.zones\.list`\. \*\/\n {2}all: typeof lib\.zones\.list;\n {2}list\(this: void\): number;\n\}/
+  );
 });

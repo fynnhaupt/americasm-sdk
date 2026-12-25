@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { cp, mkdir, mkdtemp, readdir, readFile, rm, writeFile } from 'node:fs/promises';
+import { chmod, cp, mkdir, mkdtemp, readdir, readFile, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import type { TestContext } from 'node:test';
@@ -123,6 +123,57 @@ test('an unknown type form stops the run, with the name of what has it', async (
   );
 });
 
+test('an unknown type form that the schema refuses is named, with what has it', async (context) => {
+  const change = (sdk: Sdk) => {
+    const type = { kind: 'conditional' } as unknown as TypeExpr;
+    functionNamed(sdk, 'GetPlayerName').returnValues[0].typeExpr = type;
+  };
+  await assertStops(
+    await prepare(context, { change }),
+    /typeExpr in GetPlayerName has no form that the schema knows: \{"kind":"conditional"\}$/
+  );
+});
+
+test('an unknown kind of a type stops the run', async (context) => {
+  const change = (sdk: Sdk) => {
+    const notice = sdk.types.find(({ name }) => name === 'Notice')!;
+    (notice as { kind: string }).kind = 'class';
+  };
+  await assertStops(
+    await prepare(context, { change, schema: '{}' }),
+    /The type Notice has the unknown kind "class"/
+  );
+});
+
+test('a new type with the name of a handwritten one stops the run', async (context) => {
+  const change = (sdk: Sdk) => {
+    const notice = sdk.types.find(({ name }) => name === 'Notice')!;
+    sdk.types.push({ ...notice, name: 'SharedEvents' });
+  };
+  const folders = await prepare(context, { change });
+  await cp(
+    join(packageFolder, 'shared/mergeable.d.ts'),
+    join(folders.packageFolder, 'shared/mergeable.d.ts')
+  );
+  await assertStops(
+    folders,
+    /type SharedEvents is named AmericasmSharedEvents, which shared\/mergeable\.d\.ts declares by hand/
+  );
+});
+
+test('a file that cannot be written is not reported as if nothing was', async (context) => {
+  const folders = await prepare(context);
+  // A folder in the place of the file fails on every system.
+  await mkdir(join(folders.packageFolder, 'client'));
+  await run(folders);
+  const path = join(folders.packageFolder, 'client/compat.d.ts');
+  await writeFile(join(folders.packageFolder, 'shared/types.d.ts'), 'old');
+  await writeFile(path, 'old');
+  await chmod(path, 0o444);
+  await assert.rejects(run(folders), /^Error: Only 1 of 2 files were written: .*\nFix the cause/);
+  await chmod(path, 0o644);
+});
+
 test('a function declared by hand that sdk.json no longer has stops the run', async (context) => {
   const change = (sdk: Sdk) => {
     sdk.api.client = sdk.api.client.filter(({ name }) => name !== 'SendNUIMessage');
@@ -177,6 +228,17 @@ test('a name of the sandbox that core lacks stops the run', async (context) => {
     (await readFile(path, 'utf8')).replace('function codepoint(', 'function x(')
   );
   await assertStops(folders, /missing: utf8\.codepoint\n {2}not in the sandbox: utf8\.x/);
+});
+
+test('what a resource adds to a library is not asked of core', async (context) => {
+  const change = (sdk: Sdk) => {
+    const find = sdk.api.shared.find(({ name }) => name === 'json.encode')!;
+    sdk.api.shared.push({ ...find, name: 'string.encode', origin: 'compat' });
+  };
+  const folders = await prepare(context, { change });
+  await run(folders);
+  const compat = await readFile(join(folders.packageFolder, 'shared/compat.d.ts'), 'utf8');
+  assert.match(compat, /declare namespace string \{[^]*function encode\(/);
 });
 
 test('a name of core that the sandbox lacks stops the run', async (context) => {

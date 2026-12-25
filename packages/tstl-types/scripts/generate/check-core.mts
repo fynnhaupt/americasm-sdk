@@ -43,7 +43,9 @@ function sandboxNames(sdk: Sdk): Set<string> {
   }
   for (const side of sides) {
     for (const { name, origin } of sdk.api[side]) {
-      if (origin === 'lua' || (name.includes('.') && libraries.has(name.split('.')[0]))) {
+      // What a resource adds to a library, such as compat, is declared in the entry of that resource.
+      const isOfLibrary = name.includes('.') && libraries.has(name.split('.')[0]);
+      if (origin === 'lua' || (origin === 'engine' && isOfLibrary)) {
         names.add(name);
       }
     }

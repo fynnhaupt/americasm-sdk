@@ -1072,7 +1072,7 @@ interface AmericasmServerExports {
     RunEventCommand(this: void, playerId: number, action: string, eventId?: string): boolean;
   };
   /**
-   * Reference AmericasM V2 freeroam template demonstrating @americasm-lib/init.lua callbacks,
+   * Reference AmericasM V2 freeroam template demonstrating `@americasm-lib/init.lua` callbacks,
    * menus, and notifications
    */
   'americasm-freeroam-template': {

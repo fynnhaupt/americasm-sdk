@@ -31,7 +31,7 @@ import type {
 import { sides } from './sdk.mts';
 import type { Listing, Node, Table } from './tables.mts';
 import { resolveTables, Tree } from './tables.mts';
-import type { Names, Position } from './typescript.mts';
+import type { Names } from './typescript.mts';
 import {
   forEachExpression,
   literal,
@@ -48,6 +48,8 @@ import {
 export interface Handwritten {
   exceptions: Exception[];
   typeExceptions: TypeException[];
+  /** The interfaces and type aliases that the handwritten files declare, by name, with the file. */
+  typeNames?: Map<string, string>;
 }
 
 /** TypeScriptToLua's type for the method that stands for an operator, or null without one. */
@@ -123,6 +125,8 @@ const noteSide = (side: Side | undefined) =>
 const emptyInterface =
   '// eslint-disable-next-line @typescript-eslint/no-empty-object-type -- each side adds its members\n';
 
+const typeKinds = new Set(['table', 'interface', 'builtin', 'alias', 'enum']);
+
 /** A part of an interface that one entry declares. */
 interface InterfacePart {
   comment: string;
@@ -140,8 +144,12 @@ interface Sections {
 
 export class Collector {
   private readonly tree = new Tree();
+  /** The members that a resource adds to a library of Lua, whose namespace `core/` declares. */
+  private readonly libraryTree = new Tree();
   private readonly types: Map<string, Type>;
   private readonly tables: Map<Node, Table>;
+  /** The tables whose members go into an interface of `types`, by the name of that type. */
+  private readonly ownTables: Map<string, Table>;
   private readonly homes: Map<string, Entry>;
   private readonly sections = new Map<Entry, Sections>();
   private readonly sdk: Sdk;
@@ -154,11 +162,20 @@ export class Collector {
     checkExceptions(sdk, handwritten);
     this.checkTypeNames();
     this.collectListings();
-    this.tables = resolveTables(sdk, this.tree, (name) => typescriptName(this.types.get(name)!));
+    this.tables = resolveTables(
+      sdk,
+      this.tree,
+      (name) => typescriptName(this.types.get(name)!),
+      handwritten.typeNames?.keys() ?? []
+    );
+    this.ownTables = new Map(
+      [...this.tables.values()].flatMap((table) => (table.own ? [[table.own.name, table]] : []))
+    );
     this.homes = this.findHomes();
     for (const entry of entries) this.sections.set(entry, { types: [], events: [], globals: [] });
     this.printTypes();
     this.printGlobals();
+    this.printLibraries();
     this.printEvents();
     this.printExports();
   }
@@ -170,8 +187,16 @@ export class Collector {
 
   private checkTypeNames() {
     const names = new Map<string, string>();
+    const { typeNames, typeExceptions } = this.handwritten;
     for (const type of this.sdk.types) {
+      if (!typeKinds.has(type.kind)) {
+        throw new Error(`The type ${type.name} has the unknown kind "${type.kind}"`);
+      }
       const name = typescriptName(type);
+      const file = typeNames?.get(name);
+      if (file !== undefined && !typeExceptions.some((exception) => exception.name === type.name)) {
+        throw new Error(`The type ${type.name} is named ${name}, which ${file} declares by hand`);
+      }
       if (names.has(name)) {
         throw new Error(`The types ${names.get(name)} and ${type.name} are both named ${name}`);
       }
@@ -189,10 +214,11 @@ export class Collector {
     for (const side of sides) {
       for (const entry of sdk.api[side]) {
         listed.add(entry.definition);
+        const isOfLibrary = libraries.has(entry.name.split('.')[0]);
         // The standard library is written by hand; `checkCore` compares its names.
-        const isCore = entry.origin === 'lua' || libraries.has(entry.name.split('.')[0]);
+        const isCore = entry.origin === 'lua' || (entry.origin === 'engine' && isOfLibrary);
         if (isCore || entry.origin === 'export' || isInternal(sdk, entry)) continue;
-        tree.add(entry.name, {
+        (isOfLibrary ? this.libraryTree : tree).add(entry.name, {
           entry: entryOf(entry.origin, side),
           side,
           definition: resolveDefinition(sdk, entry),
@@ -235,9 +261,6 @@ export class Collector {
   /** Finds the entry closest to everything that uses a type, for each type that scripts meet. */
   private findHomes(): Map<string, Entry> {
     const users = new Map<string, Set<Entry>>();
-    const ownTables = new Map(
-      [...this.tables.values()].flatMap((table) => (table.own ? [[table.own.name, table]] : []))
-    );
 
     const useType = (name: string, entry: Entry) => {
       const type = this.types.get(name);
@@ -245,9 +268,7 @@ export class Collector {
       const known = users.get(name) ?? new Set();
       if (known.has(entry)) return;
       users.set(name, known.add(entry));
-      const table = ownTables.get(name);
-      const isReplaced = (member: string) => table?.node.children.has(member) ?? false;
-      forEachTypeOf(type, isReplaced, (expression) => use(expression, entry));
+      forEachTypeOf(type, this.isReplacedIn(name), (expression) => use(expression, entry));
     };
     const use = (expression: TypeExpr | undefined, entry: Entry) => {
       if (expression) forEachReference(expression, (name) => useType(name, entry));
@@ -272,6 +293,7 @@ export class Collector {
     };
 
     this.tree.roots.forEach(useNode);
+    this.libraryTree.roots.forEach(useNode);
     for (const { entry, type } of this.handwritten.exceptions) use(type, entry);
     for (const event of this.sdk.events) {
       useSignature({ params: event.params, returnValues: [] }, event.side);
@@ -293,6 +315,12 @@ export class Collector {
       useType(type.name, side && others.length === 0 ? side : 'shared');
     }
     return new Map([...users].map(([name, entries]) => [name, commonEntry(entries)]));
+  }
+
+  /** Which members of a type are printed from the index instead. */
+  private isReplacedIn(typeName: string) {
+    const children = this.ownTables.get(typeName)?.node.children;
+    return (member: string) => children?.has(member) ?? false;
   }
 
   /** The types that only scripts and pages in JavaScript meet. */
@@ -319,6 +347,10 @@ export class Collector {
 
   // Names
 
+  private isVisible(path: string, entry: Entry): boolean {
+    return this.tree.isVisible(path, entry) || this.libraryTree.isVisible(path, entry);
+  }
+
   private names(entry: Entry): Names {
     return {
       type: (name) => {
@@ -327,8 +359,8 @@ export class Collector {
         return typescriptName(type);
       },
       typeOf: (name) => {
-        if (this.tree.isVisible(name, entry) || this.isHandwritten(name)) return `typeof ${name}`;
-        const listing = this.tree.find(name)?.listings[0];
+        if (this.isVisible(name, entry) || this.isHandwritten(name)) return `typeof ${name}`;
+        const listing = (this.tree.find(name) ?? this.libraryTree.find(name))?.listings[0];
         if (!listing)
           throw new Error(`sdk.json refers to the function "${name}", which it doesn't have`);
         return this.printDefinitionType(listing.definition, entry);
@@ -349,9 +381,6 @@ export class Collector {
 
   private printTypes() {
     const parts = new Map<string, Map<Entry, InterfacePart>>();
-    const owned = new Map(
-      [...this.tables.values()].flatMap((table) => (table.own ? [[table.own.name, table]] : []))
-    );
     const handwritten = new Set(this.handwritten.typeExceptions.map(({ name }) => name));
 
     for (const [name, home] of this.homes) {
@@ -360,10 +389,9 @@ export class Collector {
       if (type.kind === 'alias' || type.kind === 'enum' || type.variants) {
         this.get(home).types.push(describe(`The type ${name}`, () => this.printAlias(type, home)));
       } else {
-        const table = owned.get(name);
-        const isReplaced = (member: string) => table?.node.children.has(member) ?? false;
+        const table = this.ownTables.get(name);
         const printed = describe(`The type ${name}`, () =>
-          this.printInterface(type, home, isReplaced));
+          this.printInterface(type, home, this.isReplacedIn(name)));
         if (table) this.addMembers(printed, table);
         parts.set(typescriptName(type), printed);
       }
@@ -402,8 +430,10 @@ export class Collector {
     const common = (type.fields ?? []).filter(
       ({ name }) => name !== type.variantKey && !described.has(name)
     );
+    const isKeyOptional = type.fields?.find(({ name }) => name === type.variantKey)?.optional;
+    const keyName = `${propertyName(type.variantKey!)}${isKeyOptional ? '?' : ''}`;
     const members = variants.map(({ value, description, fields }) => {
-      const key = `${docComment([description], 6)}${propertyName(type.variantKey!)}: ${literal(value)};\n`;
+      const key = `${docComment([description], 6)}${keyName}: ${literal(value)};\n`;
       const others = [...common, ...fields]
         .filter(({ name }) => name !== type.variantKey)
         .map((field) => this.printField(field, type, names, entry));
@@ -579,7 +609,7 @@ export class Collector {
     const { definition, entry, side, aliasOf } = listing;
     const names = this.names(entry);
     const note = entry === 'shared/lib' ? noteSide(side) : undefined;
-    if (aliasOf !== undefined && this.tree.isVisible(aliasOf, entry)) {
+    if (aliasOf !== undefined && this.isVisible(aliasOf, entry)) {
       const comment = docComment([sentences(note, `The same as \`${aliasOf}\`.`)], 2);
       return `${comment}${propertyName(name)}: typeof ${aliasOf};\n`;
     }
@@ -623,6 +653,26 @@ export class Collector {
           `${overloadComment(definition, index, note)}declare function ${name}${printSignature(shape(signature), ': ', names)};\n`
       )
       .join('');
+  }
+
+  /** What a resource adds to the libraries of Lua, merged into the namespaces of `core/`. */
+  private printLibraries() {
+    for (const root of [...this.libraryTree.roots.values()].sort(byPath)) {
+      const byEntry = new Map<Entry, string[]>();
+      for (const child of [...root.children.values()].sort(byName)) {
+        if (child.children.size > 0) {
+          throw new Error(`${child.path} has members, which the generator can't add to a library`);
+        }
+        for (const listing of child.listings) {
+          const printed = describe(child.path, () => this.printGlobal(child.name, listing));
+          const members = byEntry.get(listing.entry) ?? [];
+          byEntry.set(listing.entry, [...members, printed.replaceAll(/^declare /gm, '')]);
+        }
+      }
+      for (const [entry, members] of byEntry) {
+        this.get(entry).globals.push(`declare namespace ${root.name} {\n${members.join('\n')}}\n`);
+      }
+    }
   }
 
   // Events
@@ -786,21 +836,18 @@ function overloadComment(
   indent = 0
 ): string {
   const signature = signatures[index];
+  const own = signature.description === description ? undefined : signature.description;
   return functionComment(
-    sentences(note, signature.description || (index === 0 ? description : undefined)),
+    sentences(note, index === 0 && description, own),
     index === 0 ? { ...notes, ...signature } : signature,
     indent
   );
 }
 
-const printValue = (
-  definition: Extract<Definition, { kind: 'value' }>,
-  names: Names,
-  position: Position = 'out'
-) =>
+const printValue = (definition: Extract<Definition, { kind: 'value' }>, names: Names) =>
   definition.isOptional
-    ? printOptional(definition.type, position, names)
-    : printType(definition.type, position, names);
+    ? printOptional(definition.type, 'out', names)
+    : printType(definition.type, 'out', names);
 
 /** A member that a script calls. */
 function printMethod(
