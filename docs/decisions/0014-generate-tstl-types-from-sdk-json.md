@@ -1,0 +1,17 @@
+# Generate tstl-types from sdk.json
+
+A script in `tstl-types` writes the package's declarations from `sdk.json`, because writing thousands of them by hand for every AmericasM release left the types two major versions behind. `sdk.json` and its schema are checked in at the root of the repository as AmericasM publishes them, and so are the generated files, so an update is a reviewable diff that needs no network and no AI. `ts-types` stays handwritten.
+
+## Considered options
+
+- Generate at publish time and keep the files out of Git: nobody would see what an update changes for scripts.
+- A list of corrections on top of `sdk.json`, for what it describes too loosely: each correction goes stale unseen, and AmericasM never learns of the gap.
+- Mix generated and handwritten declarations in one file: the script would have to find and keep the handwritten parts.
+
+## Consequences
+
+- A file is either generated or handwritten. The generated type wins, even where a handwritten one was more precise. Values that only a description names stay `string`, and a gap is fixed in AmericasM (see [0002](0002-use-sdk-json-as-the-source-of-truth.md)).
+- Handwritten are the mergeable interfaces with their define types and what reads them, `core/`, and the exceptions: `AddEventHandler`, `RegisterNUICallback`, `SendNUIMessage`, `SendLoadingScreenMessage`, `exports`, `GlobalState`, and the types `AmericasmSwizzles` and `AmericasmNativeHandle`. For each exception the script holds the signature that `sdk.json` had when it was written, and stops when that changes.
+- The script stops before it writes anything when the input breaks its schema or has a form it doesn't know, or when `core/` doesn't match the sandbox. A new form in `sdk.json` therefore needs a change to the script before the update.
+- `any` in `sdk.json` becomes `unknown` where a script passes the value, and stays `any` where a script gets it, so scripts can use free-form results without a cast.
+- A type that no declaration for Lua uses isn't declared.

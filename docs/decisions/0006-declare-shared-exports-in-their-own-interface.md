@@ -10,6 +10,6 @@
 
 ## Consequences
 
-- `sdk.json` has no shared list, so a built-in export counts as shared when a resource lists it under `client` and `server` with the same name, the same parameter names and types, and the same results. The description doesn't count; the shared one takes the server's word for word.
+- `sdk.json` lists the shared exports of a resource under `shared`, which is empty for every resource so far. So a built-in export also counts as shared when a resource lists it under `client` and `server` with the same name, the same parameter names and types, and the same results. The description doesn't count; the shared one takes the server's word for word.
 - A project that declared a shared export in both side interfaces must move it to `AmericasmSharedExports`, or shared scripts no longer see it.
 - `ts-types` has no shared side, so its `AmericasmServerExports` keeps every server export.
