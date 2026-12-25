@@ -17,7 +17,7 @@ There is no build step, but the declarations of `tstl-types` are generated and c
 
 - `packages/ts-types/` — `@americasm-sdk/ts-types`: types for server scripts in TypeScript that run on Node.js, and for NUI, DUI and loading screen pages
 - `packages/tstl-types/` — `@americasm-sdk/tstl-types`: types for TypeScript compiled to Lua with TypeScriptToLua
-- `sdk.json`, `sdk.schema.json` — AmericasM's API description and its schema, unchanged as AmericasM publishes them; `tstl-types` is generated from them (see [0014](docs/decisions/0014-generate-tstl-types-from-sdk-json.md))
+- `sdk.json`, `sdk.schema.json` — AmericasM's API description and its schema, never edited here; `tstl-types` is generated from them (see [0014](docs/decisions/0014-generate-tstl-types-from-sdk-json.md))
 - `docs/` — conventions, decisions and glossary
 - `.changeset/` — pending changesets and their config
 - `turbo.json` — the tasks Turborepo runs across packages

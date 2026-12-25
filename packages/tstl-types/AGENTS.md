@@ -40,6 +40,8 @@ Behind the normal entries, in each side's folder:
 - `generate/read.mts` — reads and validates the input; `sdk.mts` has the types of what the script reads
 - `generate/typescript.mts` and `docs.mts` — turn a type expression into TypeScript, and descriptions into doc comments
 - `generate/entries.mts`, `definitions.mts`, `tables.mts` and `declarations.mts` — walk the `api` index and collect the declarations of each entry
+- `generate/overloads.mts` — puts the signatures of a function in an order in which none hides a more precise one
+- `generate/handwritten.mts` — the type names that the handwritten files declare, which no generated type may take
 - `generate/files.mts` — which file holds what, and comparing and writing them
 - `generate/exceptions.mts` — the exceptions, each with the signature that `sdk.json` had when its declaration was written; `check-exceptions.mts` compares them, `check-core.mts` compares `core/`
 - `test/` — tests of the type conversion, of small SDK objects, of the failures, that every name of the index is declared in its entry, and that sample projects compile, also to Lua

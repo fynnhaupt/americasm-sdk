@@ -2,7 +2,7 @@
 
 Type definitions for [AmericasM](https://git.gtahub.st/Vonsek/AmericasM) scripts written in TypeScript and compiled to Lua with [TypeScriptToLua](https://typescripttolua.github.io). Types only: the package contains no runtime code.
 
-The types are generated from the [sdk.json](https://americasm.tech/api/v1/5.5.5.json) of AmericasM 5.5.5. Where it describes something wrongly or loosely, so do the types: report that to [AmericasM](https://git.gtahub.st/Vonsek/AmericasM/issues).
+The types are generated from the `sdk.json` of AmericasM 5.5.5, in a state slightly newer than the [published one](https://americasm.tech/api/v1/5.5.5.json): `string.strsplit`, `table.type` and the compat global `vector` aren't in the published 5.5.5, so check that your server has them before you use them. Where `sdk.json` describes something wrongly or loosely, so do the types: report that to [AmericasM](https://git.gtahub.st/Vonsek/AmericasM/issues).
 
 They also fit the `.ts` scripts that AmericasM compiles to Lua itself; for those you only need the types, not the compiler setup below.
 
@@ -293,6 +293,15 @@ AmericasM can't know the type of every value. The entries declare these in two w
 Annotate what you get yourself, for example `(playerId: number) => ...` in an event handler, or declare it (see [Checked declarations](#checked-declarations)).
 
 Tables whose fields AmericasM doesn't describe, such as database rows, are `Record<string, unknown>`. To pass a value of an `interface` where one is asked for, copy it with `{ ...value }` or declare it as a `type`: TypeScript doesn't accept an interface there.
+
+A function inside such a table, or passed as `unknown`, has no declared type either, so TypeScriptToLua gives it an extra first parameter and its arguments shift. This affects the `onComplete` of `lib.progressBar`, for example. Put `/** @noSelfInFile */` at the top of the file that has them:
+
+```ts
+/** @noSelfInFile */
+lib.progressBar({
+  onComplete: (...args: unknown[]) => print(...args)
+});
+```
 
 ## License
 

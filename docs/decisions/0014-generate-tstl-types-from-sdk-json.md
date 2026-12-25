@@ -1,6 +1,8 @@
 # Generate tstl-types from sdk.json
 
-A script in `tstl-types` writes the package's declarations from `sdk.json`, because writing thousands of them by hand for every AmericasM release left the types two major versions behind. `sdk.json` and its schema are checked in at the root of the repository as AmericasM publishes them, and so are the generated files, so an update is a reviewable diff that needs no network and no AI. `ts-types` stays handwritten.
+A script in `tstl-types` writes the package's declarations from `sdk.json`, because writing thousands of them by hand for every AmericasM release left the types two major versions behind. `sdk.json` and its schema are checked in at the root of the repository, unchanged, and so are the generated files, so an update is a reviewable diff that needs no network and no AI. `ts-types` stays handwritten.
+
+The first `sdk.json` holds what AmericasM's main branch had in `docs/americasm-api.json`: it is labelled 5.5.5, but also has `string.strsplit`, `table.type` and the compat global `vector`, which the published 5.5.5 lacks. Updates take the published file of a version and its schema.
 
 ## Considered options
 
@@ -14,4 +16,5 @@ A script in `tstl-types` writes the package's declarations from `sdk.json`, beca
 - Handwritten are the mergeable interfaces with their define types and what reads them, `core/`, and the exceptions: `AddEventHandler`, `RegisterNUICallback`, `SendNUIMessage`, `SendLoadingScreenMessage`, `exports`, `GlobalState`, and the types `AmericasmSwizzles` and `AmericasmNativeHandle`. For each exception the script holds the signature that `sdk.json` had when it was written, and stops when that changes.
 - The script stops before it writes anything when the input breaks its schema or has a form it doesn't know, or when `core/` doesn't match the sandbox. A new form in `sdk.json` therefore needs a change to the script before the update.
 - `any` in `sdk.json` becomes `unknown` where a script passes the value, and stays `any` where a script gets it, so scripts can use free-form results without a cast.
-- A type that no declaration for Lua uses isn't declared.
+- A type that only JavaScript scripts and pages meet isn't declared. One that nothing refers to is, in the entry of its side or the shared one.
+- What a resource adds to a library of Lua, such as `americasm-compat-fivem` to `string`, goes in that resource's entry, not in `core/`.
