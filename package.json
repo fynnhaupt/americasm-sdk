@@ -3,9 +3,10 @@
   "description": "A collection of npm packages for americasm.",
   "private": true,
   "scripts": {
+    "generate": "pnpm --filter @americasm-sdk/tstl-types generate",
     "format": "prettier --check --ignore-unknown .",
     "format:fix": "prettier --write --ignore-unknown .",
-    "publish-package": "pnpm turbo run format lint type-check && changeset publish",
+    "publish-package": "pnpm turbo run format lint type-check generate:check test && changeset publish",
     "prepare": "husky"
   },
   "dependencies": {},
@@ -19,7 +20,7 @@
   },
   "lint-staged": {
     "*.{html,css,json,md,yml,yaml}": "prettier --write --ignore-unknown",
-    "*.{ts,tsx,js,jsx}": "prettier --write --ignore-unknown"
+    "*.{ts,tsx,mts,js,jsx,mjs}": "prettier --write --ignore-unknown"
   },
   "packageManager": "pnpm@12.29.0"
 }
