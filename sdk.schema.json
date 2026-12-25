@@ -1,0 +1,3996 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://americasm.tech/api/v1/sdk.schema.json",
+  "title": "AmericasM scripting API",
+  "description": "Everything a Lua script can use: functions, events, types, resource exports and game natives, by side. Definitions for editors and other languages are generated from it.\n\nVersions: each release has its own schema (`<version>.schema.json`), which `$schema` of its files names and which never changes. `sdk.schema.json` is the one of the newest release. New optional parts raise `schemaRevision`; `schemaVersion` changes when a part is renamed or removed, or a required one is added.\n\nReading a file of a newer revision: ignore keys you do not know, read an unknown `kind` of type or unknown primitive as `any`, and treat an unknown `origin` like the others. Parts about Node and web pages are optional.\n\nKeys that start with `x-` are free for other tools and are allowed in every object.",
+  "type": "object",
+  "properties": {
+    "$schema": {
+      "type": "string",
+      "format": "uri"
+    },
+    "schemaVersion": {
+      "const": 1,
+      "description": "Version of the layout."
+    },
+    "schemaRevision": {
+      "type": "integer",
+      "minimum": 10,
+      "description": "Counts the additions to the layout."
+    },
+    "version": {
+      "$ref": "#/$defs/version"
+    },
+    "source": {
+      "type": "string",
+      "format": "uri"
+    },
+    "counts": {
+      "type": "object",
+      "properties": {
+        "functions": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "events": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "resources": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "natives": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "types": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "nodeGlobals": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "pageMessages": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "pageGlobals": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "scriptGlobals": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "imports": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "importExports": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "compatFunctions": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "luaFunctions": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "sharedApi": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "serverApi": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "clientApi": {
+          "type": "integer",
+          "minimum": 0
+        }
+      },
+      "required": [
+        "functions",
+        "events",
+        "resources",
+        "natives",
+        "types",
+        "scriptGlobals",
+        "imports",
+        "importExports",
+        "compatFunctions",
+        "luaFunctions",
+        "sharedApi",
+        "serverApi",
+        "clientApi"
+      ],
+      "additionalProperties": false,
+      "patternProperties": {
+        "^x-[a-z0-9-]+$": true
+      }
+    },
+    "maturityLevels": {
+      "type": "object",
+      "properties": {
+        "implemented": {
+          "type": "string",
+          "minLength": 1
+        },
+        "partial": {
+          "type": "string",
+          "minLength": 1
+        },
+        "stub": {
+          "type": "string",
+          "minLength": 1
+        },
+        "mapped": {
+          "type": "string",
+          "minLength": 1
+        },
+        "untested": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "implemented",
+        "partial",
+        "stub",
+        "mapped",
+        "untested"
+      ],
+      "additionalProperties": false,
+      "patternProperties": {
+        "^x-[a-z0-9-]+$": true
+      }
+    },
+    "sdk": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "string",
+        "format": "uri"
+      },
+      "description": "Where the generated files are."
+    },
+    "typeNotation": {
+      "$ref": "#/$defs/typeNotation"
+    },
+    "api": {
+      "$ref": "#/$defs/api"
+    },
+    "luaRuntime": {
+      "$ref": "#/$defs/luaRuntime"
+    },
+    "types": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/type"
+      }
+    },
+    "functions": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/function"
+      }
+    },
+    "events": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/event"
+      }
+    },
+    "resourceExports": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/resourceExports"
+      }
+    },
+    "scriptGlobals": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/scriptGlobal"
+      }
+    },
+    "imports": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/import"
+      }
+    },
+    "importExports": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/importExports"
+      }
+    },
+    "luaFunctions": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/luaFunction"
+      }
+    },
+    "nodeGlobals": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/hostGlobal"
+      }
+    },
+    "pageGlobals": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/hostGlobal"
+      }
+    },
+    "pageMessages": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/pageMessage"
+      }
+    },
+    "compat": {
+      "$ref": "#/$defs/compat"
+    },
+    "nodeRuntime": {
+      "$ref": "#/$defs/nodeRuntime"
+    },
+    "natives": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/native"
+      },
+      "description": "Left out of `sdk-core.json`."
+    }
+  },
+  "required": [
+    "$schema",
+    "schemaVersion",
+    "schemaRevision",
+    "version",
+    "source",
+    "counts",
+    "maturityLevels",
+    "sdk",
+    "typeNotation",
+    "api",
+    "luaRuntime",
+    "types",
+    "functions",
+    "events",
+    "resourceExports",
+    "scriptGlobals",
+    "imports",
+    "importExports",
+    "luaFunctions",
+    "compat"
+  ],
+  "additionalProperties": false,
+  "$defs": {
+    "side": {
+      "enum": [
+        "shared",
+        "server",
+        "client"
+      ],
+      "description": "`shared` is both sides."
+    },
+    "sides": {
+      "type": "array",
+      "items": {
+        "enum": [
+          "client",
+          "server"
+        ]
+      },
+      "uniqueItems": true,
+      "minItems": 1,
+      "description": "The sides that have it."
+    },
+    "runtimes": {
+      "type": "array",
+      "items": {
+        "enum": [
+          "lua",
+          "node",
+          "quickjs"
+        ]
+      },
+      "uniqueItems": true
+    },
+    "maturity": {
+      "enum": [
+        "implemented",
+        "partial",
+        "stub",
+        "mapped",
+        "untested"
+      ]
+    },
+    "typeText": {
+      "type": "string",
+      "minLength": 1,
+      "description": "A type in the notation of `typeNotation`."
+    },
+    "identifier": {
+      "type": "string",
+      "pattern": "^[A-Za-z_$][A-Za-z0-9_$]*$"
+    },
+    "parameterName": {
+      "description": "A name, or `...` for a variadic parameter.",
+      "type": "string",
+      "pattern": "^([A-Za-z_$][A-Za-z0-9_$]*|\\.\\.\\.)$"
+    },
+    "pointer": {
+      "description": "A JSON pointer into this file.",
+      "type": "string",
+      "pattern": "^(/[^/]+)+$"
+    },
+    "typeExpr": {
+      "description": "The structure of a type. `kind` says which form it has.",
+      "type": "object",
+      "required": [
+        "kind"
+      ],
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "const": "primitive"
+            },
+            "name": {
+              "enum": [
+                "nil",
+                "boolean",
+                "number",
+                "integer",
+                "string",
+                "any",
+                "unknown",
+                "never",
+                "thread",
+                "userdata"
+              ]
+            }
+          },
+          "required": [
+            "kind",
+            "name"
+          ],
+          "additionalProperties": false,
+          "patternProperties": {
+            "^x-[a-z0-9-]+$": true
+          }
+        },
+        {
+          "description": "A table whose fields are not described.",
+          "type": "object",
+          "properties": {
+            "kind": {
+              "const": "table"
+            }
+          },
+          "required": [
+            "kind"
+          ],
+          "additionalProperties": false,
+          "patternProperties": {
+            "^x-[a-z0-9-]+$": true
+          }
+        },
+        {
+          "oneOf": [
+            {
+              "description": "A function whose signature is not described.",
+              "type": "object",
+              "properties": {
+                "kind": {
+                  "const": "function"
+                }
+              },
+              "required": [
+                "kind"
+              ],
+              "additionalProperties": false,
+              "patternProperties": {
+                "^x-[a-z0-9-]+$": true
+              }
+            },
+            {
+              "type": "object",
+              "properties": {
+                "kind": {
+                  "const": "function"
+                },
+                "params": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "name": {
+                        "$ref": "#/$defs/parameterName"
+                      },
+                      "type": {
+                        "$ref": "#/$defs/typeExpr"
+                      },
+                      "optional": {
+                        "type": "boolean",
+                        "description": "It may be left out or nil."
+                      },
+                      "variadic": {
+                        "type": "boolean"
+                      }
+                    },
+                    "required": [
+                      "name",
+                      "type",
+                      "optional",
+                      "variadic"
+                    ],
+                    "additionalProperties": false,
+                    "patternProperties": {
+                      "^x-[a-z0-9-]+$": true
+                    }
+                  },
+                  "description": "The parameters in their order."
+                },
+                "returns": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "type": {
+                        "$ref": "#/$defs/typeExpr"
+                      },
+                      "variadic": {
+                        "type": "boolean"
+                      },
+                      "name": {
+                        "type": "string",
+                        "minLength": 1
+                      }
+                    },
+                    "required": [
+                      "type",
+                      "variadic"
+                    ],
+                    "additionalProperties": false,
+                    "patternProperties": {
+                      "^x-[a-z0-9-]+$": true
+                    }
+                  }
+                },
+                "generics": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "minItems": 1,
+                  "description": "Names of the type parameters."
+                },
+                "typeParameters": {
+                  "$ref": "#/$defs/typeParameters"
+                },
+                "yields": {
+                  "$ref": "#/$defs/yields"
+                }
+              },
+              "required": [
+                "kind",
+                "params",
+                "returns"
+              ],
+              "additionalProperties": false,
+              "patternProperties": {
+                "^x-[a-z0-9-]+$": true
+              }
+            }
+          ]
+        },
+        {
+          "description": "An entry of `types`, or a type parameter in scope.",
+          "type": "object",
+          "properties": {
+            "kind": {
+              "const": "ref"
+            },
+            "name": {
+              "type": "string",
+              "minLength": 1
+            },
+            "args": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/typeExpr"
+              },
+              "minItems": 1
+            }
+          },
+          "required": [
+            "kind",
+            "name"
+          ],
+          "additionalProperties": false,
+          "patternProperties": {
+            "^x-[a-z0-9-]+$": true
+          }
+        },
+        {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "const": "array"
+            },
+            "of": {
+              "$ref": "#/$defs/typeExpr"
+            }
+          },
+          "required": [
+            "kind",
+            "of"
+          ],
+          "additionalProperties": false,
+          "patternProperties": {
+            "^x-[a-z0-9-]+$": true
+          }
+        },
+        {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "const": "map"
+            },
+            "key": {
+              "$ref": "#/$defs/typeExpr"
+            },
+            "value": {
+              "$ref": "#/$defs/typeExpr"
+            }
+          },
+          "required": [
+            "kind",
+            "key",
+            "value"
+          ],
+          "additionalProperties": false,
+          "patternProperties": {
+            "^x-[a-z0-9-]+$": true
+          }
+        },
+        {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "const": "union"
+            },
+            "of": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/typeExpr"
+              },
+              "minItems": 2
+            }
+          },
+          "required": [
+            "kind",
+            "of"
+          ],
+          "additionalProperties": false,
+          "patternProperties": {
+            "^x-[a-z0-9-]+$": true
+          }
+        },
+        {
+          "description": "The value is all of these types.",
+          "type": "object",
+          "properties": {
+            "kind": {
+              "const": "intersection"
+            },
+            "of": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/typeExpr"
+              },
+              "minItems": 2
+            }
+          },
+          "required": [
+            "kind",
+            "of"
+          ],
+          "additionalProperties": false,
+          "patternProperties": {
+            "^x-[a-z0-9-]+$": true
+          }
+        },
+        {
+          "description": "The types that a type parameter with `variadic` stands for, one for each value of a `...`.",
+          "type": "object",
+          "properties": {
+            "kind": {
+              "const": "pack"
+            },
+            "name": {
+              "$ref": "#/$defs/identifier"
+            }
+          },
+          "required": [
+            "kind",
+            "name"
+          ],
+          "additionalProperties": false,
+          "patternProperties": {
+            "^x-[a-z0-9-]+$": true
+          }
+        },
+        {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "const": "literal"
+            },
+            "value": {
+              "type": [
+                "string",
+                "number",
+                "boolean"
+              ]
+            }
+          },
+          "required": [
+            "kind",
+            "value"
+          ],
+          "additionalProperties": false,
+          "patternProperties": {
+            "^x-[a-z0-9-]+$": true
+          }
+        },
+        {
+          "description": "Named fields; `index` when any other keys are allowed too.",
+          "type": "object",
+          "properties": {
+            "kind": {
+              "const": "record"
+            },
+            "fields": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "name": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "type": {
+                    "$ref": "#/$defs/typeExpr"
+                  },
+                  "optional": {
+                    "type": "boolean",
+                    "description": "It may be left out or nil."
+                  }
+                },
+                "required": [
+                  "name",
+                  "type",
+                  "optional"
+                ],
+                "additionalProperties": false,
+                "patternProperties": {
+                  "^x-[a-z0-9-]+$": true
+                }
+              }
+            },
+            "index": {
+              "type": "object",
+              "properties": {
+                "key": {
+                  "$ref": "#/$defs/typeExpr"
+                },
+                "value": {
+                  "$ref": "#/$defs/typeExpr"
+                }
+              },
+              "required": [
+                "key",
+                "value"
+              ],
+              "additionalProperties": false,
+              "patternProperties": {
+                "^x-[a-z0-9-]+$": true
+              }
+            }
+          },
+          "required": [
+            "kind",
+            "fields"
+          ],
+          "additionalProperties": false,
+          "patternProperties": {
+            "^x-[a-z0-9-]+$": true
+          }
+        },
+        {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "const": "tuple"
+            },
+            "of": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/typeExpr"
+              }
+            }
+          },
+          "required": [
+            "kind",
+            "of"
+          ],
+          "additionalProperties": false,
+          "patternProperties": {
+            "^x-[a-z0-9-]+$": true
+          }
+        },
+        {
+          "description": "The type of a global function.",
+          "type": "object",
+          "properties": {
+            "kind": {
+              "const": "typeof"
+            },
+            "name": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "required": [
+            "kind",
+            "name"
+          ],
+          "additionalProperties": false,
+          "patternProperties": {
+            "^x-[a-z0-9-]+$": true
+          }
+        }
+      ]
+    },
+    "typed": {
+      "type": "object",
+      "properties": {
+        "type": {
+          "$ref": "#/$defs/typeText"
+        },
+        "typeExpr": {
+          "$ref": "#/$defs/typeExpr"
+        }
+      },
+      "required": [
+        "type",
+        "typeExpr"
+      ],
+      "additionalProperties": false,
+      "patternProperties": {
+        "^x-[a-z0-9-]+$": true
+      }
+    },
+    "typeParameter": {
+      "description": "A generic parameter: what it must be, and what it is when nothing says so.",
+      "type": "object",
+      "properties": {
+        "name": {
+          "$ref": "#/$defs/identifier"
+        },
+        "constraint": {
+          "$ref": "#/$defs/typed"
+        },
+        "default": {
+          "$ref": "#/$defs/typed"
+        },
+        "variadic": {
+          "type": "boolean",
+          "description": "It stands for any number of types (`T...`); a `pack` uses them."
+        }
+      },
+      "required": [
+        "name"
+      ],
+      "additionalProperties": false,
+      "patternProperties": {
+        "^x-[a-z0-9-]+$": true
+      }
+    },
+    "parameter": {
+      "description": "A parameter. `optional`: it may be left out or nil.",
+      "type": "object",
+      "properties": {
+        "name": {
+          "$ref": "#/$defs/parameterName"
+        },
+        "type": {
+          "$ref": "#/$defs/typeText"
+        },
+        "typeExpr": {
+          "$ref": "#/$defs/typeExpr"
+        },
+        "optional": {
+          "type": "boolean",
+          "description": "It may be left out or nil."
+        },
+        "variadic": {
+          "type": "boolean",
+          "description": "`...`: any number of values of this type."
+        },
+        "description": {
+          "type": "string"
+        },
+        "default": {
+          "$ref": "#/$defs/defaultValue"
+        },
+        "min": {
+          "type": "number",
+          "description": "Smallest value allowed."
+        },
+        "max": {
+          "type": "number",
+          "description": "Largest value allowed."
+        },
+        "minLength": {
+          "type": "integer",
+          "description": "Shortest text allowed."
+        },
+        "maxLength": {
+          "type": "integer",
+          "description": "Longest text allowed."
+        },
+        "minItems": {
+          "type": "integer",
+          "description": "Fewest items allowed."
+        },
+        "maxItems": {
+          "type": "integer",
+          "description": "Most items allowed."
+        },
+        "unit": {
+          "$ref": "#/$defs/unit"
+        },
+        "typeRef": {
+          "$ref": "#/$defs/typeRef"
+        }
+      },
+      "required": [
+        "name",
+        "type",
+        "typeExpr"
+      ],
+      "additionalProperties": false,
+      "if": {
+        "properties": {
+          "variadic": {
+            "const": true
+          }
+        },
+        "required": [
+          "variadic"
+        ]
+      },
+      "then": {
+        "properties": {
+          "optional": {
+            "const": true,
+            "description": "It may be left out or nil."
+          }
+        }
+      },
+      "patternProperties": {
+        "^x-[a-z0-9-]+$": true
+      }
+    },
+    "result": {
+      "description": "One of the results. A Lua function can have several, in this order.",
+      "type": "object",
+      "properties": {
+        "type": {
+          "$ref": "#/$defs/typeText"
+        },
+        "typeExpr": {
+          "$ref": "#/$defs/typeExpr"
+        },
+        "name": {
+          "type": "string",
+          "description": "Empty when the result has no name."
+        },
+        "optional": {
+          "type": "boolean",
+          "description": "It can be nil."
+        },
+        "variadic": {
+          "type": "boolean",
+          "description": "Any number of values from here on."
+        },
+        "description": {
+          "type": "string"
+        },
+        "default": {
+          "$ref": "#/$defs/defaultValue"
+        },
+        "min": {
+          "type": "number",
+          "description": "Smallest value allowed."
+        },
+        "max": {
+          "type": "number",
+          "description": "Largest value allowed."
+        },
+        "minLength": {
+          "type": "integer",
+          "description": "Shortest text allowed."
+        },
+        "maxLength": {
+          "type": "integer",
+          "description": "Longest text allowed."
+        },
+        "minItems": {
+          "type": "integer",
+          "description": "Fewest items allowed."
+        },
+        "maxItems": {
+          "type": "integer",
+          "description": "Most items allowed."
+        },
+        "unit": {
+          "$ref": "#/$defs/unit"
+        },
+        "typeRef": {
+          "$ref": "#/$defs/typeRef"
+        }
+      },
+      "required": [
+        "type",
+        "typeExpr"
+      ],
+      "additionalProperties": false,
+      "patternProperties": {
+        "^x-[a-z0-9-]+$": true
+      }
+    },
+    "field": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "type": {
+          "$ref": "#/$defs/typeText"
+        },
+        "typeExpr": {
+          "$ref": "#/$defs/typeExpr"
+        },
+        "optional": {
+          "type": "boolean",
+          "description": "It may be left out or nil."
+        },
+        "description": {
+          "type": "string"
+        },
+        "readonly": {
+          "type": "boolean",
+          "description": "Scripts can read it but not set it."
+        },
+        "sides": {
+          "$ref": "#/$defs/sides"
+        },
+        "default": {
+          "$ref": "#/$defs/defaultValue"
+        },
+        "min": {
+          "type": "number",
+          "description": "Smallest value allowed."
+        },
+        "max": {
+          "type": "number",
+          "description": "Largest value allowed."
+        },
+        "minLength": {
+          "type": "integer",
+          "description": "Shortest text allowed."
+        },
+        "maxLength": {
+          "type": "integer",
+          "description": "Longest text allowed."
+        },
+        "minItems": {
+          "type": "integer",
+          "description": "Fewest items allowed."
+        },
+        "maxItems": {
+          "type": "integer",
+          "description": "Most items allowed."
+        },
+        "unit": {
+          "$ref": "#/$defs/unit"
+        },
+        "typeRef": {
+          "$ref": "#/$defs/typeRef"
+        },
+        "visibility": {
+          "$ref": "#/$defs/visibility"
+        }
+      },
+      "required": [
+        "name",
+        "type",
+        "typeExpr",
+        "optional",
+        "description"
+      ],
+      "additionalProperties": false,
+      "patternProperties": {
+        "^x-[a-z0-9-]+$": true
+      }
+    },
+    "signature": {
+      "description": "One way to call a function.",
+      "type": "object",
+      "properties": {
+        "params": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/parameter"
+          },
+          "description": "The parameters in their order."
+        },
+        "returns": {
+          "$ref": "#/$defs/returnsText"
+        },
+        "returnValues": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/result"
+          },
+          "description": "The results in their order; empty for none."
+        },
+        "generics": {
+          "$ref": "#/$defs/generics"
+        },
+        "typeParameters": {
+          "$ref": "#/$defs/typeParameters"
+        },
+        "signature": {
+          "type": "string",
+          "description": "How it is called, as text."
+        },
+        "description": {
+          "type": "string"
+        },
+        "sides": {
+          "$ref": "#/$defs/sides"
+        },
+        "yields": {
+          "$ref": "#/$defs/yields"
+        },
+        "self": {
+          "$ref": "#/$defs/selfCall"
+        },
+        "raises": {
+          "$ref": "#/$defs/raises"
+        },
+        "nodiscard": {
+          "$ref": "#/$defs/nodiscard"
+        },
+        "deprecated": {
+          "$ref": "#/$defs/deprecated"
+        },
+        "since": {
+          "$ref": "#/$defs/since"
+        }
+      },
+      "required": [
+        "params",
+        "returns",
+        "returnValues"
+      ],
+      "additionalProperties": false,
+      "patternProperties": {
+        "^x-[a-z0-9-]+$": true
+      }
+    },
+    "valueForm": {
+      "type": "object",
+      "properties": {
+        "signature": {
+          "type": "string",
+          "description": "How it is called, as text."
+        },
+        "type": {
+          "$ref": "#/$defs/typeText"
+        },
+        "typeExpr": {
+          "$ref": "#/$defs/typeExpr"
+        }
+      },
+      "required": [
+        "signature",
+        "type",
+        "typeExpr"
+      ],
+      "additionalProperties": false,
+      "patternProperties": {
+        "^x-[a-z0-9-]+$": true
+      }
+    },
+    "overload": {
+      "oneOf": [
+        {
+          "$ref": "#/$defs/signature"
+        },
+        {
+          "$ref": "#/$defs/valueForm"
+        }
+      ]
+    },
+    "function": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "$ref": "#/$defs/identifier"
+        },
+        "category": {
+          "type": "string",
+          "minLength": 1
+        },
+        "side": {
+          "$ref": "#/$defs/side"
+        },
+        "runtimes": {
+          "$ref": "#/$defs/runtimes"
+        },
+        "summary": {
+          "type": "string",
+          "minLength": 1
+        },
+        "params": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/parameter"
+          },
+          "description": "The parameters in their order."
+        },
+        "returns": {
+          "$ref": "#/$defs/returnsText"
+        },
+        "returnValues": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/result"
+          },
+          "description": "The results in their order; empty for none."
+        },
+        "example": {
+          "type": "string",
+          "description": "Lua code that uses it."
+        },
+        "aliases": {
+          "$ref": "#/$defs/aliases"
+        },
+        "deprecatedAliases": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "type": "string",
+                "minLength": 1
+              },
+              "note": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "name",
+              "note"
+            ],
+            "additionalProperties": false,
+            "patternProperties": {
+              "^x-[a-z0-9-]+$": true
+            }
+          }
+        },
+        "overloads": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/signature"
+          },
+          "description": "Other ways to call it."
+        },
+        "maturity": {
+          "$ref": "#/$defs/maturity"
+        },
+        "maturityNote": {
+          "type": "string",
+          "minLength": 1,
+          "description": "What is missing or different."
+        },
+        "generics": {
+          "$ref": "#/$defs/generics"
+        },
+        "typeParameters": {
+          "$ref": "#/$defs/typeParameters"
+        },
+        "yields": {
+          "$ref": "#/$defs/yields"
+        },
+        "self": {
+          "$ref": "#/$defs/selfCall"
+        },
+        "raises": {
+          "$ref": "#/$defs/raises"
+        },
+        "nodiscard": {
+          "$ref": "#/$defs/nodiscard"
+        },
+        "deprecated": {
+          "$ref": "#/$defs/deprecated"
+        },
+        "since": {
+          "$ref": "#/$defs/since"
+        }
+      },
+      "required": [
+        "name",
+        "category",
+        "side",
+        "runtimes",
+        "summary",
+        "params",
+        "returns",
+        "returnValues",
+        "example",
+        "aliases",
+        "deprecatedAliases",
+        "overloads",
+        "maturity"
+      ],
+      "additionalProperties": false,
+      "patternProperties": {
+        "^x-[a-z0-9-]+$": true
+      }
+    },
+    "event": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "side": {
+          "$ref": "#/$defs/side"
+        },
+        "cancellable": {
+          "type": "boolean"
+        },
+        "params": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/parameter"
+          },
+          "description": "The parameters in their order."
+        },
+        "description": {
+          "type": "string"
+        },
+        "maturity": {
+          "$ref": "#/$defs/maturity"
+        },
+        "maturityNote": {
+          "type": "string",
+          "minLength": 1,
+          "description": "What is missing or different."
+        },
+        "deprecated": {
+          "$ref": "#/$defs/deprecated"
+        },
+        "since": {
+          "$ref": "#/$defs/since"
+        }
+      },
+      "required": [
+        "name",
+        "side",
+        "cancellable",
+        "params",
+        "description",
+        "maturity"
+      ],
+      "additionalProperties": false,
+      "patternProperties": {
+        "^x-[a-z0-9-]+$": true
+      }
+    },
+    "native": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "$ref": "#/$defs/identifier"
+        },
+        "hash": {
+          "type": "string",
+          "pattern": "^0x[0-9A-F]{16}$"
+        },
+        "side": {
+          "const": "client"
+        },
+        "params": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/parameter"
+          },
+          "description": "The parameters in their order."
+        },
+        "returns": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "outReturns": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/typeText"
+          }
+        },
+        "returnValues": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/result"
+          },
+          "description": "The results in their order; empty for none."
+        },
+        "placeholderParams": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "shadowedByFunction": {
+          "type": "boolean"
+        },
+        "maturity": {
+          "$ref": "#/$defs/maturity"
+        },
+        "maturityNote": {
+          "type": "string",
+          "minLength": 1,
+          "description": "What is missing or different."
+        },
+        "yields": {
+          "$ref": "#/$defs/yields"
+        },
+        "self": {
+          "$ref": "#/$defs/selfCall"
+        },
+        "raises": {
+          "$ref": "#/$defs/raises"
+        },
+        "nodiscard": {
+          "$ref": "#/$defs/nodiscard"
+        },
+        "deprecated": {
+          "$ref": "#/$defs/deprecated"
+        },
+        "since": {
+          "$ref": "#/$defs/since"
+        }
+      },
+      "required": [
+        "name",
+        "hash",
+        "side",
+        "params",
+        "returns",
+        "outReturns",
+        "returnValues",
+        "placeholderParams",
+        "shadowedByFunction",
+        "maturity"
+      ],
+      "additionalProperties": false,
+      "patternProperties": {
+        "^x-[a-z0-9-]+$": true
+      }
+    },
+    "callerReceives": {
+      "type": "object",
+      "properties": {
+        "lua": {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "enum": [
+                "none",
+                "value",
+                "values"
+              ]
+            },
+            "type": {
+              "$ref": "#/$defs/typeText"
+            },
+            "typeExpr": {
+              "$ref": "#/$defs/typeExpr"
+            },
+            "types": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/typeText"
+              },
+              "minItems": 2
+            },
+            "optional": {
+              "type": "boolean",
+              "description": "It may be left out or nil."
+            },
+            "optionalSlots": {
+              "type": "array",
+              "items": {
+                "type": "boolean"
+              }
+            }
+          },
+          "required": [
+            "kind"
+          ],
+          "additionalProperties": false,
+          "patternProperties": {
+            "^x-[a-z0-9-]+$": true
+          }
+        },
+        "node": {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "enum": [
+                "none",
+                "value",
+                "array"
+              ]
+            },
+            "type": {
+              "$ref": "#/$defs/typeText"
+            },
+            "typeExpr": {
+              "$ref": "#/$defs/typeExpr"
+            },
+            "items": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/typeText"
+              },
+              "minItems": 2
+            },
+            "optional": {
+              "type": "boolean",
+              "description": "It may be left out or nil."
+            },
+            "optionalSlots": {
+              "type": "array",
+              "items": {
+                "type": "boolean"
+              }
+            }
+          },
+          "required": [
+            "kind"
+          ],
+          "additionalProperties": false,
+          "patternProperties": {
+            "^x-[a-z0-9-]+$": true
+          }
+        }
+      },
+      "required": [
+        "lua"
+      ],
+      "additionalProperties": false,
+      "patternProperties": {
+        "^x-[a-z0-9-]+$": true
+      }
+    },
+    "exportParameter": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "$ref": "#/$defs/parameterName"
+        },
+        "type": {
+          "$ref": "#/$defs/typeText"
+        },
+        "typeExpr": {
+          "$ref": "#/$defs/typeExpr"
+        },
+        "optional": {
+          "type": "boolean",
+          "description": "It may be left out or nil."
+        },
+        "variadic": {
+          "type": "boolean"
+        },
+        "description": {
+          "type": "string"
+        },
+        "default": {
+          "$ref": "#/$defs/defaultValue"
+        },
+        "min": {
+          "type": "number",
+          "description": "Smallest value allowed."
+        },
+        "max": {
+          "type": "number",
+          "description": "Largest value allowed."
+        },
+        "minLength": {
+          "type": "integer",
+          "description": "Shortest text allowed."
+        },
+        "maxLength": {
+          "type": "integer",
+          "description": "Longest text allowed."
+        },
+        "minItems": {
+          "type": "integer",
+          "description": "Fewest items allowed."
+        },
+        "maxItems": {
+          "type": "integer",
+          "description": "Most items allowed."
+        },
+        "unit": {
+          "$ref": "#/$defs/unit"
+        },
+        "typeRef": {
+          "$ref": "#/$defs/typeRef"
+        }
+      },
+      "required": [
+        "name",
+        "type",
+        "typeExpr",
+        "optional"
+      ],
+      "additionalProperties": false,
+      "patternProperties": {
+        "^x-[a-z0-9-]+$": true
+      }
+    },
+    "export": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "scope": {
+          "$ref": "#/$defs/side"
+        },
+        "params": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "description": "The parameters in their order."
+        },
+        "parameters": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/exportParameter"
+          }
+        },
+        "returns": {
+          "type": "string"
+        },
+        "returnValues": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/result"
+          },
+          "description": "The results in their order; empty for none."
+        },
+        "resultCount": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "callerReceives": {
+          "$ref": "#/$defs/callerReceives"
+        },
+        "description": {
+          "type": "string"
+        },
+        "maturity": {
+          "$ref": "#/$defs/maturity"
+        },
+        "otherSide": {
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "type": "object",
+              "properties": {
+                "scope": {
+                  "enum": [
+                    "server",
+                    "client"
+                  ]
+                },
+                "params": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "description": "The parameters in their order."
+                },
+                "parameters": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/$defs/exportParameter"
+                  }
+                },
+                "returns": {
+                  "type": "string"
+                },
+                "returnValues": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/$defs/result"
+                  },
+                  "description": "The results in their order; empty for none."
+                },
+                "sameSignature": {
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "scope",
+                "params",
+                "parameters",
+                "returns",
+                "returnValues",
+                "sameSignature"
+              ],
+              "additionalProperties": false,
+              "patternProperties": {
+                "^x-[a-z0-9-]+$": true
+              }
+            }
+          ]
+        },
+        "maturityNote": {
+          "type": "string",
+          "minLength": 1,
+          "description": "What is missing or different."
+        },
+        "yields": {
+          "$ref": "#/$defs/yields"
+        },
+        "self": {
+          "$ref": "#/$defs/selfCall"
+        },
+        "raises": {
+          "$ref": "#/$defs/raises"
+        },
+        "nodiscard": {
+          "$ref": "#/$defs/nodiscard"
+        },
+        "deprecated": {
+          "$ref": "#/$defs/deprecated"
+        },
+        "since": {
+          "$ref": "#/$defs/since"
+        }
+      },
+      "required": [
+        "name",
+        "scope",
+        "params",
+        "parameters",
+        "returns",
+        "returnValues",
+        "resultCount",
+        "callerReceives",
+        "description",
+        "maturity"
+      ],
+      "additionalProperties": false,
+      "patternProperties": {
+        "^x-[a-z0-9-]+$": true
+      }
+    },
+    "resourceExports": {
+      "type": "object",
+      "properties": {
+        "resource": {
+          "type": "string",
+          "minLength": 1
+        },
+        "version": {
+          "type": "string",
+          "minLength": 1
+        },
+        "description": {
+          "type": "string"
+        },
+        "server": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/export"
+          }
+        },
+        "client": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/export"
+          }
+        },
+        "shared": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/export"
+          }
+        }
+      },
+      "required": [
+        "resource",
+        "version",
+        "description",
+        "server",
+        "client",
+        "shared"
+      ],
+      "additionalProperties": false,
+      "patternProperties": {
+        "^x-[a-z0-9-]+$": true
+      }
+    },
+    "hostGlobal": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "$ref": "#/$defs/identifier"
+        },
+        "kind": {
+          "enum": [
+            "function",
+            "value"
+          ]
+        },
+        "aliases": {
+          "$ref": "#/$defs/aliases"
+        },
+        "summary": {
+          "type": "string",
+          "minLength": 1
+        },
+        "params": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/parameter"
+          },
+          "description": "The parameters in their order."
+        },
+        "returns": {
+          "type": "string"
+        },
+        "returnValues": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/result"
+          },
+          "description": "The results in their order; empty for none."
+        },
+        "example": {
+          "type": "string",
+          "description": "Lua code that uses it."
+        },
+        "typeRef": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "name",
+        "kind",
+        "aliases",
+        "summary",
+        "params",
+        "returns",
+        "returnValues",
+        "example"
+      ],
+      "additionalProperties": false,
+      "patternProperties": {
+        "^x-[a-z0-9-]+$": true
+      }
+    },
+    "pageMessage": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "direction": {
+          "enum": [
+            "hostToPage",
+            "pageToHost"
+          ]
+        },
+        "pages": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "description": {
+          "type": "string"
+        },
+        "fields": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/field"
+          }
+        }
+      },
+      "required": [
+        "name",
+        "direction",
+        "pages",
+        "description",
+        "fields"
+      ],
+      "additionalProperties": false,
+      "patternProperties": {
+        "^x-[a-z0-9-]+$": true
+      }
+    },
+    "scriptGlobal": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "$ref": "#/$defs/identifier"
+        },
+        "kind": {
+          "enum": [
+            "function",
+            "value",
+            "table"
+          ]
+        },
+        "sides": {
+          "$ref": "#/$defs/sides"
+        },
+        "runtimes": {
+          "$ref": "#/$defs/runtimes"
+        },
+        "requires": {
+          "type": [
+            "object",
+            "null"
+          ]
+        },
+        "summary": {
+          "type": "string",
+          "minLength": 1
+        },
+        "forms": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "runtime": {
+                "enum": [
+                  "lua",
+                  "node",
+                  "quickjs"
+                ]
+              },
+              "sides": {
+                "$ref": "#/$defs/sides"
+              },
+              "role": {
+                "enum": [
+                  "register",
+                  "call",
+                  "read",
+                  "write"
+                ]
+              },
+              "usage": {
+                "type": "string",
+                "minLength": 1
+              },
+              "returns": {
+                "type": "string"
+              },
+              "returnValues": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/$defs/result"
+                },
+                "description": "The results in their order; empty for none."
+              },
+              "example": {
+                "type": "string",
+                "description": "Lua code that uses it."
+              },
+              "params": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/$defs/parameter"
+                },
+                "description": "The parameters in their order."
+              },
+              "alternatives": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              },
+              "multipleResults": {
+                "enum": [
+                  "values",
+                  "array"
+                ]
+              },
+              "description": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "runtime",
+              "sides",
+              "role",
+              "usage",
+              "returns",
+              "returnValues",
+              "example"
+            ],
+            "additionalProperties": false,
+            "patternProperties": {
+              "^x-[a-z0-9-]+$": true
+            }
+          }
+        },
+        "type": {
+          "$ref": "#/$defs/typeText"
+        },
+        "typeExpr": {
+          "$ref": "#/$defs/typeExpr"
+        },
+        "failures": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "when": {
+                "type": "string",
+                "minLength": 1
+              },
+              "behaviour": {
+                "enum": [
+                  "error"
+                ]
+              },
+              "message": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "required": [
+              "when",
+              "behaviour",
+              "message"
+            ],
+            "additionalProperties": false,
+            "patternProperties": {
+              "^x-[a-z0-9-]+$": true
+            }
+          }
+        },
+        "failureNotes": {
+          "type": "string"
+        },
+        "members": {
+          "type": "object",
+          "properties": {
+            "lua": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "luaWithCompat": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "node": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "quickjs": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          },
+          "required": [
+            "lua",
+            "luaWithCompat"
+          ],
+          "additionalProperties": false,
+          "patternProperties": {
+            "^x-[a-z0-9-]+$": true
+          }
+        }
+      },
+      "required": [
+        "name",
+        "kind",
+        "sides",
+        "runtimes",
+        "requires",
+        "summary",
+        "forms"
+      ],
+      "additionalProperties": false,
+      "patternProperties": {
+        "^x-[a-z0-9-]+$": true
+      }
+    },
+    "member": {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "name": {
+              "$ref": "#/$defs/identifier"
+            },
+            "readonly": {
+              "type": "boolean",
+              "description": "Scripts can read it but not set it."
+            },
+            "signature": {
+              "type": "string",
+              "minLength": 1,
+              "description": "How it is called, as text."
+            },
+            "description": {
+              "type": "string"
+            },
+            "sides": {
+              "$ref": "#/$defs/sides"
+            },
+            "kind": {
+              "const": "function"
+            },
+            "params": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/parameter"
+              },
+              "description": "The parameters in their order."
+            },
+            "returns": {
+              "$ref": "#/$defs/returnsText"
+            },
+            "returnValues": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/result"
+              },
+              "description": "The results in their order; empty for none."
+            },
+            "generics": {
+              "$ref": "#/$defs/generics"
+            },
+            "typeParameters": {
+              "$ref": "#/$defs/typeParameters"
+            },
+            "yields": {
+              "$ref": "#/$defs/yields"
+            },
+            "self": {
+              "$ref": "#/$defs/selfCall"
+            },
+            "raises": {
+              "$ref": "#/$defs/raises"
+            },
+            "nodiscard": {
+              "$ref": "#/$defs/nodiscard"
+            },
+            "deprecated": {
+              "$ref": "#/$defs/deprecated"
+            },
+            "since": {
+              "$ref": "#/$defs/since"
+            }
+          },
+          "required": [
+            "name",
+            "readonly",
+            "signature",
+            "description",
+            "sides",
+            "kind",
+            "params",
+            "returns",
+            "returnValues"
+          ],
+          "additionalProperties": false,
+          "patternProperties": {
+            "^x-[a-z0-9-]+$": true
+          }
+        },
+        {
+          "type": "object",
+          "properties": {
+            "name": {
+              "$ref": "#/$defs/identifier"
+            },
+            "readonly": {
+              "type": "boolean",
+              "description": "Scripts can read it but not set it."
+            },
+            "signature": {
+              "type": "string",
+              "minLength": 1,
+              "description": "How it is called, as text."
+            },
+            "description": {
+              "type": "string"
+            },
+            "sides": {
+              "$ref": "#/$defs/sides"
+            },
+            "kind": {
+              "const": "value"
+            },
+            "type": {
+              "$ref": "#/$defs/typeText"
+            },
+            "typeExpr": {
+              "$ref": "#/$defs/typeExpr"
+            }
+          },
+          "required": [
+            "name",
+            "readonly",
+            "signature",
+            "description",
+            "sides",
+            "kind",
+            "type",
+            "typeExpr"
+          ],
+          "additionalProperties": false,
+          "patternProperties": {
+            "^x-[a-z0-9-]+$": true
+          }
+        }
+      ]
+    },
+    "import": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "global": {
+          "$ref": "#/$defs/identifier"
+        },
+        "resource": {
+          "type": "string",
+          "minLength": 1
+        },
+        "import": {
+          "type": "string",
+          "minLength": 1
+        },
+        "importLists": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/side"
+          }
+        },
+        "sides": {
+          "$ref": "#/$defs/sides"
+        },
+        "capabilities": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "requires": {
+          "type": "object",
+          "properties": {
+            "dependency": {
+              "type": "string",
+              "minLength": 1
+            },
+            "capability": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "required": [
+            "dependency"
+          ],
+          "additionalProperties": false,
+          "patternProperties": {
+            "^x-[a-z0-9-]+$": true
+          }
+        },
+        "typesFile": {
+          "type": "string",
+          "minLength": 1
+        },
+        "globals": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "$ref": "#/$defs/identifier"
+              },
+              "kind": {
+                "enum": [
+                  "function",
+                  "value"
+                ]
+              },
+              "value": {
+                "type": "string",
+                "minLength": 1
+              },
+              "sides": {
+                "$ref": "#/$defs/sides"
+              },
+              "condition": {
+                "type": "string"
+              },
+              "description": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "name",
+              "kind",
+              "value",
+              "sides",
+              "condition",
+              "description"
+            ],
+            "additionalProperties": false,
+            "patternProperties": {
+              "^x-[a-z0-9-]+$": true
+            }
+          }
+        },
+        "summary": {
+          "type": "string",
+          "minLength": 1
+        },
+        "members": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/member"
+          }
+        },
+        "namespaces": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "array",
+            "items": {
+              "$ref": "#/$defs/member"
+            }
+          }
+        }
+      },
+      "required": [
+        "name",
+        "global",
+        "resource",
+        "import",
+        "importLists",
+        "sides",
+        "capabilities",
+        "requires",
+        "typesFile",
+        "globals",
+        "summary",
+        "members",
+        "namespaces"
+      ],
+      "additionalProperties": false,
+      "patternProperties": {
+        "^x-[a-z0-9-]+$": true
+      }
+    },
+    "importExports": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "resource": {
+          "type": "string",
+          "minLength": 1
+        },
+        "provider": {
+          "type": "string",
+          "minLength": 1
+        },
+        "import": {
+          "type": "string",
+          "minLength": 1
+        },
+        "registered": {
+          "type": "boolean"
+        },
+        "sides": {
+          "$ref": "#/$defs/sides"
+        },
+        "runtimes": {
+          "$ref": "#/$defs/runtimes"
+        },
+        "calledAs": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "summary": {
+          "type": "string",
+          "minLength": 1
+        },
+        "notes": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "functions": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "type": "string",
+                "minLength": 1
+              },
+              "form": {
+                "enum": [
+                  "callback",
+                  "result",
+                  "info"
+                ]
+              },
+              "description": {
+                "type": "string"
+              },
+              "params": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/$defs/parameter"
+                },
+                "description": "The parameters in their order."
+              },
+              "returns": {
+                "$ref": "#/$defs/returnsText"
+              },
+              "returnValues": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/$defs/result"
+                },
+                "description": "The results in their order; empty for none."
+              },
+              "yields": {
+                "$ref": "#/$defs/yields"
+              },
+              "self": {
+                "$ref": "#/$defs/selfCall"
+              },
+              "raises": {
+                "$ref": "#/$defs/raises"
+              },
+              "nodiscard": {
+                "$ref": "#/$defs/nodiscard"
+              },
+              "deprecated": {
+                "$ref": "#/$defs/deprecated"
+              },
+              "since": {
+                "$ref": "#/$defs/since"
+              }
+            },
+            "required": [
+              "name",
+              "form",
+              "description",
+              "params",
+              "returns",
+              "returnValues"
+            ],
+            "additionalProperties": false,
+            "patternProperties": {
+              "^x-[a-z0-9-]+$": true
+            }
+          }
+        }
+      },
+      "required": [
+        "name",
+        "resource",
+        "provider",
+        "import",
+        "registered",
+        "sides",
+        "runtimes",
+        "calledAs",
+        "summary",
+        "notes",
+        "functions"
+      ],
+      "additionalProperties": false,
+      "patternProperties": {
+        "^x-[a-z0-9-]+$": true
+      }
+    },
+    "compatFunction": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "$ref": "#/$defs/identifier"
+        },
+        "side": {
+          "$ref": "#/$defs/side"
+        },
+        "kind": {
+          "enum": [
+            "function",
+            "value"
+          ]
+        },
+        "description": {
+          "type": "string"
+        },
+        "overloads": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/overload"
+          },
+          "minItems": 1,
+          "description": "Other ways to call it."
+        },
+        "yields": {
+          "$ref": "#/$defs/yields"
+        },
+        "deprecated": {
+          "$ref": "#/$defs/deprecated"
+        },
+        "since": {
+          "$ref": "#/$defs/since"
+        }
+      },
+      "required": [
+        "name",
+        "side",
+        "kind",
+        "description",
+        "overloads"
+      ],
+      "additionalProperties": false,
+      "patternProperties": {
+        "^x-[a-z0-9-]+$": true
+      }
+    },
+    "compat": {
+      "type": "object",
+      "properties": {
+        "resource": {
+          "type": "string",
+          "minLength": 1
+        },
+        "summary": {
+          "type": "string",
+          "minLength": 1
+        },
+        "requires": {
+          "type": "object",
+          "properties": {
+            "dependency": {
+              "type": "string",
+              "minLength": 1
+            },
+            "imports": {
+              "type": "object",
+              "properties": {
+                "shared": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                },
+                "server": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                },
+                "client": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                }
+              },
+              "required": [
+                "shared",
+                "server",
+                "client"
+              ],
+              "additionalProperties": false,
+              "patternProperties": {
+                "^x-[a-z0-9-]+$": true
+              }
+            }
+          },
+          "required": [
+            "dependency",
+            "imports"
+          ],
+          "additionalProperties": false,
+          "patternProperties": {
+            "^x-[a-z0-9-]+$": true
+          }
+        },
+        "typesFiles": {
+          "type": "object",
+          "properties": {
+            "shared": {
+              "type": "string",
+              "minLength": 1
+            },
+            "server": {
+              "type": "string",
+              "minLength": 1
+            },
+            "client": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "required": [
+            "shared",
+            "server",
+            "client"
+          ],
+          "additionalProperties": false,
+          "description": "Files with old TypeScript declarations. They are no longer updated.",
+          "patternProperties": {
+            "^x-[a-z0-9-]+$": true
+          }
+        },
+        "functions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/compatFunction"
+          }
+        }
+      },
+      "required": [
+        "resource",
+        "summary",
+        "requires",
+        "typesFiles",
+        "functions"
+      ],
+      "additionalProperties": false,
+      "patternProperties": {
+        "^x-[a-z0-9-]+$": true
+      }
+    },
+    "runtimeMember": {
+      "description": "A name of a Lua library. One that the sandbox removed (`available` false) has no signature.",
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "name": {
+              "$ref": "#/$defs/identifier"
+            },
+            "available": {
+              "const": false
+            },
+            "differsFromLua54": {
+              "type": "boolean",
+              "description": "What is different from standard Lua 5.4."
+            },
+            "note": {
+              "type": "string"
+            },
+            "kind": {
+              "enum": [
+                "function",
+                "table",
+                "value"
+              ]
+            }
+          },
+          "required": [
+            "name",
+            "available",
+            "differsFromLua54",
+            "note",
+            "kind"
+          ],
+          "additionalProperties": false,
+          "patternProperties": {
+            "^x-[a-z0-9-]+$": true
+          }
+        },
+        {
+          "type": "object",
+          "properties": {
+            "name": {
+              "$ref": "#/$defs/identifier"
+            },
+            "available": {
+              "const": true
+            },
+            "differsFromLua54": {
+              "type": "boolean",
+              "description": "What is different from standard Lua 5.4."
+            },
+            "note": {
+              "type": "string"
+            },
+            "kind": {
+              "const": "function"
+            },
+            "description": {
+              "type": "string",
+              "minLength": 1
+            },
+            "signature": {
+              "type": "string",
+              "minLength": 1,
+              "description": "How it is called, as text."
+            },
+            "params": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/parameter"
+              },
+              "description": "The parameters in their order."
+            },
+            "returns": {
+              "$ref": "#/$defs/returnsText"
+            },
+            "returnValues": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/result"
+              },
+              "description": "The results in their order; empty for none."
+            },
+            "generics": {
+              "$ref": "#/$defs/generics"
+            },
+            "overloads": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/signature"
+              },
+              "description": "Other ways to call it."
+            },
+            "typeParameters": {
+              "$ref": "#/$defs/typeParameters"
+            },
+            "yields": {
+              "$ref": "#/$defs/yields"
+            },
+            "self": {
+              "$ref": "#/$defs/selfCall"
+            },
+            "raises": {
+              "$ref": "#/$defs/raises"
+            },
+            "nodiscard": {
+              "$ref": "#/$defs/nodiscard"
+            },
+            "deprecated": {
+              "$ref": "#/$defs/deprecated"
+            },
+            "since": {
+              "$ref": "#/$defs/since"
+            }
+          },
+          "required": [
+            "name",
+            "available",
+            "differsFromLua54",
+            "note",
+            "kind",
+            "description",
+            "signature",
+            "params",
+            "returns",
+            "returnValues",
+            "generics",
+            "overloads"
+          ],
+          "additionalProperties": false,
+          "patternProperties": {
+            "^x-[a-z0-9-]+$": true
+          }
+        },
+        {
+          "type": "object",
+          "properties": {
+            "name": {
+              "$ref": "#/$defs/identifier"
+            },
+            "available": {
+              "const": true
+            },
+            "differsFromLua54": {
+              "type": "boolean",
+              "description": "What is different from standard Lua 5.4."
+            },
+            "note": {
+              "type": "string"
+            },
+            "kind": {
+              "enum": [
+                "table",
+                "value"
+              ]
+            },
+            "description": {
+              "type": "string",
+              "minLength": 1
+            },
+            "type": {
+              "$ref": "#/$defs/typeText"
+            },
+            "typeExpr": {
+              "$ref": "#/$defs/typeExpr"
+            }
+          },
+          "required": [
+            "name",
+            "available",
+            "differsFromLua54",
+            "note",
+            "kind",
+            "description",
+            "type",
+            "typeExpr"
+          ],
+          "additionalProperties": false,
+          "patternProperties": {
+            "^x-[a-z0-9-]+$": true
+          }
+        }
+      ]
+    },
+    "luaRuntime": {
+      "type": "object",
+      "properties": {
+        "version": {
+          "type": "string",
+          "minLength": 1
+        },
+        "sides": {
+          "$ref": "#/$defs/sides"
+        },
+        "summary": {
+          "type": "string",
+          "minLength": 1
+        },
+        "sandbox": {
+          "type": "string",
+          "minLength": 1
+        },
+        "removedGlobals": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "toBeClosedVariables": {
+          "type": "boolean"
+        },
+        "libraries": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "library": {
+                "$ref": "#/$defs/identifier"
+              },
+              "summary": {
+                "type": "string",
+                "minLength": 1
+              },
+              "members": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/$defs/runtimeMember"
+                },
+                "minItems": 1
+              }
+            },
+            "required": [
+              "library",
+              "summary",
+              "members"
+            ],
+            "additionalProperties": false,
+            "patternProperties": {
+              "^x-[a-z0-9-]+$": true
+            }
+          }
+        }
+      },
+      "required": [
+        "version",
+        "sides",
+        "summary",
+        "sandbox",
+        "removedGlobals",
+        "toBeClosedVariables",
+        "libraries"
+      ],
+      "additionalProperties": false,
+      "patternProperties": {
+        "^x-[a-z0-9-]+$": true
+      }
+    },
+    "luaFunction": {
+      "description": "A function that no other section describes.",
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "pattern": "^[A-Za-z_][A-Za-z0-9_]*(\\.[A-Za-z_][A-Za-z0-9_]*)*$"
+        },
+        "origin": {
+          "$ref": "#/$defs/origin"
+        },
+        "sides": {
+          "$ref": "#/$defs/sides"
+        },
+        "internal": {
+          "type": "boolean",
+          "description": "Not meant for scripts."
+        },
+        "typed": {
+          "type": "boolean",
+          "description": "False when only the names of the parameters are known, from the source: their types and the results are `any`."
+        },
+        "description": {
+          "type": "string"
+        },
+        "signature": {
+          "type": "string",
+          "minLength": 1,
+          "description": "How it is called, as text."
+        },
+        "params": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/parameter"
+          },
+          "description": "The parameters in their order."
+        },
+        "returns": {
+          "$ref": "#/$defs/returnsText"
+        },
+        "returnValues": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/result"
+          },
+          "description": "The results in their order; empty for none."
+        },
+        "generics": {
+          "$ref": "#/$defs/generics"
+        },
+        "overloads": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/signature"
+          },
+          "description": "Other ways to call it."
+        },
+        "typeParameters": {
+          "$ref": "#/$defs/typeParameters"
+        },
+        "source": {
+          "type": "string",
+          "minLength": 1
+        },
+        "yields": {
+          "$ref": "#/$defs/yields"
+        },
+        "self": {
+          "$ref": "#/$defs/selfCall"
+        },
+        "raises": {
+          "$ref": "#/$defs/raises"
+        },
+        "nodiscard": {
+          "$ref": "#/$defs/nodiscard"
+        },
+        "deprecated": {
+          "$ref": "#/$defs/deprecated"
+        },
+        "since": {
+          "$ref": "#/$defs/since"
+        }
+      },
+      "required": [
+        "name",
+        "origin",
+        "sides",
+        "internal",
+        "typed",
+        "description",
+        "signature",
+        "params",
+        "returns",
+        "returnValues",
+        "generics",
+        "overloads"
+      ],
+      "additionalProperties": false,
+      "patternProperties": {
+        "^x-[a-z0-9-]+$": true
+      }
+    },
+    "origin": {
+      "enum": [
+        "lua",
+        "engine",
+        "native",
+        "compat",
+        "lib",
+        "mysql",
+        "export"
+      ],
+      "description": "Where it comes from; `api.origins` says what each needs."
+    },
+    "apiEntry": {
+      "description": "A function or value and where it is described.",
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "kind": {
+          "enum": [
+            "function",
+            "value"
+          ]
+        },
+        "origin": {
+          "$ref": "#/$defs/origin"
+        },
+        "definition": {
+          "$ref": "#/$defs/pointer"
+        },
+        "aliasOf": {
+          "$ref": "#/$defs/aliasOf"
+        },
+        "alsoDefinedOn": {
+          "$ref": "#/$defs/sides",
+          "description": "Sides where the name exists too, but is not meant to be used."
+        },
+        "yields": {
+          "const": true,
+          "description": "It can suspend the running coroutine, so other code runs before it returns."
+        }
+      },
+      "required": [
+        "name",
+        "kind",
+        "origin",
+        "definition"
+      ],
+      "additionalProperties": false,
+      "patternProperties": {
+        "^x-[a-z0-9-]+$": true
+      }
+    },
+    "api": {
+      "description": "Every function and value a Lua script can use, by side.",
+      "type": "object",
+      "properties": {
+        "summary": {
+          "type": "string",
+          "minLength": 1
+        },
+        "origins": {
+          "$ref": "#/$defs/origins"
+        },
+        "shared": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/apiEntry"
+          }
+        },
+        "server": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/apiEntry"
+          }
+        },
+        "client": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/apiEntry"
+          }
+        }
+      },
+      "required": [
+        "summary",
+        "origins",
+        "shared",
+        "server",
+        "client"
+      ],
+      "additionalProperties": false,
+      "patternProperties": {
+        "^x-[a-z0-9-]+$": true
+      }
+    },
+    "operator": {
+      "type": "object",
+      "properties": {
+        "metamethod": {
+          "type": "string",
+          "pattern": "^__[a-z]+$",
+          "description": "Such as `__add`, `__index`, `__call`, `__close`."
+        },
+        "operator": {
+          "type": "string",
+          "minLength": 1,
+          "description": "How it is written in Lua."
+        },
+        "description": {
+          "type": "string"
+        },
+        "params": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/parameter"
+          },
+          "description": "What stands on the other side of the operator."
+        },
+        "returnValues": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/result"
+          },
+          "description": "The results in their order; empty for none."
+        }
+      },
+      "required": [
+        "metamethod",
+        "operator",
+        "description",
+        "params",
+        "returnValues"
+      ],
+      "additionalProperties": false,
+      "patternProperties": {
+        "^x-[a-z0-9-]+$": true
+      }
+    },
+    "type": {
+      "description": "A named type.",
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "name": {
+              "$ref": "#/$defs/identifier"
+            },
+            "description": {
+              "type": "string"
+            },
+            "kind": {
+              "const": "table"
+            },
+            "fields": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/field"
+              }
+            },
+            "variantKey": {
+              "type": "string",
+              "minLength": 1
+            },
+            "variants": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "value": {
+                    "type": [
+                      "string",
+                      "number",
+                      "boolean"
+                    ]
+                  },
+                  "description": {
+                    "type": "string"
+                  },
+                  "fields": {
+                    "type": "array",
+                    "items": {
+                      "$ref": "#/$defs/field"
+                    }
+                  }
+                },
+                "required": [
+                  "value",
+                  "description",
+                  "fields"
+                ],
+                "additionalProperties": false,
+                "patternProperties": {
+                  "^x-[a-z0-9-]+$": true
+                }
+              }
+            }
+          },
+          "required": [
+            "name",
+            "description",
+            "kind",
+            "fields"
+          ],
+          "additionalProperties": false,
+          "dependentRequired": {
+            "variantKey": [
+              "variants"
+            ],
+            "variants": [
+              "variantKey"
+            ]
+          },
+          "patternProperties": {
+            "^x-[a-z0-9-]+$": true
+          }
+        },
+        {
+          "type": "object",
+          "properties": {
+            "name": {
+              "$ref": "#/$defs/identifier"
+            },
+            "description": {
+              "type": "string"
+            },
+            "kind": {
+              "enum": [
+                "interface",
+                "builtin"
+              ]
+            },
+            "fields": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/field"
+              }
+            },
+            "generics": {
+              "$ref": "#/$defs/generics"
+            },
+            "extends": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/typeText"
+              }
+            },
+            "sides": {
+              "$ref": "#/$defs/sides"
+            },
+            "typesFiles": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              },
+              "description": "Files with old TypeScript declarations. They are no longer updated."
+            },
+            "methods": {
+              "$ref": "#/$defs/methods"
+            },
+            "callSignatures": {
+              "$ref": "#/$defs/callSignatures"
+            },
+            "indexSignatures": {
+              "$ref": "#/$defs/indexSignatures"
+            },
+            "typeParameters": {
+              "$ref": "#/$defs/typeParameters"
+            },
+            "extendsExpr": {
+              "$ref": "#/$defs/extendsExpr"
+            },
+            "operators": {
+              "$ref": "#/$defs/operators"
+            }
+          },
+          "required": [
+            "name",
+            "description",
+            "kind",
+            "fields",
+            "generics",
+            "extends",
+            "sides",
+            "typesFiles",
+            "methods",
+            "callSignatures",
+            "indexSignatures"
+          ],
+          "additionalProperties": false,
+          "patternProperties": {
+            "^x-[a-z0-9-]+$": true
+          }
+        },
+        {
+          "type": "object",
+          "properties": {
+            "name": {
+              "$ref": "#/$defs/identifier"
+            },
+            "description": {
+              "type": "string"
+            },
+            "kind": {
+              "const": "alias"
+            },
+            "fields": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/field"
+              }
+            },
+            "generics": {
+              "$ref": "#/$defs/generics"
+            },
+            "extends": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/typeText"
+              }
+            },
+            "sides": {
+              "$ref": "#/$defs/sides"
+            },
+            "typesFiles": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              },
+              "description": "Files with old TypeScript declarations. They are no longer updated."
+            },
+            "methods": {
+              "$ref": "#/$defs/methods"
+            },
+            "callSignatures": {
+              "$ref": "#/$defs/callSignatures"
+            },
+            "indexSignatures": {
+              "$ref": "#/$defs/indexSignatures"
+            },
+            "alias": {
+              "$ref": "#/$defs/typeText"
+            },
+            "aliasExpr": {
+              "$ref": "#/$defs/typeExpr"
+            },
+            "typeParameters": {
+              "$ref": "#/$defs/typeParameters"
+            },
+            "extendsExpr": {
+              "$ref": "#/$defs/extendsExpr"
+            },
+            "operators": {
+              "$ref": "#/$defs/operators"
+            }
+          },
+          "required": [
+            "name",
+            "description",
+            "kind",
+            "fields",
+            "generics",
+            "extends",
+            "sides",
+            "typesFiles",
+            "methods",
+            "callSignatures",
+            "indexSignatures",
+            "alias",
+            "aliasExpr"
+          ],
+          "additionalProperties": false,
+          "patternProperties": {
+            "^x-[a-z0-9-]+$": true
+          }
+        },
+        {
+          "description": "Named constants.",
+          "type": "object",
+          "properties": {
+            "name": {
+              "$ref": "#/$defs/identifier"
+            },
+            "description": {
+              "type": "string"
+            },
+            "kind": {
+              "const": "enum"
+            },
+            "values": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "name": {
+                    "$ref": "#/$defs/identifier"
+                  },
+                  "value": {
+                    "type": [
+                      "string",
+                      "number",
+                      "boolean"
+                    ]
+                  },
+                  "description": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "name",
+                  "value"
+                ],
+                "additionalProperties": false,
+                "patternProperties": {
+                  "^x-[a-z0-9-]+$": true
+                }
+              },
+              "minItems": 1
+            },
+            "sides": {
+              "$ref": "#/$defs/sides"
+            }
+          },
+          "required": [
+            "name",
+            "description",
+            "kind",
+            "values"
+          ],
+          "additionalProperties": false,
+          "patternProperties": {
+            "^x-[a-z0-9-]+$": true
+          }
+        }
+      ]
+    },
+    "typeNotation": {
+      "type": "object",
+      "properties": {
+        "summary": {
+          "type": "string",
+          "minLength": 1
+        },
+        "typeExprKinds": {
+          "type": "object",
+          "minProperties": 1,
+          "additionalProperties": {
+            "type": "string",
+            "minLength": 1
+          },
+          "description": "What each `kind` of `typeExpr` carries."
+        }
+      },
+      "required": [
+        "summary",
+        "typeExprKinds"
+      ],
+      "additionalProperties": false,
+      "patternProperties": {
+        "^x-[a-z0-9-]+$": true
+      }
+    },
+    "nodeRuntime": {
+      "type": "object",
+      "properties": {
+        "sides": {
+          "$ref": "#/$defs/sides"
+        },
+        "summary": {
+          "type": "string",
+          "minLength": 1
+        },
+        "minimumMajorVersion": {
+          "type": "integer"
+        },
+        "versionNote": {
+          "type": "string",
+          "minLength": 1
+        },
+        "moduleForms": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "extensions": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              },
+              "form": {
+                "type": "string",
+                "minLength": 1
+              },
+              "description": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "required": [
+              "extensions",
+              "form",
+              "description"
+            ],
+            "additionalProperties": false,
+            "patternProperties": {
+              "^x-[a-z0-9-]+$": true
+            }
+          }
+        },
+        "commonJsGlobals": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "type": "string",
+                "minLength": 1
+              },
+              "available": {
+                "type": "boolean"
+              },
+              "description": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "required": [
+              "name",
+              "available",
+              "description"
+            ],
+            "additionalProperties": false,
+            "patternProperties": {
+              "^x-[a-z0-9-]+$": true
+            }
+          }
+        },
+        "processNotes": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "source": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "sides",
+        "summary",
+        "minimumMajorVersion",
+        "versionNote",
+        "moduleForms",
+        "commonJsGlobals",
+        "processNotes",
+        "source"
+      ],
+      "additionalProperties": false,
+      "patternProperties": {
+        "^x-[a-z0-9-]+$": true
+      }
+    },
+    "side_file": {
+      "$anchor": "side",
+      "description": "One side with every definition written out (`sdk-shared.json`, `sdk-server.json`, `sdk-client.json`).",
+      "type": "object",
+      "properties": {
+        "$schema": {
+          "type": "string",
+          "format": "uri"
+        },
+        "schemaVersion": {
+          "const": 1,
+          "description": "Version of the layout."
+        },
+        "schemaRevision": {
+          "type": "integer",
+          "minimum": 10,
+          "description": "Counts the additions to the layout."
+        },
+        "version": {
+          "$ref": "#/$defs/version"
+        },
+        "side": {
+          "$ref": "#/$defs/side"
+        },
+        "origins": {
+          "$ref": "#/$defs/origins"
+        },
+        "typeNotation": {
+          "$ref": "#/$defs/typeNotation"
+        },
+        "functions": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "type": "string",
+                "minLength": 1
+              },
+              "kind": {
+                "enum": [
+                  "function",
+                  "value"
+                ]
+              },
+              "origin": {
+                "$ref": "#/$defs/origin"
+              },
+              "definition": {
+                "description": "The description: the entry of the section it comes from.",
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/function"
+                  },
+                  {
+                    "$ref": "#/$defs/native"
+                  },
+                  {
+                    "$ref": "#/$defs/luaFunction"
+                  },
+                  {
+                    "$ref": "#/$defs/export"
+                  },
+                  {
+                    "$ref": "#/$defs/runtimeMember"
+                  },
+                  {
+                    "$ref": "#/$defs/compatFunction"
+                  },
+                  {
+                    "$ref": "#/$defs/member"
+                  },
+                  {
+                    "$ref": "#/$defs/field"
+                  },
+                  {
+                    "$ref": "#/$defs/scriptGlobal"
+                  },
+                  {
+                    "$ref": "#/$defs/import/properties/globals/items"
+                  },
+                  {
+                    "$ref": "#/$defs/importExports/properties/functions/items"
+                  },
+                  {
+                    "$ref": "#/$defs/methods/items"
+                  }
+                ]
+              },
+              "aliasOf": {
+                "$ref": "#/$defs/aliasOf"
+              },
+              "alsoDefinedOn": {
+                "$ref": "#/$defs/sides",
+                "description": "Sides where the name exists too, but is not meant to be used."
+              },
+              "yields": {
+                "const": true,
+                "description": "It can suspend the running coroutine, so other code runs before it returns."
+              }
+            },
+            "required": [
+              "name",
+              "kind",
+              "origin",
+              "definition"
+            ],
+            "additionalProperties": false,
+            "patternProperties": {
+              "^x-[a-z0-9-]+$": true
+            }
+          }
+        },
+        "events": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/event"
+          }
+        },
+        "types": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/type"
+          }
+        }
+      },
+      "required": [
+        "$schema",
+        "schemaVersion",
+        "schemaRevision",
+        "version",
+        "side",
+        "origins",
+        "typeNotation",
+        "functions",
+        "events",
+        "types"
+      ],
+      "additionalProperties": false,
+      "patternProperties": {
+        "^x-[a-z0-9-]+$": true
+      }
+    },
+    "version": {
+      "type": "string",
+      "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+",
+      "description": "Version of AmericasM."
+    },
+    "typeParameters": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/typeParameter"
+      },
+      "minItems": 1
+    },
+    "yields": {
+      "type": "boolean",
+      "description": "It can suspend the running coroutine, so other code runs before it returns."
+    },
+    "defaultValue": {
+      "type": [
+        "string",
+        "number",
+        "boolean",
+        "object",
+        "array",
+        "null"
+      ],
+      "description": "The value when it is left out."
+    },
+    "unit": {
+      "enum": [
+        "deg",
+        "m",
+        "ms",
+        "rad",
+        "s"
+      ]
+    },
+    "typeRef": {
+      "type": "string",
+      "minLength": 1,
+      "description": "The entry of `types` that describes the table."
+    },
+    "visibility": {
+      "enum": [
+        "public",
+        "protected",
+        "private",
+        "package"
+      ],
+      "description": "Who may use it; public when nothing says so."
+    },
+    "returnsText": {
+      "type": "string",
+      "description": "`returnValues` as text; `nil` for none."
+    },
+    "generics": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "description": "`typeParameters` as TypeScript text."
+    },
+    "selfCall": {
+      "type": "boolean",
+      "description": "Called with a colon (`object:name()`): the object is the first argument."
+    },
+    "raises": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "when": {
+            "type": "string",
+            "minLength": 1
+          },
+          "message": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "when"
+        ],
+        "additionalProperties": false,
+        "patternProperties": {
+          "^x-[a-z0-9-]+$": true
+        }
+      },
+      "description": "When it raises an error."
+    },
+    "nodiscard": {
+      "type": "boolean",
+      "description": "Calling it without using the result is a mistake."
+    },
+    "deprecated": {
+      "type": "object",
+      "properties": {
+        "note": {
+          "type": "string"
+        },
+        "replacement": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "note"
+      ],
+      "additionalProperties": false,
+      "description": "It still works; use something else.",
+      "patternProperties": {
+        "^x-[a-z0-9-]+$": true
+      }
+    },
+    "since": {
+      "type": "string",
+      "minLength": 1,
+      "description": "First version that has it."
+    },
+    "aliases": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "uniqueItems": true
+    },
+    "aliasOf": {
+      "type": "string",
+      "minLength": 1,
+      "description": "It is this function under a second name."
+    },
+    "origins": {
+      "type": "object",
+      "properties": {
+        "lua": {
+          "type": "string",
+          "minLength": 1
+        },
+        "engine": {
+          "type": "string",
+          "minLength": 1
+        },
+        "native": {
+          "type": "string",
+          "minLength": 1
+        },
+        "compat": {
+          "type": "string",
+          "minLength": 1
+        },
+        "lib": {
+          "type": "string",
+          "minLength": 1
+        },
+        "mysql": {
+          "type": "string",
+          "minLength": 1
+        },
+        "export": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "lua",
+        "engine",
+        "native",
+        "compat",
+        "lib",
+        "mysql",
+        "export"
+      ],
+      "additionalProperties": false,
+      "patternProperties": {
+        "^x-[a-z0-9-]+$": true
+      }
+    },
+    "methods": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "$ref": "#/$defs/identifier"
+          },
+          "readonly": {
+            "type": "boolean",
+            "description": "Scripts can read it but not set it."
+          },
+          "description": {
+            "type": "string"
+          },
+          "sides": {
+            "$ref": "#/$defs/sides"
+          },
+          "overloads": {
+            "type": "array",
+            "items": {
+              "$ref": "#/$defs/signature"
+            },
+            "minItems": 1,
+            "description": "Other ways to call it."
+          },
+          "visibility": {
+            "$ref": "#/$defs/visibility"
+          }
+        },
+        "required": [
+          "name",
+          "readonly",
+          "description",
+          "sides",
+          "overloads"
+        ],
+        "additionalProperties": false,
+        "patternProperties": {
+          "^x-[a-z0-9-]+$": true
+        }
+      }
+    },
+    "callSignatures": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/signature"
+      },
+      "description": "The value can be called (`__call`)."
+    },
+    "indexSignatures": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "keyName": {
+            "type": "string",
+            "minLength": 1
+          },
+          "keyType": {
+            "$ref": "#/$defs/typeText"
+          },
+          "readonly": {
+            "type": "boolean",
+            "description": "Scripts can read it but not set it."
+          },
+          "description": {
+            "type": "string"
+          },
+          "sides": {
+            "$ref": "#/$defs/sides"
+          },
+          "type": {
+            "$ref": "#/$defs/typeText"
+          },
+          "typeExpr": {
+            "$ref": "#/$defs/typeExpr"
+          }
+        },
+        "required": [
+          "keyName",
+          "keyType",
+          "readonly",
+          "description",
+          "sides",
+          "type",
+          "typeExpr"
+        ],
+        "additionalProperties": false,
+        "patternProperties": {
+          "^x-[a-z0-9-]+$": true
+        }
+      },
+      "description": "It takes any key of this type."
+    },
+    "extendsExpr": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/typeExpr"
+      },
+      "minItems": 1
+    },
+    "operators": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/operator"
+      },
+      "minItems": 1
+    }
+  },
+  "patternProperties": {
+    "^x-[a-z0-9-]+$": true
+  }
+}

@@ -1,0 +1,6 @@
+# AmericasM's files, kept as they are.
+/sdk.json -text
+/sdk.schema.json -text
+
+# `pnpm generate --check` compares the generated files byte for byte.
+/packages/tstl-types/**/*.d.ts text eol=lf

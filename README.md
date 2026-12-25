@@ -11,9 +11,9 @@
 
 ## What is this?
 
-A collection of npm packages for building on [AmericasM](https://github.com/Vonsek/AmericasM).
+A collection of npm packages for building on [AmericasM](https://git.gtahub.st/Vonsek/AmericasM).
 
-The packages are a work in progress. They contain the types of AmericasM 3.7.1, made from its [sdk.json](https://americasm.tech/api/v1/sdk.json) except where a package's README says otherwise.
+The packages are a work in progress. They are made from AmericasM's [sdk.json](https://americasm.tech/api/v1/sdk.json), except where a package's README says otherwise: `tstl-types` is generated from version 5.5.5, `ts-types` is written after version 3.7.1.
 
 ## Packages
 
@@ -41,6 +41,9 @@ Run these from the root to cover every package:
 | `pnpm turbo run lint:fix`   | Lint and fix with ESLint       |
 | `pnpm turbo run format`     | Check formatting with Prettier |
 | `pnpm turbo run format:fix` | Fix formatting with Prettier   |
+| `pnpm turbo run test`       | Run the tests                  |
+
+The declarations of `tstl-types` are generated from `sdk.json` and `sdk.schema.json` in the root, AmericasM's description of its API and the schema of it. The current ones hold what AmericasM's main branch had in `docs/americasm-api.json`, labelled 5.5.5 but slightly newer than the published 5.5.5. To move to another version of AmericasM, replace both with the published files of that version, `https://americasm.tech/api/v1/<version>.json` and `https://americasm.tech/api/v1/<version>.schema.json`, and run `pnpm generate`. It needs no network, and stops without a change when it finds something it doesn't know. `pnpm generate --check` only tells whether the declarations are up to date.
 
 To run a task for one package, add a filter, such as `--filter @americasm-sdk/ts-types`.
 

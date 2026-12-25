@@ -58,7 +58,10 @@
     "**/*.d.ts"
   ],
   "scripts": {
-    "type-check": "tsc --noEmit -p client && tsc --noEmit -p server && tsc --noEmit -p shared",
+    "generate": "node scripts/generate.mts",
+    "generate:check": "node scripts/generate.mts --check",
+    "test": "node --test \"scripts/test/*.test.mts\"",
+    "type-check": "tsc --noEmit -p client && tsc --noEmit -p server && tsc --noEmit -p shared && tsc --noEmit -p scripts",
     "lint": "eslint --cache --max-warnings 0 --no-warn-ignored .",
     "lint:fix": "eslint --cache --max-warnings 0 --no-warn-ignored --fix .",
     "format": "prettier --check --ignore-unknown .",
@@ -70,6 +73,7 @@
   "devDependencies": {
     "@eslint/js": "^10.0.1",
     "@typescript-to-lua/language-extensions": "^1.19.0",
+    "ajv": "^8.20.0",
     "eslint": "^10.17.0",
     "globals": "^17.15.0",
     "lint-staged": "^17.7.1",

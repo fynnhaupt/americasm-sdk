@@ -182,6 +182,18 @@ declare namespace string {
   function reverse(this: void, s: string): string;
 
   /**
+   * Cuts s at every character that is in delimiters and returns the pieces, the empty ones
+   * included. With pieces, it returns at most that many, and the last one holds the rest of s. Added
+   * by AmericasM; Lua 5.4 has no such function.
+   */
+  function strsplit(
+    this: void,
+    delimiters: string,
+    s: string,
+    pieces?: number
+  ): LuaMultiReturn<string[]>;
+
+  /**
    * Returns the substring of s that starts at i and continues until j; i and j can be negative. If
    * j is absent, then it is assumed to be equal to -1 (which is the same as the string length). In
    * particular, the call string.sub(s,1,j) returns a prefix of s with length j, and string.sub(s,

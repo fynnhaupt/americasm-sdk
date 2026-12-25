@@ -11,6 +11,12 @@
  */
 declare namespace table {
   /**
+   * Returns a new table with the same keys and values; tables inside it are not copied. Added by
+   * AmericasM; Lua 5.4 has no such function.
+   */
+  function clone<T extends object>(this: void, t: T): T;
+
+  /**
    * Given a list where all elements are strings or numbers, returns the string
    * list[i]..sep..list[i+1] ··· sep..list[j]. The default value for sep is the empty string, the
    * default for i is 1, and the default for j is #list. If i is greater than j, returns the empty
@@ -23,6 +29,16 @@ declare namespace table {
     i?: number,
     j?: number
   ): string;
+
+  /**
+   * Returns an empty table with room for narr list elements and nrec other keys, so filling it
+   * needs no more memory. Each can be up to 65536. Added by AmericasM; Lua 5.4 has no such function.
+   */
+  function create<T extends object = Record<string, unknown>>(
+    this: void,
+    narr?: number,
+    nrec?: number
+  ): T;
 
   /**
    * Inserts element value at position pos in list, shifting up the elements list[pos],
@@ -81,6 +97,13 @@ declare namespace table {
   function sort<T>(this: void, list: T[], comp?: (this: void, a: T, b: T) => boolean): void;
 
   /**
+   * Returns what kind of table t is: "empty", "array" for a list, "hash" for other keys or "mixed"
+   * for both, and nil when t is no table. A list with holes usually still counts as one. Added by
+   * AmericasM; Lua 5.4 has no such function.
+   */
+  function type(this: void, t: unknown): 'empty' | 'array' | 'hash' | 'mixed' | undefined;
+
+  /**
    * Returns the elements from the given list. This function is equivalent to
    *
    * `return list[i], list[i+1], ···, list[j]`
@@ -89,4 +112,9 @@ declare namespace table {
    */
   function unpack<T extends any[]>(this: void, list: T): LuaMultiReturn<T>;
   function unpack<T>(this: void, list: T[], i: number, j?: number): LuaMultiReturn<T[]>;
+
+  /**
+   * Removes every key from t and returns it. Added by AmericasM; Lua 5.4 has no such function.
+   */
+  function wipe<T extends object>(this: void, t: T): T;
 }

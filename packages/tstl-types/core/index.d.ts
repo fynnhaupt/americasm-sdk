@@ -26,6 +26,7 @@
 /// <reference types="./global" />
 /// <reference types="./metatable" />
 /// <reference types="./coroutine" />
+/// <reference types="./debug" />
 /// <reference types="./math" />
 /// <reference types="./os" />
 /// <reference types="./string" />
@@ -34,14 +35,13 @@
 
 /*
  * The Lua 5.4 standard library as AmericasM's sandbox offers it to every script, on the client and
- * the server: `crates/americasm-script-lua/src/sandbox.rs` at v3.7.1, the tag that sdk.json names
- * (see docs/decisions/0011). The sandbox loads the base library, `coroutine`, `table`, `string`,
- * `utf8`, `math` and `os`, then removes `io`, `package`, `debug`, `dofile`, `loadfile`, `load`,
- * `require`, `collectgarbage` and `string.dump`, and keeps only `time`, `clock`, `date` and
- * `difftime` of `os`. `setmetatable` and `rawset` refuse `__gc` and `__close`.
+ * the server, as `luaRuntime` and the `api` index of sdk.json name it (see docs/decisions/0011).
+ * Written by hand; `pnpm generate` fails when the names differ.
  *
- * What lua-types 2.15.0 lacks, `warn`, `coroutine.close` and the `lax` arguments of `utf8`,
- * follows the Lua 5.4 reference manual, with doc comments written here. A doc comment also
- * differs where the sandbox behaves differently, or where lua-types describes an older Lua, such
- * as the `__lt` fallback of `__le`.
+ * What lua-types 2.15.0 lacks follows the Lua 5.4 reference manual or, for what AmericasM adds,
+ * sdk.json, with doc comments written here: `warn`, `coroutine.close`, the `lax` arguments of
+ * `utf8`, `debug`, `string.strsplit`, `table.clone`, `create`, `type` and `wipe`, and `math.atan2`,
+ * `cosh`, `frexp`, `ldexp`, `log10`, `pow`, `sinh` and `tanh`. A doc comment also differs where the
+ * sandbox behaves differently, or where lua-types describes an older Lua, such as the `__lt`
+ * fallback of `__le`.
  */

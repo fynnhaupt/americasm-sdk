@@ -1,6 +1,6 @@
 ## Package
 
-`@americasm-sdk/ts-types`: global type definitions for [AmericasM](https://github.com/Vonsek/AmericasM) TypeScript that runs as JavaScript: server scripts on Node.js, and the pages of NUI, DUI and loading screens. AmericasM compiles all other TypeScript scripts to Lua; their types belong in [`../tstl-types`](../tstl-types).
+`@americasm-sdk/ts-types`: global type definitions for [AmericasM](https://git.gtahub.st/Vonsek/AmericasM) TypeScript that runs as JavaScript: server scripts on Node.js, and the pages of NUI, DUI and loading screens. AmericasM compiles all other TypeScript scripts to Lua; their types belong in [`../tstl-types`](../tstl-types).
 
 ## Stack
 

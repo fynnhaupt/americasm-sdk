@@ -40,3 +40,7 @@ yarn-error.log*
 
 # changesets
 !/packages/*/CHANGELOG.md
+
+# AmericasM's files, kept as they are
+/sdk.json
+/sdk.schema.json

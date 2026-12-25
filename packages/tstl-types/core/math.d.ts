@@ -25,11 +25,17 @@ declare namespace math {
    */
   function atan(this: void, y: number, x?: number): number;
 
+  /** The same as `math.atan`, under its name in older versions of Lua. Added by AmericasM. */
+  function atan2(this: void, y: number, x?: number): number;
+
   /** Returns the smallest integral value larger than or equal to x. */
   function ceil(this: void, x: number): number;
 
   /** Returns the cosine of x (assumed to be in radians). */
   function cos(this: void, x: number): number;
+
+  /** Returns the hyperbolic cosine of x. Added by AmericasM; Lua 5.4 has no such function. */
+  function cosh(this: void, x: number): number;
 
   /** Converts the angle x from radians to degrees. */
   function deg(this: void, x: number): number;
@@ -46,14 +52,26 @@ declare namespace math {
    */
   function fmod(this: void, x: number, y: number): number;
 
+  /**
+   * Splits x into a mantissa and an exponent, so that x is mantissa * 2^exponent. Added by
+   * AmericasM; Lua 5.4 has no such function.
+   */
+  function frexp(this: void, x: number): LuaMultiReturn<[mantissa: number, exponent: number]>;
+
   /** The float value HUGE_VAL, a value larger than any other numeric value. */
   const huge: number;
+
+  /** Returns m * 2^e. Added by AmericasM; Lua 5.4 has no such function. */
+  function ldexp(this: void, m: number, e: number): number;
 
   /**
    * Returns the logarithm of x in the given base. The default for base is e (so that the function
    * returns the natural logarithm of x).
    */
   function log(this: void, x: number, base?: number): number;
+
+  /** Returns the logarithm of x to base 10. Added by AmericasM; Lua 5.4 has no such function. */
+  function log10(this: void, x: number): number;
 
   /**
    * Returns the argument with the maximum value, according to the Lua operator <. (integer/float)
@@ -80,6 +98,9 @@ declare namespace math {
   /** The value of π. */
   const pi: number;
 
+  /** Returns x to the power of y, as x ** y does. Added by AmericasM; Lua 5.4 has none. */
+  function pow(this: void, x: number, y: number): number;
+
   /** Converts the angle x from degrees to radians. */
   function rad(this: void, x: number): number;
 
@@ -104,6 +125,9 @@ declare namespace math {
   /** Returns the sine of x (assumed to be in radians). */
   function sin(this: void, x: number): number;
 
+  /** Returns the hyperbolic sine of x. Added by AmericasM; Lua 5.4 has no such function. */
+  function sinh(this: void, x: number): number;
+
   /**
    * Returns the square root of x. (You can also use the expression x^0.5 to compute this value.)
    */
@@ -111,6 +135,9 @@ declare namespace math {
 
   /** Returns the tangent of x (assumed to be in radians). */
   function tan(this: void, x: number): number;
+
+  /** Returns the hyperbolic tangent of x. Added by AmericasM; Lua 5.4 has no such function. */
+  function tanh(this: void, x: number): number;
 
   /**
    * If the value x is convertible to an integer, returns that integer. Otherwise, returns nil.

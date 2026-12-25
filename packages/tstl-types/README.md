@@ -1,8 +1,8 @@
 # @americasm-sdk/tstl-types
 
-Type definitions for [AmericasM](https://github.com/Vonsek/AmericasM) scripts written in TypeScript and compiled to Lua with [TypeScriptToLua](https://typescripttolua.github.io). Types only: the package contains no runtime code.
+Type definitions for [AmericasM](https://git.gtahub.st/Vonsek/AmericasM) scripts written in TypeScript and compiled to Lua with [TypeScriptToLua](https://typescripttolua.github.io). Types only: the package contains no runtime code.
 
-The types are made from AmericasM 3.7.1, as described in its [sdk.json](https://americasm.tech/api/v1/sdk.json).
+The types are generated from the `sdk.json` of AmericasM 5.5.5, in a state slightly newer than the [published one](https://americasm.tech/api/v1/5.5.5.json): `string.strsplit`, `table.type` and the compat global `vector` aren't in the published 5.5.5, and the compat function `vec` joins vectors and numbers and leaves a single number a number, while the published one only makes the vector that matches the number of arguments. Check that your server has them before you use them. Where `sdk.json` describes something wrongly or loosely, so do the types: report that to [AmericasM](https://git.gtahub.st/Vonsek/AmericasM/issues).
 
 They also fit the `.ts` scripts that AmericasM compiles to Lua itself; for those you only need the types, not the compiler setup below.
 
@@ -78,10 +78,13 @@ Client and server scripts run separately: give each side its own `tsconfig.json`
 AmericasM runs scripts in a sandbox without parts of the Lua 5.4 standard library. Every entry declares the standard library itself, with only what the sandbox has, so TypeScript reports a function that is missing at runtime:
 
 - There is no `require`. Scripts that import other files need `luaBundle`, as above. The [`lib`](#lib) entry declares the `require` that `@americasm-lib/init.lua` installs.
-- `io`, `package`, `debug`, `load`, `loadfile`, `dofile`, `collectgarbage` and `string.dump` are gone.
+- `io`, `package`, `load`, `loadfile`, `dofile`, `collectgarbage` and `string.dump` are gone.
+- `debug` only has `debug.traceback` and `debug.getinfo`, and they tell little: there are no line numbers.
 - `os` only has `os.time`, `os.clock`, `os.date` and `os.difftime`. `os.clock` counts the seconds since the resource's Lua VM started.
 - Metatables can't have `__gc` or `__close`.
 - The pattern functions of `string` and `string.rep` raise an error past the sandbox's limits, such as a subject over 64 KiB. Their doc comments list them.
+
+AmericasM also adds a few functions that Lua 5.4 doesn't have, such as `table.clone`, `table.wipe`, `string.strsplit` and `math.pow`. The entries declare them too.
 
 The entries also include TypeScriptToLua's [language extensions](https://typescripttolua.github.io/docs/advanced/language-extensions), such as `LuaMultiReturn`. You don't need to add them to `types` yourself.
 
@@ -91,6 +94,7 @@ Every entry also declares the globals that AmericasM gives each script without a
 
 - `source`: the server id of the player whose event or command is being handled, or 0 for a local event; nil before the first handler runs
 - `GlobalState`: the state bag that the server and every client share
+- `json`: `json.encode` and `json.decode`
 - `Citizen`: `Citizen.CreateThread`, `Citizen.SetTimeout` and `Citizen.Wait`, and `Citizen.InvokeNative` on the client, for code written against FiveM
 
 There is no `console`, because Lua has none at runtime. Use `print`.
@@ -182,14 +186,12 @@ interface AmericasmNuiMessages extends AmericasmDefineNuiMessages<{
 SendLoadingScreenMessage({ type: 'tips:show', data: { text: 'Press F8 for the console.' } });
 ```
 
-`SendDuiMessage` takes only a JSON string, so it checks nothing. Type the message as `AmericasmNuiMessage` before you encode it, so it matches what the DUI page expects:
+`SendDuiMessage` takes any table or a JSON string, so it checks nothing. Type the message as `AmericasmNuiMessage` first, so it matches what the DUI page expects:
 
 ```ts
 const message: AmericasmNuiMessage = { type: 'hud:update', data: { speed: 64 } };
 SendDuiMessage(dui, json.encode(message));
 ```
-
-`json` comes from `@americasm-sdk/tstl-types/client/compat`.
 
 ### Exports
 
@@ -236,7 +238,7 @@ The import also installs a global `require`, which the entry declares: `require(
 
 ### Compat
 
-A resource that imports `americasm-compat-fivem` gets the globals that FiveM scripts expect, such as `Compat`, `json`, `vector3`, `promise` and `Player`. Without the import they are `nil`, so they have their own entries, one per side. If your resource imports it, add the compat entry of your side to `types`. This example is for server scripts:
+A resource that imports `americasm-compat-fivem` gets the globals that FiveM scripts expect, such as `Compat`, `vector3`, `promise` and `Player`. Without the import they are `nil`, so they have their own entries, one per side. If your resource imports it, add the compat entry of your side to `types`. This example is for server scripts:
 
 ```json
 "types": ["@americasm-sdk/tstl-types/server", "@americasm-sdk/tstl-types/server/compat"]
@@ -248,11 +250,11 @@ print(json.encode({ x: position.x }));
 Player(source!).state.set('job', 'police');
 ```
 
-- `shared/compat` has the globals of both sides, such as `Compat`, `json`, the vectors, `promise` and `joaat`.
-- `server/compat` adds the server ones, such as `msgpack`, `TriggerLatentClientEvent` and `CreateVehicle`.
+- `shared/compat` has the globals of both sides, such as `Compat`, `msgpack`, the vectors, `promise` and `joaat`.
+- `server/compat` adds the server ones, such as `GetPlayerPed`, `TriggerLatentClientEvent` and `CreateVehicle`.
 - `client/compat` adds the client ones, such as `LocalPlayer`, `PlayerId` and the `Mumble` functions, and about 2,100 named game natives, such as `SetEntityVisible`.
 
-`server/compat` and `client/compat` include `shared/compat`. Vectors that compat creates support Lua's operators through methods: `a.add(b)` compiles to `a + b`. The globals and the game natives come from `sdk.json`, except the server globals that `sdk.json` lists only as client natives, such as `GetPlayerPed` and `GetEntityCoords`: they follow AmericasM's code until [Vonsek/AmericasM#323](https://github.com/Vonsek/AmericasM/issues/323). The types of tables they use, such as `AmericasmCompat`, follow AmericasM's own TypeScriptToLua types until `sdk.json` describes them ([Vonsek/AmericasM#322](https://github.com/Vonsek/AmericasM/issues/322)).
+`server/compat` and `client/compat` include `shared/compat`. Vectors that compat creates support Lua's operators through methods: `a.add(b)` compiles to `a + b`.
 
 For the game natives:
 
@@ -283,18 +285,23 @@ Each function answers with a callback on a later tick. Its `await`, or the expor
 
 ### Loose types
 
-Some declarations still use `any` and will get more precise types later:
+AmericasM can't know the type of every value. The entries declare these in two ways:
 
-- Event arguments in `RegisterNetEvent`, `TriggerEvent`, `TriggerServerEvent` and `TriggerClientEvent`, and in `AddEventHandler` for events it doesn't know
-- State bag values in `GetStateBag`, `SetStateBag`, `AddStateBagChangeHandler` and `GlobalState`
-- Arguments and results of server callbacks in `RegisterServerCallback`, `TriggerServerCallback` and `AwaitServerCallback`
-- The data and reply in `RegisterNUICallback` for callbacks that `AmericasmNuiCallbacks` doesn't have
-- Arguments and out-values of the `InvokeNative` functions
-- SQL parameters in `DbQuery`, `DbExecute`, `MySqlExecute` and `MySqlTransaction`, and SQL parameters and most query results in the `server/mysql` entry, where `MySQL.Async` and `MySQL.Sync` are untyped functions by name
+- What you pass in is `unknown`, so any value fits: the arguments of `TriggerEvent`, `TriggerServerEvent` and `TriggerClientEvent`, state bag values, and the arguments of the `InvokeNative` functions.
+- What you get is `any`, so TypeScript doesn't check how you use it: the arguments of handlers for events and server callbacks that you didn't declare, state bag values, results of server callbacks, and out-values of the `InvokeNative` functions.
 
-Until then, TypeScript doesn't check these values, so annotate them yourself, for example `(playerId: number) => ...` in an event handler.
+Annotate what you get yourself, for example `(playerId: number) => ...` in an event handler, or declare it (see [Checked declarations](#checked-declarations)).
 
-Tables whose fields AmericasM doesn't describe, such as database rows, are `Record<string, unknown>`.
+Tables whose fields AmericasM doesn't describe, such as database rows, are `Record<string, unknown>`. To pass a value of an `interface` where one is asked for, copy it with `{ ...value }` or declare it as a `type`: TypeScript doesn't accept an interface there.
+
+A function inside such a table, or passed as `unknown`, has no declared type either, so TypeScriptToLua gives it an extra first parameter and its arguments shift. This affects the `onComplete` of `lib.progressBar`, for example. Put `/** @noSelfInFile */` at the top of the file that has them:
+
+```ts
+/** @noSelfInFile */
+lib.progressBar({
+  onComplete: (...args: unknown[]) => print(...args)
+});
+```
 
 ## License
 

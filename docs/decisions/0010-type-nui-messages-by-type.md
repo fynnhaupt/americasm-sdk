@@ -7,7 +7,7 @@ Both packages declare an empty `AmericasmNuiMessages` interface that projects fi
 - Entries as the whole message, keyed by a free label: any shape fits, such as `action` instead of `type`, but every entry repeats its key, and nothing makes the messages a union the page can narrow.
 - Keep any table allowed once messages are declared: a union with `Record<string, unknown>` accepts every table, so the Lua side checks nothing.
 - One interface each for NUI, DUI and loading screen messages: it would catch a message sent the wrong way and give each page only the messages it can get, but it triples the types kept by hand in both packages, and message types are already global across resources. A project that wants the split can still keep its message files apart per page.
-- Let `SendDuiMessage` take a table: `sdk.json` gives it only a JSON string, so it stays a string, and only the page and a message typed before encoding are checked.
+- Let `SendDuiMessage` take a table: `sdk.json` gave it only a JSON string at the time. Since 5.5.5 it takes any table, and the generated type accepts one without checking it against `AmericasmNuiMessages`, so only the page and a message typed before sending are checked.
 
 ## Consequences
 
