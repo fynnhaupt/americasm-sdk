@@ -5,6 +5,10 @@
     "type-check": {
       "dependsOn": ["^type-check"]
     },
+    "@americasm-sdk/tstl-types#type-check": {
+      "dependsOn": ["^type-check"],
+      "inputs": ["$TURBO_DEFAULT$", "$TURBO_ROOT$/packages/ts-types/core/**"]
+    },
     "lint": {
       "dependsOn": ["^lint"]
     },
@@ -16,6 +20,15 @@
     },
     "format:fix": {
       "dependsOn": ["^format:fix"]
+    },
+    "generate": {
+      "cache": false
+    },
+    "generate:check": {
+      "inputs": ["$TURBO_DEFAULT$", "$TURBO_ROOT$/sdk.json", "$TURBO_ROOT$/sdk.schema.json"]
+    },
+    "test": {
+      "inputs": ["$TURBO_DEFAULT$", "$TURBO_ROOT$/sdk.json", "$TURBO_ROOT$/sdk.schema.json"]
     },
     "//#format": {},
     "//#format:fix": {}
