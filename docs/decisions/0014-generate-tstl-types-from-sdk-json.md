@@ -2,7 +2,7 @@
 
 A script in `tstl-types` writes the package's declarations from `sdk.json`, because writing thousands of them by hand for every AmericasM release left the types two major versions behind. `sdk.json` and its schema are checked in at the root of the repository, unchanged, and so are the generated files, so an update is a reviewable diff that needs no network and no AI. `ts-types` stays handwritten.
 
-The first `sdk.json` holds what AmericasM's main branch had in `docs/americasm-api.json`: it is labelled 5.5.5, but also has `string.strsplit`, `table.type` and the compat global `vector`, which the published 5.5.5 lacks. Updates take the published file of a version and its schema.
+The first `sdk.json` holds what AmericasM's main branch had in `docs/americasm-api.json`: it is labelled 5.5.5, but also has `string.strsplit`, `table.type` and the compat global `vector`, which the published 5.5.5 lacks, and describes a newer `vec` in compat, which joins vectors and numbers. Updates take the published file of a version and its schema.
 
 ## Considered options
 

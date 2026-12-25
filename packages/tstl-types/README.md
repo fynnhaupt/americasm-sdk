@@ -2,7 +2,7 @@
 
 Type definitions for [AmericasM](https://git.gtahub.st/Vonsek/AmericasM) scripts written in TypeScript and compiled to Lua with [TypeScriptToLua](https://typescripttolua.github.io). Types only: the package contains no runtime code.
 
-The types are generated from the `sdk.json` of AmericasM 5.5.5, in a state slightly newer than the [published one](https://americasm.tech/api/v1/5.5.5.json): `string.strsplit`, `table.type` and the compat global `vector` aren't in the published 5.5.5, so check that your server has them before you use them. Where `sdk.json` describes something wrongly or loosely, so do the types: report that to [AmericasM](https://git.gtahub.st/Vonsek/AmericasM/issues).
+The types are generated from the `sdk.json` of AmericasM 5.5.5, in a state slightly newer than the [published one](https://americasm.tech/api/v1/5.5.5.json): `string.strsplit`, `table.type` and the compat global `vector` aren't in the published 5.5.5, and the compat function `vec` joins vectors and numbers and leaves a single number a number, while the published one only makes the vector that matches the number of arguments. Check that your server has them before you use them. Where `sdk.json` describes something wrongly or loosely, so do the types: report that to [AmericasM](https://git.gtahub.st/Vonsek/AmericasM/issues).
 
 They also fit the `.ts` scripts that AmericasM compiles to Lua itself; for those you only need the types, not the compiler setup below.
 

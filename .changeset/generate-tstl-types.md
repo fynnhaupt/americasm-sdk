@@ -2,7 +2,7 @@
 '@americasm-sdk/tstl-types': minor
 ---
 
-Update the types to AmericasM 5.5.5, and generate them from its `sdk.json` from now on. The one used is slightly newer than the [published 5.5.5](https://americasm.tech/api/v1/5.5.5.json): `string.strsplit`, `table.type` and the compat global `vector` aren't in the published one. The entries and the interfaces you extend, such as `AmericasmClientEvents` and `AmericasmNuiMessages`, stay as they are.
+Update the types to AmericasM 5.5.5, and generate them from its `sdk.json` from now on. The one used is slightly newer than the [published 5.5.5](https://americasm.tech/api/v1/5.5.5.json): `string.strsplit`, `table.type` and the compat global `vector` aren't in the published one, and `vec` in the compat entries joins vectors and numbers and leaves a single number a number, while the published one describes only the vector that matches the number of arguments. The entries and the interfaces you extend, such as `AmericasmClientEvents` and `AmericasmNuiMessages`, stay as they are.
 
 - New: every function, event and export that AmericasM added since 3.7.1, with the tables they use.
 - `lib` knows many more members, such as `lib.points`, `lib.timer`, `lib.table` and `lib.registerMenu`, and the `lib` entry declares `xLib` and `locale`.
@@ -13,6 +13,11 @@ Update the types to AmericasM 5.5.5, and generate them from its `sdk.json` from 
 
 **Breaking changes**
 
+- Parameters and results of the exports of built-in resources changed in general, because they now have the types that AmericasM describes. This list names examples, not all of them: type-check your calls after the update.
+- `CreateCharacter`, `LoadCharacter` and `SetSkin` of `asx-core` return one table, `{ ok, value, error }`, instead of several results.
+- `ExecuteAction` of `americasm-admin-menu` takes its `args` as a list. `ChangeMoneyWith`, `SocietyDeposit` and `SocietyWithdraw` of `asx-core` take `steps` as a list of `{ query, values }`. `Burst` of `asx-integration` takes a list of `[name, args]`.
+- `ProcessQueue` returns a list of strings, and `GetBills` can return `undefined`.
+- `SendDuiMouseMove` and the `entity` of `PlayAudioStream` take only a number. The `scale` of `RegisterWorldMarker` needs `x` when it is a table with names.
 - What you pass in for a free-form value is `unknown` instead of `any`, such as the arguments of `TriggerEvent` or the value of `SetStateBag`. Calls compile as before; a function that you assign the declared one to may not.
 - Some types are wider, because only structured types count: a value whose description names the possible texts is a `string`, such as the `type` of `Notify`, the `key` of `GetResourceMetadata`, the `button` of `SendDuiMouseDown` and the `weather` of `SetWeather` in `americasm-devtools`, and `getState` of `MySQL`.
 - Functions that take a position take only what `sdk.json` lists: `World3dToScreen2d`, `SetDrawOrigin` and `SetAudioStreamCoords` need `x, y, z`, not a `vector3`.
