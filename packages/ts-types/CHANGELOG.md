@@ -1,5 +1,11 @@
 # @americasm-sdk/ts-types
 
+## 0.1.0-rc.11
+
+### Patch Changes
+
+- [#115](https://github.com/fynnhaupt/americasm-sdk/pull/115) [`8eaa942`](https://github.com/fynnhaupt/americasm-sdk/commit/8eaa942e0f9b7ba3f42a7d9ab258b39444e65e50) Thanks [@fynnhaupt](https://github.com/fynnhaupt)! - Link AmericasM's repository at its new address in the README.
+
 ## 0.1.0-rc.10
 
 ### Minor Changes
