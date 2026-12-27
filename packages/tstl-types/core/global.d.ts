@@ -76,11 +76,11 @@ declare function ipairs<T>(
  *
  * The sandbox only takes the unchanged text of a `.lua` or `.luau` file that `LoadResourceFile`
  * returned to the same resource, or of two such files joined by one newline. It refuses any other
- * text, such as one that the script builds, downloads or saved with `SaveResourceFile`, and compiled
- * Lua. The text is prepared in the same way as the resource's own scripts.
+ * text, such as one that the script builds, downloads or saved with `SaveResourceFile`, and
+ * compiled Lua. The text is prepared in the same way as the resource's own scripts.
  * @param text The text of the file.
  * @param chunkname The name of the chunk in error messages.
- * @param mode `'t'` for text only, `'bt'` as in Lua, though the sandbox refuses compiled Lua anyway.
+ * @param mode `'t'` for text only, `'bt'` as in Lua, though the sandbox refuses compiled Lua.
  * @param env The table that holds the globals of the chunk.
  */
 declare function load(
