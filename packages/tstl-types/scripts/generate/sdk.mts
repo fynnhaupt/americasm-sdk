@@ -180,6 +180,7 @@ export interface EngineFunction extends Signature {
 
 export interface Native extends Notes {
   name: string;
+  description?: string;
   hash: string;
   side: 'client';
   params: Parameter[];

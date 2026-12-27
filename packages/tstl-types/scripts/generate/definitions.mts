@@ -1,5 +1,6 @@
 // Brings what the `api` index points to into one shape, whichever section of sdk.json it is in.
 
+import { isDeepStrictEqual } from 'node:util';
 import type {
   ApiEntry,
   EngineFunction,
@@ -12,6 +13,7 @@ import type {
   ScriptGlobal,
   Sdk,
   Signature,
+  Type,
   TypeExpr
 } from './sdk.mts';
 import { any, resolvePointer } from './sdk.mts';
@@ -44,6 +46,22 @@ export const isInternal = (sdk: Sdk, entry: ApiEntry) =>
 export function typeOfPointer(sdk: Sdk, pointer: string): string | undefined {
   const index = /^\/types\/(\d+)\/(?:fields|methods)\/\d+$/.exec(pointer)?.[1];
   return index === undefined ? undefined : sdk.types[Number(index)]?.name;
+}
+
+/** The fields of a type, each once: sdk.json can list the same field twice, as it does in `Notice`. */
+export function fieldsOf(type: Type): Field[] {
+  const fields = new Map<string, Field>();
+  for (const field of type.fields ?? []) {
+    const first = fields.get(field.name);
+    if (!first) fields.set(field.name, field);
+    else if (
+      first.optional !== field.optional ||
+      !isDeepStrictEqual(first.typeExpr, field.typeExpr)
+    ) {
+      throw new Error(`The type ${type.name} has two different fields named "${field.name}"`);
+    }
+  }
+  return [...fields.values()];
 }
 
 export const defineNative = (native: Native): FunctionDefinition => ({

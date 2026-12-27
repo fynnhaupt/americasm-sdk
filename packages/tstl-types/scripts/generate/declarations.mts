@@ -6,6 +6,7 @@ import {
   defineField,
   defineMethod,
   defineNative,
+  fieldsOf,
   isInternal,
   resolveDefinition
 } from './definitions.mts';
@@ -490,7 +491,7 @@ export class Collector {
     homePart.comment = docComment([type.description]);
     homePart.base = (type.extendsExpr ?? []).map((base) => printType(base, 'both', homeNames));
 
-    for (const field of (type.fields ?? []).filter(isPublic)) {
+    for (const field of fieldsOf(type).filter(isPublic)) {
       if (isReplaced(field.name)) continue;
       const { entry, part } = partFor(field.sides);
       const names = withTypeParameters(this.names(entry), type.typeParameters);
