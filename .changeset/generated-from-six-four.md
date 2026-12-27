@@ -1,5 +1,5 @@
 ---
-'@americasm-sdk/tstl-types': major
+'@americasm-sdk/tstl-types': patch
 ---
 
 Update the types to AmericasM 6.4.0, from its [published `sdk.json`](https://americasm.tech/api/v1/6.4.0.json). Some strings keep the known values that the published file has lost ([AmericasM#208](https://git.gtahub.st/Vonsek/AmericasM/issues/208)).
