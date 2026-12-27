@@ -2,7 +2,7 @@
 
 Type definitions for [AmericasM](https://git.gtahub.st/Vonsek/AmericasM) scripts written in TypeScript and compiled to Lua with [TypeScriptToLua](https://typescripttolua.github.io). Types only: the package contains no runtime code.
 
-The types are generated from the [`sdk.json` of AmericasM 6.4.0](https://americasm.tech/api/v1/6.4.0.json). A few strings, such as the `type` of `Notify`, take only their known values, which the published file has lost ([AmericasM#208](https://git.gtahub.st/Vonsek/AmericasM/issues/208)). Where `sdk.json` describes something wrongly or loosely, so do the types: report that to [AmericasM](https://git.gtahub.st/Vonsek/AmericasM/issues).
+The types are generated from the [`sdk.json` of AmericasM 6.4.0](https://americasm.tech/api/v1/6.4.0.json). A few strings, such as the `type` of `Notify`, take only their known values, which the published file has lost ([AmericasM#208](https://git.gtahub.st/Vonsek/AmericasM/issues/208)). Nine functions, such as `LoadResourceFile`, already have the corrected types of a coming version ([AmericasM#209](https://git.gtahub.st/Vonsek/AmericasM/issues/209)). Where `sdk.json` describes something wrongly or loosely, so do the types: report that to [AmericasM](https://git.gtahub.st/Vonsek/AmericasM/issues).
 
 They also fit the `.ts` scripts that AmericasM compiles to Lua itself; for those you only need the types, not the compiler setup below.
 

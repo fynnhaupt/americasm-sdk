@@ -3094,9 +3094,6 @@ declare function KeepGamePedsAway(
  */
 declare function LetGamePedsBack(this: void, id: number): boolean;
 
-/** Not supported: prints a warning once and returns nil. */
-declare function LoadResourceFile(this: void, resourceName: string, fileName: string): void;
-
 /** Loads water quads from an XML file of a resource. */
 declare function LoadWaterFromPath(this: void, resource: string, file: string): boolean;
 
@@ -3734,6 +3731,22 @@ declare function SetAudioStreamCoords(
   z: number,
   range?: number
 ): boolean;
+/** With three numbers. */
+declare function SetAudioStreamCoords(
+  this: void,
+  id: number,
+  x: number,
+  y: number,
+  z: number,
+  range?: number
+): boolean;
+/** With one place. */
+declare function SetAudioStreamCoords(
+  this: void,
+  id: number,
+  coords: vector3 | { x: number; y: number; z: number } | number[],
+  range?: number
+): boolean;
 
 /**
  * Changes an audio stream's volume.
@@ -4011,6 +4024,13 @@ declare function SetDiscordRichPresenceAssetText(this: void, text: string): bool
  * @param z World Z.
  */
 declare function SetDrawOrigin(this: void, x: number, y: number, z: number): void;
+/** With three numbers. */
+declare function SetDrawOrigin(this: void, x: number, y: number, z: number): void;
+/** With one place. */
+declare function SetDrawOrigin(
+  this: void,
+  coords: vector3 | { x: number; y: number; z: number }
+): void;
 
 /**
  * Loads another page into a DUI (same URL rules as CreateDui).
@@ -5811,3 +5831,15 @@ declare function World3dToScreen2d(
   y: number,
   z: number
 ): LuaMultiReturn<[onScreen: boolean, x: number, y: number]>;
+/** With three numbers. */
+declare function World3dToScreen2d(
+  this: void,
+  x: number,
+  y: number,
+  z: number
+): LuaMultiReturn<[boolean, number, number]>;
+/** With one place. */
+declare function World3dToScreen2d(
+  this: void,
+  coords: vector3 | { x: number; y: number; z: number }
+): LuaMultiReturn<[boolean, number, number]>;

@@ -6806,8 +6806,11 @@ declare function GetVehicleWheelYRotation(
 
 declare function GetVehicleWheelieState(this: void, vehicle: AmericasmEntity): number;
 
-/** The same as `GetVehicleHeadlightsColour`. */
-declare function GetVehicleXenonLightsColor(this: void, vehicle: number): number;
+/**
+ * The colour of the xenon headlights. Without one -1 on the client and 0 on the server. The same as
+ * `GetVehicleHeadlightsColour`.
+ */
+declare function GetVehicleXenonLightsColor(this: void, vehicle: AmericasmEntity): number;
 
 declare function GetVehicleXenonLightsCustomColor(
   this: void,
@@ -16880,7 +16883,7 @@ declare function TaskStartScenarioAtPosition(
  */
 declare function TaskStartScenarioInPlace(
   this: void,
-  ped: number,
+  ped: AmericasmEntity,
   scenario: number | string,
   duration?: number,
   isEnterAnimPlayed?: boolean
@@ -16901,8 +16904,8 @@ declare function TaskStartScenarioInPlaceHash(
 /** The same for scripts that use the game's parameter list. `entity` has no effect. */
 declare function TaskStartScenarioInPlace_2(
   this: void,
-  ped: number,
-  entity: number,
+  ped: AmericasmEntity,
+  entity: AmericasmEntity,
   scenario: number | string,
   duration?: number,
   isEnterAnimPlayed?: boolean,

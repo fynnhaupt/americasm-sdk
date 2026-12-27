@@ -1037,7 +1037,8 @@ declare function GetVehicleExtraColours(
 
 declare function GetVehicleHandbrake(this: void, vehicle: AmericasmEntity): boolean;
 
-declare function GetVehicleHeadlightsColour(this: void, vehicle: number): number;
+/** The colour of the xenon headlights. Without one -1 on the client and 0 on the server. */
+declare function GetVehicleHeadlightsColour(this: void, vehicle: AmericasmEntity): number;
 
 declare function GetVehicleInteriorColour(this: void, vehicle: AmericasmEntity): number;
 
