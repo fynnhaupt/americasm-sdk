@@ -110,14 +110,15 @@ declare function Unknown(this: void): void;`
 });
 
 test('a field that a type lists twice is declared once, unless the two differ', async () => {
-  const parts = (second: TypeExpr) => ({
+  const parts = (second: TypeExpr, facts = {}, rest: Partial<Type> = {}) => ({
     functions: [using('Notice')],
     types: [
       type('Notice', {
         fields: [
           field('text', string, { description: 'What it says.' }),
-          field('text', second, { description: 'Text.' })
-        ]
+          field('text', second, { description: 'Text.', ...facts })
+        ],
+        ...rest
       })
     ]
   });
@@ -125,7 +126,13 @@ test('a field that a type lists twice is declared once, unless the two differ', 
     await generateFile('shared/types.d.ts', parts(string)),
     /interface AmericasmNotice \{\n {2}\/\*\* What it says\. \*\/\n {2}text: string;\n\}/
   );
-  await assert.rejects(generate(parts(number)), /Notice has two different fields named "text"/);
+  const variants = [{ value: 'a', description: '', fields: [] }];
+  const alias = parts(string, {}, { variantKey: 'kind', variants });
+  assert.equal((await generateFile('shared/types.d.ts', alias)).match(/text: string;/g)?.length, 1);
+
+  const message = /Notice has two different fields named "text"/;
+  await assert.rejects(generate(parts(number)), message);
+  await assert.rejects(generate(parts(string, { sides: ['server'] })), message);
 });
 
 test('every way to call a function is an overload', async () => {

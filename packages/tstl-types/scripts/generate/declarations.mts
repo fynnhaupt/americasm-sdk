@@ -428,7 +428,7 @@ export class Collector {
     }
     const variants = type.variants!;
     const described = new Set(variants.flatMap(({ fields }) => fields.map(({ name }) => name)));
-    const common = (type.fields ?? []).filter(
+    const common = fieldsOf(type).filter(
       ({ name }) => name !== type.variantKey && !described.has(name)
     );
     const isKeyOptional = type.fields?.find(({ name }) => name === type.variantKey)?.optional;

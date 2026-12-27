@@ -54,10 +54,7 @@ export function fieldsOf(type: Type): Field[] {
   for (const field of type.fields ?? []) {
     const first = fields.get(field.name);
     if (!first) fields.set(field.name, field);
-    else if (
-      first.optional !== field.optional ||
-      !isDeepStrictEqual(first.typeExpr, field.typeExpr)
-    ) {
+    else if (!isDeepStrictEqual({ ...first, description: '' }, { ...field, description: '' })) {
       throw new Error(`The type ${type.name} has two different fields named "${field.name}"`);
     }
   }
