@@ -634,6 +634,13 @@ declare function ListResourceFiles(
 ): string[] | undefined;
 
 /**
+ * The content of a file of this resource, or of a file another resource shares with the players
+ * (its shared scripts, page files and `files`), running or not. nil when there is no such file.
+ * Files this side may not read, such as the server files of another resource, raise an error.
+ */
+declare function LoadResourceFile(this: void, resource: string, file: string): string | undefined;
+
+/**
  * Runs a .lua file of this resource (listed in its scripts or files) and returns what the file
  * returns. What `lib.require` and `require` use.
  * @param path Path inside the resource, such as "modules/utils.lua".

@@ -722,9 +722,6 @@ declare function IsPrincipalAceAllowed(this: void, principal: string, ace: strin
 /** Returns an array of inspection view tables for all persistent tasks owned by this resource. */
 declare function ListPersistentTasks(this: void): AmericasmPersistentTaskView[];
 
-/** Not supported: prints a warning once and returns nil. */
-declare function LoadResourceFile(this: void, resourceName: string, fileName: string): void;
-
 /**
  * Grants or revokes server-authoritative authorization for a player on a restricted Mumble voice
  * channel. Revoking immediately evicts the player from the channel, listen list, and target list.
@@ -1437,7 +1434,7 @@ declare function SetPedInvincible(this: void, netId: number, invincible: boolean
 declare function SetPedLookAt(
   this: void,
   netId: number,
-  target: number | AmericasmNativeHandle
+  target: number | vector3 | { x: number; y: number; z: number } | number[]
 ): boolean;
 
 /**

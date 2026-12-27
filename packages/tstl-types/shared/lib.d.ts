@@ -1788,6 +1788,8 @@ declare namespace table {
     tbl: Record<K, T>,
     fn: (this: void, value: T, key: K) => R
   ): Record<K, R>;
+  /** A list gives a list. */
+  function map<T, R>(this: void, tbl: T[], fn: (this: void, value: T, index: number) => R): R[];
 
   /** True when two values are the same, tables by their content. */
   function matches(this: void, a: unknown, b: unknown): boolean;
