@@ -39,9 +39,9 @@
  * Written by hand; `pnpm generate` fails when the names differ.
  *
  * What lua-types 2.15.0 lacks follows the Lua 5.4 reference manual or, for what AmericasM adds,
- * sdk.json, with doc comments written here: `warn`, `coroutine.close`, the `lax` arguments of
- * `utf8`, `debug`, `string.strsplit`, `table.clone`, `create`, `type` and `wipe`, and `math.atan2`,
- * `cosh`, `frexp`, `ldexp`, `log10`, `pow`, `sinh` and `tanh`. A doc comment also differs where the
- * sandbox behaves differently, or where lua-types describes an older Lua, such as the `__lt`
- * fallback of `__le`.
+ * sdk.json, with doc comments written here: `load`, `warn`, `coroutine.close`, the `lax` arguments
+ * of `utf8`, `debug`, `string.strsplit`, `table.clone`, `create`, `type` and `wipe`, and
+ * `math.atan2`, `cosh`, `frexp`, `ldexp`, `log10`, `pow`, `sinh` and `tanh`. A doc comment also
+ * differs where the sandbox behaves differently, or where lua-types describes an older Lua, such as
+ * the `__lt` fallback of `__le`.
  */

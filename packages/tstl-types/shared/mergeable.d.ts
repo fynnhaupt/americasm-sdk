@@ -94,12 +94,14 @@ type AmericasmDefineEvents<
 /**
  * Registers a handler function for a local, engine-originated, or registered network event.
  * Built-in server events include `playerConnecting`, `playerJoining`, `playerDropped`,
- * `playerDied`, `OnWeaponDamage`, `americasm:playerReady` (once per connection, with `source`,
- * when the player is in the world on the server's spawn as their saved character; clients get it
- * too, with `x, y, z, heading`), `onNetEventRateLimited(player, eventName)` (see
- * `SetNetEventRateLimit`), and `americasm:shotFired(source, data)` where `data` is `{ source,
- * weaponHash, x, y, z, hit, victimId, count }` (coalesced to <= ~10 events/s per player via
- * `count`).
+ * `playerDied`, `playerArrested` (the game's police got them; clients get it for their own player
+ * too), `OnWeaponDamage`, `americasm:playerReady` (once per connection, with `source`, when the
+ * player is in the world on the server's spawn as their saved character; clients get it too, with
+ * `x, y, z, heading`), `onNetEventRateLimited(player, eventName)` (see `SetNetEventRateLimit`), and
+ * `americasm:shotFired(source, data)` where `data` is `{ source, weaponHash, x, y, z, hit, victimId,
+ * count }` (coalesced to <= ~10 events/s per player via `count`). Legacy events such as
+ * `gameEventTriggered`, `entityDamaged`, `playerEnteredScope` and `onPlayerBucketChange` are listed
+ * in the migration guide.
  * @param eventName Name of the event to listen for (e.g. `onResourceStart`, `americasm:shotFired`).
  * @param handler Callback receiving event arguments.
  */

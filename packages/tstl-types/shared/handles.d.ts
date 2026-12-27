@@ -1,4 +1,4 @@
-/// <reference types="./functions" />
+/// <reference types="./types" />
 
 /*
  * Written by hand: sdk.json has one type for the handles of the engine's functions and one for the
@@ -8,7 +8,7 @@
 
 /**
  * An entity handle of the game, as `InvokeNativeHandle`, `GetVehicleNativeHandle`,
- * `GetPlayerPedNativeHandle` and the named natives return it. Its contents are private: pass it to
- * `InvokeNative*` or to the functions that take a handle.
+ * `GetPlayerPedNativeHandle`, `CreateLocalObject` and the named natives return it. Its contents are
+ * private: pass it to `InvokeNative*` or to the functions that take a handle.
  */
 type AmericasmNativeHandle = AmericasmEntityHandle;

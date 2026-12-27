@@ -162,12 +162,15 @@ export function resolveTables(
     if (table.sameAs) return table;
 
     const children = [...node.children.values()];
-    const owner = (child: Node) =>
-      child.listings.map((listing) => typeOfPointer(sdk, listing.pointer));
+    const owners = (child: Node) =>
+      child.listings
+        .map((listing) => typeOfPointer(sdk, listing.pointer))
+        // A second name of a member of another table says nothing about this one.
+        .filter((type) => type !== undefined && isMemberOf(sdk, child, type));
     const value = node.listings.find((listing) => listing.definition.kind === 'value');
     if (value?.definition.kind === 'value') table.type = value.definition.type;
     else if (node.listings.length === 0) {
-      const name = children.flatMap(owner).find((type) => type !== undefined);
+      const name = children.flatMap(owners)[0];
       if (name !== undefined) table.type = { kind: 'ref', name };
     }
 

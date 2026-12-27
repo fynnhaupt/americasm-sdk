@@ -28,7 +28,7 @@ Behind the normal entries, in each side's folder:
 - `events.d.ts` — generated: the built-in events of that side, merged into the interfaces of [0008](../../docs/decisions/0008-declare-events-by-side.md)
 - `mergeable.d.ts` — handwritten: the mergeable interfaces, their define types and what reads them. `shared/` has the events, the exports and `GlobalState`, and the types that every define type is built from; `client/` the NUI callbacks and messages; `client/` and `server/` make `AmericasmSideEvents` and `exports` those of their side
 - `shared/globals.d.ts` — handwritten: `exports` of a shared script, only for the `shared` entry
-- `shared/vectors.d.ts`, `client/handles.d.ts` — handwritten: the exceptions among the types
+- `shared/vectors.d.ts`, `shared/handles.d.ts` — handwritten: the exceptions among the types
 
 `ts-types/ui` declares `AmericasmNuiCallbacks`, `AmericasmNuiMessages`, their define types and the types they are built from as well. Keep both copies the same, except the fallbacks for unknown names (see [0009](../../docs/decisions/0009-type-nui-callbacks-by-name.md), [0010](../../docs/decisions/0010-type-nui-messages-by-type.md) and [0013](../../docs/decisions/0013-check-declared-entries-with-opt-in-define-types.md)).
 

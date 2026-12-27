@@ -2,7 +2,7 @@
 
 Type definitions for [AmericasM](https://git.gtahub.st/Vonsek/AmericasM) scripts written in TypeScript and compiled to Lua with [TypeScriptToLua](https://typescripttolua.github.io). Types only: the package contains no runtime code.
 
-The types are generated from the `sdk.json` of AmericasM 5.5.5, in a state slightly newer than the [published one](https://americasm.tech/api/v1/5.5.5.json): `string.strsplit`, `table.type` and the compat global `vector` aren't in the published 5.5.5, and the compat function `vec` joins vectors and numbers and leaves a single number a number, while the published one only makes the vector that matches the number of arguments. Check that your server has them before you use them. Where `sdk.json` describes something wrongly or loosely, so do the types: report that to [AmericasM](https://git.gtahub.st/Vonsek/AmericasM/issues).
+The types are generated from the [`sdk.json` of AmericasM 6.4.0](https://americasm.tech/api/v1/6.4.0.json). A few strings, such as the `type` of `Notify`, take only their known values, which the published file has lost ([AmericasM#208](https://git.gtahub.st/Vonsek/AmericasM/issues/208)). Where `sdk.json` describes something wrongly or loosely, so do the types: report that to [AmericasM](https://git.gtahub.st/Vonsek/AmericasM/issues).
 
 They also fit the `.ts` scripts that AmericasM compiles to Lua itself; for those you only need the types, not the compiler setup below.
 
@@ -78,7 +78,8 @@ Client and server scripts run separately: give each side its own `tsconfig.json`
 AmericasM runs scripts in a sandbox without parts of the Lua 5.4 standard library. Every entry declares the standard library itself, with only what the sandbox has, so TypeScript reports a function that is missing at runtime:
 
 - There is no `require`. Scripts that import other files need `luaBundle`, as above. The [`lib`](#lib) entry declares the `require` that `@americasm-lib/init.lua` installs.
-- `io`, `package`, `load`, `loadfile`, `dofile`, `collectgarbage` and `string.dump` are gone.
+- `io`, `package`, `loadfile`, `dofile`, `collectgarbage` and `string.dump` are gone.
+- `load` only runs the unchanged text of a `.lua` or `.luau` file that `LoadResourceFile` returned to the same resource, or two such files joined by one newline. For other text it returns nil and a message.
 - `debug` only has `debug.traceback` and `debug.getinfo`, and they tell little: there are no line numbers.
 - `os` only has `os.time`, `os.clock`, `os.date` and `os.difftime`. `os.clock` counts the seconds since the resource's Lua VM started.
 - Metatables can't have `__gc` or `__close`.
@@ -251,14 +252,14 @@ Player(source!).state.set('job', 'police');
 ```
 
 - `shared/compat` has the globals of both sides, such as `Compat`, `msgpack`, the vectors, `promise` and `joaat`.
-- `server/compat` adds the server ones, such as `GetPlayerPed`, `TriggerLatentClientEvent` and `CreateVehicle`.
-- `client/compat` adds the client ones, such as `LocalPlayer`, `PlayerId` and the `Mumble` functions, and about 2,100 named game natives, such as `SetEntityVisible`.
+- `server/compat` adds the server ones, such as `GetPlayerPed`, `TriggerLatentClientEvent`, `CreateVehicle` and `io`.
+- `client/compat` adds the client ones, such as `LocalPlayer`, `PlayerId` and the `Mumble` functions, and about 2,600 named game natives, such as `SetEntityVisible`.
 
 `server/compat` and `client/compat` include `shared/compat`. Vectors that compat creates support Lua's operators through methods: `a.add(b)` compiles to `a + b`.
 
 For the game natives:
 
-- The doc comment holds the native's hash. Parameters whose purpose isn't known have names such as `p0`.
+- The doc comment holds the native's hash and, for some natives, what it does. Parameters whose purpose isn't known have names such as `p0`.
 - Parameters whose type isn't known are typed as `unknown`.
 - Pass positions as three numbers, `x, y, z`, not as one `vector3`.
 - Values that a native returns through out-parameters come back after its own result.

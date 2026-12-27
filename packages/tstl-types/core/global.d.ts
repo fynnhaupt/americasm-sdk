@@ -71,6 +71,30 @@ declare function ipairs<T>(
 ): LuaIterable<LuaMultiReturn<[number, NonNullable<T>]>>;
 
 /**
+ * Compiles the text of one of the resource's script files, as `LoadResourceFile` returns it, and
+ * gives it back as a function without running it. When it can't, it returns nil and a message.
+ *
+ * The sandbox only takes the unchanged text of a `.lua` or `.luau` file that `LoadResourceFile`
+ * returned to the same resource, or of two such files joined by one newline. It refuses any other
+ * text, such as one that the script builds, downloads or saved with `SaveResourceFile`, and
+ * compiled Lua. The text is prepared in the same way as the resource's own scripts.
+ * @param text The text of the file.
+ * @param chunkname The name of the chunk in error messages.
+ * @param mode `'t'` for text only, `'bt'` as in Lua, though the sandbox refuses compiled Lua.
+ * @param env The table that holds the globals of the chunk.
+ */
+declare function load(
+  this: void,
+  text: string,
+  chunkname?: string,
+  mode?: 't' | 'bt',
+  env?: object
+): LuaMultiReturn<
+  | [chunk: (this: void, ...args: any[]) => LuaMultiReturn<any[]>, message: undefined]
+  | [chunk: undefined, message: string]
+>;
+
+/**
  * Allows a program to traverse all fields of a table. Its first argument is a table and its
  * second argument is an index in this table. next returns the next index of the table and its
  * associated value. When called with nil as its second argument, next returns an initial index

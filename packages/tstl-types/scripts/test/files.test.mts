@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { createFiles } from '../generate/files.mts';
-import type { Export, Sdk, Type, TypeExpr } from '../generate/sdk.mts';
+import type { Export, Native, Sdk, Type, TypeExpr } from '../generate/sdk.mts';
 import {
   array,
   engineFunction,
@@ -85,6 +85,28 @@ declare function OpenShop(this: void, name: string, delay?: number): boolean;`
   const files = await generate({ functions });
   assert.doesNotMatch(files.get('shared/functions.d.ts')!, /OpenShop/);
   assert.doesNotMatch(files.get('server/functions.d.ts')!, /OpenShop/);
+});
+
+test('a native says what it does, when somebody described it, and its hash', async () => {
+  const native = (name: string, description?: string): Native => ({
+    name,
+    description,
+    hash: '0x00000000000000AB',
+    side: 'client',
+    params: [],
+    returnValues: [],
+    shadowedByFunction: true
+  });
+  assert.equal(
+    await generateFile('client/compat.d.ts', {
+      natives: [native('Described', 'Opens a door; only on this client'), native('Unknown')]
+    }),
+    `/** Native \`0x00000000000000AB\`. Opens a door; only on this client */
+declare function Described(this: void): void;
+
+/** Native \`0x00000000000000AB\`. */
+declare function Unknown(this: void): void;`
+  );
 });
 
 test('every way to call a function is an overload', async () => {
@@ -411,6 +433,44 @@ test('a second name of a member that its type does not have is declared next to 
   assert.match(
     file,
     /interface AmericasmZones \{\n {2}count: number;\n {2}\/\*\* The same as `lib\.zones\.list`\. \*\/\n {2}all: typeof lib\.zones\.list;\n {2}list\(this: void\): number;\n\}/
+  );
+});
+
+test('a table that only has second names of members of other tables is not one of those', async () => {
+  const call = type('Call', {
+    kind: 'interface',
+    typeParameters: [{ name: 'Query' }],
+    methods: [
+      {
+        name: 'await',
+        description: '',
+        sides: ['server'],
+        overloads: [{ params: [parameter('query', ref('Query'))], returnValues: [] }]
+      }
+    ]
+  });
+  const run: TypeExpr = { kind: 'ref', name: 'Call', args: [string] };
+  const member = (name: string, rest = {}) => ({
+    name,
+    kind: 'function' as const,
+    origin: 'mysql',
+    definition: '/types/0/methods/0',
+    ...rest
+  });
+  const api = {
+    shared: [],
+    client: [],
+    server: [
+      { name: 'Db', kind: 'value' as const, origin: 'mysql', definition: '/luaValues/0' },
+      member('Db.await'),
+      member('Handlers.runSync', { aliasOf: 'Db.await' })
+    ]
+  };
+  const luaValues = [{ name: 'Db', description: '', type: 'Call', typeExpr: run }];
+  const file = await generateFile('server/mysql.d.ts', { types: [call], luaValues, api } as Parts);
+  assert.match(
+    file,
+    /interface AmericasmHandlers \{\n {2}\/\*\* The same as `Db\.await`\. \*\/\n {2}runSync: typeof Db\.await;\n\}/
   );
 });
 

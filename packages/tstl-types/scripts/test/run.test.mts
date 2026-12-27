@@ -242,7 +242,7 @@ test('a changed type that is declared by hand stops the run', async (context) =>
   };
   await assertStops(
     await prepare(context, { change }),
-    /NativeHandle is declared by hand in client\/handles\.d\.ts/
+    /NativeHandle is declared by hand in shared\/handles\.d\.ts/
   );
 });
 
