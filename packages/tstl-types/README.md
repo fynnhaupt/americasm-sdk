@@ -2,7 +2,7 @@
 
 Type definitions for [AmericasM](https://git.gtahub.st/Vonsek/AmericasM) scripts written in TypeScript and compiled to Lua with [TypeScriptToLua](https://typescripttolua.github.io). Types only: the package contains no runtime code.
 
-The types are generated from the `sdk.json` of AmericasM 6.4.0, as it is at the tag `v6.4.0`. They don't cover all of 6.4.0: the [published `sdk.json`](https://americasm.tech/api/v1/6.4.0.json) also has 23 engine functions, such as `GetVehicleTuning`, `CreateWeaponPickup` and `SetPedWalk`, some compat and door functions, such as `SetVehicleDoorOpen`, and the server events `OnPlayerSuspected`, `OnPlayerWeaponMissing` and `pedArrived`. It also gives servers `SetPlayerArmour` and `playerArrested`, which only client scripts have here. Where `sdk.json` describes something wrongly or loosely, so do the types: report that to [AmericasM](https://git.gtahub.st/Vonsek/AmericasM/issues).
+The types are generated from the [`sdk.json` of AmericasM 6.4.0](https://americasm.tech/api/v1/6.4.0.json). A few strings, such as the `type` of `Notify`, take only their known values, which the published file has lost ([AmericasM#208](https://git.gtahub.st/Vonsek/AmericasM/issues/208)). Where `sdk.json` describes something wrongly or loosely, so do the types: report that to [AmericasM](https://git.gtahub.st/Vonsek/AmericasM/issues).
 
 They also fit the `.ts` scripts that AmericasM compiles to Lua itself; for those you only need the types, not the compiler setup below.
 

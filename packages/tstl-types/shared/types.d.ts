@@ -55,7 +55,7 @@ interface AmericasmHairCatalog {
   model: string;
   /** True when the model is one of the Creator player base bodies. */
   isPlayerBase: boolean;
-  /** Gender of the model (`'male'` or `'female'`); `'male'` for a model that is not known. */
+  /** Resolved model gender (`'male'`, `'female'`, or `'unknown'`). */
   gender: 'male' | 'female';
   /** Whether custom MetaPed hairstyles can be applied. */
   supportsCustomHair: boolean;
@@ -284,7 +284,7 @@ interface AmericasmMarkerColor {
   a?: number;
 }
 
-/** A notification for Notify and NotifyPlayer. It needs a title or a text to be shown. */
+/** A notification for Notify and NotifyPlayer. */
 interface AmericasmNotice {
   /** Title line. */
   title?: string;

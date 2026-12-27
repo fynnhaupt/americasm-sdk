@@ -1,4 +1,4 @@
-/// <reference types="./functions" />
+/// <reference types="./types" />
 
 /*
  * Written by hand: sdk.json has one type for the handles of the engine's functions and one for the

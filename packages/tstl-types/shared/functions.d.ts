@@ -7,6 +7,7 @@
 /// <reference types="../core" />
 /// <reference types="./types" />
 /// <reference types="./vectors" />
+/// <reference types="./handles" />
 /// <reference types="./mergeable" />
 /// <reference types="./events" />
 
@@ -49,6 +50,16 @@ declare function ApplyPedHair(
   playerIdOrOpts: number | AmericasmHairPatchOptions,
   opts?: AmericasmHairPatchOptions
 ): LuaMultiReturn<[ok: boolean, reason: string | undefined]>;
+
+/**
+ * Returns false while the weapons on a player's back or in their holsters are hidden
+ * (`SetPlayerBackWeapons`), otherwise true. Without `which` both kinds have to be shown. On a
+ * client, no id means the local player. On the server it answers for what server scripts set (-1:
+ * for everybody); what a client script hides is not known there.
+ * @param playerId The player's server id (client: defaults to the local player).
+ * @param which 'back' or 'holster'. Both without it.
+ */
+declare function ArePlayerBackWeaponsShown(this: void, playerId?: number, which?: string): boolean;
 
 /**
  * Cancels the currently dispatching cancellable hook (such as OnEntityCreating, OnWeaponDamage,
@@ -112,6 +123,18 @@ declare function DeleteFunctionReference(this: void, reference?: string): boolea
  * @param key KVP key (1..=128 bytes, no NUL).
  */
 declare function DeleteResourceKvp(this: void, key: string): boolean;
+
+/**
+ * Returns false while a server script keeps client scripts from taking people and cars off the
+ * street that are there already (`SetClientScriptsClearStreets`), otherwise true.
+ */
+declare function DoClientScriptsClearStreets(this: void): boolean;
+
+/**
+ * Returns false while a server script keeps street people from dropping their weapons
+ * (`SetStreetPeopleDropWeapons`), otherwise true.
+ */
+declare function DoStreetPeopleDropWeapons(this: void): boolean;
 
 /** Makes another reference to a function that was passed between resources. */
 declare function DuplicateFunctionReference(this: void, reference?: string): string | undefined;
@@ -530,6 +553,23 @@ declare function GetStyleSlots(this: void): AmericasmStyleSlot[];
 declare function GetVehicleState(this: void, netId: number): AmericasmVehicleState | undefined;
 
 /**
+ * How a car is built and tuned as one line of text to store, for example with the car in a garage,
+ * and to give to SetVehicleTuning later: its preset and all its parts (paint, rims, bumpers,
+ * engine, horn, window tint and the rest), its height, how its wheels sit, what scripts set on it
+ * (such as bullet-proof tyres or the top speed), its load and its nitrous. On a client it is read
+ * from the car itself; the server knows what the players' games told it, and gives nil when that is
+ * nothing yet. Holds letters, digits, - and _ only: a few hundred characters for a usual car, at
+ * most 4096. Values stay readable in later versions. The plate, dents, damage and dirt are not in
+ * it.
+ * @param vehicle Vehicle network ID. On a client also a handle from GetVehicleNativeHandle or
+ * InvokeNativeHandle.
+ */
+declare function GetVehicleTuning(
+  this: void,
+  vehicle: number | AmericasmNativeHandle
+): string | undefined;
+
+/**
  * The server's world clock: hour, minute, second, and whether it is frozen (on a client, all nil
  * while the server does not control the clock).
  * @returns `hour`: Hour (0-23). `minute`: Minute. `second`: Second. `frozen`: True while the clock
@@ -555,8 +595,9 @@ declare function GetWorldWeather(this: void): string | undefined;
 /**
  * Whether a built-in feature (scoreboard, photo_mode, nametags, defaultchat and the rest, listed in
  * docs/SERVER_FEATURES.md) is on. The server's [features] switch or setr decides; on the client a
- * SetFeatureEnabled call for this player wins. nil on the server for a name that is not a feature;
- * true on the client for an unknown name.
+ * SetFeatureEnabled call for this player wins. Those of the sync (sync_...) go by set netsync on or
+ * off in server.cfg. nil on the server for a name that is not a feature; true on the client for an
+ * unknown name.
  * @param name The feature's switch name.
  */
 declare function IsFeatureEnabled(this: void, name: string): boolean | undefined;
@@ -694,6 +735,7 @@ declare function SetCfxVehicleState(
  * Turns a built-in feature on or off. On the server: for every player while the server runs, like
  * setr <name> true|false (errors on an unknown name). On the client: for this player only until the
  * session ends; nil hands it back to the server's switch, and it returns false for an unknown name.
+ * Nobody can turn off a feature of the sync (sync_...).
  * @param name The feature's switch name.
  * @param enabled true on, false off; nil (client only) follows the server again.
  */
@@ -717,6 +759,59 @@ declare function SetPedBodyScale(
   pedOrSource: number,
   patch: AmericasmPedBodyScalePatch
 ): boolean;
+
+/**
+ * Fills the armor pieces a player wears to a value from 0 to 100 (clamped). The game cannot give
+ * armor to a player without an armor piece. On the server: SetPlayerArmour(playerId, armour). It
+ * counts at once, also in the middle of a fight, so set vests from items there. Returns false when
+ * that player's game is older than 6.3 and only takes it from a client script. On the client:
+ * SetPlayerArmour(armour) for the local player. Returns false when they wear no armor. If another
+ * player has hit them within armor_raise_wait_ms (5 seconds unless the server changed it), it does
+ * not stop hits until that time has passed without a new one. Other players see the new value
+ * within a second. On the server.
+ * @param playerId On the server the player's server id, on the client the armor.
+ * @param armour On the server: armor from 0 (empty) to 100 (full).
+ */
+declare function SetPlayerArmour(this: void, playerId: number, armour: number): boolean;
+/**
+ * On the client, for the local player.
+ * @param armour On the server the player's server id, on the client the armor.
+ */
+declare function SetPlayerArmour(this: void, armour: number): boolean;
+
+/**
+ * Shows or hides the weapons on a player's back and in their holsters, on their own screen and on
+ * everybody else's. Only the look changes: the player keeps the weapons and can take them in the
+ * hand, and what is in the hands stays visible. They are shown unless a script hides them. Two
+ * forms. A server script (`SetPlayerBackWeapons(playerId, show, which)`) decides for one player, or
+ * with -1 for everybody, also for those who join later; what it sets for one player counts before
+ * what it sets for everybody. A client script (`SetPlayerBackWeapons(show, which)`) decides for its
+ * own player, as long as no server script says something about them. Without `show` (nil) a script
+ * gives the choice back. What a resource set ends when it stops or crashes. The server form writes
+ * the server-only State Bags `player:backWeapons` and `player:holsterWeapons`, of the player or
+ * global. Server form: for one player, or with -1 for everybody.
+ */
+declare function SetPlayerBackWeapons(
+  this: void,
+  playerId: number,
+  show?: boolean,
+  which?: string
+): void;
+/**
+ * @param playerIdOrShow Server: the player's server id, or -1 for everybody. Client: true shows the
+ * weapons, false hides them, nil gives the choice back.
+ * @param showOrWhich Server: true, false or nil, as above. Client: which weapons, as below.
+ * @param which 'back' for the long ones (also a second one carried in the left hand), 'holster' for
+ * the short ones. Both without it.
+ */
+declare function SetPlayerBackWeapons(
+  this: void,
+  playerIdOrShow: unknown,
+  showOrWhich?: unknown,
+  which?: string
+): void;
+/** Client form: for the player of this client. */
+declare function SetPlayerBackWeapons(this: void, show?: boolean, which?: string): void;
 
 /**
  * Stores a persistent string KVP entry strictly namespaced to the calling resource (max 128 B key,
@@ -768,6 +863,24 @@ declare function SetStateBag(
  * @param fn Callback function invoked once the timer elapses.
  */
 declare function SetTimeout(this: void, delayMs: number, fn: (this: void) => void): void;
+
+/**
+ * Builds and tunes a car as GetVehicleTuning gave it, in place of what it has, for every player and
+ * also for those who come later. The car keeps its plate. On the server it does not matter whether
+ * anybody drives the car, and it works right after SpawnServerVehicle. On a client it is for the
+ * car the player drives or a parked one within 14 metres; a car somebody else drives looks as
+ * before again after a few seconds. false when the text is damaged, was saved from another car
+ * model, or too many cars wait; for a car spawned a moment ago the server checks the model when the
+ * car is made, and its log says if it did not fit.
+ * @param vehicle Vehicle network ID. On a client also a handle from GetVehicleNativeHandle or
+ * InvokeNativeHandle.
+ * @param tuning Text from GetVehicleTuning.
+ */
+declare function SetVehicleTuning(
+  this: void,
+  vehicle: number | AmericasmNativeHandle,
+  tuning: string
+): boolean;
 
 /**
  * Starts a key search over another resource's KVP (read-only), then walk it with FindKvp and

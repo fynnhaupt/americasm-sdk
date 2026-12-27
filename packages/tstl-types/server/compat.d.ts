@@ -300,6 +300,16 @@ interface AmericasmCompatOwnerNatives {
   SetVehicleCustomSecondaryColour: typeof SetVehicleCustomSecondaryColour;
   /** The same as `SetVehicleDoorBroken`. */
   SetVehicleDoorBroken: typeof SetVehicleDoorBroken;
+  /** The same as `SetVehicleDoorControl`. */
+  SetVehicleDoorControl: typeof SetVehicleDoorControl;
+  /** The same as `SetVehicleDoorLatched`. */
+  SetVehicleDoorLatched: typeof SetVehicleDoorLatched;
+  /** The same as `SetVehicleDoorOpen`. */
+  SetVehicleDoorOpen: typeof SetVehicleDoorOpen;
+  /** The same as `SetVehicleDoorShut`. */
+  SetVehicleDoorShut: typeof SetVehicleDoorShut;
+  /** The same as `SetVehicleDoorsShut`. */
+  SetVehicleDoorsShut: typeof SetVehicleDoorsShut;
   /** The same as `TaskEveryoneLeaveVehicle`. */
   TaskEveryoneLeaveVehicle: typeof TaskEveryoneLeaveVehicle;
   /** The same as `TaskGoToCoordAnyMeans`. */
@@ -1205,8 +1215,50 @@ declare function SetVehicleDoorBroken(
   deleteDoor: boolean
 ): void;
 
+/** Opens a door to `angle`, 0 to 1. Every player sees it. */
+declare function SetVehicleDoorControl(
+  this: void,
+  vehicle: AmericasmEntity,
+  doorIndex: number,
+  speed: number,
+  angle: number
+): void;
+
+declare function SetVehicleDoorLatched(
+  this: void,
+  vehicle: AmericasmEntity,
+  doorIndex: number,
+  forceClose: boolean,
+  lock: boolean,
+  p4: boolean
+): void;
+
+/** Every player sees it. */
+declare function SetVehicleDoorOpen(
+  this: void,
+  vehicle: AmericasmEntity,
+  doorIndex: number,
+  loose?: boolean,
+  openInstantly?: boolean
+): void;
+
+/** Every player sees it. */
+declare function SetVehicleDoorShut(
+  this: void,
+  vehicle: AmericasmEntity,
+  doorIndex: number,
+  closeInstantly?: boolean
+): void;
+
 /** 1 is open and 2 is locked. */
 declare function SetVehicleDoorsLocked(this: void, vehicle: AmericasmEntity, status: number): void;
+
+/** Shuts all doors. Every player sees it. */
+declare function SetVehicleDoorsShut(
+  this: void,
+  vehicle: AmericasmEntity,
+  closeInstantly?: boolean
+): void;
 
 /** Sets the plate of a vehicle for every client. */
 declare function SetVehicleNumberPlateText(this: void, vehicle: number, text: string): boolean;

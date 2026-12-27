@@ -6,7 +6,6 @@ import {
   defineField,
   defineMethod,
   defineNative,
-  fieldsOf,
   isInternal,
   resolveDefinition
 } from './definitions.mts';
@@ -428,7 +427,7 @@ export class Collector {
     }
     const variants = type.variants!;
     const described = new Set(variants.flatMap(({ fields }) => fields.map(({ name }) => name)));
-    const common = fieldsOf(type).filter(
+    const common = (type.fields ?? []).filter(
       ({ name }) => name !== type.variantKey && !described.has(name)
     );
     const isKeyOptional = type.fields?.find(({ name }) => name === type.variantKey)?.optional;
@@ -491,7 +490,7 @@ export class Collector {
     homePart.comment = docComment([type.description]);
     homePart.base = (type.extendsExpr ?? []).map((base) => printType(base, 'both', homeNames));
 
-    for (const field of fieldsOf(type).filter(isPublic)) {
+    for (const field of (type.fields ?? []).filter(isPublic)) {
       if (isReplaced(field.name)) continue;
       const { entry, part } = partFor(field.sides);
       const names = withTypeParameters(this.names(entry), type.typeParameters);

@@ -28,6 +28,25 @@ interface AmericasmServerEvents {
    * ResolveNativeShopCheckout(tx.txId, decision) or cancel to decline. `CancelEvent` cancels it.
    */
   OnNativeShopCheckout: (this: void, source: number, tx: AmericasmNativeShopCheckoutTx) => void;
+  /**
+   * The server saw several signs of cheating from a player. `level` is "watch" (worth a look) or
+   * "likely". Raised once per level; the player is not touched.
+   */
+  OnPlayerSuspected: (
+    this: void,
+    source: number,
+    level: string,
+    reasons: string,
+    score: number
+  ) => void;
+  /**
+   * The player's game did not take a weapon the server gave them, also not at a second try:
+   * `missing` is true. It is false when the weapon arrived after all, for example on a new body.
+   * The weapon stays in GetPlayerWeapons until you call RemovePlayerWeapon. `weaponHash` is the
+   * game's own item. The word comes from the player's game: do not pay anything back for it without
+   * a limit.
+   */
+  OnPlayerWeaponMissing: (this: void, source: number, weaponHash: number, missing: boolean) => void;
   /** Anti-cheat flagged a player. */
   OnSuspiciousAction: (
     this: void,
@@ -121,6 +140,8 @@ interface AmericasmServerEvents {
   onWebSocketMessage: (this: void, id: number, data: string, isBinary: boolean) => void;
   /** A WebSocket opened by this resource connected. */
   onWebSocketOpen: (this: void, id: number) => void;
+  /** A server ped of this resource is at the end of its SetPedWalk. */
+  pedArrived: (this: void, netId: number, x: number, y: number, z: number) => void;
   /** A player hit a server ped of this resource (needs the ped_damage capability). */
   pedDamaged: (
     this: void,

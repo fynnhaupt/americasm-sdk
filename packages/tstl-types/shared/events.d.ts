@@ -10,4 +10,11 @@ interface AmericasmSharedEvents {
   onResourceStart: (this: void, resourceName: string) => void;
   /** A resource is stopping. Clean up here. */
   onResourceStop: (this: void, resourceName: string) => void;
+  /**
+   * The game's own police arrested a player: on the server, and in that player's game. After 4
+   * seconds the player is free again and has no stars. Cancel to keep them arrested, for a jail: on
+   * the server until you set their state `player:arrested` to false (a respawn frees them too), on
+   * the client until you call ResetPlayerArrestState and UncuffPed. `CancelEvent` cancels it.
+   */
+  playerArrested: (this: void, playerId: number, x: number, y: number, z: number) => void;
 }

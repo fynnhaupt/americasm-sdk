@@ -49,6 +49,7 @@ const layouts: Record<string, Layout> = {
       '../core',
       './types',
       './vectors',
+      './handles',
       './mergeable',
       './events'
     ],
@@ -69,7 +70,7 @@ const layouts: Record<string, Layout> = {
   'client/functions.d.ts': {
     entry: 'client',
     sections: ['globals'],
-    references: ['../shared/functions', './types', './handles', './mergeable', './events'],
+    references: ['../shared/functions', './types', './mergeable', './events'],
     about: 'The functions and values that only client scripts get without an import.'
   },
   'server/types.d.ts': {

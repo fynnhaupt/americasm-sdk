@@ -267,10 +267,7 @@ interface AmericasmNativeShopCheckoutTx {
   unitPrice: number;
   /** Server-authoritative total price (`unitPrice * qty`). */
   totalPrice: number;
-  /**
-   * Currency or account, as the script set it for the product in `RegisterNativeShopCatalog`. Any
-   * string, for example `bank`; `cash` when left out.
-   */
+  /** Authoritative currency/account (`cash` or `bank`). */
   currency: string;
   /** Single payment owner (`rp_economy` or `native`). */
   paymentOwner: 'rp_economy' | 'native';
@@ -320,10 +317,7 @@ interface AmericasmNativeShopTransactionRecord {
   unitPrice: number;
   /** Server-authoritative total price. */
   totalPrice: number;
-  /**
-   * Currency or account, as the script set it for the product in `RegisterNativeShopCatalog`. Any
-   * string, for example `bank`; `cash` when left out.
-   */
+  /** Authoritative currency/account (`cash` or `bank`). */
   currency: string;
   /** Single payment owner (`rp_economy` or `native`). */
   paymentOwner: 'rp_economy' | 'native';

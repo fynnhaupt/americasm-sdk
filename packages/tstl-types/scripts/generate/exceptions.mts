@@ -175,7 +175,7 @@ export const typeExceptions: TypeException[] = [
     // The same handle as `AmericasmEntityHandle`: as two types, what a named native returns couldn't
     // go into the engine's own functions, nor the other way round.
     name: 'NativeHandle',
-    file: 'client/handles.d.ts',
+    file: 'shared/handles.d.ts',
     parameters: [],
     members: []
   }

@@ -568,8 +568,18 @@ interface AmericasmCompat {
   SetVehicleDashboardColour: typeof SetVehicleDashboardColor;
   /** The same as `SetVehicleDirtLevel`. */
   SetVehicleDirtLevel: typeof SetVehicleDirtLevel;
+  /** The same as `SetVehicleDoorControl`. */
+  SetVehicleDoorControl: typeof SetVehicleDoorControl;
+  /** The same as `SetVehicleDoorLatched`. */
+  SetVehicleDoorLatched: typeof SetVehicleDoorLatched;
+  /** The same as `SetVehicleDoorOpen`. */
+  SetVehicleDoorOpen: typeof SetVehicleDoorOpen;
+  /** The same as `SetVehicleDoorShut`. */
+  SetVehicleDoorShut: typeof SetVehicleDoorShut;
   /** The same as `SetVehicleDoorsLocked`. */
   SetVehicleDoorsLocked: typeof SetVehicleDoorsLocked;
+  /** The same as `SetVehicleDoorsShut`. */
+  SetVehicleDoorsShut: typeof SetVehicleDoorsShut;
   /** The same as `SetVehicleEngineHealth`. */
   SetVehicleEngineHealth: typeof SetVehicleEngineHealth;
   /** The same as `SetVehicleEngineOn`. */
@@ -1088,8 +1098,18 @@ interface AmericasmCompatVehicleCfx {
   SetVehicleDashboardColour: typeof SetVehicleDashboardColor;
   /** The same as `SetVehicleDirtLevel`. */
   SetVehicleDirtLevel: typeof SetVehicleDirtLevel;
+  /** The same as `SetVehicleDoorControl`. */
+  SetVehicleDoorControl: typeof SetVehicleDoorControl;
+  /** The same as `SetVehicleDoorLatched`. */
+  SetVehicleDoorLatched: typeof SetVehicleDoorLatched;
+  /** The same as `SetVehicleDoorOpen`. */
+  SetVehicleDoorOpen: typeof SetVehicleDoorOpen;
+  /** The same as `SetVehicleDoorShut`. */
+  SetVehicleDoorShut: typeof SetVehicleDoorShut;
   /** The same as `SetVehicleDoorsLocked`. */
   SetVehicleDoorsLocked: typeof SetVehicleDoorsLocked;
+  /** The same as `SetVehicleDoorsShut`. */
+  SetVehicleDoorsShut: typeof SetVehicleDoorsShut;
   /** The same as `SetVehicleEngineHealth`. */
   SetVehicleEngineHealth: typeof SetVehicleEngineHealth;
   /** The same as `SetVehicleEngineOn`. */
@@ -9534,6 +9554,20 @@ declare function NetworkDoesNetworkIdExist(this: void, netId: number): boolean;
 
 declare function NetworkEndTutorialSession(this: void): void;
 
+/** Shows a faded entity again, step by step. */
+declare function NetworkFadeInEntity(this: void, entity: AmericasmEntity): void;
+
+/**
+ * Fades the entity out and leaves it hidden. The other players see it on this player's own
+ * character.
+ */
+declare function NetworkFadeOutEntity(
+  this: void,
+  entity: AmericasmEntity,
+  normal?: boolean,
+  slow?: boolean | number
+): void;
+
 /** The entity with a network id, or 0. */
 declare function NetworkGetEntityFromNetworkId(this: void, netId: number): number;
 
@@ -9574,6 +9608,8 @@ declare function NetworkHasControlOfEntity(this: void, entity: number): boolean;
 
 /** Native `0x1FDEAE79B2C9F8F0`. */
 declare function NetworkHasControlOfNetworkId(this: void, entity: AmericasmEntity): number;
+
+declare function NetworkIsEntityFading(this: void, entity: AmericasmEntity): boolean;
 
 /** Native `0x19F9E54A7C32665E`. */
 declare function NetworkIsHostOfThisScript(this: void): number;
@@ -10847,6 +10883,9 @@ declare function SetAmbientPedDensityMultiplierThisFrame(this: void, p0: number)
  */
 declare function SetAmbientPedLimit(this: void, p0: number): void;
 
+/** Limits the people on the street. Call it every frame. */
+declare function SetAmbientPedRangeMultiplierThisFrame(this: void, limit: number): void;
+
 /**
  * Native `0xF5FA75CD1DB37E7D`. Tunes a radio that stands in the world, given by the name hash of
  * its sound emitter, to a station (its name hash), only on this client; returns true when both are
@@ -11210,6 +11249,15 @@ declare function SetCorpseRagdollFriction(this: void, entity: AmericasmEntity, p
 
 /** Native `0xFDB2AC92EFD1974D`. */
 declare function SetCreateRandomCops(this: void, p0: boolean): void;
+
+/**
+ * There is one switch for all police here: they stay away when this and
+ * `SetCreateRandomCopsOnScenarios` are both off.
+ */
+declare function SetCreateRandomCopsNotOnScenarios(this: void, toggle: boolean | number): void;
+
+/** See `SetCreateRandomCopsNotOnScenarios`. */
+declare function SetCreateRandomCopsOnScenarios(this: void, toggle: boolean | number): void;
 
 /** Native `0x5E2192A205C1C357`. */
 declare function SetCurrWeatherState(
@@ -13742,6 +13790,12 @@ declare function SetSirenWithNoDriver(this: void, entity: AmericasmEntity, p1: b
 /** Native `0xF0738B2F5AC37282`. */
 declare function SetSkidmarkRangeScale(this: void, p0: number): void;
 
+/**
+ * Limits the game's moving traffic. Call it every frame; the limit ends shortly after the last
+ * call. The same as `SetAmbientVehicleRangeMultiplierThisFrame`.
+ */
+declare function SetSomeVehicleDensityMultiplierThisFrame(this: void, limit: number): void;
+
 /** Native `0x5FA523DCFF45CCC2`. */
 declare function SetSpecialAbilityType(
   this: void,
@@ -15368,11 +15422,11 @@ declare function StartNetworkedParticleFxNonLoopedOnEntityBone(
   axisZ?: boolean
 ): boolean;
 
-/** Shown to this player only. */
+/** Shown to this player only. The same as `StartNetworkedParticleFxNonLoopedOnEntityBone`. */
 declare function StartNetworkedParticleFxNonLoopedOnPedBone(
   this: void,
   effect: string | number,
-  ped: AmericasmEntity,
+  entity: AmericasmEntity,
   offX: number,
   offY: number,
   offZ: number,

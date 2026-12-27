@@ -56,10 +56,4 @@ interface AmericasmClientEvents {
   onClientResourceStart: (this: void, resourceName: string) => void;
   /** A resource stopped on this client. */
   onClientResourceStop: (this: void, resourceName: string) => void;
-  /**
-   * The game's own police arrested the local player. After 4 seconds the player is free again and
-   * has no stars. Cancel to keep them arrested, for a jail: until you call ResetPlayerArrestState
-   * and UncuffPed, or until they respawn. `CancelEvent` cancels it.
-   */
-  playerArrested: (this: void, playerId: number, x: number, y: number, z: number) => void;
 }

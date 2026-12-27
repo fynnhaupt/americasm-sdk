@@ -131,6 +131,20 @@ declare function ClearInstanceWeather(this: void, bucket: number): boolean;
 declare function ClearPedAnim(this: void, netId: number): boolean;
 
 /**
+ * Lets a ped look ahead again after SetPedLookAt, for every player (`entity_spawn` capability
+ * required on `api_version >= 2`).
+ * @param netId ServerPed NetEntityId returned by SpawnServerPed.
+ */
+declare function ClearPedLookAt(this: void, netId: number): boolean;
+
+/**
+ * Stops a ped this resource sent on its way with SetPedWalk; it stands where it is right now, for
+ * every player (`entity_spawn` capability required on `api_version >= 2`).
+ * @param netId ServerPed NetEntityId returned by SpawnServerPed.
+ */
+declare function ClearPedWalk(this: void, netId: number): boolean;
+
+/**
  * Takes back what `OpenPlayerCreator` gave: the player's Creator closes, nothing is saved, and they
  * wear their saved look again. Does nothing once the look is saved. Returns false for a player
  * without a saved character.
@@ -149,6 +163,35 @@ declare function ClosePlayerCreator(this: void, playerId: number): boolean;
  * @param maxDistance Metres for modes `1` and `3`, at most 100. Not used by the others.
  */
 declare function CreateVoiceChannel(this: void, mode: number, maxDistance: number): number;
+
+/**
+ * Lays a weapon with its rounds on the ground, the same one for every player in the routing bucket,
+ * also for those who join later. A player takes it with E, on foot and from 1.5 m. The first one
+ * has it, and it is gone for all the others. Who has such a weapon already gets the rounds. Raises
+ * `OnWeaponPickup`, which a script can cancel, and then `weaponPickedUp`, both with `dropId`.
+ * Returns that number, or nil when too much waits to be done. The server keeps up to 256 of them,
+ * and they go when the resource stops. What a client script makes with the game's own
+ * `CreatePickup` lies in that player's game only.
+ * @param weaponHash Weapon hash or name.
+ * @param x World X coordinate.
+ * @param y World Y coordinate.
+ * @param z World Z coordinate.
+ * @param ammo Rounds. Without it, what such a weapon usually has.
+ * @param seconds How long it lies there. Without it, until somebody takes it.
+ * @param bucket Routing bucket, 0 without it.
+ * @param model The object that is seen there. Without it, the box of a dropped weapon.
+ */
+declare function CreateWeaponPickup(
+  this: void,
+  weaponHash: number | string,
+  x: number,
+  y: number,
+  z: number,
+  ammo?: number,
+  seconds?: number,
+  bucket?: number,
+  model?: number | string
+): number | undefined;
 
 /**
  * Executes a parameterized SQL write (`CREATE TABLE`/`INSERT`/`UPDATE`/`DELETE`/`DROP TABLE`)
@@ -577,7 +620,7 @@ declare function GetVehicleSeatRevision(this: void): number;
 
 /**
  * Grants a weapon hash into the player's authoritative loadout and instructs the client to equip
- * it.
+ * it. If the player's game does not take it, `OnPlayerWeaponMissing` is raised.
  * @param targetId Connected target PlayerId (> 0).
  * @param weaponHash Weapon hash or name.
  * @param ammo Initial ammunition count (clamped 0..=9999).
@@ -909,6 +952,18 @@ declare function ReadConsoleLines(
 declare function RefreshInterior(this: void, interiorId: number, bucket?: number): boolean;
 
 /**
+ * Says where a door stands, so clients nearby may ask for its state. Only while the resource
+ * starts.
+ */
+declare function RegisterDoorPosition(
+  this: void,
+  door: number | string,
+  x: number,
+  y: number,
+  z: number
+): boolean;
+
+/**
  * Registers or updates a server-authoritative native shop catalog entry (coordinates, radius, and
  * canonical product prices) validated during native checkout.
  * @param entry Catalog table with shopId, shopKind, coordinates, radius, and products.
@@ -998,6 +1053,13 @@ declare function RemovePlayerWeapon(
  * @param parent Parent principal.
  */
 declare function RemovePrincipal(this: void, child: string, parent: string): boolean;
+
+/**
+ * Takes a weapon off the ground for everybody: one of `CreateWeaponPickup`, or one that a player
+ * dropped (`dropId` of `weaponDropped`).
+ * @param id The number of the pickup.
+ */
+declare function RemoveWeaponPickup(this: void, id: number): boolean;
 
 /**
  * Not supported yet: logs a warning and returns false without changing the world. Use
@@ -1130,6 +1192,18 @@ declare function SendStreamFile(
 ): boolean;
 
 /**
+ * Whether a client script that asks for a density of 0.0 (SetPedDensityMultiplierThisFrame,
+ * SetVehicleDensityMultiplierThisFrame, SetParkedVehicleDensityMultiplierThisFrame) also takes away
+ * the people and cars that are there already, within about 100 meters of its player and for
+ * everybody there. It does unless a server script says no. After a no, such a script only keeps new
+ * ones from coming. Say no when no client script of yours empties streets: a changed game could ask
+ * for it too. The choice ends with the resource. Writes the server-only global State Bag
+ * `world:clientScriptsClearStreets`.
+ * @param clear false: those who are there stay. true: they go. nil gives the choice back.
+ */
+declare function SetClientScriptsClearStreets(this: void, clear?: boolean): void;
+
+/**
  * Sets a server-only ConVar (max 128 B key, 4096 B value, no NUL/CRLF, 512 ConVars total). Never
  * replicated to clients; nil on client VMs.
  * @param name ConVar key (1..=128 ASCII [A-Za-z0-9_.:-]).
@@ -1155,7 +1229,8 @@ declare function SetConvarServerInfo(this: void, name: string, value: string): v
 /**
  * Sets a world door's authoritative lock state and open ratio (0..=1) and broadcasts it to all
  * clients.
- * @param doorHash World door hash.
+ * @param doorHash Hash of the door's name in the map, or that name. A `key` of `GetDoorsInRange` is
+ * something else and gives false.
  * @param locked True to lock the door.
  * @param openRatio Door open ratio clamped to [0.0, 1.0].
  */
@@ -1291,6 +1366,15 @@ declare function SetNetEventRateLimit(
 ): void;
 
 /**
+ * How many parked cars the streets have, for every player and on the whole map: 0.0 is none, 1.0 is
+ * all that the game makes. The number stays until a script or the web panel sets another one, and
+ * ends with the resource. With 0.0, those that are parked there already go too, but not one that
+ * somebody has used. With any other number they stay until everybody has left their street.
+ * @param density 0.0 to 1.0.
+ */
+declare function SetParkedVehicleDensityMultiplier(this: void, density: number): boolean;
+
+/**
  * Plays an animation clip on a ped this resource spawned with SpawnServerPed, and every player sees
  * it, also players who come near later (`entity_spawn` capability required on `api_version >= 2`).
  * The clip set and clip names and the flags are the ones client `TaskPlayAnim` takes; a looping
@@ -1308,6 +1392,16 @@ declare function SetPedAnim(
   clip: string,
   flags?: number
 ): boolean;
+
+/**
+ * How many people are on the streets, for every player and on the whole map: 0.0 is nobody, 1.0 is
+ * all that the game makes. The number stays until a script or the web panel sets another one, and
+ * ends with the resource. With 0.0, those who are there already go too. SetInstancePopulation does
+ * it for one routing bucket, and SetPedDensityMultiplierThisFrame in a client script for one part
+ * of the map.
+ * @param density 0.0 to 1.0.
+ */
+declare function SetPedDensityMultiplier(this: void, density: number): boolean;
 
 /**
  * Sets the health of a ped this resource spawned with SpawnServerPed (`ped_damage` capability
@@ -1334,12 +1428,50 @@ declare function SetPedHealth(this: void, netId: number, health: number): boolea
 declare function SetPedInvincible(this: void, netId: number, invincible: boolean): boolean;
 
 /**
+ * Turns the head of a ped this resource spawned with SpawnServerPed to a player or a place, and
+ * every player sees it, also players who come near later (`entity_spawn` capability required on
+ * `api_version >= 2`). It keeps looking until ClearPedLookAt, as long as the target is within 30 m.
+ * @param netId ServerPed NetEntityId returned by SpawnServerPed.
+ * @param target A player's server id, or a place (`vector3`, `{ x, y, z }`).
+ */
+declare function SetPedLookAt(
+  this: void,
+  netId: number,
+  target: number | AmericasmNativeHandle
+): boolean;
+
+/**
  * Sets the max health (1 to 10000, default 100) of a ped this resource spawned with SpawnServerPed.
  * Health above the new max drops to it (`ped_damage` capability required on `api_version >= 2`).
  * @param netId ServerPed NetEntityId returned by SpawnServerPed.
  * @param maxHealth New max health, 1 to 10000.
  */
 declare function SetPedMaxHealth(this: void, netId: number, maxHealth: number): boolean;
+
+/**
+ * Sends a ped this resource spawned with SpawnServerPed on its way, and every player sees it walk
+ * in the same place at the same time, also players who come near later (`entity_spawn` capability
+ * required on `api_version >= 2`). It goes in straight lines from point to point and does not look
+ * for a way around walls, so give points that lead around them. Raises `pedArrived(netId, x, y, z)`
+ * in this resource when it gets there, not on a round. A new SetPedWalk replaces the old one from
+ * where the ped is right now; a dead ped does not walk. Returns `false` for a ped of another
+ * resource, more than 15 points or a way of more than 2000 m.
+ * @param netId ServerPed NetEntityId returned by SpawnServerPed.
+ * @param points One point (`vector3`, `{ x, y, z }`) or a list of up to 15.
+ * @param opts Optional `{ speed, loop, heading }`: `speed` is `"walk"` (default), `"run"` or metres
+ * a second from 0.5 to 7, `loop = true` goes round and round, `heading` (radians) is how it stands
+ * at the end.
+ */
+declare function SetPedWalk(
+  this: void,
+  netId: number,
+  points:
+    | { x: number; y: number; z: number }
+    | number[]
+    | { x: number; y: number; z: number }[]
+    | number[][],
+  opts?: { speed?: number | string; loop?: boolean; heading?: number }
+): boolean;
 
 /**
  * Changes a player's model and wardrobe slots, saves them to the character and syncs them to
@@ -1478,6 +1610,18 @@ declare function SetPlayerMutedInVoiceChannel(
 declare function SetPlayerName(this: void, playerId: number | string, name?: string): boolean;
 
 /**
+ * Sets a player on fire, or puts out the fire on them, and every player near them sees it. The fire
+ * hurts as any other fire in the game and goes out by itself. A player who takes no damage
+ * (`SetPlayerInvincible`, `SetPlayerSpawnHold`) does not catch fire, nor does one who is dead,
+ * unless they are revived within a few seconds. Use this instead of `StartEntityFire` in a client
+ * script: a fire a client lights on its own player is not shown to others unless the server knows
+ * what lit it.
+ * @param playerId The player's server id.
+ * @param onFire true lights the player, false puts the fire out.
+ */
+declare function SetPlayerOnFire(this: void, playerId: number, onFire: boolean): void;
+
+/**
  * Assigns a player to an instanced routing bucket (dimension ID; default 0). Players only sync
  * snapshots, vehicles, proximity voice, and entity ownership with peers in the same bucket.
  * @param playerId Target PlayerId.
@@ -1562,6 +1706,27 @@ declare function SetRoutingBucketPopulationEnabled(
 ): void;
 
 /**
+ * Whether street people drop their weapon when they are knocked down or die, for every player and
+ * on the whole map. They do unless a script says no. After a no, a weapon that is not in anybody's
+ * hands any more is gone with its owner, and those that lie on the ground already stay. The choice
+ * ends with the resource. Players never drop a weapon because of a fall, a hit or their death,
+ * whatever is set here. Writes the server-only global State Bag `world:streetWeaponDrops`.
+ * @param drop false: nobody on the street drops a weapon. true: they do, as in the game. nil gives
+ * the choice back.
+ */
+declare function SetStreetPeopleDropWeapons(this: void, drop?: boolean): void;
+
+/**
+ * How many cars drive on the streets, for every player and on the whole map: 0.0 is none, 1.0 is
+ * all that the game makes. The number stays until a script or the web panel sets another one, and
+ * ends with the resource. With 0.0, those that drive there already go too. SetInstancePopulation
+ * does it for one routing bucket, and SetVehicleDensityMultiplierThisFrame in a client script for
+ * one part of the map.
+ * @param density 0.0 to 1.0.
+ */
+declare function SetVehicleDensityMultiplier(this: void, density: number): boolean;
+
+/**
  * Puts dents from GetVehicleDents on a car, in place of the ones it has, for every player and also
  * for those who come later. Works right after SpawnServerVehicle. nil or an empty string takes all
  * dents away. false when the text is damaged, was saved from another car model, or the queue is
@@ -1616,10 +1781,12 @@ declare function SignWithResourceKey(
 
 /**
  * Spawns a server-authoritative replicated NPC ped (`entity_spawn` capability required on
- * `api_version >= 2`; auto-disposed on resource stop, routing-bucket isolated, and subject to
- * OneSync global/zone caps). Any ped model works, animals included. A server ped stays where it is:
- * it does not walk, fly or swim. With the server feature `server_ped_hold` on (off by default), a
- * `frozen` one is also held still on every screen once it stands on the ground.
+ * `api_version >= 2`; auto-disposed on resource stop, routing-bucket isolated, and subject to the
+ * server's limits for the whole map and for one area). Any ped model works, animals included. A
+ * server ped stays where it is until SetPedWalk sends it somewhere; it does not fly or swim. A
+ * `frozen` one is held still on every screen once it stands on the ground. `scenario` is what it
+ * does there, by the game's own name for it, such as `stand_smoke` or `sit_ground`; SetPedAnim goes
+ * first.
  * @param modelHash Ped model hash or name.
  * @param x World X coordinate.
  * @param y World Y coordinate.
@@ -1665,7 +1832,8 @@ declare function SpawnServerVehicle(
 
 /**
  * Spawns a server-authoritative replicated WorldProp (`entity_spawn` capability required on
- * `api_version >= 2`; auto-disposed on resource stop unless `opts.persist == true`).
+ * `api_version >= 2`; auto-disposed on resource stop unless `opts.persist == true`). It stays where
+ * the server has it, and it is solid when its model has collision.
  * @param modelHash Prop model hash or name.
  * @param x World X coordinate.
  * @param y World Y coordinate.

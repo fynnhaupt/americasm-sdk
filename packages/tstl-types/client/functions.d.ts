@@ -5,7 +5,6 @@
 
 /// <reference types="../shared/functions" />
 /// <reference types="./types" />
-/// <reference types="./handles" />
 /// <reference types="./mergeable" />
 /// <reference types="./events" />
 
@@ -527,19 +526,25 @@ declare function CreateDui(
 ): number | undefined;
 
 /**
- * Makes one object (`script_objects`). Only this player sees it. It stays where it is put, does not
- * fall, and the game's functions take its handle, so it can be moved, attached and deleted. The
- * model must be an object and loaded. It can be attached to this player's own character or to
- * another object of the same resource, not to other players, people or cars. Only the resource that
- * made it can move, attach or delete it. One resource can have 64 and all together 128. They go
- * when the resource stops and when the player leaves the server. For an object everyone sees:
- * SpawnWorldProp on the server. Returns the handle, or nil, the reason, and true when it can work a
- * frame later (the model is still loading, or 4 were made in this frame).
+ * Makes one object (`script_objects`). Only this player sees it, unless `network` is true and the
+ * server has `script_objects_shared` on. Then others see it too: at most four that hang on this
+ * player's own character, and 16 that stand somewhere, put there within 300 metres of the player.
+ * They do not see one that is larger than 3 metres (`sv_sharedObjectSize` for those that stand) or
+ * that hangs on another object on the player. One the server does not allow (`sv_deniedObjects`,
+ * `sv_maxSharedObjects`, `sv_entityLockdown`) or a server script deletes is deleted here too, with
+ * the reason in F8. It stays where it is put, does not fall, and the game's functions take its
+ * handle, so it can be moved, attached and deleted. The model must be an object and loaded. It can
+ * be attached to this player's own character or to another object of the same resource, not to
+ * other players, people or cars. Only the resource that made it can move, attach or delete it. One
+ * resource can have 64 and all together 128. They go when the resource stops and when the player
+ * leaves the server. For an object everyone sees: SpawnWorldProp on the server. Returns the handle,
+ * or nil, the reason, and true when it can work a frame later (the model is still loading, or 4
+ * were made in this frame).
  * @param model Model hash or name.
  * @param x World X.
  * @param y World Y.
  * @param z World Z.
- * @param network Changes nothing: only this player sees the object. Default false.
+ * @param network Others see it while it hangs on this player. Default false.
  * @returns `handle`: The object, or nil. `reason`: Why nothing was made. `later`: True when it can
  * work a frame later.
  */
@@ -1395,8 +1400,9 @@ declare function GetActualScreenResolution(
 ): LuaMultiReturn<[out1: number, out2: number]>;
 
 /**
- * The highest density of moving traffic that the per-frame density calls can reach
- * (SetMovingVehicleDensityLimit, SetAmbientVehicleRangeMultiplierThisFrame; 1.0 otherwise).
+ * How many driving cars this client's scripts ask for this frame with
+ * SetAmbientVehicleRangeMultiplierThisFrame or SetRandomVehicleDensityMultiplierThisFrame, from 0.0
+ * to 1.0 (1.0 when none does).
  */
 declare function GetAmbientVehicleRangeMultiplier(this: void): number;
 
@@ -1884,15 +1890,18 @@ declare function GetNuiCursorPosition(this: void): LuaMultiReturn<[x: number, y:
  */
 declare function GetOwnedWeapons(this: void): AmericasmOwnedWeapon[];
 
-/** The parked vehicle density multiplier this frame (the lowest any script set, 1.0 otherwise). */
+/**
+ * How many parked cars this client's scripts ask for this frame with
+ * SetParkedVehicleDensityMultiplierThisFrame, from 0.0 to 1.0 (1.0 when none does).
+ */
 declare function GetParkedVehicleDensityMultiplier(this: void): number;
 
 /** Position in the world that the pointer of the pause map is on. */
 declare function GetPauseMapPointerWorldPosition(this: void): vector3;
 
 /**
- * The ped density multiplier this frame, as SetPedDensityMultiplierThisFrame left it (1.0 when
- * nobody lowered it).
+ * How many people this client's scripts ask for this frame with SetPedDensityMultiplierThisFrame,
+ * from 0.0 to 1.0 (1.0 when none does).
  */
 declare function GetPedDensityMultiplier(this: void): number;
 
@@ -1918,7 +1927,7 @@ declare function GetPedPhoneModel(this: void, ped: number | AmericasmNativeHandl
 
 /**
  * The state of the game's own phone in a ped's hand: 0 held up, 4 looked at as before a call, 5
- * being put away, 7 at the ear, 8 taken down from the ear, 16 looked at in one hand, -1 for no
+ * being put away, 7 at the ear, 8 a call that was broken off, 16 looked at in one hand, -1 for no
  * phone. The game has more states, whose meaning is not known.
  * @param ped A ped handle, for example PlayerPedId().
  */
@@ -1936,6 +1945,14 @@ declare function GetPedStamina(this: void, ped: number | AmericasmNativeHandle):
  * their `player:<id>` state bag.
  */
 declare function GetPlayerArmour(this: void): number;
+
+/**
+ * The marks of the other players that are on this player's map now, where the map has them. heading
+ * is in degrees. Blips made by scripts are not among them.
+ */
+declare function GetPlayerBlips(
+  this: void
+): { player: number; name: string; x: number; y: number; z: number; heading: number }[];
 
 /**
  * Returns the player's language as a BCP 47 tag from their Windows settings, such as `pl-PL` or
@@ -2000,7 +2017,10 @@ declare function GetRadioStations(this: void): AmericasmRadioStation[] | undefin
  */
 declare function GetRainForecast(this: void, hours: number): number | undefined;
 
-/** The moving traffic density multiplier this frame (the lowest any script set, 1.0 otherwise). */
+/**
+ * How many driving cars this client's scripts ask for this frame with
+ * SetRandomVehicleDensityMultiplierThisFrame, from 0.0 to 1.0 (1.0 when none does).
+ */
 declare function GetRandomVehicleDensityMultiplier(this: void): number;
 
 /**
@@ -2043,8 +2063,8 @@ declare function GetRuntimeTexturePitch(this: void, tex: number): number;
 declare function GetRuntimeTextureWidth(this: void, tex: number): number;
 
 /**
- * The scenario ped density multiplier this frame (the lowest any script set with
- * SetScenarioPedDensityMultiplierThisFrame, 1.0 otherwise).
+ * How many people who sit, stand or work somewhere this client's scripts ask for this frame with
+ * SetScenarioPedDensityMultiplierThisFrame, from 0.0 to 1.0 (1.0 when none does).
  */
 declare function GetScenarioPedDensityMultiplier(this: void): number;
 
@@ -2122,6 +2142,12 @@ declare function GetStreetNameAtCoord(
  * @param hash A street name hash.
  */
 declare function GetStreetNameFromHashKey(this: void, hash: number): string;
+
+/** What the server says about a door; nil while it says nothing. */
+declare function GetSyncedDoorState(
+  this: void,
+  door: number | string
+): { locked: boolean; open_ratio: number } | undefined;
 
 /** Height of a line of text of this scale, as a part of the screen height. */
 declare function GetTextScaleHeight(this: void, size: number, font?: number): number;
@@ -2206,8 +2232,8 @@ declare function GetVehicleDashboardCurrentGear(
 ): number | undefined;
 
 /**
- * The traffic density this frame: the lower of the random and parked vehicle multipliers, which
- * SetVehicleDensityMultiplierThisFrame lowers together.
+ * How many driving cars this client's scripts ask for this frame with
+ * SetVehicleDensityMultiplierThisFrame, from 0.0 to 1.0 (1.0 when none does).
  */
 declare function GetVehicleDensityMultiplier(this: void): number;
 
@@ -3036,6 +3062,38 @@ declare function IsVehicleWheelBrokenOffGame(
   wheelIndex: number
 ): boolean | undefined;
 
+/**
+ * Keeps a place empty of the people the game itself puts there, such as the guards at a house a
+ * player has bought. Whoever stands there goes, and the game's named residents are not made again
+ * while the player is near. Where the game fills a place again anyway, the new ones are hidden and
+ * stand still. Players, characters your scripts made, the police, animals, the dead and people in
+ * cars stay. Call it once, in every player's game: each game takes away its own people. Needs
+ * NetSync, which is on by default. It ends with `LetGamePedsBack`, when the resource stops or when
+ * the player leaves the server. Returns an id, or nil and the reason.
+ * @param x World X, or a vector.
+ * @param y World Y.
+ * @param z World Z.
+ * @param radius How far around the point, up to 200 m.
+ * @param models Only people of this model, or of the models in this list (at most 64). Full names
+ * or 64-bit model keys. Without it everybody goes, passers-by too.
+ * @returns `id`: The id for LetGamePedsBack, or nil. `reason`: Why the place is not kept empty.
+ */
+declare function KeepGamePedsAway(
+  this: void,
+  x: number,
+  y: number,
+  z: number,
+  radius: number,
+  models?: number | string | (number | string)[]
+): LuaMultiReturn<[id: number | undefined, reason: string | undefined]>;
+
+/**
+ * Ends a `KeepGamePedsAway`: the game may put its people there again. Returns false when this
+ * resource has no such id.
+ * @param id The id from `KeepGamePedsAway`.
+ */
+declare function LetGamePedsBack(this: void, id: number): boolean;
+
 /** Not supported: prints a warning once and returns nil. */
 declare function LoadResourceFile(this: void, resourceName: string, fileName: string): void;
 
@@ -3080,8 +3138,7 @@ declare function NetworkSetFriendlyFireOption(this: void, toggle: boolean): void
  * 1000-30000 ms (default 6000). The body is cut to 256 bytes and the title to 64. ESX's and
  * QBCore's notifications and the feed natives (`BeginTextCommandThefeedPost`...) show through it in
  * the compat resources. Returns `false` when the notice queue is full and no value on success.
- * @param notice Text, or `{ title?, description? (or text / message), type?, duration? }` with at
- * least a title or a text.
+ * @param notice Text, or `{ title?, description (or text / message), type?, duration? }`.
  */
 declare function Notify(this: void, notice: string | AmericasmNotice): false | undefined;
 
@@ -3105,19 +3162,31 @@ declare function PlayAudioStream(
 ): number | undefined;
 
 /**
- * Plays a synced emote/animation on the local player and emits `ReliableMsg::AnimSync` to nearby
- * peers.
+ * Plays an animation on the local player, and every player near them sees it. With `duration` it
+ * goes through the same task as `TaskPlayAnim`: the names have to be text then, and only then do
+ * the values behind `duration` count. Returns `false` when a name or a value is wrong, or when too
+ * much waits to be done.
  * @param dictHashOrName Animation dictionary hash or name.
  * @param clipHashOrName Animation clip hash or name.
  * @param flags Optional playback flags bitmask (default 1 = loop).
  * @param propSpec Optional prop model hash or `{ model = ... }`.
+ * @param duration Milliseconds, or -1 until it ends by itself or StopEmote ends it.
+ * @param blendIn How fast it blends in (default 4.0, higher is faster).
+ * @param blendOut How fast it blends out, 0.1 to 8.0 (default 4.0).
+ * @param phase Where in the animation it starts, 0.0 to 1.0 (default 0.0).
+ * @param speed How fast it plays, 1.0 is normal (default 1.0).
  */
 declare function PlayEmote(
   this: void,
   dictHashOrName: number | string,
   clipHashOrName: number | string,
   flags?: number,
-  propSpec?: number | string | { model: number | string }
+  propSpec?: number | string | { model: number | string },
+  duration?: number,
+  blendIn?: number,
+  blendOut?: number,
+  phase?: number,
+  speed?: number
 ): boolean;
 
 /**
@@ -3493,6 +3562,17 @@ declare function RemoveWorldMarker(this: void, handle: number): boolean;
 declare function RemoveWorldText(this: void, handle: number): boolean;
 
 /**
+ * Asks the server to set a door, `openRatio` from 0 to 1. True when the request is on its way; the
+ * server decides.
+ */
+declare function RequestDoorState(
+  this: void,
+  door: number | string,
+  locked: boolean,
+  openRatio: number
+): boolean;
+
+/**
  * Loads a model and keeps it loaded for this resource: one of the game's own, or one from a
  * resource's `stream` folder (its `.ztyp` first, then the model). Call it once and wait for
  * `HasModelLoaded`. A streamed model that has not loaded after a minute is given up until you ask
@@ -3509,6 +3589,14 @@ declare function RequestModel(this: void, model: number | string): void;
  * @param name Scaleform movie identifier (1..=64 ASCII letters, digits, '_' or '-').
  */
 declare function RequestScaleformMovie(this: void, name: string): number;
+
+/**
+ * Asks the server to let this client control a parked car within 14 m.
+ * `GetVehicleState(netId).owner` is the local player once it does; a car at rest goes back to the
+ * server after about 1.5 s.
+ * @param netId Vehicle network ID.
+ */
+declare function RequestVehicleControl(this: void, netId: number): boolean;
 
 /** Restores a zoom level of the map. */
 declare function ResetMapZoomDataLevel(this: void, index: number): void;
@@ -3796,6 +3884,28 @@ declare function SetCanAttackFriendly(
  * -1..1 (right and down positive).
  */
 declare function SetControlNormal(
+  this: void,
+  group: number,
+  control: number,
+  value: number
+): boolean;
+
+/**
+ * Presses a control for the player for one frame: call it every frame to hold it. The press goes to
+ * the gamepad input the control has in the control list, so it does what that button does in this
+ * game. A trigger or a stick axis (30/31 MOVE_LR/UD, 59 VEH_MOVE_LR, 1/2 LOOK_LR/UD) takes the
+ * value instead of the player's own, so 0 holds it still. A button is pressed above 0.5; below, it
+ * stays the player's. Scripts read it like a real press, and a disabled button or trigger stays
+ * hidden from the game. Nothing is pressed while the chat, a menu or a page has the input, and
+ * everything is let go when the script's resource stops. Returns false for a control without a
+ * gamepad input (249 PUSH_TO_TALK) and for a value that is no number. The same as
+ * `SetControlNormal`.
+ * @param group Input group (ignored).
+ * @param control Control index 0..360.
+ * @param value How far it is pressed: 0 is not at all, 1 or more is fully. A whole stick axis takes
+ * -1..1 (right and down positive).
+ */
+declare function SetControlValueNextFrame(
   this: void,
   group: number,
   control: number,
@@ -4351,8 +4461,8 @@ declare function SetPedPhoneModelForOthers(
  * @param ped The local player's ped, for example PlayerPedId().
  * @param out true takes the phone out, false puts it away.
  * @param state How the phone is held: 0 held up (the default), 16 looked at in one hand, 4 looked
- * at as before a call, 7 at the ear, 8 taken down from the ear, 5 put away. A phone that is already
- * out changes to it. With another value the call does nothing.
+ * at as before a call, 7 at the ear, 8 a call that was broken off, 5 put away. A phone that is
+ * already out changes to it. With another value the call does nothing.
  */
 declare function SetPedPhoneOut(
   this: void,
@@ -4367,8 +4477,8 @@ declare function SetPedPhoneOut(
  * other peds, and while the phone is turned off by `SetNativePhoneEnabled(false)` or the server's
  * `disable_native_phone`.
  * @param ped The local player's ped, for example PlayerPedId().
- * @param state 0 held up, 16 looked at in one hand, 4 looked at as before a call, 7 at the ear, 8
- * taken down from the ear, 5 put away.
+ * @param state 0 held up, 16 looked at in one hand, 4 looked at as before a call, 7 at the ear, 8 a
+ * call that was broken off, 5 put away.
  */
 declare function SetPedPhoneState(
   this: void,
@@ -4430,16 +4540,13 @@ declare function SetPedWalkStyle(
 declare function SetPhotoModeActive(this: void, active: boolean): void;
 
 /**
- * Fills the armor pieces the local player wears to a value from 0 to 100 (clamped). Returns false
- * when they wear no armor: the game cannot give armor to a player without an armor piece. Other
- * players see the new value within a second.
- * @param armour Armor from 0 (empty) to 100 (full).
+ * Shows the other players on this player's map, or takes them away: an arrow with the name for each
+ * of them. Without a call the server's blip_mode decides, and without that setting there are none.
+ * Players far away are shown too, except where blip_mode is scoped or off. A player whom a script
+ * follows with AddBlipForEntity(ped) has only that blip.
+ * @param enabled Nil gives the decision back to the server's blip_mode.
  */
-declare function SetPlayerArmour(this: void, armour: number): boolean;
-/** On the server. */
-declare function SetPlayerArmour(this: void, playerId: number, armour: number): boolean;
-/** On the client, for the local player. */
-declare function SetPlayerArmour(this: void, armour: number): boolean;
+declare function SetPlayerBlipsEnabled(this: void, enabled?: boolean): void;
 
 /**
  * Applies local ped invincibility via engine `SET_ENTITY_INVINCIBLE` without mutating
@@ -4832,9 +4939,9 @@ declare function SetVehicleHandlingGameValue(
  * Holds a car in one gear for manual shifting: it shifts there as it always does and stays. 0 is
  * reverse; while a forward gear is held, braking does not reverse the car. nil lets the car shift
  * by itself again, also after the player left it. The answer is false for a gear the car does not
- * have and for a stepless gearbox. Only on the player's own car (owned or driven by them) and on
- * their own screen. The game's own values come back when the resource stops or the player leaves
- * the server.
+ * have and for a stepless gearbox. Only on the player's own car (owned or driven by them); the
+ * other players' games get it too. The game's own values come back when the resource stops or the
+ * player leaves the server.
  * @param vehicle Vehicle network ID, or a handle from GetVehicleNativeHandle or InvokeNativeHandle.
  * @param gear The gear to hold: 0 is reverse, 1 the first forward gear, nil none.
  */
@@ -4931,8 +5038,8 @@ declare function SetVehicleModKitGame(
 /**
  * Puts a car in neutral: the engine revs, but no torque reaches the wheels. false puts it back in
  * gear, also after the player left the car. Otherwise only on the player's own car (owned or driven
- * by them) and on their own screen. The game's own values come back when the resource stops or the
- * player leaves the server.
+ * by them); the other players' games get it too. The game's own values come back when the resource
+ * stops or the player leaves the server.
  * @param vehicle Vehicle network ID, or a handle from GetVehicleNativeHandle or InvokeNativeHandle.
  * @param on Whether the car is in neutral.
  */
@@ -4969,9 +5076,9 @@ declare function SetVehiclePetrolTankHealthGame(
 /**
  * Raises a car (or lowers it, below 0) from its own height, wheels and physics included. At most
  * 0.2 metres either way; 0 is the car's own height. false for a car without wheels and while the
- * game's own lowered mode is on. Only on the player's own car (owned or driven by them) and on
- * their own screen. The game's own values come back when the resource stops or the player leaves
- * the server.
+ * game's own lowered mode is on. Only on the player's own car (owned or driven by them); every
+ * player sees it. The game's own values come back when the resource stops or the player leaves the
+ * server.
  * @param vehicle Vehicle network ID, or a handle from GetVehicleNativeHandle or InvokeNativeHandle.
  * @param metres Metres from the car's own height, -0.2 to 0.2.
  */
@@ -5023,7 +5130,7 @@ declare function SetVehicleTyreBurstGame(
 
 /**
  * Turns a car's underglow on or off. false for a car without one: it has to be fitted. Its colour
- * can't be set. Only on the player's own car (owned or driven by them) and on their own screen. The
+ * can't be set. Only on the player's own car (owned or driven by them); every player sees it. The
  * game's own values come back when the resource stops or the player leaves the server.
  * @param vehicle Vehicle network ID, or a handle from GetVehicleNativeHandle or InvokeNativeHandle.
  * @param on Whether the underglow is on.
@@ -5037,7 +5144,7 @@ declare function SetVehicleUnderglow(
 /**
  * Leans a wheel: its top inwards above 0, outwards below. At most 0.45 radians (about 26 degrees)
  * either way. false for a wheel in the middle and for one that can't lean. Only on the player's own
- * car (owned or driven by them) and on their own screen. The game's own values come back when the
+ * car (owned or driven by them); every player sees it. The game's own values come back when the
  * resource stops or the player leaves the server.
  * @param vehicle Vehicle network ID, or a handle from GetVehicleNativeHandle or InvokeNativeHandle.
  * @param wheelIndex Wheel index, 0 is the first wheel.
@@ -5095,9 +5202,8 @@ declare function SetVehicleWheelTireColliderSizeGame(
 /**
  * Moves a wheel outwards (inwards below 0), for a wider or narrower track. At most 0.3 metres
  * either way; 0 is the car's plain place, without what fitted parts add. false for a wheel in the
- * middle, as on a motorcycle. Only on the player's own car (owned or driven by them) and on their
- * own screen. The game's own values come back when the resource stops or the player leaves the
- * server.
+ * middle, as on a motorcycle. Only on the player's own car (owned or driven by them); every player
+ * sees it. The game's own values come back when the resource stops or the player leaves the server.
  * @param vehicle Vehicle network ID, or a handle from GetVehicleNativeHandle or InvokeNativeHandle.
  * @param wheelIndex Wheel index, 0 is the first wheel.
  * @param metres Metres outwards, -0.3 to 0.3.
@@ -5474,6 +5580,11 @@ declare function StopScreenEffect(this: void, hash: number | string, group?: num
 
 /** Stops a sound. */
 declare function StopSound(this: void, soundId: number): void;
+
+/**
+ * Stops this clip on the player's own ped. False when a name is not valid or too much is waiting.
+ */
+declare function StopTaskAnim(this: void, dict: string, clip: string): boolean;
 
 /**
  * Stows only the specific native purchase prop identified by handle without touching unrelated

@@ -2,11 +2,12 @@
 '@americasm-sdk/tstl-types': major
 ---
 
-Update the types to AmericasM 6.4.0, from the `sdk.json` at its tag `v6.4.0`. They don't cover all of 6.4.0: the [published `sdk.json`](https://americasm.tech/api/v1/6.4.0.json) also has 23 engine functions, such as `GetVehicleTuning`, `CreateWeaponPickup` and `SetPedWalk`, some compat and door functions and three server events, and gives servers `SetPlayerArmour` and `playerArrested`, which only client scripts have here.
+Update the types to AmericasM 6.4.0, from its [published `sdk.json`](https://americasm.tech/api/v1/6.4.0.json). Some strings keep the known values that the published file has lost ([AmericasM#208](https://git.gtahub.st/Vonsek/AmericasM/issues/208)).
 
-- New: the functions, events and exports that this `sdk.json` adds since 5.5.5, with the tables they use, such as `CreateLocalPed`, `PlayGameSound`, `StartGpsRouteToCoord` and `SetVehicleUnderglow` on the client, `CreateVoiceChannel`, `ExecuteServerCommand` and `GetPlayerMotion` on the server, and the events `entityDamaged`, `gameEventTriggered`, `playerEnteredScope` and `OnVehicleDamage`.
+- New: the functions, events and exports that AmericasM added since 5.5.5, with the tables they use, such as `CreateLocalPed`, `PlayGameSound`, `StartGpsRouteToCoord` and `SetVehicleUnderglow` on the client, `CreateWeaponPickup`, `SetPedWalk`, `CreateVoiceChannel` and `ExecuteServerCommand` on the server, `GetVehicleTuning` and `SetVehicleTuning` on both sides, and the events `playerArrested`, `entityDamaged`, `gameEventTriggered`, `playerEnteredScope` and `OnVehicleDamage`.
+- `SetPlayerArmour` also works on the server, as `SetPlayerArmour(playerId, armour)`, and `PlayEmote` takes `duration`, `blendIn`, `blendOut`, `phase` and `speed`.
 - `client/compat` has about 470 more named natives, and 480 natives say in their doc comment what they do.
-- The compat entries have more of what FiveM scripts expect, such as `ClearPedTasks` and `GetEntityVelocity` on the server, `ClearPedProp`, `os.microtime` and `string.strtrim` on both sides, and `io` on the server.
+- The compat entries have more of what FiveM scripts expect, such as `ClearPedTasks`, `GetEntityVelocity` and `SetVehicleDoorOpen` on the server, `ClearPedProp`, `os.microtime` and `string.strtrim` on both sides, and `io` on the server.
 - `lib` has more members, such as `lib.player`, `lib.framework`, `lib.addRadialItem`, `lib.table.freeze` and `xLib.vehiclePlate`, and the entry declares the functions that it adds to `table`.
 - The standard library has `load` again. It only runs the unchanged text of a script file that `LoadResourceFile` returned.
 - `Notify` takes `text` and `message` too, and no longer needs a `description`.
