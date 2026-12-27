@@ -172,6 +172,22 @@ end`
   );
 });
 
+test('load gives a function or a message, and the function several results', () => {
+  const files = {
+    'main.ts': `
+const [chunk, message] = load('return 1, 2', 'prices', 't', { print });
+if (chunk) {
+  const [first, second] = chunk('apple');
+  print(first, second);
+} else {
+  message satisfies string;
+}
+`
+  };
+  assert.deepEqual(findErrors(['shared'], files), []);
+  assert.match(compileToLua(['shared'], files['main.ts']), /first, second = chunk\("apple"\)/);
+});
+
 test('operators of vectors compile to the operators of Lua', () => {
   const lua = compileToLua(
     ['server', 'server/compat'],

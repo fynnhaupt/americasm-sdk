@@ -8,7 +8,7 @@
 
 /**
  * An entity handle of the game, as `InvokeNativeHandle`, `GetVehicleNativeHandle`,
- * `GetPlayerPedNativeHandle` and the named natives return it. Its contents are private: pass it to
+ * `GetPlayerPedNativeHandle`, `CreateLocalObject` and the named natives return it. Its contents are private: pass it to
  * `InvokeNative*` or to the functions that take a handle.
  */
 type AmericasmNativeHandle = AmericasmEntityHandle;

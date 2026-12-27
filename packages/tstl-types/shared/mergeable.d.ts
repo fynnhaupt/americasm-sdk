@@ -99,7 +99,8 @@ type AmericasmDefineEvents<
  * too, with `x, y, z, heading`), `onNetEventRateLimited(player, eventName)` (see
  * `SetNetEventRateLimit`), and `americasm:shotFired(source, data)` where `data` is `{ source,
  * weaponHash, x, y, z, hit, victimId, count }` (coalesced to <= ~10 events/s per player via
- * `count`).
+ * `count`). FiveM's `gameEventTriggered`, `entityDamaged`, `playerEnteredScope` and
+ * `onPlayerBucketChange` are listed in the FiveM migration guide.
  * @param eventName Name of the event to listen for (e.g. `onResourceStart`, `americasm:shotFired`).
  * @param handler Callback receiving event arguments.
  */
