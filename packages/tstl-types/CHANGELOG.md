@@ -1,5 +1,17 @@
 # @americasm-sdk/tstl-types
 
+## 1.0.2
+
+### Patch Changes
+
+- [#122](https://github.com/fynnhaupt/americasm-sdk/pull/122) [`e160044`](https://github.com/fynnhaupt/americasm-sdk/commit/e160044f8c2dbcc41a87bfcd4bce1c0e3edb7b3d) Thanks [@fynnhaupt](https://github.com/fynnhaupt)! - Correct the types of nine functions ahead of the next AmericasM version. They rejected calls that AmericasM accepts ([AmericasM#209](https://git.gtahub.st/Vonsek/AmericasM/issues/209)).
+
+  - `LoadResourceFile` returns `string | undefined` instead of nothing, on both sides.
+  - `table.map`, `lib.table.map` and `xLib.table.map` take an array again and return one.
+  - `TaskStartScenarioInPlace`, `TaskStartScenarioInPlace_2`, `GetVehicleHeadlightsColour` and `GetVehicleXenonLightsColor` take an `AmericasmEntity`, so what `PlayerPedId` returns needs no cast.
+  - `SetAudioStreamCoords`, `World3dToScreen2d` and `SetDrawOrigin` also take one place, such as a `vector3`, instead of three numbers.
+  - `SetPedLookAt` takes a player's server id or a place, and no longer an `AmericasmNativeHandle`, which never worked.
+
 ## 1.0.1
 
 ### Patch Changes
