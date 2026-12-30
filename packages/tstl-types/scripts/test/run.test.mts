@@ -220,6 +220,17 @@ test('a changed signature of a function declared by hand stops the run', async (
   );
 });
 
+test('members of a global declared by hand that no interface takes stop the run', async (context) => {
+  const change = (sdk: Sdk) => {
+    const listed = sdk.api.shared.find(({ name }) => name === 'GlobalState.set')!;
+    sdk.api.shared.push({ ...listed, name: 'AddEventHandler.set' });
+  };
+  await assertStops(
+    await prepare(context, { change }),
+    /AddEventHandler is declared by hand .* gives it members/
+  );
+});
+
 test('a new description of a function declared by hand does not stop the run', async (context) => {
   const change = (sdk: Sdk) => {
     functionNamed(sdk, 'RegisterNUICallback').params[0].description = 'Another text.';

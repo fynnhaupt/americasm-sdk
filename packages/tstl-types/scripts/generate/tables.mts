@@ -5,6 +5,7 @@ import type { Definition } from './definitions.mts';
 import { typeOfPointer } from './definitions.mts';
 import type { Entry } from './entries.mts';
 import { commonEntry, sees } from './entries.mts';
+import type { Exception } from './exceptions.mts';
 import type { Sdk, Side, Type, TypeExpr } from './sdk.mts';
 import { resolvePointer } from './sdk.mts';
 
@@ -37,6 +38,8 @@ export interface Table {
   own?: Type;
   /** The interface made for the members, when no entry of `types` can take them. */
   interfaceName?: string;
+  /** Whether a handwritten file declares that interface, so the members merge into it. */
+  isHandwritten?: true;
 }
 
 export class Tree {
@@ -143,7 +146,8 @@ export function resolveTables(
   sdk: Sdk,
   tree: Tree,
   typeName: (name: string) => string,
-  takenNames: Iterable<string>
+  takenNames: Iterable<string>,
+  exceptions: Exception[]
 ) {
   const types = new Map(sdk.types.map((type) => [type.name, type]));
   const tables = new Map<Node, Table>();
@@ -158,6 +162,16 @@ export function resolveTables(
 
   const resolve = (node: Node): Table => {
     const table: Table = { node, entry: commonEntry(entriesOf(node)) };
+    const exception = exceptions.find(({ name }) => name === node.path);
+    if (exception) {
+      const { interfaceName, file } = exception;
+      if (interfaceName === undefined) {
+        throw new Error(
+          `${node.path} is declared by hand in ${file}, but sdk.json gives it members. Name the interface that takes them in scripts/generate/exceptions.mts.`
+        );
+      }
+      return { ...table, interfaceName, isHandwritten: true };
+    }
     table.sameAs = findSameTable(tree, node);
     if (table.sameAs) return table;
 

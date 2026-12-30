@@ -214,6 +214,7 @@ type AmericasmDefineGlobalState<
 /**
  * The global state bag. Reading `GlobalState.key` gives the value of a key, as
  * `GetStateBag('global', key)` does; writing it sets the key for the server and every client, as
- * `SetStateBag('global', key, value, true)` does.
+ * `SetStateBag('global', key, value, true)` does. With `americasm-compat-fivem`,
+ * `GlobalState.set(key, value, replicated)` writes a key too.
  */
 declare const GlobalState: AmericasmGlobalState;

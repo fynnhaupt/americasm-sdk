@@ -166,7 +166,8 @@ export class Collector {
       sdk,
       this.tree,
       (name) => typescriptName(this.types.get(name)!),
-      handwritten.typeNames?.keys() ?? []
+      handwritten.typeNames?.keys() ?? [],
+      handwritten.exceptions
     );
     this.ownTables = new Map(
       [...this.tables.values()].flatMap((table) => (table.own ? [[table.own.name, table]] : []))
@@ -398,7 +399,11 @@ export class Collector {
     }
     for (const table of this.tables.values()) {
       if (table.interfaceName === undefined) continue;
-      parts.set(table.interfaceName, this.printTable(table));
+      const printed = this.printTable(table);
+      if (table.isHandwritten && printed.get(table.entry)?.members.length === 0) {
+        printed.delete(table.entry);
+      }
+      parts.set(table.interfaceName, printed);
     }
     for (const [name, byEntry] of parts) {
       for (const [entry, { comment, typeParameters, base, members }] of byEntry) {

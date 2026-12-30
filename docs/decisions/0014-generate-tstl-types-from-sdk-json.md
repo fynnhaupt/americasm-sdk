@@ -4,11 +4,7 @@ A script in `tstl-types` writes the package's declarations from `sdk.json`, beca
 
 The first `sdk.json` holds what AmericasM's main branch had in `docs/americasm-api.json`: it is labelled 5.5.5, but also has `string.strsplit`, `table.type` and the compat global `vector`, which the published 5.5.5 lacks, and describes a newer `vec` in compat, which joins vectors and numbers. Updates take the published file of a version and its schema.
 
-The `sdk.json` of 6.4.0 is the one exception to that: it is the published file with two changes. First, 13 values keep the literal types that `docs/americasm-api.json` has at AmericasM's tag `v6.4.0`, where the published file only has `string` ([AmericasM#208](https://git.gtahub.st/Vonsek/AmericasM/issues/208)). Without them, the types would accept any text there. They are the `key` of `SetVoiceStudioOption`, the `button` of `SendDuiMouseDown` and `SendDuiMouseUp`, and these fields: `type` of `Notice`, `action` and `deliveryMode` of `NativeShopCheckoutDecision`, `paymentOwner` and `deliveryMode` of `NativeShopCheckoutTx`, `paymentOwner`, `deliveryMode` and `state` of `NativeShopTransactionRecord`, and `gender` of `HairStyleEntry` and `HairCatalog`.
-
-Second, nine functions, with their aliases, already have the types of AmericasM's fix for [AmericasM#209](https://git.gtahub.st/Vonsek/AmericasM/issues/209), which was not merged when they were added: `LoadResourceFile`, `TaskStartScenarioInPlace`, `TaskStartScenarioInPlace_2`, `GetVehicleHeadlightsColour`, `table.map`, `SetPedLookAt`, `SetAudioStreamCoords`, `World3dToScreen2d` and `SetDrawOrigin`. Without them, the types reject calls that AmericasM accepts.
-
-The next update replaces the file whole. If its published file still lacks any of these types, decide then whether to accept that.
+Only the `sdk.json` of 6.4.0 differed from its published file: it kept literal types that the published one had lost ([AmericasM#208](https://git.gtahub.st/Vonsek/AmericasM/issues/208)), and had the corrected types of nine functions early ([AmericasM#209](https://git.gtahub.st/Vonsek/AmericasM/issues/209)). The published 6.5.0 has them all, so from there on the file is the published one again.
 
 ## Considered options
 
@@ -19,7 +15,7 @@ The next update replaces the file whole. If its published file still lacks any o
 ## Consequences
 
 - A file is either generated or handwritten. The generated type wins, even where a handwritten one was more precise. Values that only a description names stay `string`, and a gap is fixed in AmericasM (see [0002](0002-use-sdk-json-as-the-source-of-truth.md)).
-- Handwritten are the mergeable interfaces with their define types and what reads them, `core/`, and the exceptions: `AddEventHandler`, `RegisterNUICallback`, `SendNUIMessage`, `SendLoadingScreenMessage`, `exports`, `GlobalState`, and the types `AmericasmSwizzles` and `AmericasmNativeHandle`. For each exception the script holds the signature that `sdk.json` had when it was written, and stops when that changes.
+- Handwritten are the mergeable interfaces with their define types and what reads them, `core/`, and the exceptions: `AddEventHandler`, `RegisterNUICallback`, `SendNUIMessage`, `SendLoadingScreenMessage`, `exports`, `GlobalState`, and the types `AmericasmSwizzles` and `AmericasmNativeHandle`. For each exception the script holds the signature that `sdk.json` had when it was written, and stops when that changes. Members that `sdk.json` gives to an exception, such as `GlobalState.set` of compat, are generated into its handwritten interface.
 - The script stops before it writes anything when the input breaks its schema or has a form it doesn't know, or when `core/` doesn't match the sandbox. A new form in `sdk.json` therefore needs a change to the script before the update.
 - `any` in `sdk.json` becomes `unknown` where a script passes the value, and stays `any` where a script gets it, so scripts can use free-form results without a cast.
 - A type that only JavaScript scripts and pages meet isn't declared. One that nothing refers to is, in the entry of its side or the shared one.
