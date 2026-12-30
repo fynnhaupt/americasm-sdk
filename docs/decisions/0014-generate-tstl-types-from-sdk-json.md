@@ -4,7 +4,7 @@ A script in `tstl-types` writes the package's declarations from `sdk.json`, beca
 
 The first `sdk.json` holds what AmericasM's main branch had in `docs/americasm-api.json`: it is labelled 5.5.5, but also has `string.strsplit`, `table.type` and the compat global `vector`, which the published 5.5.5 lacks, and describes a newer `vec` in compat, which joins vectors and numbers. Updates take the published file of a version and its schema.
 
-Only the `sdk.json` of 6.4.0 differed from its published file: it kept literal types that the published one had lost ([AmericasM#208](https://git.gtahub.st/Vonsek/AmericasM/issues/208)), and had the corrected types of nine functions early ([AmericasM#209](https://git.gtahub.st/Vonsek/AmericasM/issues/209)). The published 6.5.0 has them all, so from there on the file is the published one again.
+Of the updates since, only the `sdk.json` of 6.4.0 differed from its published file: it kept literal types that the published one had lost ([AmericasM#208](https://git.gtahub.st/Vonsek/AmericasM/issues/208)), and had the corrected types of nine functions early ([AmericasM#209](https://git.gtahub.st/Vonsek/AmericasM/issues/209)). The published 6.5.0 has them all, so from there on the file is the published one again.
 
 ## Considered options
 

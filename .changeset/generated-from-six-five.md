@@ -12,11 +12,10 @@ Update the types to AmericasM 6.5.0, from its [published `sdk.json`](https://ame
 
 **Breaking changes**
 
-- `IsTaskAnimPlaying` returns two values, whether the animation plays and how far it is. Write `const [isPlaying] = IsTaskAnimPlaying(dict, clip)`. Check every use: `!IsTaskAnimPlaying(dict, clip)` still compiles, but is always `false`.
+- `IsTaskAnimPlaying` returns two values, whether the animation plays and how far it is. Write `const [isPlaying] = IsTaskAnimPlaying(dict, clip)`. Check every use, because two forms still compile without an error: `!IsTaskAnimPlaying(dict, clip)` is always `false`, and `x && IsTaskAnimPlaying(dict, clip)`, also inside an `if`, always counts the call as true.
 - Gone from `client/compat`: `SetVehicleNumberPlateText`, which only printed a warning there. It stays in `server/compat`.
 - Gone from the `Compat` table, because AmericasM marks them as internal: `Compat.SetResourceKvp`, `Compat.MapCalls.SetRadarZoom`, and `SetCamDofStrength`, `SetCamFarDof` and `SetCamNearDof` of `Compat.ScreenSound`. The globals with these names stay.
 - `SetResourceKvpNoSync` returns nothing instead of a boolean.
 - In `client/compat`, `GetEntityQuaternion` takes an entity instead of `x, y, z`, and returns four numbers.
-- In `client/compat`, `GetGamePool` returns `AmericasmEntity[]` instead of `number[]`.
+- In `client/compat`, `GetGamePool` and `Compat.GetGamePool` return `AmericasmEntity[]` instead of `number[]`.
 - In `client/compat`, these natives return a number where they had a `vector3`: `GetCurrWeatherState` (third value), `GetGroundZAndNormalFor_3dCoord` (the height), `GetHudScreenPositionFromWorldPosition` (both), `GetNavmeshRouteDistanceRemaining`, `GetPedCurrentMoveBlendRatio` (both), `GetWaterHeight`, `GetWaterHeightNoWaves`, `SpawnpointsGetSearchResult` (all three) and `TestVerticalProbeAgainstAllWater`.
-- The members of `Compat` with the names of changed functions, such as `Compat.GetGamePool`, changed with them.
