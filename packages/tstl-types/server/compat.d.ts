@@ -929,6 +929,11 @@ declare function GetVehicleHomingLockonState(this: void, vehicle: number): numbe
 
 declare function GetVehicleHornType(this: void, vehicle: number): number;
 
+declare function GetVehicleLightsState(
+  this: void,
+  vehicle: number
+): LuaMultiReturn<[lightsOn: boolean, highBeamsOn: boolean]>;
+
 /** 0 for none. */
 declare function GetVehicleLockOnTarget(this: void, vehicle: number): number;
 
@@ -952,6 +957,16 @@ declare function GetVehiclePetrolTankHealth(this: void, vehicle: AmericasmEntity
 declare function GetVehicleRadioStationIndex(this: void, vehicle: number): number;
 
 declare function GetVehicleTotalRepairs(this: void, vehicle: number): number;
+
+/** Puts a weapon into the player's loadout; the two flags are not used. */
+declare function GiveWeaponToPed(
+  this: void,
+  ped: number,
+  weaponHash: string | number,
+  ammo?: number,
+  isHidden?: boolean,
+  forceInHand?: boolean
+): boolean;
 
 declare function HasEntityBeenMarkedAsNoLongerNeeded(this: void, entity: number): boolean;
 
@@ -1134,6 +1149,9 @@ declare function RegisterResourceAsset(
   resource: string,
   path: string
 ): string | undefined;
+
+/** Takes a weapon out of the player's loadout. */
+declare function RemoveWeaponFromPed(this: void, ped: number, weaponHash: string | number): boolean;
 
 /** Says whether entities of this type count. */
 declare function SetColshapeEntityType(

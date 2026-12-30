@@ -1674,7 +1674,8 @@ interface AmericasmXLibStreaming {
     cb?: (this: void, asset: string) => unknown
   ): any;
   /**
-   * Server only. Loads a dictionary of textures and waits for it. Returns it, or what `cb` returns.
+   * Loads a dictionary of textures and waits for it. Returns it, or what `cb` returns. Only there
+   * while the server feature `framework_extras` is on.
    */
   requestStreamedTextureDict(
     this: void,
@@ -1682,8 +1683,8 @@ interface AmericasmXLibStreaming {
     cb?: (this: void, dict: string) => unknown
   ): any;
   /**
-   * Server only. Loads the parts of a weapon and waits for them. Returns its hash, or what `cb`
-   * returns.
+   * Loads the parts of a weapon and waits for them. Returns its hash, or what `cb` returns. Only
+   * there while the server feature `framework_extras` is on.
    */
   requestWeaponAsset(
     this: void,

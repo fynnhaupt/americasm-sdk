@@ -376,7 +376,10 @@ interface AmericasmCompatStateGetters {
   /** The same as `GetVehicleInteriorColour`. */
   GetVehicleInteriorColour: typeof GetVehicleInteriorColour;
   /** The same as `GetVehicleLightsState`. */
-  GetVehicleLightsState: typeof GetVehicleLightsState;
+  GetVehicleLightsState(
+    this: void,
+    vehicle: number
+  ): LuaMultiReturn<[lightsOn: boolean, highBeamsOn: boolean]>;
   /** The same as `GetVehicleLivery`. */
   GetVehicleLivery: typeof GetVehicleLivery;
   /** 0 for none. The same as `GetVehicleLockOnTarget`. */
@@ -891,10 +894,10 @@ declare function GetGameBuildNumber(this: void): number;
 declare function GetHashKey(this: void, name: string): number;
 
 /** Up to 1000. */
-declare function GetHeliMainRotorHealth(this: void, vehicle: number): number;
+declare function GetHeliMainRotorHealth(this: void, vehicle: AmericasmEntity): number;
 
 /** Up to 1000. */
-declare function GetHeliTailRotorHealth(this: void, vehicle: number): number;
+declare function GetHeliTailRotorHealth(this: void, vehicle: AmericasmEntity): number;
 
 /** The routing bucket of the player; 0 on the server. */
 declare function GetInstanceId(this: void): number;
@@ -963,7 +966,7 @@ declare function GetPedPropIndex(this: void, ped: AmericasmEntity, propId: numbe
 /** 0 while something is worn there, or -1: every colour is a piece of its own. */
 declare function GetPedPropTextureIndex(this: void, ped: AmericasmEntity, propId: number): number;
 
-declare function GetPedStealthMovement(this: void, ped: number | string): boolean;
+declare function GetPedStealthMovement(this: void, ped: AmericasmEntity | string): boolean;
 
 /** Always 0: every colour is a piece of its own. */
 declare function GetPedTextureVariation(
@@ -1058,11 +1061,6 @@ declare function GetVehicleHeadlightsColour(this: void, vehicle: AmericasmEntity
 
 declare function GetVehicleInteriorColour(this: void, vehicle: AmericasmEntity): number;
 
-declare function GetVehicleLightsState(
-  this: void,
-  vehicle: number
-): LuaMultiReturn<[lightsOn: boolean, highBeamsOn: boolean]>;
-
 /** -1 for none. */
 declare function GetVehicleLivery(this: void, vehicle: AmericasmEntity): number;
 
@@ -1087,22 +1085,12 @@ declare function GetVehicleWheelType(this: void, vehicle: AmericasmEntity): numb
 /** -1 for none. */
 declare function GetVehicleWindowTint(this: void, vehicle: AmericasmEntity): number;
 
-/** Puts a weapon into the player's loadout; the two flags are not used. */
-declare function GiveWeaponToPed(
-  this: void,
-  ped: number,
-  weaponHash: string | number,
-  ammo?: number,
-  isHidden?: boolean,
-  forceInHand?: boolean
-): boolean;
-
 /** Whether the script runs on the server. */
 declare function IsDuplicityVersion(this: void): boolean;
 
 declare function IsEntityPositionFrozen(this: void, entity: AmericasmEntity): boolean;
 
-declare function IsFlashLightOn(this: void, ped: number | string): boolean;
+declare function IsFlashLightOn(this: void, ped: AmericasmEntity | string): boolean;
 
 /** Always true. */
 declare function IsPcVersion(this: void): boolean;
@@ -1164,12 +1152,9 @@ declare function RegisterServerEvent(
 ): boolean;
 
 /** Takes all weapons of a player. */
-declare function RemoveAllPedWeapons(this: void, ped: number | string): void;
+declare function RemoveAllPedWeapons(this: void, ped: AmericasmEntity | string): void;
 
 declare function RemoveConvarChangeListener(this: void, handle: number): void;
-
-/** Takes a weapon out of the player's loadout. */
-declare function RemoveWeaponFromPed(this: void, ped: number, weaponHash: string | number): boolean;
 
 /** `v` turned by a rotation in degrees or by a quat. */
 declare function RotateVector(
@@ -1192,7 +1177,7 @@ declare function Round(this: void, v: number): number;
 /** Sets the rounds of a weapon the player has, at most 9999. */
 declare function SetPedAmmo(
   this: void,
-  ped: number | string,
+  ped: AmericasmEntity | string,
   weaponHash: number | string,
   ammo: number
 ): void;
@@ -1232,7 +1217,7 @@ declare function SetPedToRagdoll(
   most: number
 ): boolean;
 
-/** Only for the local player. Flag 256 leaves the camera to the player. */
+/** On the client, only for the local player. Flag 256 leaves the camera to the player. */
 declare function SetPlayerControl(
   this: void,
   player: number,

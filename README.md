@@ -43,7 +43,7 @@ Run these from the root to cover every package:
 | `pnpm turbo run format:fix` | Fix formatting with Prettier   |
 | `pnpm turbo run test`       | Run the tests                  |
 
-The declarations of `tstl-types` are generated from `sdk.json` and `sdk.schema.json` in the root, AmericasM's description of its API and the schema of it. The current ones are the published 6.5.0. To move to another version of AmericasM, replace both with the published files of that version, `https://americasm.tech/api/v1/<version>.json` and `https://americasm.tech/api/v1/<version>.schema.json`, and run `pnpm generate`. It needs no network, and stops without a change when it finds something it doesn't know. `pnpm generate --check` only tells whether the declarations are up to date.
+The declarations of `tstl-types` are generated from `sdk.json` and `sdk.schema.json` in the root, AmericasM's description of its API and the schema of it. The current ones are the published 6.5.0, except that `sdk.json` already has the corrected entries of some compat and `lib` functions (see [0014](docs/decisions/0014-generate-tstl-types-from-sdk-json.md)). To move to another version of AmericasM, replace both with the published files of that version, `https://americasm.tech/api/v1/<version>.json` and `https://americasm.tech/api/v1/<version>.schema.json`, and run `pnpm generate`. It needs no network, and stops without a change when it finds something it doesn't know. `pnpm generate --check` only tells whether the declarations are up to date.
 
 To run a task for one package, add a filter, such as `--filter @americasm-sdk/ts-types`.
 

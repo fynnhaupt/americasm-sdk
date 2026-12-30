@@ -2,7 +2,7 @@
 
 Type definitions for [AmericasM](https://git.gtahub.st/Vonsek/AmericasM) scripts written in TypeScript and compiled to Lua with [TypeScriptToLua](https://typescripttolua.github.io). Types only: the package contains no runtime code.
 
-The types are generated from the [`sdk.json` of AmericasM 6.5.0](https://americasm.tech/api/v1/6.5.0.json). Where `sdk.json` describes something wrongly or loosely, so do the types: report that to [AmericasM](https://git.gtahub.st/Vonsek/AmericasM/issues).
+The types are generated from the [`sdk.json` of AmericasM 6.5.0](https://americasm.tech/api/v1/6.5.0.json). Some functions of compat and `lib`, such as `GetVehiclePedIsIn`, already have corrected types that AmericasM has not released yet ([AmericasM#237](https://git.gtahub.st/Vonsek/AmericasM/issues/237)). Where `sdk.json` describes something wrongly or loosely, so do the types: report that to [AmericasM](https://git.gtahub.st/Vonsek/AmericasM/issues).
 
 They also fit the `.ts` scripts that AmericasM compiles to Lua itself; for those you only need the types, not the compiler setup below.
 

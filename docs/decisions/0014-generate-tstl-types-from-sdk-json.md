@@ -4,7 +4,16 @@ A script in `tstl-types` writes the package's declarations from `sdk.json`, beca
 
 The first `sdk.json` holds what AmericasM's main branch had in `docs/americasm-api.json`: it is labelled 5.5.5, but also has `string.strsplit`, `table.type` and the compat global `vector`, which the published 5.5.5 lacks, and describes a newer `vec` in compat, which joins vectors and numbers. Updates take the published file of a version and its schema.
 
-Of the updates since, only the `sdk.json` of 6.4.0 differed from its published file: it kept literal types that the published one had lost ([AmericasM#208](https://git.gtahub.st/Vonsek/AmericasM/issues/208)), and had the corrected types of nine functions early ([AmericasM#209](https://git.gtahub.st/Vonsek/AmericasM/issues/209)). The published 6.5.0 has them all, so from there on the file is the published one again.
+Two updates since differ from their published file. The `sdk.json` of 6.4.0 kept literal types that the published one had lost ([AmericasM#208](https://git.gtahub.st/Vonsek/AmericasM/issues/208)), and had the corrected types of nine functions early ([AmericasM#209](https://git.gtahub.st/Vonsek/AmericasM/issues/209)). The published 6.5.0 has them all.
+
+The `sdk.json` of 6.5.0 has the changes proposed in [AmericasM#237](https://git.gtahub.st/Vonsek/AmericasM/issues/237) before AmericasM made them, because without them the types reject calls that AmericasM accepts, such as `GetVehiclePedIsIn(PlayerPedId())`:
+
+- The functions listed there take an `AmericasmEntity` on the client. Those with one entry for both sides take it on the server too.
+- `GiveWeaponToPed`, `RemoveWeaponFromPed`, `GetVehicleLightsState` and `SetPedHairTint` have an entry of their own for the client, with what they return there.
+- `xLib.streaming.requestStreamedTextureDict` and `xLib.streaming.requestWeaponAsset` are listed for both sides.
+- `SetPlayerControl` has a corrected description, and `SetFuelConsumptionState` has one form instead of two.
+
+The next update replaces the file whole. If its published file still lacks any of this, decide then whether to accept that.
 
 ## Considered options
 

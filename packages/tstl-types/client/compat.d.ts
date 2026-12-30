@@ -2219,7 +2219,7 @@ declare function AttachEntityToEntityPhysically(
   collision?: boolean | number
 ): void;
 
-declare function AttachPortablePickupToPed(this: void, object: number, ped: number): void;
+declare function AttachPortablePickupToPed(this: void, object: number, ped: AmericasmEntity): void;
 
 /** One entity: at the end that is still free. */
 declare function AttachRopeToEntity(
@@ -5621,7 +5621,12 @@ declare function GetCurrentTargetForPed(this: void, entity: AmericasmEntity): Am
 declare function GetCurrentTrackSoundName(this: void, hash: number | string): number;
 
 /** Beside the dead one. */
-declare function GetDeadPedPickupCoords(this: void, ped: number, p1: number, p2: number): vector3;
+declare function GetDeadPedPickupCoords(
+  this: void,
+  ped: AmericasmEntity,
+  p1: number,
+  p2: number
+): vector3;
 
 /** Native `0xA827E8BD9BAD4E2C`. */
 declare function GetDefaultItemSlotInfo(
@@ -5879,7 +5884,7 @@ declare function GetEntityMaxHealth(this: void, entity: AmericasmEntity, p1: boo
 declare function GetEntityModel(this: void, entity: AmericasmEntity): number;
 
 /** The one of that model that the character carries. */
-declare function GetEntityPickup(this: void, ped: number, model: number): number;
+declare function GetEntityPickup(this: void, ped: AmericasmEntity, model: number): number;
 
 /** In degrees. */
 declare function GetEntityPitch(this: void, entity: AmericasmEntity): number;
@@ -5981,7 +5986,7 @@ declare function GetEntityType(this: void, entity: AmericasmEntity): number;
 declare function GetEntityUprightValue(this: void, entity: AmericasmEntity): number;
 
 /** The velocity of a ped or vehicle in metres per second. */
-declare function GetEntityVelocity(this: void, entity: number): AmericasmVector3;
+declare function GetEntityVelocity(this: void, entity: AmericasmEntity): AmericasmVector3;
 
 /** Native `0xE85EAEBA0C025659`. */
 declare function GetEntityWorldPositionOfDimensions(
@@ -6453,7 +6458,11 @@ declare function GetLinePlaneIntersection(
 ): LuaMultiReturn<[result: boolean, out1: number]>;
 
 /** "Livery 1" and so on. */
-declare function GetLiveryName(this: void, vehicle: number, index: number): string | undefined;
+declare function GetLiveryName(
+  this: void,
+  vehicle: AmericasmEntity,
+  index: number
+): string | undefined;
 
 /** Native `0x726FFB7950D1EB82`. */
 declare function GetLocalPlayerRecordId(this: void): number;
@@ -6669,7 +6678,7 @@ declare function GetNumFreeSlotsInPedPool(this: void): number;
 declare function GetNumHeadOverlayValues(this: void, overlay: number): number;
 
 /** One kit where the vehicle has parts to fit, none otherwise. */
-declare function GetNumModKits(this: void, vehicle: number): number;
+declare function GetNumModKits(this: void, vehicle: AmericasmEntity): number;
 
 /** Native `0x2F1B8A9B5E1CE8E1`. */
 declare function GetNumModelsInPopulationSet(this: void, hash: number | string): number;
@@ -7910,7 +7919,7 @@ declare function GetSeatPedIsTryingToEnter(this: void, entity: AmericasmEntity):
 declare function GetSeatPedIsUsing(this: void, entity: AmericasmEntity): number;
 
 /** The weapon in the local player's hands. Other players always have `WEAPON_UNARMED`. */
-declare function GetSelectedPedWeapon(this: void, ped: number): number;
+declare function GetSelectedPedWeapon(this: void, ped: AmericasmEntity): number;
 
 /** Native `0x01E1CACCFF56FEF3`. */
 declare function GetSequenceProgress(this: void, entity: AmericasmEntity): number;
@@ -8393,6 +8402,11 @@ declare function GetVehicleLayoutHash(this: void, entity: AmericasmEntity): numb
 
 declare function GetVehicleLightMultiplier(this: void, vehicle: AmericasmEntity): number;
 
+declare function GetVehicleLightsState(
+  this: void,
+  vehicle: AmericasmEntity
+): LuaMultiReturn<[found: boolean, lightsOn: number, highBeamsOn: number]>;
+
 /** -1 for a car without any, as in FiveM. Known for added cars. */
 declare function GetVehicleLiveryCount(this: void, vehicle: AmericasmEntity): number;
 
@@ -8537,7 +8551,7 @@ declare function GetVehicleNumberOfBrokenOffBones(this: void, vehicle: Americasm
 declare function GetVehicleNumberOfPassengers(this: void, entity: AmericasmEntity): number;
 
 /** The plate that the server set, or an empty string. */
-declare function GetVehicleNumberPlateText(this: void, vehicle: number): string;
+declare function GetVehicleNumberPlateText(this: void, vehicle: AmericasmEntity): string;
 
 /** The oil a script gave the car, less what has leaked, or what its handling says it holds. */
 declare function GetVehicleOilLevel(this: void, vehicle: AmericasmEntity): number;
@@ -8566,7 +8580,11 @@ declare function GetVehiclePedIsEntering(
 ): AmericasmEntity;
 
 /** The vehicle of a ped, or 0. */
-declare function GetVehiclePedIsIn(this: void, ped: number, isLastVehicle?: boolean): number;
+declare function GetVehiclePedIsIn(
+  this: void,
+  ped: AmericasmEntity,
+  isLastVehicle?: boolean
+): number;
 
 /** 0 when there is none. */
 declare function GetVehiclePedIsTryingToEnter(this: void, ped: AmericasmEntity): AmericasmEntity;
@@ -8876,6 +8894,16 @@ declare function GiveWeaponCollectionToPed(
   entity: AmericasmEntity,
   hash: number | string,
   hash2: number | string
+): void;
+
+/** Puts a weapon into the local player's loadout; `isHidden` is not used. */
+declare function GiveWeaponToPed(
+  this: void,
+  ped: AmericasmEntity,
+  weaponHash: string | number,
+  ammo?: number,
+  isHidden?: boolean,
+  forceInHand?: boolean
 ): void;
 
 /** The camera moves and turns with the entity. */
@@ -12225,7 +12253,7 @@ declare function NetworkGetGlobalMultiplayerClock(
 declare function NetworkGetLocalHandle(this: void, size?: number): number;
 
 /** The network id of an entity, or 0. */
-declare function NetworkGetNetworkIdFromEntity(this: void, entity: number): number;
+declare function NetworkGetNetworkIdFromEntity(this: void, entity: AmericasmEntity): number;
 
 declare function NetworkGetNumConnectedPlayers(this: void): number;
 
@@ -12270,7 +12298,7 @@ declare function NetworkHandleFromUserId(this: void, id: string, size?: number):
 declare function NetworkHasAgeRestrictions(this: void): boolean;
 
 /** Whether an entity is the local player's ped or a vehicle that the local player drives. */
-declare function NetworkHasControlOfEntity(this: void, entity: number): boolean;
+declare function NetworkHasControlOfEntity(this: void, entity: AmericasmEntity): boolean;
 
 /** Native `0x1FDEAE79B2C9F8F0`. */
 declare function NetworkHasControlOfNetworkId(this: void, entity: AmericasmEntity): number;
@@ -12626,7 +12654,7 @@ declare function PedRemoveSpeechRelationship(
 declare function PedSetSimplePlayerMemory(this: void, entity: AmericasmEntity, p1: number): void;
 
 /** The network id of a ped, or 0. */
-declare function PedToNet(this: void, ped: number): number;
+declare function PedToNet(this: void, ped: AmericasmEntity): number;
 
 /** Native `0xCA87839BF9056B37`. */
 declare function PedWasKilledByHeadshot(this: void, entity: AmericasmEntity): boolean;
@@ -13328,6 +13356,13 @@ declare function RemoveWeaponComponentFromWeaponObject(
   this: void,
   object: AmericasmEntity,
   component: number | string
+): void;
+
+/** Takes a weapon out of the local player's loadout. */
+declare function RemoveWeaponFromPed(
+  this: void,
+  ped: AmericasmEntity,
+  weaponHash: string | number
 ): void;
 
 /** Native `0x097C22FBD51D88D4`. Takes one fitted part off a weapon object, only on this client. */
@@ -14695,7 +14730,7 @@ declare function SetEntityCoordsNoOffsetDeferred(
 
 declare function SetEntityCoordsWithoutPlantsReset(
   this: void,
-  entity: number,
+  entity: AmericasmEntity,
   x: number,
   y: number,
   z: number,
@@ -15107,8 +15142,7 @@ declare function SetFrontendActive(this: void, toggle: boolean | number): void;
 
 declare function SetFuelConsumptionRateMultiplier(this: void, multiplier: number): void;
 
-/** On from the start here, as the game burns fuel by itself. On from the start here. */
-declare function SetFuelConsumptionState(this: void, state: boolean): void;
+/** On from the start here, as the game burns fuel by itself. */
 declare function SetFuelConsumptionState(this: void, state: boolean | number): void;
 
 /** Native `0xD74E21B50513F772`. */
@@ -15174,7 +15208,7 @@ declare function SetGameplayCoordHint(
 
 declare function SetGameplayEntityHint(
   this: void,
-  entity: number,
+  entity: AmericasmEntity,
   x: number,
   y: number,
   z: number,
@@ -15187,7 +15221,7 @@ declare function SetGameplayEntityHint(
 
 declare function SetGameplayObjectHint(
   this: void,
-  object: number,
+  object: AmericasmEntity,
   x: number,
   y: number,
   z: number,
@@ -15200,7 +15234,7 @@ declare function SetGameplayObjectHint(
 /** The same as `SetGameplayObjectHint`. */
 declare function SetGameplayPedHint(
   this: void,
-  object: number,
+  object: AmericasmEntity,
   x: number,
   y: number,
   z: number,
@@ -15213,7 +15247,7 @@ declare function SetGameplayPedHint(
 /** The same as `SetGameplayObjectHint`. */
 declare function SetGameplayVehicleHint(
   this: void,
-  object: number,
+  object: AmericasmEntity,
   x: number,
   y: number,
   z: number,
@@ -16139,7 +16173,7 @@ declare function SetPedComponentModeIndex(this: void, entity: AmericasmEntity, p
 /** Changes a clothing slot of the local player and saves it. The server can refuse it. */
 declare function SetPedComponentVariation(
   this: void,
-  ped: number,
+  ped: AmericasmEntity,
   componentId: number,
   drawableId: number,
   textureId?: number,
@@ -16411,21 +16445,18 @@ declare function SetPedGroupMemberPassengerIndex(
 /** Changes the hair color of the local player and saves it. The server can refuse it. */
 declare function SetPedHairColor(
   this: void,
-  ped: number,
+  ped: AmericasmEntity,
   colorId: number,
   highlightColorId?: number
 ): boolean;
 
-/**
- * Changes the hair color of the local player and saves it. The server can refuse it. The same as
- * `SetPedHairColor`.
- */
+/** Changes the hair color of the local player and saves it. The server can refuse it. */
 declare function SetPedHairTint(
   this: void,
-  ped: number,
-  colorId: number,
-  highlightColorId?: number
-): boolean;
+  ped: AmericasmEntity,
+  colour: number,
+  highlight: number
+): void;
 
 /** Native `0x10128FD6A87EE4A5`. */
 declare function SetPedHairWetness(this: void, entity: AmericasmEntity, p1: number): void;
@@ -16442,7 +16473,7 @@ declare function SetPedHasAiBlipWithColor(
 /** Changes a head overlay of the local player and saves it. The server can refuse it. */
 declare function SetPedHeadOverlay(
   this: void,
-  ped: number,
+  ped: AmericasmEntity,
   overlayId: number,
   index: number,
   opacity?: number
@@ -20908,7 +20939,7 @@ declare function TaskPlantBomb(
  */
 declare function TaskPlayAnim(
   this: void,
-  ped: number,
+  ped: AmericasmEntity,
   dictionary: string,
   clip: string,
   blendInSpeed?: number,
@@ -22288,7 +22319,7 @@ declare function UseWaypointRecordingAsAssistedMovementRoute(
 ): void;
 
 /** The network id of a vehicle, or 0. */
-declare function VehToNet(this: void, vehicle: number): number;
+declare function VehToNet(this: void, vehicle: AmericasmEntity): number;
 
 /** Native `0xE74F4F76B292CF54`. */
 declare function VehicleWaypointPlaybackGetIsPaused(this: void, entity: AmericasmEntity): boolean;
