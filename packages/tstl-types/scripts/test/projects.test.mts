@@ -208,6 +208,27 @@ test('methods of an object are called with a colon', () => {
   assert.equal(lua, 'lib.zones.sphere({radius = 2}):remove()');
 });
 
+test('GlobalState.set is there with compat only, next to the keys of the project', () => {
+  const files = {
+    'project.d.ts': declarations,
+    'main.ts': `
+GlobalState.set('weather', 'rain', false) satisfies boolean;
+GlobalState.weather satisfies string | undefined;
+`
+  };
+  for (const side of ['shared', 'client', 'server']) {
+    assert.deepEqual(findErrors([side, `${side}/compat`], files), []);
+  }
+  // Without compat, it is a key like any other, so its result has no type.
+  const code = "const isSet: 'any' = GlobalState.set('weather', 'rain');";
+  assert.deepEqual(findErrors(['shared'], { 'main.ts': code }), []);
+  assert.equal(findErrors(['shared', 'shared/compat'], { 'main.ts': code }).length, 1);
+  assert.equal(
+    compileToLua(['shared', 'shared/compat'], "GlobalState.set('weather', 'rain', false);"),
+    'GlobalState:set("weather", "rain", false)'
+  );
+});
+
 test('an export of another resource is called with a dot', () => {
   const lua = compileToLua(
     ['client'],

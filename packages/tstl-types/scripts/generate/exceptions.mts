@@ -28,6 +28,8 @@ export interface Exception {
   signatures: RecordedSignature[];
   /** The type of the global itself. */
   type?: TypeExpr;
+  /** The handwritten interface that takes the members that sdk.json gives the global. */
+  interfaceName?: string;
 }
 
 export interface TypeException {
@@ -105,6 +107,7 @@ export const exceptions: Exception[] = [
     entry: 'shared',
     file: 'shared/mergeable.d.ts',
     type: ref('AmericasmStateBag'),
+    interfaceName: 'AmericasmGlobalState',
     signatures: [
       { role: 'read', params: [], results: [{ type: any }] },
       { role: 'write', params: [], results: [] }
